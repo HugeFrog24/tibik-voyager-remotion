@@ -16,7 +16,7 @@ import { VhsTapeTreatment } from "./VhsTapeTreatment";
 import { VastSkyAccents } from "./VastSkyAccents";
 import { ANTENNA_BASE, ANTENNA_ELBOW, ANTENNA_TIP, DISH_STRUT_BASE, DISH_STRUT_ELBOW, PANEL_BANK_OFFSET, WING_COLUMNS, WING_ROWS, WING_SCALE, dishPosition, dishScale, wingColumnX, wingSparLength, wingSweep, type CraftVariant, type PanelBankMode } from "./craftLayout";
 import { assertCameraClearanceAt, assertFlightClearance } from "./flightCollision";
-import { PASS_DURATION, POV_PASS, STARS_BY_PASS, WIDE_PASS, defaultCameraPosition, defaultCameraTarget, flightAttitude, flightPosition, isIdentityCloseup, passIndexAt } from "./flightPath";
+import { PASS_DURATION, POV_PASS, STARS_BY_PASS, WIDE_PASS, defaultCameraPosition, defaultCameraTarget, flightAttitude, flightPosition, isFaceCloseup, passIndexAt } from "./flightPath";
 import { portraitCameraPosition, portraitCameraTarget, portraitFovAt } from "./portraitCamera";
 import type { StudioCameraDesign } from "./studioCameraLayout";
 import type { Point3 } from "./rigMath";
@@ -207,7 +207,7 @@ const Camera = ({ cameraYaw, cameraDistance, cameraAimOffset, variant }: {
   useLayoutEffect(() => {
     if (camera instanceof PerspectiveCamera) {
       const desiredFov = portrait ? portraitFovAt(seconds)
-        : cameraYaw === undefined && isIdentityCloseup(seconds) ? 30
+        : cameraYaw === undefined && isFaceCloseup(seconds) ? 30
         : cameraYaw === undefined && passIndexAt(seconds) === POV_PASS ? 46
         : cameraYaw === undefined && passIndexAt(seconds) === WIDE_PASS ? 36
         : cameraYaw === undefined && passIndexAt(seconds) >= 3 ? 25 : 36;

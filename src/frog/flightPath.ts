@@ -11,6 +11,11 @@ export const WIDE_PASS = POV_PASS - 1;
 export const IDENTITY_CLOSE_START = 3;
 export const IDENTITY_CLOSE_END = 4.8;
 export const isIdentityCloseup = (seconds: number) => seconds >= IDENTITY_CLOSE_START && seconds < IDENTITY_CLOSE_END;
+/** A later three-quarter face study takes time from the first stellar flyby. */
+export const SECOND_MACRO_START = 32;
+export const SECOND_MACRO_END = 33.8;
+export const isSecondMacro = (seconds: number) => seconds >= SECOND_MACRO_START && seconds < SECOND_MACRO_END;
+export const isFaceCloseup = (seconds: number) => isIdentityCloseup(seconds) || isSecondMacro(seconds);
 export const SIDE_TRACK_OFFSET: Point3 = [-59.4, 2.0, -8.55];
 
 export type PlanetSpec = {
@@ -90,6 +95,18 @@ export const identityCloseCameraTarget = (seconds: number): Point3 => {
   return [flight[0], flight[1] + 2.0, flight[2] + 0.22];
 };
 
+/** Left three-quarter view; the moving camera reveals a different side of the turning head. */
+export const secondMacroCameraPosition = (seconds: number): Point3 => {
+  const progress = (seconds - SECOND_MACRO_START) / (SECOND_MACRO_END - SECOND_MACRO_START);
+  const flight = flightPosition(seconds % PASS_DURATION);
+  return [flight[0] - 4.80 + 0.25 * progress, flight[1] + 4.40 + 0.16 * progress, flight[2] + 4.7 - 0.24 * progress];
+};
+
+export const secondMacroCameraTarget = (seconds: number): Point3 => {
+  const flight = flightPosition(seconds % PASS_DURATION);
+  return [flight[0] - 0.70, flight[1] + 2.30, flight[2] + 0.20];
+};
+
 /** Physical camera origin at the rig lens; its sensor stabilizes toward the flight path. */
 export const onboardCameraPosition = (seconds: number): Point3 => {
   const local = new Vector3(...STUDIO_CAMERA_LENS_VIEW).applyEuler(new Euler(...flightAttitude(seconds)));
@@ -154,6 +171,7 @@ const stellarShotOffsets = [
 
 export const defaultCameraPosition = (seconds: number): Point3 => {
   if (isIdentityCloseup(seconds)) return identityCloseCameraPosition(seconds);
+  if (isSecondMacro(seconds)) return secondMacroCameraPosition(seconds);
   const pass = passIndexAt(seconds);
   const passSeconds = seconds % PASS_DURATION;
   const flight = flightPosition(passSeconds);
@@ -182,6 +200,7 @@ export const defaultCameraPosition = (seconds: number): Point3 => {
 
 export const defaultCameraTarget = (seconds: number): Point3 => {
   if (isIdentityCloseup(seconds)) return identityCloseCameraTarget(seconds);
+  if (isSecondMacro(seconds)) return secondMacroCameraTarget(seconds);
   const pass = passIndexAt(seconds);
   const passSeconds = seconds % PASS_DURATION;
   const flight = flightPosition(passSeconds);
