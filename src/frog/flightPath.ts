@@ -7,6 +7,10 @@ export const PASS_COUNT = 10;
 export const FLIGHT_DURATION = PASS_DURATION * PASS_COUNT;
 export const POV_PASS = PASS_COUNT - 1;
 export const WIDE_PASS = POV_PASS - 1;
+/** A 1.8-second face insert replaces part of the opening approach, keeping the film at 60 seconds. */
+export const IDENTITY_CLOSE_START = 3;
+export const IDENTITY_CLOSE_END = 4.8;
+export const isIdentityCloseup = (seconds: number) => seconds >= IDENTITY_CLOSE_START && seconds < IDENTITY_CLOSE_END;
 export const SIDE_TRACK_OFFSET: Point3 = [-59.4, 2.0, -8.55];
 
 export type PlanetSpec = {
@@ -74,6 +78,18 @@ export const flightAttitude = (seconds: number): Point3 => [
   0.06 * Math.sin(seconds * 0.6),
 ];
 
+/** Track with the moving frog so nearby stars and planets drift behind his face. */
+export const identityCloseCameraPosition = (seconds: number): Point3 => {
+  const progress = (seconds - IDENTITY_CLOSE_START) / (IDENTITY_CLOSE_END - IDENTITY_CLOSE_START);
+  const flight = flightPosition(seconds % PASS_DURATION);
+  return [flight[0] + 0.25 + 0.3 * progress, flight[1] + 2.85 + 0.10 * progress, flight[2] + 4.45 - 0.25 * progress];
+};
+
+export const identityCloseCameraTarget = (seconds: number): Point3 => {
+  const flight = flightPosition(seconds % PASS_DURATION);
+  return [flight[0], flight[1] + 2.0, flight[2] + 0.22];
+};
+
 /** Physical camera origin at the rig lens; its sensor stabilizes toward the flight path. */
 export const onboardCameraPosition = (seconds: number): Point3 => {
   const local = new Vector3(...STUDIO_CAMERA_LENS_VIEW).applyEuler(new Euler(...flightAttitude(seconds)));
@@ -137,6 +153,7 @@ const stellarShotOffsets = [
 ] as const;
 
 export const defaultCameraPosition = (seconds: number): Point3 => {
+  if (isIdentityCloseup(seconds)) return identityCloseCameraPosition(seconds);
   const pass = passIndexAt(seconds);
   const passSeconds = seconds % PASS_DURATION;
   const flight = flightPosition(passSeconds);
@@ -164,6 +181,7 @@ export const defaultCameraPosition = (seconds: number): Point3 => {
 };
 
 export const defaultCameraTarget = (seconds: number): Point3 => {
+  if (isIdentityCloseup(seconds)) return identityCloseCameraTarget(seconds);
   const pass = passIndexAt(seconds);
   const passSeconds = seconds % PASS_DURATION;
   const flight = flightPosition(passSeconds);

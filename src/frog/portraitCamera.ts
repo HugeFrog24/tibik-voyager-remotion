@@ -1,9 +1,10 @@
 import { Vector3 } from "three";
-import { PASS_DURATION, PLANETS_BY_PASS, POV_PASS, WIDE_PASS, defaultCameraPosition, defaultCameraTarget, passIndexAt } from "./flightPath.ts";
+import { PASS_DURATION, PLANETS_BY_PASS, POV_PASS, WIDE_PASS, defaultCameraPosition, defaultCameraTarget, isIdentityCloseup, passIndexAt } from "./flightPath.ts";
 import type { Point3 } from "./rigMath.ts";
 
 /** Wider vertical field of view, while keeping the full wing span inside a phone frame. */
 export const portraitFovAt = (seconds: number) => {
+  if (isIdentityCloseup(seconds)) return 58;
   const pass = passIndexAt(seconds);
   if (pass === POV_PASS) return 66;
   if (pass === WIDE_PASS) return 68;
@@ -27,7 +28,7 @@ export const portraitCameraTarget = (seconds: number): Point3 => {
 export const portraitCameraPosition = (seconds: number): Point3 => {
   const pass = passIndexAt(seconds);
   const baseline = defaultCameraPosition(seconds);
-  if (pass === POV_PASS || pass === 3 || pass === 4) return baseline;
+  if (isIdentityCloseup(seconds) || pass === POV_PASS || pass === 3 || pass === 4) return baseline;
   // Hold both close flyby cameras on their own side of the route. Pulling back
   // along the changing camera-to-frog vector made them chase the receding frog
   // and created a false burst of apparent speed after each pass.

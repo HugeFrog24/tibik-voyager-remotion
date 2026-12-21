@@ -3,7 +3,8 @@ import test from "node:test";
 import { Euler, PerspectiveCamera, Vector3 } from "three";
 import { ANTENNA_TIP, WING_ROWS, WING_SCALE, dishPosition, wingColumnX, wingSweep, type CraftVariant } from "../src/frog/craftLayout.ts";
 import { cameraCollisionsAt } from "../src/frog/flightCollision.ts";
-import { FLIGHT_DURATION, PASS_DURATION, PLANETS_BY_PASS, POV_PASS, WIDE_PASS, defaultCameraPosition, defaultCameraTarget, flightAttitude, flightPosition, passIndexAt } from "../src/frog/flightPath.ts";
+import { FLIGHT_DURATION, IDENTITY_CLOSE_END, IDENTITY_CLOSE_START, PASS_DURATION, PLANETS_BY_PASS, POV_PASS, WIDE_PASS, defaultCameraPosition, defaultCameraTarget, flightAttitude, flightPosition, isIdentityCloseup, passIndexAt } from "../src/frog/flightPath.ts";
+import { headRotationAt } from "../src/frog/headMotion.ts";
 import { portraitCameraPosition, portraitCameraTarget, portraitFovAt } from "../src/frog/portraitCamera.ts";
 import type { Point3 } from "../src/frog/rigMath.ts";
 
@@ -25,13 +26,16 @@ test("the close flyby cameras let the frog recede without a chase-camera surge",
     .distanceTo(new Vector3(...flightPosition(seconds % PASS_DURATION)));
   for (const pass of [0, 1]) {
     const start = pass * PASS_DURATION;
-    assert.ok(distanceToFrog(start + 4) < distanceToFrog(start + 4.5));
-    assert.ok(distanceToFrog(start + 4.5) < distanceToFrog(start + 5));
+    if (pass === 1) {
+      assert.ok(distanceToFrog(start + 4) < distanceToFrog(start + 4.5));
+      assert.ok(distanceToFrog(start + 4.5) < distanceToFrog(start + 5));
+    }
     assert.ok(distanceToFrog(start + 5) < distanceToFrog(start + 5.5));
     for (let frame = start * 30; frame < (start + PASS_DURATION) * 30 - 1; frame++) {
       const seconds = frame / 30;
+      if (Math.abs(seconds - IDENTITY_CLOSE_START) < 2 / 30 || Math.abs(seconds - IDENTITY_CLOSE_END) < 2 / 30) continue;
       const cameraSpeed = camera(seconds + 1 / 30).distanceTo(camera(seconds)) * 30;
-      assert.ok(cameraSpeed < 1);
+      assert.ok(cameraSpeed < (isIdentityCloseup(seconds) ? 12 : 1));
     }
   }
 });
@@ -46,6 +50,8 @@ test("the portrait camera changes speed smoothly within every shot", () => {
     const start = pass * PASS_DURATION * 30;
     const end = (pass + 1) * PASS_DURATION * 30;
     for (let frame = start + 1; frame < end - 1; frame++) {
+      const seconds = frame / 30;
+      if (Math.abs(seconds - IDENTITY_CLOSE_START) < 3 / 30 || Math.abs(seconds - IDENTITY_CLOSE_END) < 3 / 30) continue;
       assert.ok(Math.abs(speedAt(frame) - speedAt(frame - 1)) < 1.5);
     }
   }
@@ -81,6 +87,7 @@ const craftOutline = (seconds: number, variant: CraftVariant) => {
 test("the complete spacecraft remains inside the portrait frame during clear flyby views", () => {
   for (let frame = 0; frame < POV_PASS * PASS_DURATION * 30; frame += 3) {
     const seconds = frame / 30;
+    if (isIdentityCloseup(seconds)) continue;
     // Both side-follow passes intentionally hide the frog behind a planet briefly.
     if ([3, 4].includes(passIndexAt(seconds)) && seconds % PASS_DURATION > 2.3 && seconds % PASS_DURATION < 3.8) continue;
     const camera = new PerspectiveCamera(portraitFovAt(seconds), 9 / 16, .1, 200);
@@ -110,9 +117,31 @@ test("the portrait POV keeps the blue planet in the central area reserved by its
   }
 });
 
+test("the identity insert keeps both eye centers visible and makes them large on a phone", () => {
+  for (let frame = IDENTITY_CLOSE_START * 30; frame < IDENTITY_CLOSE_END * 30; frame += 3) {
+    const seconds = frame / 30;
+    const camera = new PerspectiveCamera(portraitFovAt(seconds), 9 / 16, .1, 200);
+    camera.position.set(...portraitCameraPosition(seconds));
+    camera.lookAt(...portraitCameraTarget(seconds));
+    camera.updateMatrixWorld();
+    const eyeX: number[] = [];
+    for (const side of [-1, 1]) {
+      const local = new Vector3(side * .84, 1.12, .43)
+        .applyEuler(new Euler(...headRotationAt(seconds)))
+        .add(new Vector3(0, 1.48, .02));
+      const projected = worldPoint(local.toArray() as Point3, seconds).project(camera);
+      assert.ok(Math.abs(projected.x) < .99 && Math.abs(projected.y) < .95,
+        `eye hidden at frame ${frame}: ${projected.x.toFixed(2)}, ${projected.y.toFixed(2)}`);
+      eyeX.push(projected.x);
+    }
+    assert.ok(Math.abs(eyeX[0] - eyeX[1]) > .75, `eyes too small at frame ${frame}`);
+  }
+});
+
 test("the frog's body stays clear of common vertical-video interface borders", () => {
   for (let frame = 0; frame < POV_PASS * PASS_DURATION * 30; frame += 3) {
     const seconds = frame / 30;
+    if (isIdentityCloseup(seconds)) continue;
     const camera = new PerspectiveCamera(portraitFovAt(seconds), 9 / 16, .1, 200);
     camera.position.set(...portraitCameraPosition(seconds));
     camera.lookAt(...portraitCameraTarget(seconds));
