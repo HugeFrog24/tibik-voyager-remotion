@@ -1,0 +1,10 @@
+{
+  "outputWidth": 1920,
+  "outputHeight": 1080,
+  "outputFps": 30,
+  "variant": "balanced",
+  "cameraYaw": -0.85,
+  "cameraDistance": 8.2,
+  "cameraAimOffset": [-1.2, 0.7, 0.5],
+  "cameraDesign": "broadcast"
+}

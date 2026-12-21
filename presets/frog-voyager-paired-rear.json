@@ -1,0 +1,9 @@
+{
+  "outputWidth": 1920,
+  "outputHeight": 1080,
+  "outputFps": 30,
+  "variant": "balanced",
+  "panelBankMode": "paired",
+  "cameraYaw": 3.02,
+  "cameraDistance": 22
+}

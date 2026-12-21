@@ -1,0 +1,10 @@
+{
+  "outputWidth": 1280,
+  "outputHeight": 720,
+  "outputFps": 30,
+  "variant": "balanced",
+  "panelBankMode": "paired",
+  "cameraYaw": 0.12,
+  "cameraDistance": 11,
+  "cameraAimOffset": [0, 1.05, 0]
+}

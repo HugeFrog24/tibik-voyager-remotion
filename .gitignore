@@ -1,7 +1,30 @@
-node_modules
-dist
-.DS_Store
-.env
+# Dependencies and build output
+node_modules/
+dist/
+out/
+build/
+coverage/
+.cache/
+.remotion/
+*.tsbuildinfo
 
-# Ignore the output video from Git but not videos you import into src/.
-out
+# Rendered media and temporary studies
+work/
+outputs/
+renders/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs and system files
+*.log
+*.log.*
+.DS_Store
+Thumbs.db
+Desktop.ini

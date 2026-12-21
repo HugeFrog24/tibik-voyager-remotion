@@ -1,54 +1,68 @@
-# Remotion video
+# Frog Voyager — Remotion 3D film
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+A plush frog becomes a Voyager-inspired spacecraft in a deterministic 60-second space film. The project includes 16:9 and 9:16 timelines, a photo-guided Three Fiber frog rig, procedural planets and stars, camera flybys, a technical camera POV, optional motion blur, collision checks, and a background music track.
 
-Welcome to your Remotion project!
+## Plush frog rig
 
-## Commands
+The `PlushFrogRig` composition previews a reusable, photo-guided frog. Its component is `src/frog/PlushFrogRig.tsx`; import `PlushFrogRig` into any React Three Fiber scene. The rig exposes `pose` (`rest`, `wave`, `reach`, `spread`), `timeSeconds`, optional hand/ankle `targets`, `showRibbon`, and `scale`. `src/frog/rigMath.ts` exports fixed limb lengths, joint positions, and a two-bone IK solver. Targets beyond reach are clamped, so limbs never stretch. Head wobble and body settling use closed-form damped springs sampled at exact composition time, keeping motion deterministic across export frame rates.
 
-**Install Dependencies**
+The model's proportions and palette follow the five supplied photos: olive shag fleece, oversized green muzzle, beige chin and foot soles, green rear eye sockets with teal/black glossy eyes, thin red mouth seam, pear-shaped torso, green hands and feet shaped as connected three-tip fans, folded legs, and a red/ivory band that wraps the whole neck. Scale is normalized because the photos provide no measured dimensions. The fleece tile in `src/frog/fleece.ts` is procedurally generated and deterministic; no source photo is needed at render time.
 
-```console
-npm i --loglevel=error
+`FrogVoyager` uses the frog as the spacecraft body, with separate front and rear six-panel banks on each wing, an enlarged dish, antenna, instruments, and a forward-facing professional camera mounted on the torso. Set `panelBankMode` to `single` for the previous one-bank design, or use the paired/single comparison presets. The camera has `broadcast`, `cinema`, and `remote` designs with a blinking red recording glow; choose one with the `cameraDesign` prop or the `presets/frog-camera-*.json` still presets. Soft blue radio rings occasionally expand from the dish. A warm optical glint appears on a panel when its reflection faces the filming camera; visibility rays prevent the glint from shining through opaque objects. It has balanced, swept, and asymmetric variants, a 3D procedural Milky Way backdrop, several fictional 3D planet landmarks with individually tilted terrain, cloud bands and rings, and four distant point-like stars with different hue and soft halos. The frog blinks at seeded, varied intervals. The backdrop uses a dusty galactic band and layered stars for parallax; it is visually grounded in NASA and ESA sky references, with generated star positions. See `FROG_RIG.md` for the astronomy references and render presets.
+
+Its 60-second default timeline includes flybys from level, below, and above, two moving side cameras that orbit from opposite sides, three shots with distinct glowing stars, a very wide natural-space shot with remote galaxies, and a final view from the rig's own studio camera with a moving telemetry display. The camera feed uses a frame-seeded VHS treatment with horizontal tracking jitter, color bleed, grain, dropout, and lower-edge switching noise. A planet briefly blocks the view in each side shot. The frog rises and leans backward through space, while his head turns and tilts into distinct curious looks. Cuts every six seconds change viewpoint. `src/frog/flightCollision.ts` rejects any path where the frog or attached hardware intersects a celestial body, or the filming camera intersects the craft or a celestial body; it checks the moving head against nearby antenna and dish hardware and projects infinite forward/backward course rays through every craft component, including the outer wing panels. Run `npm test` to verify every variant and the blink timing. Open `FrogVoyager` in Studio or render the flight with `npx remotion render FrogVoyager out/frog-voyager-flight.mp4 --codec=h264`. `FrogVoyagerMotionBlur` adds Remotion's fractional-frame motion blur. Pass a `frog-voyager-*.json` preset to hold a camera angle for still inspection.
+
+For phone viewing, open `FrogVoyagerPortrait` (1080×1920) or `FrogVoyagerPortraitMotionBlur`. They share the same ten-pass frog flight, head movement, planets, stars, distant-galaxy shot, and cut times with the 16:9 film. A portrait camera plan changes distance and field of view to keep the enlarged wings inside the frame. The final studio-camera POV has a dedicated vertical HUD with its key telemetry and circular galactic minimap above the tracked planet. `FrogVoyagerPortraitSafeArea` is an editing-only overlay that marks conservative social-app UI borders; render `FrogVoyagerPortrait` or its motion-blur version for a clean movie. The four-sample 180° shutter blurs the 3D image, including the POV, while keeping its HUD sharp; blur is disabled at cuts.
+
+```bash
+npx remotion still PlushFrogRig out/frog-pose.png --frame=90
+npx remotion still PlushFrogRig out/frog-rest.png --frame=45 --props=presets/frog-rest.json
 ```
 
-**Start Preview**
+An eight-second Voyager 1 space scene in Remotion and React Three Fiber. The hero `Voyager1` composition uses NASA's spacecraft model for the high-gain dish, decagonal bus, science platform, RTG assembly, and booms. A slow camera move reveals the geometry against a deterministic starfield. The earlier `ImpactStudy` physics demonstration remains available as a separate composition.
 
-```console
+## Preview
+
+```bash
+npm install
 npm run dev
 ```
 
-**Render video**
+Open the printed Studio URL and select **Voyager1**. Run `npm run lint` to check ESLint and TypeScript.
 
-```console
-npx remotion render
+## Export
+
+```bash
+npx remotion still Voyager1 out/voyager-1.png --frame=120
+npx remotion render Voyager1 out/voyager-1.mp4
 ```
 
-**Upgrade Remotion**
+For a clean spacecraft image without the caption:
 
-```console
-npx remotion upgrade
+```bash
+npx remotion still Voyager1 out/voyager-1-clean.png --frame=120 --props=presets/clean-still.json
 ```
 
-## Docs
+To keep the eight-second duration while changing resolution and frame rate, pass all three output props together. Two presets are included:
 
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
+```bash
+npx remotion render Voyager1 out/voyager-1-4k60.mp4 --props=presets/4k60.json
+npx remotion render Voyager1 out/voyager-1-portrait.mp4 --props=presets/portrait60.json
+```
 
-## Help
+Copy either preset and edit `outputWidth`, `outputHeight`, and `outputFps` for other formats. Dimensions are rounded to even pixels for H.264. The camera, text, and shadows adapt to the output dimensions; all animation is derived from the video frame and FPS.
 
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
+## Sources and editing
 
-## Issues
+- [NASA Voyager Probe (B) 3D model](https://science.nasa.gov/3d-resources/voyager-probe-b/), credited to NASA/Michael D. Carbajal. A local copy is in `public/models/voyager-nasa.glb`, with the Draco decoder in `public/draco/` so preview and rendering do not depend on a CDN.
+- [NASA Voyager spacecraft dimensions](https://science.nasa.gov/mission/voyager/frequently-asked-questions/): 3.7 m high-gain antenna, 13 m magnetometer boom, 3.7 m RTG boom, 3 m science boom, and about 1.8 m bus diameter.
+- The provided blueprints guided the camera angle and silhouette: the dish faces the viewer, with the magnetometer boom, RTG assembly, and science platform extending in different directions.
+- Edit the camera, lighting, background, or caption in `src/VoyagerScene.tsx`. Edit default output settings and composition ordering in `src/Root.tsx`.
 
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
+The spacecraft is kept stable while the camera moves, consistent with Voyager's three-axis attitude control. The `ImpactStudy` simulation in `src/physics.ts` remains deterministic and samples a fixed-step trajectory at each output frame's exact timestamp.
 
-## License
+The three optional `VastSpaceQuietVoid`, `VastSpaceRemoteGalaxy`, and `VastSpaceStellarDrift` compositions are comparison studies at frame 1032. The selected stellar-drift direction now appears as the ninth pass of both main movies; it is a natural view with no technical HUD.
 
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+## Soundtrack
+
+`public/audio/theme.mp3` is the tracked source for the background music in all four main `FrogVoyager` landscape and portrait compositions, including their motion-blur versions. The 60-second films use the track from its beginning at 65% volume, with a 1.5-second fade in and a 2.5-second fade out. `src/frog/FrogVoyagerTimelineScene.tsx` adds it once outside the fractional-frame blur samples, so the sound is not multiplied. The safe-area overlay and still studies remain silent.
