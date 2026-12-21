@@ -19,10 +19,9 @@ export const FrogVoyagerMotionBlurScene: FC<FrogVoyagerProps> = (props) => {
     <HtmlInCanvasMotionBlur
       width={width}
       height={height}
-      samples={4}
-      shutterAngle={180}
+      samples={6}
+      shutterAngle={300}
       disabled={nearCut}
-      disabledInPreview
     >
       <FrogVoyagerScene {...props} showHud={false} />
     </HtmlInCanvasMotionBlur>
