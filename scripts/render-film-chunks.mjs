@@ -15,11 +15,11 @@ const output = value("--output");
 const seed = value("--seed");
 const changedText = value("--changed");
 if (!composition || !output) {
-  throw new Error("Usage: node scripts/render-film-chunks.mjs --composition FrogVoyagerPortraitMotionBlur --output C:/path/movie.mp4 [--seed C:/path/previous.mp4 --changed 0]");
+  throw new Error("Usage: node scripts/render-film-chunks.mjs --composition FrogVoyagerPortraitMotionBlur --output C:/path/movie.mp4 [--seed C:/path/previous.mp4 --changed 0|none]");
 }
 const compositions = new Set(["FrogVoyager", "FrogVoyagerPortrait", "FrogVoyagerMotionBlur", "FrogVoyagerPortraitMotionBlur"]);
 if (!compositions.has(composition)) throw new Error(`Unsupported composition: ${composition}`);
-const changed = changedText === null ? null : new Set(changedText.split(",").map(Number));
+const changed = changedText === null ? null : new Set(changedText === "none" ? [] : changedText.split(",").map(Number));
 if (changed && [...changed].some((index) => !Number.isInteger(index) || index < 0 || index > 9)) {
   throw new Error("--changed must be comma-separated shot indexes from 0 to 9");
 }
@@ -91,11 +91,21 @@ run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-saf
   "-i", list, "-map", "0:v:0", "-c:v", "copy", video]);
 if (!valid(video, 1800)) throw new Error("Stitched video is not exactly 1,800 frames");
 
-// Render the music only once so its volume and fades remain continuous across video chunks.
-const audio = join(cache, "timeline-audio.wav");
-run(process.execPath, [cli, "render", "src/index.ts", composition, audio, "--codec=wav"]);
+// The only soundtrack is theme.mp3. Apply the same 65% gain and 1.5s/2.5s fades
+// directly to that source. Remotion's audio-only WAV render produced intermittent
+// 3-6-frame silent gaps even though its normal full-film audio did not.
+const audio = join(root, "public", "audio", "theme.mp3");
 run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", video, "-i", audio,
-  "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+  "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "320k",
+  "-af", "atrim=duration=60,asetpts=PTS-STARTPTS,volume=0.65,afade=t=in:st=0:d=1.5,afade=t=out:st=57.5:d=2.5",
   "-t", "60", "-movflags", "+faststart", destination]);
 if (!valid(destination, 1800)) throw new Error("Final movie is not exactly 1,800 frames");
+const silenceCheck = spawnSync("ffmpeg", ["-hide_banner", "-loglevel", "info", "-i", destination,
+  "-af", "silencedetect=noise=-40dB:d=0.08", "-vn", "-f", "null", "-"],
+  { cwd: root, encoding: "utf8" });
+if (silenceCheck.status !== 0) throw new Error(`Could not check soundtrack: ${silenceCheck.stderr}`);
+const midFilmGaps = [...silenceCheck.stderr.matchAll(/silence_start: ([\d.]+)[\s\S]*?silence_end: ([\d.]+)/g)]
+  .map((match) => [Number(match[1]), Number(match[2])])
+  .filter(([start, end]) => start > 1.5 && end < 57.5);
+if (midFilmGaps.length) throw new Error(`Soundtrack has silent gaps: ${JSON.stringify(midFilmGaps)}`);
 console.log(`Completed ${destination}`);
