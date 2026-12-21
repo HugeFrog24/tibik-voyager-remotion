@@ -28,6 +28,12 @@ export const portraitCameraPosition = (seconds: number): Point3 => {
   const pass = passIndexAt(seconds);
   const baseline = defaultCameraPosition(seconds);
   if (pass === POV_PASS || pass === 3 || pass === 4) return baseline;
+  // Hold both close flyby cameras on their own side of the route. Pulling back
+  // along the changing camera-to-frog vector made them chase the receding frog
+  // and created a false burst of apparent speed after each pass.
+  if (pass === 0 || pass === 1) {
+    return [baseline[0] + (pass === 0 ? -23.5 : 23.5), baseline[1], baseline[2]];
+  }
   const target = new Vector3(...defaultCameraTarget(seconds));
   const offset = new Vector3(...baseline).sub(target);
   const baselineDistance = offset.length();

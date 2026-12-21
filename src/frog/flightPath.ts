@@ -127,7 +127,7 @@ export const oppositeSideLookTarget = (flight: Point3, passSeconds: number): Poi
 const cameraShots = [
   { from: [-6.3, 1.7, 4.0] as Point3, to: [-5.8, 1.9, 4.3] as Point3 },
   { from: [10.6, -3.3, 4.0] as Point3, to: [10.0, -3.1, 4.3] as Point3 },
-  { from: [-3.1, 5.0, 4.0] as Point3, to: [50, 34, 4.3] as Point3 },
+  { from: [12, 8.0, 4.0] as Point3, to: [50, 34, 4.3] as Point3 },
 ] as const;
 
 const stellarShotOffsets = [

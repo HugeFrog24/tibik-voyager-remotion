@@ -105,4 +105,6 @@ The three optional `VastSpaceQuietVoid`, `VastSpaceRemoteGalaxy`, and `VastSpace
 
 The final flyby's camera rises to a high view from the frog's opposite side before the 18-second cut. The following side track opens close to the frog and low on his left, giving the edit an unambiguous change of scale and angle. A regression test requires more than a 60-degree difference between the two viewing directions.
 
+For portrait flybys, the first two filming cameras stay on fixed world-space tracks as the frog passes and recedes. This avoids the false acceleration caused when the earlier minimum-distance pullback followed him after the pass. The elevated third camera begins farther from the route, so its path remains smooth without entering the pullback zone. Tests check receding distance and camera-speed continuity within every shot; the intentional cuts are excluded from that continuity test.
+
 `public/audio/theme.mp3` supplies the background music for both aspect ratios and their motion-blur versions. `src/frog/FrogVoyagerTimelineScene.tsx` adds it outside the blur sampling tree, trims it to the 60-second composition, plays it at 65% volume, and fades in for 1.5 seconds and out for 2.5 seconds. The source MP3 is retained in Git.

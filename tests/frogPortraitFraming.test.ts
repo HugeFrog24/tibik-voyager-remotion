@@ -19,6 +19,38 @@ test("the portrait camera avoids the craft, rig, planets, and rings throughout t
   }
 });
 
+test("the close flyby cameras let the frog recede without a chase-camera surge", () => {
+  const camera = (seconds: number) => new Vector3(...portraitCameraPosition(seconds));
+  const distanceToFrog = (seconds: number) => camera(seconds)
+    .distanceTo(new Vector3(...flightPosition(seconds % PASS_DURATION)));
+  for (const pass of [0, 1]) {
+    const start = pass * PASS_DURATION;
+    assert.ok(distanceToFrog(start + 4) < distanceToFrog(start + 4.5));
+    assert.ok(distanceToFrog(start + 4.5) < distanceToFrog(start + 5));
+    assert.ok(distanceToFrog(start + 5) < distanceToFrog(start + 5.5));
+    for (let frame = start * 30; frame < (start + PASS_DURATION) * 30 - 1; frame++) {
+      const seconds = frame / 30;
+      const cameraSpeed = camera(seconds + 1 / 30).distanceTo(camera(seconds)) * 30;
+      assert.ok(cameraSpeed < 1);
+    }
+  }
+});
+
+test("the portrait camera changes speed smoothly within every shot", () => {
+  const speedAt = (frame: number) => {
+    const seconds = frame / 30;
+    return new Vector3(...portraitCameraPosition(seconds))
+      .distanceTo(new Vector3(...portraitCameraPosition(seconds + 1 / 30))) * 30;
+  };
+  for (let pass = 0; pass < FLIGHT_DURATION / PASS_DURATION; pass++) {
+    const start = pass * PASS_DURATION * 30;
+    const end = (pass + 1) * PASS_DURATION * 30;
+    for (let frame = start + 1; frame < end - 1; frame++) {
+      assert.ok(Math.abs(speedAt(frame) - speedAt(frame - 1)) < 1.5);
+    }
+  }
+});
+
 const worldPoint = (local: Point3, seconds: number) => new Vector3(...local)
   .applyEuler(new Euler(...flightAttitude(seconds)))
   .add(new Vector3(...flightPosition(seconds % PASS_DURATION)));
