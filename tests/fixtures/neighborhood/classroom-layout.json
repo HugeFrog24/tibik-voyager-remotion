@@ -1,0 +1,1003 @@
+{
+  "units": "metres",
+  "floorLabel": "4th / rooftop level (later user correction)",
+  "accuracy": "Video-interpreted reconstruction with user plan corrections, built in the school coordinate system; exact shared modeled joinery, no calibrated interior survey.",
+  "registration": {
+    "origin": {
+      "x": 9.893910171738993,
+      "y": 14.469000000000001,
+      "z": -0.08964442949860718
+    },
+    "east": {
+      "x": 0.9996075125123904,
+      "y": 0,
+      "z": -0.028014655607221214
+    },
+    "south": {
+      "x": 0.028014655607221214,
+      "y": 0,
+      "z": 0.9996075125123904
+    },
+    "width": 7.014816025515915,
+    "depth": 6.961206091087222,
+    "floor": 14.469000000000001,
+    "ceilingNorth": 2.5736333850414193,
+    "ceilingHigh": 4.231399937016229,
+    "ceilingSouth": 3.267193265040683,
+    "lowCeiling": {
+      "y": 17.2716085868916,
+      "a": -0.00011866633614054321,
+      "b": 0.1194540381332292,
+      "c": 2.574049596299643
+    },
+    "highCeiling": {
+      "y": 18.358603802082907,
+      "a": 0.00019354226503877974,
+      "b": -0.17633548227102322,
+      "c": 4.494022066609328
+    },
+    "bayDepth": 1.4896976818974097,
+    "baySkew": 0.0009934058152826272,
+    "northFacade": {
+      "source": {
+        "sourceWallIndex": 14,
+        "sourceTriangleOffsets": [
+          306,
+          315
+        ],
+        "courtyard": "north-west",
+        "profile": "teaching-three-low",
+        "points": [
+          [
+            2.64,
+            17.161,
+            -0.074
+          ],
+          [
+            16.984,
+            17.162,
+            -0.461
+          ],
+          [
+            16.984,
+            8.387,
+            -0.461
+          ],
+          [
+            2.64,
+            8.387,
+            -0.074
+          ]
+        ]
+      },
+      "origin": {
+        "x": 2.64,
+        "y": 0,
+        "z": -0.074
+      },
+      "tangent": {
+        "x": -0.9996362404844215,
+        "y": 0,
+        "z": 0.02697010771524478
+      },
+      "normal": {
+        "x": -0.02697010771524478,
+        "y": 0,
+        "z": -0.9996362404844215
+      },
+      "polygon": [
+        [
+          0,
+          17.161
+        ],
+        [
+          -14.349219665194342,
+          17.162
+        ],
+        [
+          -14.349219665194342,
+          8.387
+        ],
+        [
+          0,
+          8.387
+        ]
+      ],
+      "bounds": {
+        "left": -14.349219665194342,
+        "right": 0,
+        "bottom": 8.387,
+        "top": 17.162
+      },
+      "openings": []
+    },
+    "westU": -7.094816025515915,
+    "southFacade": {
+      "source": {
+        "sourceWallIndex": 77,
+        "sourceTriangleOffsets": [
+          2043,
+          2052
+        ],
+        "courtyard": "south-west",
+        "profile": "teaching-three",
+        "points": [
+          [
+            17.186,
+            17.845,
+            6.85
+          ],
+          [
+            2.842,
+            17.842,
+            7.252
+          ],
+          [
+            2.842,
+            8.349,
+            7.252
+          ],
+          [
+            17.186,
+            8.349,
+            6.85
+          ]
+        ]
+      },
+      "origin": {
+        "x": 17.186,
+        "y": 0,
+        "z": 6.85
+      },
+      "tangent": {
+        "x": 0.9996075125123904,
+        "y": 0,
+        "z": -0.028014655607221214
+      },
+      "normal": {
+        "x": 0.028014655607221214,
+        "y": 0,
+        "z": 0.9996075125123904
+      },
+      "polygon": [
+        [
+          0,
+          17.845
+        ],
+        [
+          -14.349632051031831,
+          17.842
+        ],
+        [
+          -14.349632051031831,
+          8.349
+        ],
+        [
+          0,
+          8.349
+        ]
+      ],
+      "bounds": {
+        "left": -14.349632051031831,
+        "right": 0,
+        "bottom": 8.349,
+        "top": 17.845
+      },
+      "openings": [
+        {
+          "x": -12.368428044652852,
+          "y": 9.869,
+          "width": 3.2424080127579575,
+          "height": 1.8,
+          "panes": 4
+        },
+        {
+          "x": -8.906020031894894,
+          "y": 9.869,
+          "width": 3.2424080127579575,
+          "height": 1.8,
+          "panes": 4
+        },
+        {
+          "x": -5.443612019136937,
+          "y": 9.869,
+          "width": 3.2424080127579575,
+          "height": 1.8,
+          "panes": 4
+        },
+        {
+          "x": -1.981204006378979,
+          "y": 9.869,
+          "width": 3.2424080127579575,
+          "height": 1.8,
+          "panes": 4
+        },
+        {
+          "x": -12.368428044652852,
+          "y": 12.929,
+          "width": 3.2424080127579575,
+          "height": 1.8,
+          "panes": 4
+        },
+        {
+          "x": -8.906020031894894,
+          "y": 12.929,
+          "width": 3.2424080127579575,
+          "height": 1.8,
+          "panes": 4
+        },
+        {
+          "x": -5.443612019136937,
+          "y": 12.929,
+          "width": 3.2424080127579575,
+          "height": 1.8,
+          "panes": 4
+        },
+        {
+          "x": -1.981204006378979,
+          "y": 12.929,
+          "width": 3.2424080127579575,
+          "height": 1.8,
+          "panes": 4
+        },
+        {
+          "x": -12.368428044652852,
+          "y": 15.939,
+          "width": 3.2424080127579575,
+          "height": 1.7,
+          "panes": 4
+        },
+        {
+          "x": -8.906020031894894,
+          "y": 15.939,
+          "width": 3.2424080127579575,
+          "height": 1.7,
+          "panes": 4
+        },
+        {
+          "x": -5.443612019136937,
+          "y": 15.939,
+          "width": 3.2424080127579575,
+          "height": 1.7,
+          "panes": 4
+        },
+        {
+          "x": -1.981204006378979,
+          "y": 15.939,
+          "width": 3.2424080127579575,
+          "height": 1.7,
+          "panes": 4
+        }
+      ]
+    },
+    "northGlassBottom": 2.8909999999999982,
+    "windows": [
+      {
+        "x": 1.6512040063789781,
+        "bottom": 0.6199999999999992,
+        "width": 3.2424080127579575,
+        "height": 1.7,
+        "panes": 4
+      },
+      {
+        "x": 5.113612019136936,
+        "bottom": 0.6199999999999992,
+        "width": 3.2424080127579575,
+        "height": 1.7,
+        "panes": 4
+      }
+    ],
+    "sourceWallIndex": 77,
+    "roofStepIndex": 94
+  },
+  "worldCorners": [
+    [
+      9.893910171738993,
+      14.469000000000001,
+      -0.08964442949860718
+    ],
+    [
+      16.90597296973701,
+      14.469000000000001,
+      -0.28616208460145187
+    ],
+    [
+      17.10098876098971,
+      14.469000000000001,
+      6.672311820196347
+    ],
+    [
+      10.088925962991691,
+      14.469000000000001,
+      6.868829475299192
+    ]
+  ],
+  "doors": [
+    {
+      "id": "west-chalkboard-door",
+      "wall": "west",
+      "center": 6.321206091087222,
+      "width": 0.9,
+      "height": 2.1,
+      "evidence": "User: left when facing west; weather clip 0\u201320s"
+    },
+    {
+      "id": "east-staircase-door",
+      "wall": "east",
+      "center": 0.7483331204651474,
+      "width": 0.94,
+      "height": 2.1,
+      "evidence": "User-confirmed lower-ceiling north bay; WA0017 0s / WA0011 4s"
+    }
+  ],
+  "desks": [
+    {
+      "id": "P1",
+      "x": 2.12,
+      "z": 1.65,
+      "width": 1.04,
+      "depth": 0.68,
+      "yaw": 0,
+      "kind": "pupil",
+      "lamp": true
+    },
+    {
+      "id": "P2",
+      "x": 2.12,
+      "z": 3.55,
+      "width": 1.04,
+      "depth": 0.68,
+      "yaw": 0,
+      "kind": "pupil",
+      "lamp": false
+    },
+    {
+      "id": "P3",
+      "x": 3.62,
+      "z": 3.49,
+      "width": 1.04,
+      "depth": 0.68,
+      "yaw": 0,
+      "kind": "pupil",
+      "lamp": false
+    },
+    {
+      "id": "P4",
+      "x": 3.62,
+      "z": 5.1,
+      "width": 1.04,
+      "depth": 0.68,
+      "yaw": 0,
+      "kind": "pupil",
+      "lamp": false
+    },
+    {
+      "id": "P5",
+      "x": 5.12,
+      "z": 3.47,
+      "width": 1.04,
+      "depth": 0.68,
+      "yaw": 0,
+      "kind": "pupil",
+      "lamp": false
+    },
+    {
+      "id": "P6",
+      "x": 5.12,
+      "z": 5.1,
+      "width": 1.04,
+      "depth": 0.68,
+      "yaw": 0,
+      "kind": "pupil",
+      "lamp": false
+    },
+    {
+      "id": "P7",
+      "x": 2.12,
+      "z": 5.1,
+      "width": 1.04,
+      "depth": 0.68,
+      "yaw": 0,
+      "kind": "pupil",
+      "lamp": false
+    },
+    {
+      "id": "W1",
+      "x": 2.05,
+      "z": 6.481206091087222,
+      "width": 1.22,
+      "depth": 0.67,
+      "yaw": -1.5707963267948966,
+      "kind": "equipment",
+      "lamp": true
+    },
+    {
+      "id": "W2",
+      "x": 5.68,
+      "z": 6.481206091087222,
+      "width": 1.22,
+      "depth": 0.67,
+      "yaw": -1.5707963267948966,
+      "kind": "equipment",
+      "lamp": true
+    },
+    {
+      "id": "T1",
+      "x": 1.35,
+      "z": 4.202122740026707,
+      "width": 1.16,
+      "depth": 0.6,
+      "yaw": 3.141592653589793,
+      "kind": "teacher",
+      "lamp": false
+    },
+    {
+      "id": "B1",
+      "x": 4.25,
+      "z": 1.02,
+      "width": 1.8,
+      "depth": 0.68,
+      "yaw": 1.5707963267948966,
+      "kind": "braille",
+      "lamp": false
+    }
+  ],
+  "storage": {
+    "x": 6.6748160255159155,
+    "z": 1.6566662409302948,
+    "width": 4.964539850156927,
+    "depth": 0.54,
+    "height": 2.18,
+    "modules": [
+      "open-shelves",
+      "glazed-tray-cabinet",
+      "solid-cupboard"
+    ]
+  },
+  "sink": {
+    "x": 0.28,
+    "z": 0.75,
+    "width": 0.48,
+    "depth": 0.6,
+    "rimHeight": 0.84,
+    "mirrorBottom": 1.13,
+    "mirrorHeight": 0.66,
+    "mirrorWidth": 0.54,
+    "wall": "west",
+    "localX": 0.28,
+    "localZ": 0.75,
+    "groupX": 0,
+    "yaw": 0
+  },
+  "brailler": {
+    "x": 0,
+    "z": 0,
+    "width": 0.48,
+    "depth": 0.38,
+    "bodyBlue": "#286fa8",
+    "keyPositions": [
+      -0.125,
+      -0.087,
+      -0.049,
+      0.049,
+      0.087,
+      0.125
+    ]
+  },
+  "fit": {
+    "southWindowUnits": 8,
+    "maxJoineryErrorMeters": 3.552713678800501e-15,
+    "paneCentersWorld": [
+      [
+        10.526437360116578,
+        15.939,
+        6.94160130621759
+      ],
+      [
+        11.336721212162386,
+        15.939,
+        6.918892570263713
+      ],
+      [
+        12.14700506420819,
+        15.939,
+        6.896183834309836
+      ],
+      [
+        12.957288916253997,
+        15.939,
+        6.873475098355958
+      ],
+      [
+        13.98748642105253,
+        15.939,
+        6.844603138168493
+      ],
+      [
+        14.797770273098337,
+        15.939,
+        6.821894402214616
+      ],
+      [
+        15.608054125144141,
+        15.939,
+        6.799185666260739
+      ],
+      [
+        16.418337977189953,
+        15.939,
+        6.7764769303068615
+      ]
+    ],
+    "roofSamples": [
+      {
+        "zone": "low",
+        "worldXZ": [
+          9.90096396809973,
+          -0.08835182719368911
+        ],
+        "roofY": 17.18331533376627,
+        "ceilingY": 17.04322671511325,
+        "clearanceMeters": 0.1400886186530208
+      },
+      {
+        "zone": "high",
+        "worldXZ": [
+          9.942809079504517,
+          1.4047483668119716
+        ],
+        "roofY": 18.839370816447808,
+        "ceilingY": 18.69937081644781,
+        "clearanceMeters": 0.13999999999999702
+      },
+      {
+        "zone": "low",
+        "worldXZ": [
+          9.921789015906496,
+          0.6547190328567423
+        ],
+        "roofY": 17.272024381938564,
+        "ceilingY": 17.132024381938564,
+        "clearanceMeters": 0.14000000000000057
+      },
+      {
+        "zone": "high",
+        "worldXZ": [
+          10.019296911532846,
+          4.133955985255643
+        ],
+        "roofY": 18.357925713652975,
+        "ceilingY": 18.217925713652974,
+        "clearanceMeters": 0.14000000000000057
+      },
+      {
+        "zone": "low",
+        "worldXZ": [
+          9.942614063713265,
+          1.3977898929071737
+        ],
+        "roofY": 17.36082204876388,
+        "ceilingY": 17.22082204876388,
+        "clearanceMeters": 0.14000000000000057
+      },
+      {
+        "zone": "high",
+        "worldXZ": [
+          10.095784743561175,
+          6.863163603699314
+        ],
+        "roofY": 17.876241090425,
+        "ceilingY": 17.73648061085814,
+        "clearanceMeters": 0.13976047956685989
+      },
+      {
+        "zone": "low",
+        "worldXZ": [
+          11.64696765341146,
+          -0.13728298882413126
+        ],
+        "roofY": 17.18321792883945,
+        "ceilingY": 17.04301964917986,
+        "clearanceMeters": 0.14019827965958953
+      },
+      {
+        "zone": "high",
+        "worldXZ": [
+          11.688861277819365,
+          1.3575482263674008
+        ],
+        "roofY": 18.839403208352046,
+        "ceilingY": 18.699403208352045,
+        "clearanceMeters": 0.14000000000000057
+      },
+      {
+        "zone": "low",
+        "worldXZ": [
+          11.667816957719786,
+          0.6066533818192359
+        ],
+        "roofY": 17.271920745335265,
+        "ceilingY": 17.131920745335265,
+        "clearanceMeters": 0.14000000000000057
+      },
+      {
+        "zone": "high",
+        "worldXZ": [
+          11.765324853346137,
+          4.085890334218135
+        ],
+        "roofY": 18.358110785710082,
+        "ceilingY": 18.218110785710078,
+        "clearanceMeters": 0.14000000000000412
+      },
+      {
+        "zone": "low",
+        "worldXZ": [
+          11.688666262028113,
+          1.350589752462603
+        ],
+        "roofY": 17.360821841490672,
+        "ceilingY": 17.22082184149067,
+        "clearanceMeters": 0.14000000000000057
+      },
+      {
+        "zone": "high",
+        "worldXZ": [
+          11.841788428872906,
+          6.81423244206887
+        ],
+        "roofY": 17.876605955153806,
+        "ceilingY": 17.73681836306811,
+        "clearanceMeters": 0.13978759208569613
+      },
+      {
+        "zone": "low",
+        "worldXZ": [
+          13.399983401716408,
+          -0.18641066114385224
+        ],
+        "roofY": 17.183120132728185,
+        "ceilingY": 17.04281175165638,
+        "clearanceMeters": 0.14030838107180443
+      },
+      {
+        "zone": "high",
+        "worldXZ": [
+          13.44192573395877,
+          1.3101585271258642
+        ],
+        "roofY": 18.839435730344256,
+        "ceilingY": 18.699435730344256,
+        "clearanceMeters": 0.14000000000000057
+      },
+      {
+        "zone": "low",
+        "worldXZ": [
+          13.420857059941962,
+          0.558394696038607
+        ],
+        "roofY": 17.271816692520712,
+        "ceilingY": 17.13181669252071,
+        "clearanceMeters": 0.14000000000000057
+      },
+      {
+        "zone": "high",
+        "worldXZ": [
+          13.518364955568313,
+          4.037631648437506
+        ],
+        "roofY": 18.358296601028457,
+        "ceilingY": 18.218296601028456,
+        "clearanceMeters": 0.14000000000000057
+      },
+      {
+        "zone": "low",
+        "worldXZ": [
+          13.441730718167516,
+          1.3032000532210661
+        ],
+        "roofY": 17.360821633385044,
+        "ceilingY": 17.220821633385043,
+        "clearanceMeters": 0.14000000000000057
+      },
+      {
+        "zone": "high",
+        "worldXZ": [
+          13.594804177177854,
+          6.765104769749149
+        ],
+        "roofY": 17.876972285202807,
+        "ceilingY": 17.73715747171266,
+        "clearanceMeters": 0.13981481349014757
+      },
+      {
+        "zone": "low",
+        "worldXZ": [
+          15.152999150021358,
+          -0.23553833346357322
+        ],
+        "roofY": 17.182870075336865,
+        "ceilingY": 17.042603854132896,
+        "clearanceMeters": 0.14026622120396937
+      },
+      {
+        "zone": "high",
+        "worldXZ": [
+          15.194990190098176,
+          1.2627688278843274
+        ],
+        "roofY": 18.839468252336463,
+        "ceilingY": 18.69946825233646,
+        "clearanceMeters": 0.14000000000000412
+      },
+      {
+        "zone": "low",
+        "worldXZ": [
+          15.173897162164142,
+          0.5101360102579783
+        ],
+        "roofY": 17.271712639706156,
+        "ceilingY": 17.131712639706155,
+        "clearanceMeters": 0.14000000000000057
+      },
+      {
+        "zone": "high",
+        "worldXZ": [
+          15.27140505779049,
+          3.989372962656878
+        ],
+        "roofY": 18.35848241634683,
+        "ceilingY": 18.218482416346834,
+        "clearanceMeters": 0.13999999999999702
+      },
+      {
+        "zone": "low",
+        "worldXZ": [
+          15.194795174306924,
+          1.2558103539795296
+        ],
+        "roofY": 17.36082142527941,
+        "ceilingY": 17.22082142527941,
+        "clearanceMeters": 0.14000000000000057
+      },
+      {
+        "zone": "high",
+        "worldXZ": [
+          15.347819925482806,
+          6.715977097429428
+        ],
+        "roofY": 17.87733861525181,
+        "ceilingY": 17.737496580357206,
+        "clearanceMeters": 0.13984203489460256
+      },
+      {
+        "zone": "low",
+        "worldXZ": [
+          16.899002835333086,
+          -0.28446949509401537
+        ],
+        "roofY": 17.182459295293786,
+        "ceilingY": 17.042396788199508,
+        "clearanceMeters": 0.14006250709427803
+      },
+      {
+        "zone": "high",
+        "worldXZ": [
+          16.94104238841302,
+          1.2155686874397569
+        ],
+        "roofY": 18.8395006442407,
+        "ceilingY": 18.6995006442407,
+        "clearanceMeters": 0.14000000000000057
+      },
+      {
+        "zone": "low",
+        "worldXZ": [
+          16.919925103977427,
+          0.4620703592204718
+        ],
+        "roofY": 17.271609003102856,
+        "ceilingY": 17.131609003102856,
+        "clearanceMeters": 0.14000000000000057
+      },
+      {
+        "zone": "high",
+        "worldXZ": [
+          17.017432999603777,
+          3.9413073116193718
+        ],
+        "roofY": 18.35866748840394,
+        "ceilingY": 18.218667488403938,
+        "clearanceMeters": 0.14000000000000057
+      },
+      {
+        "zone": "low",
+        "worldXZ": [
+          16.940847372621768,
+          1.208610213534959
+        ],
+        "roofY": 17.360821218006205,
+        "ceilingY": 17.220821218006208,
+        "clearanceMeters": 0.13999999999999702
+      },
+      {
+        "zone": "high",
+        "worldXZ": [
+          17.093823610794534,
+          6.667045935798985
+        ],
+        "roofY": 17.87772072399382,
+        "ceilingY": 17.737834332567175,
+        "clearanceMeters": 0.13988639142664638
+      }
+    ],
+    "ceilingSurfacesLocal": [
+      {
+        "kind": "low",
+        "vertices": [
+          [
+            0,
+            2.574049596299643,
+            0
+          ],
+          [
+            7.014816025515915,
+            2.573217173783195,
+            0
+          ],
+          [
+            7.014816025515915,
+            2.7519999999999993,
+            1.4966662409302949
+          ],
+          [
+            0,
+            2.7519999999999993,
+            1.4896976818974097
+          ]
+        ]
+      },
+      {
+        "kind": "high",
+        "vertices": [
+          [
+            0,
+            4.231335507433923,
+            1.4896976818974097
+          ],
+          [
+            7.014816025515915,
+            4.231464366598534,
+            1.4966662409302949
+          ],
+          [
+            7.014816025515915,
+            3.2678720967318875,
+            6.961206091087222
+          ],
+          [
+            0,
+            3.2665144333494784,
+            6.961206091087222
+          ]
+        ]
+      }
+    ],
+    "northBoundarySamples": [
+      {
+        "x": 0,
+        "northFacadeInsetMeters": 0.17999999999999913
+      },
+      {
+        "x": 7.014816025515915,
+        "northFacadeInsetMeters": 0.17266991903224455
+      }
+    ],
+    "northBoundaryInsideSource": true,
+    "bayOpening": {
+      "sourceTriangleOffsets": [
+        441,
+        450,
+        2403,
+        2412
+      ],
+      "roomWidth": 7.014816025515915,
+      "floor": 14.469000000000001,
+      "scope": "Render-only opening below low ceiling, within this classroom width; original LoD arrays unchanged."
+    },
+    "furnitureClearances": {
+      "chairs": [
+        {
+          "id": "P1",
+          "obstruction": "east-cupboard",
+          "rowPitchMeters": null,
+          "chairBackClearanceMeters": 3.6248160255159156,
+          "pullbackMeters": 0.25,
+          "remainingAfterPullbackMeters": 3.3748160255159156,
+          "seatTuckedUnderDesktopMeters": 0.11500000000000005
+        },
+        {
+          "id": "P2",
+          "obstruction": "P3",
+          "rowPitchMeters": 1.5,
+          "chairBackClearanceMeters": 0.5,
+          "pullbackMeters": 0.25,
+          "remainingAfterPullbackMeters": 0.25,
+          "seatTuckedUnderDesktopMeters": 0.11500000000000005
+        },
+        {
+          "id": "P3",
+          "obstruction": "P5",
+          "rowPitchMeters": 1.5,
+          "chairBackClearanceMeters": 0.5,
+          "pullbackMeters": 0.25,
+          "remainingAfterPullbackMeters": 0.25,
+          "seatTuckedUnderDesktopMeters": 0.11500000000000005
+        },
+        {
+          "id": "P4",
+          "obstruction": "P6",
+          "rowPitchMeters": 1.5,
+          "chairBackClearanceMeters": 0.5,
+          "pullbackMeters": 0.25,
+          "remainingAfterPullbackMeters": 0.25,
+          "seatTuckedUnderDesktopMeters": 0.11500000000000005
+        },
+        {
+          "id": "P5",
+          "obstruction": "east-cupboard",
+          "rowPitchMeters": null,
+          "chairBackClearanceMeters": 0.6248160255159154,
+          "pullbackMeters": 0.25,
+          "remainingAfterPullbackMeters": 0.3748160255159154,
+          "seatTuckedUnderDesktopMeters": 0.11500000000000005
+        },
+        {
+          "id": "P6",
+          "obstruction": "east-cupboard",
+          "rowPitchMeters": null,
+          "chairBackClearanceMeters": 0.6248160255159154,
+          "pullbackMeters": 0.25,
+          "remainingAfterPullbackMeters": 0.3748160255159154,
+          "seatTuckedUnderDesktopMeters": 0.11500000000000005
+        },
+        {
+          "id": "P7",
+          "obstruction": "P4",
+          "rowPitchMeters": 1.5,
+          "chairBackClearanceMeters": 0.5,
+          "pullbackMeters": 0.25,
+          "remainingAfterPullbackMeters": 0.25,
+          "seatTuckedUnderDesktopMeters": 0.11500000000000005
+        },
+        {
+          "id": "T1",
+          "obstruction": "west-board-ledge",
+          "rowPitchMeters": null,
+          "chairBackClearanceMeters": 0.30500000000000016,
+          "pullbackMeters": 0.25,
+          "remainingAfterPullbackMeters": 0.05500000000000016,
+          "seatTuckedUnderDesktopMeters": 0.07500000000000001
+        },
+        {
+          "id": "B1",
+          "obstruction": "north-wall",
+          "rowPitchMeters": null,
+          "chairBackClearanceMeters": 0.3600000000000001,
+          "pullbackMeters": 0.25,
+          "remainingAfterPullbackMeters": 0.1100000000000001,
+          "seatTuckedUnderDesktopMeters": 0.11500000000000005
+        }
+      ],
+      "minPupilChairBackClearanceMeters": 0.5,
+      "minPupilRemainingAfterPullbackMeters": 0.25,
+      "allChairsCanPullBack": true,
+      "units": "metres",
+      "scope": "Nominal chairs plus 0.25 m rearward travel; conservative back/frame bounds, no body or accessibility simulation."
+    },
+    "withinRoofEnvelope": true,
+    "minCeilingClearanceMeters": 0.13976047956685989,
+    "units": "metres",
+    "scope": "Exact agreement of modeled interior/exterior joinery and retained roof envelope; not an as-built interior survey."
+  }
+}

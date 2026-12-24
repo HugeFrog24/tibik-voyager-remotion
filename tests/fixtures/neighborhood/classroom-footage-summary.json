@@ -1,0 +1,175 @@
+{
+  "method": "Anonymized architectural sample metadata. Original media and frame archive are private and are not required to render the model.",
+  "clips": [
+    {
+      "sha256": "2a0fab66141abdf46c53e1d08d7e32d1b135aedabbe35fa9c312137994b62eaa",
+      "durationSeconds": 6.441567,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30/1",
+      "id": "clip-01",
+      "samples": [
+        {
+          "seconds": 0,
+          "bytes": 98349,
+          "sha256": "31229acbc58c3012dc547d19053b287d9bfabb136362371c7fb9bbd9c9704f3e"
+        },
+        {
+          "seconds": 2,
+          "bytes": 106579,
+          "sha256": "926fe1c537173cdf61da4bf365a951b37f38604ed98fe50317ffaca989f53e5e"
+        },
+        {
+          "seconds": 4,
+          "bytes": 91667,
+          "sha256": "851206ad0fe7ffcc2883a38ec4d8706ab4d26608d77778f129a25adb8908f37e"
+        },
+        {
+          "seconds": 6,
+          "bytes": 106222,
+          "sha256": "4fc687748ff642589a90a56e9a3a245a24fa6c15dcf217e0edf7cde1370cae3c"
+        }
+      ]
+    },
+    {
+      "sha256": "79ba5ea5297e70c0c9bd6affe466a0ff7386e1e9034f49c1888f3f2cfe9aa927",
+      "durationSeconds": 8.611811,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30/1",
+      "id": "clip-02",
+      "samples": [
+        {
+          "seconds": 0,
+          "bytes": 83226,
+          "sha256": "8266ef7bc3309e7512da2072749b1719bb79ba6b4439170ff92dd516656968de"
+        },
+        {
+          "seconds": 2.5,
+          "bytes": 105854,
+          "sha256": "e1cd89c92778c3895bdc582f4610a20a580f5d7274ca5679b29fa01db3491d7a"
+        },
+        {
+          "seconds": 5,
+          "bytes": 90252,
+          "sha256": "518053ef16fc765c9f64228be3155fe663a04aae312cbfbdc7b7956f44355a5d"
+        },
+        {
+          "seconds": 8,
+          "bytes": 103426,
+          "sha256": "43351929963aeaa6e87ca248ce776b32af5477d1e69417e92b416b374039de68"
+        }
+      ]
+    },
+    {
+      "sha256": "ceea3be13f97e39d16d5733d5a63ba5600f22990ea9c9604d557c2cf6786de47",
+      "durationSeconds": 15.048367,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30000/1001",
+      "id": "clip-03",
+      "samples": [
+        {
+          "seconds": 0,
+          "bytes": 80981,
+          "sha256": "13ae5a6e7893a92587d7b1afea45e3e6e3c593b8a355db763c3946dc02c67f4b"
+        },
+        {
+          "seconds": 5,
+          "bytes": 87470,
+          "sha256": "39de52473f6f6e08c239755beb966b567df6953dfe77d5538d51a92421f3ce69"
+        },
+        {
+          "seconds": 8,
+          "bytes": 100249,
+          "sha256": "3d653261aabbe3e486b7c07e221d3974fae0532f89637df763d291191be3df14"
+        },
+        {
+          "seconds": 10.5,
+          "bytes": 105854,
+          "sha256": "37176942423cfbb744c3b6df7a07b0a53b2880eac5c70d4cb94d9954c6736b94"
+        },
+        {
+          "seconds": 14,
+          "bytes": 98291,
+          "sha256": "19a4af19467a346ec7054a6fb132b362730b1591b36f6a0ab7e3ff494a89781e"
+        }
+      ]
+    },
+    {
+      "sha256": "cf6caed99bc396f80693d39298fb9b1ff4b6ee49079c4cb97cafc88f9ab858f6",
+      "durationSeconds": 21.8,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "60/1",
+      "id": "clip-04",
+      "samples": [
+        {
+          "seconds": 0,
+          "bytes": 77152,
+          "sha256": "7122b1a77862d73a90ae9776a0b4dd6c07931e1ccb3a64193faac5e2bc621801"
+        },
+        {
+          "seconds": 5,
+          "bytes": 82147,
+          "sha256": "2a686509e08ff135fd25bf7edfbd49d992efcc4b7ccdea9cf39492dc18bfae9f"
+        },
+        {
+          "seconds": 12.5,
+          "bytes": 64490,
+          "sha256": "f6233fa07017def33e02091b1f225ee49aab269cdd6eca12c528dd738e104b6f"
+        },
+        {
+          "seconds": 20,
+          "bytes": 74070,
+          "sha256": "4da59cb08e5c12c4abd3cbd85a463e8bc69f5f027c7d4d87ff36b18ffe554e90"
+        }
+      ]
+    },
+    {
+      "sha256": "a8e1d99996c0b78ab0b2d4db58fe70e3e457dee28427c4b18a457f51145a884e",
+      "durationSeconds": 41.6513,
+      "width": 1920,
+      "height": 1088,
+      "frameRate": "24/1",
+      "id": "clip-05",
+      "samples": [
+        {
+          "seconds": 0,
+          "bytes": 85896,
+          "sha256": "363e475cfec3eacd544b970ae0ceaf0ada620cd7bcae6be91793e8eb5ef3ea12"
+        },
+        {
+          "seconds": 3,
+          "bytes": 68217,
+          "sha256": "5c63897da0cdccfc20806be476b29b43d25beef9fd509184a664cf1b7455e21a"
+        },
+        {
+          "seconds": 10,
+          "bytes": 54126,
+          "sha256": "20e065a4efd42b20faaf05e60cd2e1a2e3eac2b6e296e6407d3e320261307c3b"
+        },
+        {
+          "seconds": 20,
+          "bytes": 76083,
+          "sha256": "a8cc7f155aa788e66153739f414d189e1f096a4a3e6534cc98869ef1ad2b551d"
+        },
+        {
+          "seconds": 30,
+          "bytes": 58462,
+          "sha256": "ca3261c97b647f49909e629e80907d8e070efc9eff220ccb57047046959526d7"
+        },
+        {
+          "seconds": 35,
+          "bytes": 85843,
+          "sha256": "7c294813a8b301b93a03df22c0076a03f19b8f0c546b21ded82df2da4c304879"
+        },
+        {
+          "seconds": 40,
+          "bytes": 43350,
+          "sha256": "c78d3dc6a8af81667322eead9f66d7cc81893a8322fe4cbb4b1dab9fa9fc98ac"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "source": "orthophoto.jpg",
+  "sha256": "578d578215eb599657b5da1241ba4dd060030e31c8744f9f1bdf4cc115b7277a",
+  "imageSize": [
+    2500,
+    2500
+  ],
+  "metersPerPixel": 0.2,
+  "registration": "local X/Z=(pixel-1250)*0.2; north-up",
+  "longJump": {
+    "pitCenter": [
+      91.45,
+      -22
+    ],
+    "angle": -0.0274,
+    "pitWidth": 6.2,
+    "pitLength": 8.3,
+    "runwayOffset": 0.28,
+    "runwayWidth": 2.4,
+    "runwayLength": 25.5,
+    "aquaFinishLength": 5,
+    "lineWidth": 0.065,
+    "borderWidth": 0.1,
+    "sand": "#c2af87",
+    "border": "#544e42"
+  },
+  "trampoline": {
+    "center": [
+      99.2,
+      -2.1
+    ],
+    "angle": -0.0274,
+    "width": 5,
+    "length": 7.8,
+    "borderWidth": 0.28,
+    "borderHeight": 0.035,
+    "bedHeight": 0.012,
+    "meshPitch": 0.016,
+    "strandWidth": 0.011,
+    "border": "#382218",
+    "mesh": "#141614"
+  },
+  "soccerGoals": {
+    "fieldCenter": [
+      81,
+      19.6
+    ],
+    "separation": 26,
+    "angle": -0.0274,
+    "width": 5,
+    "height": 2,
+    "depth": 1.4,
+    "rearHeight": 1.6,
+    "postRadius": 0.04,
+    "netPitch": 0.14,
+    "centers": [
+      [
+        68.00487963470232,
+        19.95615543155438
+      ],
+      [
+        93.99512036529768,
+        19.243844568445624
+      ]
+    ]
+  },
+  "anchors": [
+    {
+      "feature": "pit north-west",
+      "observed": [
+        88.3,
+        -26.1
+      ],
+      "predicted": [
+        88.23746783281743,
+        -26.06351289832052
+      ],
+      "residualMeters": 0.07239876049710572
+    },
+    {
+      "feature": "pit north-east",
+      "observed": [
+        94.6,
+        -26.3
+      ],
+      "predicted": [
+        94.43514062242093,
+        -26.2333716426003
+      ],
+      "residualMeters": 0.17781437620602644
+    },
+    {
+      "feature": "pit south-west",
+      "observed": [
+        88.5,
+        -17.8
+      ],
+      "predicted": [
+        88.46485937757907,
+        -17.7666283573997
+      ],
+      "residualMeters": 0.04846163300975599
+    },
+    {
+      "feature": "visible red center at Z -12",
+      "observed": [
+        91.8,
+        -12
+      ],
+      "predicted": [
+        92.00417372930035,
+        -12.000000000000002
+      ],
+      "residualMeters": 0.20417372930035071
+    },
+    {
+      "feature": "visible red center at Z -10",
+      "observed": [
+        91.7,
+        -10
+      ],
+      "predicted": [
+        92.0589874473026,
+        -10.000000000000002
+      ],
+      "residualMeters": 0.3589874473025958
+    },
+    {
+      "feature": "visible red center at Z -6",
+      "observed": [
+        92.3,
+        -6
+      ],
+      "predicted": [
+        92.1686148833071,
+        -6
+      ],
+      "residualMeters": 0.13138511669289699
+    },
+    {
+      "feature": "visible red center at Z -2",
+      "observed": [
+        92.4,
+        -2
+      ],
+      "predicted": [
+        92.2782423193116,
+        -2
+      ],
+      "residualMeters": 0.12175768068840398
+    },
+    {
+      "feature": "visible red center at Z 2",
+      "observed": [
+        92.5,
+        2
+      ],
+      "predicted": [
+        92.38786975531612,
+        2
+      ],
+      "residualMeters": 0.11213024468388255
+    },
+    {
+      "feature": "visible red center at Z 6",
+      "observed": [
+        92.5,
+        6
+      ],
+      "predicted": [
+        92.49749719132062,
+        6
+      ],
+      "residualMeters": 0.002502808679381019
+    },
+    {
+      "feature": "visible red center at Z 7",
+      "observed": [
+        92.5,
+        7
+      ],
+      "predicted": [
+        92.52490405032174,
+        7
+      ],
+      "residualMeters": 0.02490405032173726
+    }
+  ],
+  "anchorFit": {
+    "rmsMeters": 0.15970397962476726,
+    "maxMeters": 0.3589874473025958
+  },
+  "limitations": "Long-jump dimensions are interpreted from DOP20, with tree-shadow occlusion. North pit is covered/gray in aerial; user specifies sand. Connection under foliage is inferred. Trampoline is user-marked, not a measured/independently identified aerial object; footprint, weave and 35 mm border are estimates. Residuals are agreement with raster interpretation, not survey accuracy. Original rasters, source terrain and tree locations remain unchanged."
+}

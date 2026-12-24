@@ -1,0 +1,35 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["src/index.ts!", "scripts/*.{mjs,js,cjs,ts}", "tests/**/*.test.ts"],
+  "project": [
+    "src/**/*.{ts,tsx}!",
+    "tests/**/*.ts",
+    "scripts/**/*.{ts,js,mjs,cjs}",
+    "*.{ts,js,mjs,cjs}"
+  ],
+  "includeEntryExports": true,
+  "includeSubpathExports": true,
+  "include": [
+    "files",
+    "subpaths",
+    "dependencies",
+    "unlisted",
+    "binaries",
+    "unresolved",
+    "exports",
+    "nsExports",
+    "types",
+    "nsTypes",
+    "enumMembers",
+    "namespaceMembers",
+    "duplicates",
+    "catalog",
+    "catalogReferences",
+    "cycles"
+  ],
+  "rules": {
+    "cycles": "error"
+  },
+  "treatConfigHintsAsErrors": true,
+  "ignoreBinaries": ["ffmpeg", "java"]
+}

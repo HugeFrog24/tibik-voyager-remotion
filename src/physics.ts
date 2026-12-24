@@ -1,5 +1,5 @@
-export type Vec3 = [number, number, number];
-export type Body = {
+type Vec3 = [number, number, number];
+type Body = {
   id: string;
   radius: number;
   mass: number;

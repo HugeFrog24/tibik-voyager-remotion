@@ -1,0 +1,35 @@
+{
+  "minLines": 3,
+  "minTokens": 30,
+  "maxSize": "20mb",
+  "format": [
+    "typescript",
+    "tsx",
+    "javascript",
+    "jsx",
+    "python",
+    "markup",
+    "css",
+    "glsl",
+    "bash",
+    "powershell",
+    "markdown"
+  ],
+  "ignore": [
+    "**/node_modules/**",
+    "**/build/**",
+    "**/out/**",
+    "**/outputs/**",
+    "**/renders/**",
+    "**/public/draco/**",
+    "**/package-lock.json",
+    "**/.git/**"
+  ],
+  "reporters": [
+    "json",
+    "markdown"
+  ],
+  "output": "outputs/code-audit",
+  "crossFormats": "js-ts",
+  "mode": "weak"
+}

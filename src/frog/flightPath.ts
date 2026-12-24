@@ -10,16 +10,25 @@ export const WIDE_PASS = POV_PASS - 1;
 /** A 1.8-second face insert replaces part of the opening approach, keeping the film at 60 seconds. */
 export const IDENTITY_CLOSE_START = 3;
 export const IDENTITY_CLOSE_END = 4.8;
-export const isIdentityCloseup = (seconds: number) => seconds >= IDENTITY_CLOSE_START && seconds < IDENTITY_CLOSE_END;
+export const isIdentityCloseup = (seconds: number) =>
+  seconds >= IDENTITY_CLOSE_START && seconds < IDENTITY_CLOSE_END;
 /** A later three-quarter face study takes time from the first stellar flyby. */
 export const SECOND_MACRO_START = 32;
 export const SECOND_MACRO_END = 33.8;
-export const isSecondMacro = (seconds: number) => seconds >= SECOND_MACRO_START && seconds < SECOND_MACRO_END;
-export const isFaceCloseup = (seconds: number) => isIdentityCloseup(seconds) || isSecondMacro(seconds);
-export const SIDE_TRACK_OFFSET: Point3 = [-59.4, 2.0, -8.55];
+export const isSecondMacro = (seconds: number) =>
+  seconds >= SECOND_MACRO_START && seconds < SECOND_MACRO_END;
+export const isFaceCloseup = (seconds: number) =>
+  isIdentityCloseup(seconds) || isSecondMacro(seconds);
+const SIDE_TRACK_OFFSET: Point3 = [-59.4, 2.0, -8.55];
 
 export type PlanetSpec = {
-  kind: "ringed-warm" | "blue-gas" | "rocky" | "distant-gas" | "occluder" | "ochre-occluder";
+  kind:
+    | "ringed-warm"
+    | "blue-gas"
+    | "rocky"
+    | "distant-gas"
+    | "occluder"
+    | "ochre-occluder";
   center: Point3;
   radius: number;
   orientation?: Point3;
@@ -36,43 +45,133 @@ export type StarSpec = {
 };
 
 export const PLANETS_BY_PASS: readonly (readonly PlanetSpec[])[] = [
-  [{ kind: "ringed-warm", center: [-34, 15, -65], radius: 17, orientation: [0.55, 0.18, 0.55], ring: { innerRadius: 17.4, outerRadius: 29, rotation: [Math.PI / 2, 0, 0] } }],
-  [{ kind: "blue-gas", center: [22, 10, -68], radius: 18, orientation: [-0.22, 0.27, -0.65] }],
   [
-    { kind: "rocky", center: [-28, 10, -68], radius: 14, orientation: [0.70, 0.35, -0.35] },
-    { kind: "distant-gas", center: [48, 15, -65], radius: 18, orientation: [0.33, -0.10, 0.44] },
+    {
+      kind: "ringed-warm",
+      center: [-34, 15, -65],
+      radius: 17,
+      orientation: [0.55, 0.18, 0.55],
+      ring: {
+        innerRadius: 17.4,
+        outerRadius: 29,
+        rotation: [Math.PI / 2, 0, 0],
+      },
+    },
   ],
-  [{ kind: "occluder", center: [-32.1, 1.6, -3.93], radius: 8, orientation: [-0.82, 0.20, 0.65] }],
-  [{ kind: "ochre-occluder", center: [42.4, 2.8, 4], radius: 8, orientation: [0.78, -0.22, -0.62] }],
+  [
+    {
+      kind: "blue-gas",
+      center: [22, 10, -68],
+      radius: 18,
+      orientation: [-0.22, 0.27, -0.65],
+    },
+  ],
+  [
+    {
+      kind: "rocky",
+      center: [-28, 10, -68],
+      radius: 14,
+      orientation: [0.7, 0.35, -0.35],
+    },
+    {
+      kind: "distant-gas",
+      center: [48, 15, -65],
+      radius: 18,
+      orientation: [0.33, -0.1, 0.44],
+    },
+  ],
+  [
+    {
+      kind: "occluder",
+      center: [-32.1, 1.6, -3.93],
+      radius: 8,
+      orientation: [-0.82, 0.2, 0.65],
+    },
+  ],
+  [
+    {
+      kind: "ochre-occluder",
+      center: [42.4, 2.8, 4],
+      radius: 8,
+      orientation: [0.78, -0.22, -0.62],
+    },
+  ],
   [],
   [],
   [],
   [],
-  [{ kind: "blue-gas", center: [48, 3, 92], radius: 18, orientation: [0.10, 0.20, -0.55] }],
+  [
+    {
+      kind: "blue-gas",
+      center: [48, 3, 92],
+      radius: 18,
+      orientation: [0.1, 0.2, -0.55],
+    },
+  ],
 ];
 
 /** Distant point-like stars with halos sized separately from their solid centers. */
 export const STARS_BY_PASS: readonly (readonly StarSpec[])[] = [
-  [], [], [], [], [],
-  [{ kind: "ember-star", center: [10, 38, -130], radius: 0.36, haloSize: 74, color: "#ff9870", brightness: 0.85 }],
-  [{ kind: "blue-white-star", center: [-30, -24, -136], radius: 0.40, haloSize: 78, color: "#a6c8ff", brightness: 1.35 }],
-  [{ kind: "gold-star", center: [56, 4, 130], radius: 0.42, haloSize: 84, color: "#ffe2a5", brightness: 1.15 }],
   [],
-  [{ kind: "blue-white-star", center: [-56, 26, 210], radius: 0.35, haloSize: 74, color: "#b3d4ff", brightness: 1.0 }],
+  [],
+  [],
+  [],
+  [],
+  [
+    {
+      kind: "ember-star",
+      center: [10, 38, -130],
+      radius: 0.36,
+      haloSize: 74,
+      color: "#ff9870",
+      brightness: 0.85,
+    },
+  ],
+  [
+    {
+      kind: "blue-white-star",
+      center: [-30, -24, -136],
+      radius: 0.4,
+      haloSize: 78,
+      color: "#a6c8ff",
+      brightness: 1.35,
+    },
+  ],
+  [
+    {
+      kind: "gold-star",
+      center: [56, 4, 130],
+      radius: 0.42,
+      haloSize: 84,
+      color: "#ffe2a5",
+      brightness: 1.15,
+    },
+  ],
+  [],
+  [
+    {
+      kind: "blue-white-star",
+      center: [-56, 26, 210],
+      radius: 0.35,
+      haloSize: 74,
+      color: "#b3d4ff",
+      brightness: 1.0,
+    },
+  ],
 ];
 
 export const passIndexAt = (seconds: number) =>
   Math.min(PASS_COUNT - 1, Math.max(0, Math.floor(seconds / PASS_DURATION)));
 
 export const flightPosition = (passSeconds: number): Point3 => [
-  -1.0 + 1.50 * passSeconds,
-  -0.60 + 0.34 * passSeconds + 0.08 * Math.sin(passSeconds * 1.2),
+  -1.0 + 1.5 * passSeconds,
+  -0.6 + 0.34 * passSeconds + 0.08 * Math.sin(passSeconds * 1.2),
   -30 + 10.4 * passSeconds,
 ];
 
 /** Tangent of the craft's route, shared by the forward and backward course beams. */
 export const flightDirection = (passSeconds: number): Point3 => [
-  1.50,
+  1.5,
   0.34 + 0.096 * Math.cos(passSeconds * 1.2),
   10.4,
 ];
@@ -84,48 +183,71 @@ export const flightAttitude = (seconds: number): Point3 => [
 ];
 
 /** Track with the moving frog so nearby stars and planets drift behind his face. */
-export const identityCloseCameraPosition = (seconds: number): Point3 => {
-  const progress = (seconds - IDENTITY_CLOSE_START) / (IDENTITY_CLOSE_END - IDENTITY_CLOSE_START);
+const identityCloseCameraPosition = (seconds: number): Point3 => {
+  const progress =
+    (seconds - IDENTITY_CLOSE_START) /
+    (IDENTITY_CLOSE_END - IDENTITY_CLOSE_START);
   const flight = flightPosition(seconds % PASS_DURATION);
-  return [flight[0] + 0.25 + 0.3 * progress, flight[1] + 2.85 + 0.10 * progress, flight[2] + 4.45 - 0.25 * progress];
+  return [
+    flight[0] + 0.25 + 0.3 * progress,
+    flight[1] + 2.85 + 0.1 * progress,
+    flight[2] + 4.45 - 0.25 * progress,
+  ];
 };
 
-export const identityCloseCameraTarget = (seconds: number): Point3 => {
+const identityCloseCameraTarget = (seconds: number): Point3 => {
   const flight = flightPosition(seconds % PASS_DURATION);
   return [flight[0], flight[1] + 2.0, flight[2] + 0.22];
 };
 
 /** Left three-quarter view; the moving camera reveals a different side of the turning head. */
-export const secondMacroCameraPosition = (seconds: number): Point3 => {
-  const progress = (seconds - SECOND_MACRO_START) / (SECOND_MACRO_END - SECOND_MACRO_START);
+const secondMacroCameraPosition = (seconds: number): Point3 => {
+  const progress =
+    (seconds - SECOND_MACRO_START) / (SECOND_MACRO_END - SECOND_MACRO_START);
   const flight = flightPosition(seconds % PASS_DURATION);
-  return [flight[0] - 4.80 + 0.25 * progress, flight[1] + 4.40 + 0.16 * progress, flight[2] + 4.7 - 0.24 * progress];
+  return [
+    flight[0] - 4.8 + 0.25 * progress,
+    flight[1] + 4.4 + 0.16 * progress,
+    flight[2] + 4.7 - 0.24 * progress,
+  ];
 };
 
-export const secondMacroCameraTarget = (seconds: number): Point3 => {
+const secondMacroCameraTarget = (seconds: number): Point3 => {
   const flight = flightPosition(seconds % PASS_DURATION);
-  return [flight[0] - 0.70, flight[1] + 2.30, flight[2] + 0.20];
+  return [flight[0] - 0.7, flight[1] + 2.3, flight[2] + 0.2];
 };
 
 /** Physical camera origin at the rig lens; its sensor stabilizes toward the flight path. */
+/** @internal Test/build inspection API; retained outside the render graph. */
 export const onboardCameraPosition = (seconds: number): Point3 => {
-  const local = new Vector3(...STUDIO_CAMERA_LENS_VIEW).applyEuler(new Euler(...flightAttitude(seconds)));
+  const local = new Vector3(...STUDIO_CAMERA_LENS_VIEW).applyEuler(
+    new Euler(...flightAttitude(seconds)),
+  );
   local.add(new Vector3(...flightPosition(seconds % PASS_DURATION)));
   return [local.x, local.y, local.z];
 };
 
+/** @internal Test/build inspection API; retained outside the render graph. */
 export const onboardCameraTarget = (seconds: number): Point3 => {
   const position = onboardCameraPosition(seconds);
   const passSeconds = seconds % PASS_DURATION;
   const direction = new Vector3(...flightDirection(passSeconds)).normalize();
-  direction.x += 0.12 + 0.08 * passSeconds / PASS_DURATION;
+  direction.x += 0.12 + (0.08 * passSeconds) / PASS_DURATION;
   direction.y += 0.012 * Math.cos(seconds * 0.65);
   direction.normalize().multiplyScalar(80);
-  return [position[0] + direction.x, position[1] + direction.y, position[2] + direction.z];
+  return [
+    position[0] + direction.x,
+    position[1] + direction.y,
+    position[2] + direction.z,
+  ];
 };
 
 /** Slow side-track pan: the screen motion reads left to right from -X. */
-export const sideTrackCameraPosition = (flight: Point3, passSeconds: number): Point3 => {
+/** @internal Test/build inspection API; retained outside the render graph. */
+export const sideTrackCameraPosition = (
+  flight: Point3,
+  passSeconds: number,
+): Point3 => {
   const pan = passSeconds / PASS_DURATION - 0.5;
   const orbitZ = SIDE_TRACK_OFFSET[2] + 65 * pan;
   const orbitX = -Math.sqrt(60 * 60 - orbitZ * orbitZ);
@@ -136,15 +258,23 @@ export const sideTrackCameraPosition = (flight: Point3, passSeconds: number): Po
   ];
 };
 
-export const sideTrackLookTarget = (flight: Point3, passSeconds: number): Point3 => {
+/** @internal Test/build inspection API; retained outside the render graph. */
+export const sideTrackLookTarget = (
+  flight: Point3,
+  passSeconds: number,
+): Point3 => {
   const pan = passSeconds / PASS_DURATION - 0.5;
   return [flight[0], flight[1] + 0.62, flight[2] - 1.8 * pan];
 };
 
 /** Opposite-side follow, rotating from a near-front view toward the +X side. */
-export const oppositeSideCameraPosition = (flight: Point3, passSeconds: number): Point3 => {
+/** @internal Test/build inspection API; retained outside the render graph. */
+export const oppositeSideCameraPosition = (
+  flight: Point3,
+  passSeconds: number,
+): Point3 => {
   const progress = passSeconds / PASS_DURATION;
-  const angle = 0.10 + 2.8 * progress;
+  const angle = 0.1 + 2.8 * progress;
   return [
     flight[0] + 60 * Math.sin(angle),
     flight[1] + 2.2 + 6 * (1 - progress) ** 2 + 0.45 * (progress - 0.5),
@@ -152,7 +282,11 @@ export const oppositeSideCameraPosition = (flight: Point3, passSeconds: number):
   ];
 };
 
-export const oppositeSideLookTarget = (flight: Point3, passSeconds: number): Point3 => {
+/** @internal Test/build inspection API; retained outside the render graph. */
+export const oppositeSideLookTarget = (
+  flight: Point3,
+  passSeconds: number,
+): Point3 => {
   const pan = passSeconds / PASS_DURATION - 0.5;
   return [flight[0], flight[1] + 0.62, flight[2] + 1.8 * pan];
 };
@@ -176,7 +310,8 @@ export const defaultCameraPosition = (seconds: number): Point3 => {
   const passSeconds = seconds % PASS_DURATION;
   const flight = flightPosition(passSeconds);
   if (pass === POV_PASS) return onboardCameraPosition(seconds);
-  if (pass === WIDE_PASS) return [-125 + 1.5 * passSeconds, 45 + 0.7 * passSeconds, 130];
+  if (pass === WIDE_PASS)
+    return [-125 + 1.5 * passSeconds, 45 + 0.7 * passSeconds, 130];
   if (pass === 3) return sideTrackCameraPosition(flight, passSeconds);
   if (pass === 4) return oppositeSideCameraPosition(flight, passSeconds);
   if (pass >= 5) {

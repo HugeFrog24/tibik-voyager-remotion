@@ -1,0 +1,143 @@
+<div id="school-perimeter-review">
+  <style>
+    #school-perimeter-review { display:grid; gap:12px; color:var(--foreground); }
+    #school-perimeter-review .audit-map { width:100%; overflow:hidden; }
+    #school-perimeter-review .audit-map svg { display:block; width:100%; height:auto; }
+    #school-perimeter-review .audit-map img { display:block; width:100%; height:auto; }
+    #school-perimeter-review .audit-legend { display:flex; flex-wrap:wrap; gap:7px 16px; font-size:var(--font-size-sm,12px); }
+    #school-perimeter-review .audit-legend span { display:inline-flex; align-items:center; gap:5px; }
+    #school-perimeter-review .audit-legend i { width:12px; height:12px; background:var(--mark); display:inline-block; }
+    #school-perimeter-review .audit-detail { min-height:2.7em; line-height:1.45; }
+  </style>
+  <h2>School grounds — coverage and tree review</h2>
+  <div class="viz-controls">
+    <div><label class="form-label" for="audit-layer">Layer</label>
+      <select class="form-select" id="audit-layer">
+        <option value="coverage">Imagery-backed ground</option>
+        <option value="missing">Missing crown candidates</option>
+        <option value="placement">Tree placement and density</option>
+        <option value="weak">Tree height/support flags</option>
+        <option value="all">All trees and crown candidates</option>
+        <option value="source">Unmarked aerial</option>
+      </select>
+    </div>
+    <div><label class="form-label" for="audit-area">Area</label>
+      <select class="form-select" id="audit-area">
+        <option value="whole">Whole perimeter</option>
+        <option value="north">North frontage</option>
+        <option value="west">West grounds</option>
+        <option value="courts">Four courtyards</option>
+        <option value="east">Sports field</option>
+        <option value="south">South gardens and gate</option>
+      </select>
+    </div>
+    <div id="audit-inspect-control" hidden><label class="form-label" for="audit-marker">Inspect marker</label><select class="form-select" id="audit-marker"><option value="">Choose a marker</option></select></div>
+  </div>
+  <div class="audit-legend" id="audit-legend"><span><i style="--mark:var(--purple)"></i>Shaded: ground still uses aerial texture</span></div>
+  <div class="audit-map" id="audit-map"><img src=__AUDIT_FALLBACK__ width="1400" height="826" alt="North-up school perimeter audit. Shaded ground remains imagery-backed; G01–G11 identify review regions and R01 marks a roof material check."></div>
+  <div class="audit-detail text-small" id="audit-detail" aria-live="polite"></div>
+  <details>
+    <summary>Inventory and uncertainty</summary>
+    <div id="audit-inventory" class="text-small"></div>
+  </details>
+  <div class="text-small">North ↑ · local metres · school fence outlined · tree review includes a 5 m boundary context · © GeoBasis-DE / LVermGeo ST, dl-de/by-2-0 · OSM enclosure, ODbL</div>
+</div>
+<script>
+(() => {
+const root=document.getElementById('school-perimeter-review');
+const D=__AUDIT_DATA__;
+const imageUrl=__AUDIT_IMAGE__;
+const host=root.querySelector('#audit-map'),layer=root.querySelector('#audit-layer'),area=root.querySelector('#audit-area');
+const ext=D.extent;
+const views={whole:ext,north:[-29,-45,115,-20],west:[-70,-38,-12,49],courts:[0,-22,40,22],east:[57,-42,120,47],south:[-66,23,117,51]};
+const styles=getComputedStyle(root);
+const ink=n=>styles.getPropertyValue(n).trim();
+const colors={coverage:ink('--purple'),missing:ink('--blue'),offset:ink('--orange'),dense:ink('--purple'),weak:ink('--red'),supported:ink('--green')};
+const flips=g=>g.type==='Polygon'?{...g,coordinates:g.coordinates.map(r=>r.map(([x,z])=>[x,-z]))}:{...g,coordinates:g.coordinates.map(p=>p.map(r=>r.map(([x,z])=>[x,-z])))};
+const leaks=D.leakPolygons.map(flips);
+const treeTitle=t=>`${t.reviewId} · ${t.id}\n${t.status}\n${t.group} · ${t.zone}\nX ${t.x.toFixed(1)}, Z ${t.z.toFixed(1)} m\nModel height ${t.height} m · DOM local p95 ${t.localHeight95} m${t.offsetMeters!==undefined?'\nCrown-center offset '+t.offsetMeters+' m':''}`;
+const crownTitle=t=>`${t.id} · ${t.status}\n${t.zone}\nX ${t.x}, Z ${t.z} m\nDOM apex ${t.height} m\nNot a verified trunk location`;
+const validLayer=value=>[...layer.options].some(o=>o.value===value);
+const validArea=value=>Object.hasOwn(views,value);
+function restore(state){
+  const saved=state?.modelContent;
+  if(validLayer(saved?.layer))layer.value=saved.layer;
+  if(validArea(saved?.area))area.value=saved.area;
+}
+restore(window.openai?.widgetState);
+function save(){
+  try { Promise.resolve(window.openai?.setWidgetState?.({modelContent:{layer:layer.value,area:area.value},privateContent:null})).catch(()=>{}); }
+  catch { /* Saving a view preference is optional; the local controls remain usable. */ }
+}
+function draw(){
+  if(!validLayer(layer.value))layer.value='coverage';
+  if(!validArea(area.value))area.value='whole';
+  const b=views[area.value],width=Math.max(280,Math.round(host.clientWidth)),height=Math.round(width*(b[3]-b[1])/(b[2]-b[0])),scale=width/(b[2]-b[0]);
+  const ns='http://www.w3.org/2000/svg';
+  const el=(name,attrs,parent)=>{const n=document.createElementNS(ns,name);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));if(parent)parent.append(n);return n;};
+  const chart=el('svg',{viewBox:b[0]+' '+b[1]+' '+(b[2]-b[0])+' '+(b[3]-b[1]),width,height,role:'img','aria-label':'North-up georeferenced school audit: '+layer.options[layer.selectedIndex].text});
+  el('image',{href:imageUrl,x:ext[0],y:ext[1],width:ext[2]-ext[0],height:ext[3]-ext[1]},chart);
+  const path=g=>{const ps=g.type==='Polygon'?[g.coordinates]:g.coordinates;return ps.map(poly=>poly.map(r=>'M'+r.map(p=>p.join(',')).join('L')+'Z').join('')).join('');};
+  if(layer.value==='coverage')for(const g of leaks)el('path',{d:path(g),fill:colors.coverage,'fill-opacity':.4,'fill-rule':'evenodd'},chart);
+  el('polyline',{points:D.scope.map(p=>p.join(',')).join(' '),fill:'none',stroke:ink('--yellow'),'stroke-width':1/scale},chart);
+  const label=(x,z,text,col)=>{
+    const w=(text.length*7+6)/scale,h=16/scale;
+    el('rect',{x:x+5/scale,y:z-17/scale,width:w,height:h,fill:ink('--background'),'fill-opacity':.9},chart);
+    const t=el('text',{x:x+8/scale,y:z-5/scale,fill:col,'font-size':12/scale},chart);t.textContent=text;
+  };
+  const select=(title)=>{root.querySelector('#audit-detail').textContent=title.replaceAll('\n',' · ');};
+  if(layer.value==='coverage')for(const f of D.roofTextureFlags||[]){
+    const [x0,z0,x1,z1]=f.bounds;
+    const p=el('rect',{x:x0,y:z0,width:x1-x0,height:z1-z0,fill:'transparent',stroke:colors.offset,'stroke-width':2/scale,'stroke-dasharray':4/scale+' '+3/scale,'data-tooltip':f.id+' · '+f.note,'aria-label':f.id+' · '+f.note,class:'cursor-interaction'},chart);
+    p.addEventListener('click',()=>select(f.id+' · '+f.note));label(x1,z0,f.id,colors.offset);
+  }
+  let shown=[];
+  if(['missing','all'].includes(layer.value)){
+    shown=D.crowns.filter(c=>layer.value==='all'||c.status==='candidate missing crown');
+    for(const c of shown){
+      const n=el('circle',{cx:c.x,cy:c.z,r:c.radius,stroke:colors.missing,fill:'transparent','stroke-width':1.8/scale,'data-tooltip':crownTitle(c),'aria-label':crownTitle(c),class:'cursor-interaction'},chart);
+      n.addEventListener('click',()=>select(crownTitle(c)));
+      if(area.value!=='whole')label(c.x,c.z,c.id,ink('--foreground'));
+    }
+  }
+  const chosen=D.trees.filter(t=>layer.value==='all'||(layer.value==='placement'&&['offset review','dense belt / possible duplicate'].includes(t.status))||(layer.value==='weak'&&t.status==='weak aerial support'));
+  if(chosen.length){
+    for(const [status,col,symbol] of [['crown supported',colors.supported,'circle'],['offset review',colors.offset,'triangle'],['dense belt / possible duplicate',colors.dense,'diamond'],['weak aerial support',colors.weak,'cross']]){
+      const ts=chosen.filter(t=>t.status===status);
+      for(const t of ts){
+        const r=(status==='weak aerial support'?6:4)/scale;
+        const attrs={fill:col,'data-tooltip':treeTitle(t),'aria-label':treeTitle(t),class:'cursor-interaction'};
+        let n;
+        if(symbol==='circle')n=el('circle',{...attrs,cx:t.x,cy:t.z,r},chart);
+        else if(symbol==='triangle')n=el('polygon',{...attrs,points:[[t.x,t.z-r],[t.x+r,t.z+r],[t.x-r,t.z+r]].map(p=>p.join(',')).join(' ')},chart);
+        else if(symbol==='diamond')n=el('polygon',{...attrs,points:[[t.x,t.z-r],[t.x+r,t.z],[t.x,t.z+r],[t.x-r,t.z]].map(p=>p.join(',')).join(' ')},chart);
+        else n=el('path',{...attrs,d:`M${t.x-r},${t.z-r}L${t.x+r},${t.z+r}M${t.x-r},${t.z+r}L${t.x+r},${t.z-r}`,stroke:col,'stroke-width':2/scale,fill:'none'},chart);
+        n.addEventListener('click',()=>select(treeTitle(t)));
+        if(area.value!=='whole')label(t.x,t.z,t.reviewId,col);
+      }
+    }
+    const arrows=chosen.filter(t=>t.status==='offset review').map(t=>{const c=D.crowns.find(c=>c.id===t.crownId);return{x1:t.x,y1:t.z,x2:c.x,y2:c.z};});
+    for(const a of arrows)el('line',{...a,stroke:colors.offset,'stroke-width':1/scale},chart);
+  }
+  if(layer.value==='coverage'&&area.value!=='whole')for(const g of D.regions)if(g.anchor[0]>b[0]&&g.anchor[0]<b[2]&&g.anchor[1]>b[1]&&g.anchor[1]<b[3])label(...g.anchor,g.id,ink('--foreground'));
+  host.replaceChildren(chart);
+  const marker=root.querySelector('#audit-marker');
+  const items=[...shown.map(c=>({id:c.id,x:c.x,z:c.z,title:crownTitle(c)})),...chosen.map(t=>({id:t.reviewId,x:t.x,z:t.z,title:treeTitle(t)}))].filter(t=>t.x>=b[0]&&t.x<=b[2]&&t.z>=b[1]&&t.z<=b[3]);
+  marker.replaceChildren(new Option('Choose a marker',''),...items.map(t=>new Option(t.id+' · '+t.title.split('\n')[1],t.id)));
+  root.querySelector('#audit-inspect-control').hidden=!items.length;
+  marker.onchange=()=>{const t=items.find(t=>t.id===marker.value);if(t)select(t.title);};
+  const legend=layer.value==='coverage'?[[colors.coverage,'Shaded: ground still uses aerial texture']]:[[colors.missing,'○ candidate missing crown'],[colors.offset,'△ possible center offset'],[colors.dense,'◆ unresolved belt density'],[colors.weak,'✚ weak tall-tree support'],[colors.supported,'● crown supported']];
+  root.querySelector('#audit-legend').replaceChildren(...legend.map(([c,t])=>{const s=document.createElement('span'),i=document.createElement('i');i.style.setProperty('--mark',c);s.append(i,document.createTextNode(t));return s;}));
+  root.querySelector('#audit-detail').textContent=layer.value==='coverage'?`Unchanged aerial + model footprint mask. About ${D.stats.aerialGroundPercent}% of open ground remains imagery-backed. Courtyard floors, north strips, sports grass and south planting gaps need review; modeled crowns can hide that ground.`:layer.value==='weak'?'Six user-sketch grove trees lack matching 6–7 m canopy evidence in the retained DOM. Low greenery is visible; this is a height/count conflict, not proof that no plant exists.':'C = independent canopy candidate; P = rendered project tree. Inspect a marker for its source and coordinates. Apex shifts and merged crowns make these review flags, not automatic corrections.';
+}
+root.querySelector('#audit-inventory').textContent=`${D.stats.renderedTreesInReview} rendered project trees; ${D.stats.candidateCrowns} independent canopy candidates/groups; 25 candidate omissions (including boundary context), 15 possible offsets, 63 unresolved dense-belt placements and 6 height/support flags. DOP20: 0.2 m pixels; DOM/DGM: 1 m. Dense crowns cannot establish individual trunk counts; acquisition dates are unconfirmed. Scene placements are unchanged.`;
+layer.addEventListener('change',()=>{draw();save();});area.addEventListener('change',()=>{draw();save();});
+draw();
+let lastWidth=Math.round(host.clientWidth);
+if(typeof ResizeObserver==='function')new ResizeObserver(()=>{
+  const width=Math.round(host.clientWidth);
+  if(width>0&&width!==lastWidth){lastWidth=width;draw();}
+}).observe(host);
+window.addEventListener('openai:set_globals',e=>{restore(e.detail?.globals?.widgetState);draw();});
+})();
+</script>

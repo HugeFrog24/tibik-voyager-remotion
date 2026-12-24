@@ -7,13 +7,36 @@ coverage/
 .cache/
 .remotion/
 *.tsbuildinfo
+__pycache__/
+*.py[cod]
 
 # Rendered media and temporary studies
+references/aula/source-part-*.mp4
 work/
 outputs/
 renders/
 
 # Local configuration and credentials
+.private/
+/references/
+/src/neighborhood/AGENTS.md
+/ATMOSPHERE_RESEARCH.md
+/AULA_INTERIOR.md
+/CLASSROOM_INTERIOR.md
+/FOLIAGE_RESEARCH.md
+/NEIGHBORHOOD_REFINEMENTS.md
+/NEIGHBORHOOD_TIME.md
+/RENDERING_GLASS.md
+/SCHOOL_FLOOR_INSPECTIONS.md
+/SCHOOL_PERIMETER_AUDIT.md
+/TURNHALLE_INTERIOR.md
+/UNREAL_PARITY.md
+/WEST_GROUND_HALLWAY.md
+/public/neighborhood/halle-oebisfelder/references/
+/public/neighborhood/halle-oebisfelder/north-facade-reference.jpg
+/public/neighborhood/halle-oebisfelder/mural-stitch.json
+/public/neighborhood/halle-oebisfelder/sources/openstreetmap.json
+/public/neighborhood/halle-oebisfelder/sources/perimeter-openstreetmap.xml
 .env
 .env.*
 !.env.example

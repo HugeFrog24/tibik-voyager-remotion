@@ -1,10 +1,19 @@
+import { noise3Source } from "./noise3Source";
 import { useEffect, useMemo } from "react";
-import { BackSide, BufferGeometry, Color, Float32BufferAttribute, Vector3 } from "three";
+import {
+  BackSide,
+  BufferGeometry,
+  Color,
+  Float32BufferAttribute,
+  Vector3,
+} from "three";
 
 /** Galactic latitude is measured from this plane; its tilt frames the craft. */
 const galacticNorth = new Vector3(0.45, 0.89, 0).normalize();
 const towardPlane = new Vector3(0, 0, -1);
-const alongPlane = new Vector3().crossVectors(galacticNorth, towardPlane).normalize();
+const alongPlane = new Vector3()
+  .crossVectors(galacticNorth, towardPlane)
+  .normalize();
 
 const skyVertex = `
   varying vec3 vSkyDirection;
@@ -17,22 +26,7 @@ const skyVertex = `
 const skyFragment = `
   varying vec3 vSkyDirection;
 
-  float hash31(vec3 p) {
-    p = fract(p * vec3(127.1, 311.7, 74.7));
-    p += dot(p, p.yzx + 19.19);
-    return fract((p.x + p.y) * p.z);
-  }
-  float noise3(vec3 p) {
-    vec3 i = floor(p);
-    vec3 f = fract(p);
-    vec3 u = f * f * (3.0 - 2.0 * f);
-    float a = mix(hash31(i), hash31(i + vec3(1.0, 0.0, 0.0)), u.x);
-    float b = mix(hash31(i + vec3(0.0, 1.0, 0.0)), hash31(i + vec3(1.0, 1.0, 0.0)), u.x);
-    float c = mix(hash31(i + vec3(0.0, 0.0, 1.0)), hash31(i + vec3(1.0, 0.0, 1.0)), u.x);
-    float d = mix(hash31(i + vec3(0.0, 1.0, 1.0)), hash31(i + vec3(1.0, 1.0, 1.0)), u.x);
-    return mix(mix(a, b, u.y), mix(c, d, u.y), u.z);
-  }
-  float fbm3(vec3 p) {
+${noise3Source}  float fbm3(vec3 p) {
     float result = 0.0;
     float weight = 0.5;
     for (int i = 0; i < 5; i++) {
@@ -87,9 +81,23 @@ const MilkyWay = () => (
   </mesh>
 );
 
-type LayerProps = { count: number; radius: number; size: number; opacity: number; seed: number; planeFraction: number };
+type LayerProps = {
+  count: number;
+  radius: number;
+  size: number;
+  opacity: number;
+  seed: number;
+  planeFraction: number;
+};
 
-const StarLayer = ({ count, radius, size, opacity, seed, planeFraction }: LayerProps) => {
+const StarLayer = ({
+  count,
+  radius,
+  size,
+  opacity,
+  seed,
+  planeFraction,
+}: LayerProps) => {
   const geometry = useMemo(() => {
     let state = seed >>> 0;
     const random = () => {
@@ -98,21 +106,48 @@ const StarLayer = ({ count, radius, size, opacity, seed, planeFraction }: LayerP
     };
     const positions: number[] = [];
     const colors: number[] = [];
-    const spectral = ["#fffaf0", "#dbe9ff", "#ffffff", "#f9ddad", "#b8d7ff", "#f0aa82"];
+    const spectral = [
+      "#fffaf0",
+      "#dbe9ff",
+      "#ffffff",
+      "#f9ddad",
+      "#b8d7ff",
+      "#f0aa82",
+    ];
     for (let i = 0; i < count; i++) {
       const longitude = (random() * 2 - 1) * Math.PI;
-      const latitude = random() < planeFraction
-        ? (random() + random() + random() - 1.5) * 0.16
-        : Math.asin(random() * 2 - 1);
+      const latitude =
+        random() < planeFraction
+          ? (random() + random() + random() - 1.5) * 0.16
+          : Math.asin(random() * 2 - 1);
       const cosLat = Math.cos(latitude);
-      const direction = towardPlane.clone().multiplyScalar(Math.cos(longitude) * cosLat)
+      const direction = towardPlane
+        .clone()
+        .multiplyScalar(Math.cos(longitude) * cosLat)
         .addScaledVector(alongPlane, Math.sin(longitude) * cosLat)
         .addScaledVector(galacticNorth, Math.sin(latitude));
       const distance = radius * (0.83 + random() * 0.34);
-      positions.push(direction.x * distance, direction.y * distance, direction.z * distance);
+      positions.push(
+        direction.x * distance,
+        direction.y * distance,
+        direction.z * distance,
+      );
       const roll = random();
-      const colorIndex = roll < 0.38 ? 0 : roll < 0.60 ? 1 : roll < 0.75 ? 2 : roll < 0.88 ? 3 : roll < 0.96 ? 4 : 5;
-      const color = new Color(spectral[colorIndex]).multiplyScalar(0.70 + random() * 0.30);
+      const colorIndex =
+        roll < 0.38
+          ? 0
+          : roll < 0.6
+            ? 1
+            : roll < 0.75
+              ? 2
+              : roll < 0.88
+                ? 3
+                : roll < 0.96
+                  ? 4
+                  : 5;
+      const color = new Color(spectral[colorIndex]).multiplyScalar(
+        0.7 + random() * 0.3,
+      );
       colors.push(color.r, color.g, color.b);
     }
     const stars = new BufferGeometry();
@@ -123,17 +158,49 @@ const StarLayer = ({ count, radius, size, opacity, seed, planeFraction }: LayerP
   useEffect(() => () => geometry.dispose(), [geometry]);
   return (
     <points geometry={geometry} renderOrder={-10}>
-      <pointsMaterial size={size} sizeAttenuation={false} vertexColors transparent opacity={opacity} depthWrite={false} />
+      <pointsMaterial
+        size={size}
+        sizeAttenuation={false}
+        vertexColors
+        transparent
+        opacity={opacity}
+        depthWrite={false}
+      />
     </points>
   );
 };
 
 /** A survey-inspired distant band plus finite-depth stars for orbital parallax. */
-export const GalacticBackdrop = ({ distant = false }: { distant?: boolean }) => (
+export const GalacticBackdrop = ({
+  distant = false,
+}: {
+  distant?: boolean;
+}) => (
   <group scale={distant ? 5 : 1}>
     <MilkyWay />
-    <StarLayer count={8200} radius={76} size={1.0} opacity={0.57} seed={1977} planeFraction={0.74} />
-    <StarLayer count={3200} radius={51} size={1.5} opacity={0.78} seed={1980} planeFraction={0.58} />
-    <StarLayer count={240} radius={31} size={2.2} opacity={0.93} seed={2012} planeFraction={0.40} />
+    <StarLayer
+      count={8200}
+      radius={76}
+      size={1.0}
+      opacity={0.57}
+      seed={1977}
+      planeFraction={0.74}
+    />
+    <StarLayer
+      count={3200}
+      radius={51}
+      size={1.5}
+      opacity={0.78}
+      seed={1980}
+      planeFraction={0.58}
+    />
+    <StarLayer
+      count={240}
+      radius={31}
+      size={2.2}
+      opacity={0.93}
+      seed={2012}
+      planeFraction={0.4}
+    />
   </group>
 );

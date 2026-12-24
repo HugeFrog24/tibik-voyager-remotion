@@ -1,0 +1,27 @@
+{
+  "note": "Reviewed code-audit migration from source bytes to evaluated geometry; original inventory is retained unchanged. Includes every box, rail, panel, opening, clipping plane, and 121 ramp samples.",
+  "originalSources": [
+    {
+      "path": "src/neighborhood/aulaCellarLayout.ts",
+      "sha256": "c8812894e7435b2060f17cb78ac7283996494e155f86aba0b79f94d294d1f622"
+    },
+    {
+      "path": "src/neighborhood/northSideAccessLayout.ts",
+      "sha256": "93aca79e56b70aa293c0d1ec0f60f9bdedfed64b072721a388e22cdabe94e925"
+    },
+    {
+      "path": "src/neighborhood/SchoolAulaCellar.tsx",
+      "sha256": "35b34a869d025aab054e553fbfe8ec012f1ea471db7f7c1688e21fd79b7f2be3"
+    },
+    {
+      "path": "src/neighborhood/SchoolNorthSideAccess.tsx",
+      "sha256": "1d2058fea3fba243702270cb26dd1c1fcfb752eac8339fd5814939420f734b6f"
+    }
+  ],
+  "geometry": {
+    "cellar": "2cb41157ff455b48a798d13e7968449b2011a4b9d7d8e680672ee74a5677c56d",
+    "ramp": "28824736a0c0fea4e7ccc370179d48bba093176b4502c0696311926d1bba1553",
+    "clipping": "90d72e1dfc1bb50c8e761bd810b4d7bdbe4e3b1909726d84cee9faba12a9b73e",
+    "samples": "e916321d9cd1e4d10e7aefda0c28c01db43b67d8c881c32c24cc8eb181abb541"
+  }
+}

@@ -1,0 +1,683 @@
+{
+  "method": "Anonymized architectural sample metadata. Original media and frame archive are private and are not required to render the model.",
+  "clips": [
+    {
+      "durationSeconds": 2.599511,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "60/1",
+      "classification": "gym interior",
+      "id": "clip-01",
+      "samples": [
+        {
+          "seconds": 0.26,
+          "bytes": 72073,
+          "sha256": "bed2962a09c8121af9e22c04688e04cd0adc7ad47042dbaf7431a7afb8e234cd"
+        },
+        {
+          "seconds": 1.3,
+          "bytes": 73494,
+          "sha256": "ceba72674d44cb09fd293b032859323cc83c5ca26eb48bce1ffc50e74eb2b518"
+        },
+        {
+          "seconds": 2.34,
+          "bytes": 73745,
+          "sha256": "cd52a0d7baded039d450982e688ac4dbe66bbf34a07db7ac73d4ab974ded539b"
+        }
+      ]
+    },
+    {
+      "durationSeconds": 11.297844,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "60/1",
+      "classification": "gym interior",
+      "id": "clip-02",
+      "samples": [
+        {
+          "seconds": 1.13,
+          "bytes": 77536,
+          "sha256": "0e6c293c3cabf2f8b40986c0cfdc89f9fd1669a8033b1585583902c825f835d4"
+        },
+        {
+          "seconds": 5.649,
+          "bytes": 82515,
+          "sha256": "7a796caddd9aa058f4124befeb5c5e2d65e82daeb616cc4cc0cb1d235622e211"
+        },
+        {
+          "seconds": 10.168,
+          "bytes": 80054,
+          "sha256": "7dcf3f1654dd489b652d79504eff4e66ee676d39be8db8c38fbdb24c120a610f"
+        }
+      ]
+    },
+    {
+      "durationSeconds": 6.682078,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "60/1",
+      "classification": "gym interior",
+      "id": "clip-03",
+      "samples": [
+        {
+          "seconds": 0.668,
+          "bytes": 80204,
+          "sha256": "670bcc43b70b4959327926c7575daf36b5c0e7f839ea7dc15837d088d702d9cb"
+        },
+        {
+          "seconds": 3.341,
+          "bytes": 84556,
+          "sha256": "9dd48a5e60e115e70b459de310203b44fae205e9ac1fc58b83938332d68a13d7"
+        },
+        {
+          "seconds": 6.014,
+          "bytes": 76426,
+          "sha256": "703463023186217f8a87f5f09d7fb6f88222ca09caa31327ba14739b804d3640"
+        }
+      ]
+    },
+    {
+      "durationSeconds": 5.832233,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "60/1",
+      "classification": "gym interior",
+      "id": "clip-04",
+      "samples": [
+        {
+          "seconds": 0.583,
+          "bytes": 80798,
+          "sha256": "34f68c199b2b5e5d95f929b6b310847fa777769c8f11ca6d8490ff661f39da01"
+        },
+        {
+          "seconds": 2.916,
+          "bytes": 81248,
+          "sha256": "5d50fc20c3c76126d334a514e237626f94358514a213183177668ef9d59a214f"
+        },
+        {
+          "seconds": 5.249,
+          "bytes": 79962,
+          "sha256": "2b7bf12380f7d84d4da9674f894c29e7bc5e01df9dc37038ae832ea098b14849"
+        }
+      ]
+    },
+    {
+      "durationSeconds": 5.065722,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "60/1",
+      "classification": "gym interior",
+      "id": "clip-05",
+      "samples": [
+        {
+          "seconds": 0.507,
+          "bytes": 82675,
+          "sha256": "167f26c2fb984d74559f5489d7a75e229c69bd136ca4b2b9b7478c4cd14e7e4b"
+        },
+        {
+          "seconds": 2.533,
+          "bytes": 83456,
+          "sha256": "a6351f07efc1305b93b0ee7399e6b66c3b0e786347e8950a5c5254907317c07a"
+        },
+        {
+          "seconds": 4.559,
+          "bytes": 82239,
+          "sha256": "3f19720b5297b5d5afa0259de5bb9ba82cc55d2a85aab1ca912d20cd70461da8"
+        }
+      ]
+    },
+    {
+      "durationSeconds": 8.748322,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "60/1",
+      "classification": "gym interior",
+      "id": "clip-06",
+      "samples": [
+        {
+          "seconds": 0.875,
+          "bytes": 82167,
+          "sha256": "44920ad1a38667062f533eb973f9d7b70ca137b55e9b6c5fe60de65a71caec55"
+        },
+        {
+          "seconds": 4.374,
+          "bytes": 80265,
+          "sha256": "f2d0d17aeea21f5915e898d450796d4ca1e8d5187be3081e1258a0d988f6a645"
+        },
+        {
+          "seconds": 7.873,
+          "bytes": 88394,
+          "sha256": "1d4ab25f86d15115fee04c65fcd2818a62c065255adbe6e3a772b1823f051cf1"
+        }
+      ]
+    },
+    {
+      "durationSeconds": 7.098667,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "60/1",
+      "classification": "gym interior",
+      "id": "clip-07",
+      "samples": [
+        {
+          "seconds": 0.71,
+          "bytes": 84769,
+          "sha256": "3014b6ee056d5708b656dd4c20e8aec8c2a8d63e1a874527223df1bdb5e6bb59"
+        },
+        {
+          "seconds": 3.549,
+          "bytes": 84743,
+          "sha256": "6331ceb6f75d387b6dd3289cb279bc974b4c5ad04e3a7625a5e899f413666dc1"
+        },
+        {
+          "seconds": 6.389,
+          "bytes": 78542,
+          "sha256": "1fade72d09f2b648b53bafcd39d6bcf1be4947dacc1c4d6dd33e82d88bae72cd"
+        }
+      ]
+    },
+    {
+      "durationSeconds": 5.049,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "60/1",
+      "classification": "gym interior",
+      "id": "clip-08",
+      "samples": [
+        {
+          "seconds": 0.505,
+          "bytes": 78001,
+          "sha256": "f059ab26e08d23dc7f8c4ac964e3e47c3d600bf2d0adc505b51590d2a4ce01c1"
+        },
+        {
+          "seconds": 2.525,
+          "bytes": 72470,
+          "sha256": "dd195e5f5860c912305a8d2f9d89234b4878948c1f8c985c657ce6de01690c45"
+        },
+        {
+          "seconds": 4.544,
+          "bytes": 82722,
+          "sha256": "06a90a5dcf9e044571f81e4e9fcd5427a235429a306b14c597f492d6f5741c30"
+        }
+      ]
+    },
+    {
+      "durationSeconds": 5.265756,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "60/1",
+      "classification": "gym interior",
+      "id": "clip-09",
+      "samples": [
+        {
+          "seconds": 0.527,
+          "bytes": 79293,
+          "sha256": "130dca7156a95b6ae4fa26718819e8a6ff9e43b4f69a38ff5a4aa5303d2f3862"
+        },
+        {
+          "seconds": 2.633,
+          "bytes": 51936,
+          "sha256": "0e52fa7c83d4730591f3cd96f005f44aff9e8613df437b2d3391a48caff3abd3"
+        },
+        {
+          "seconds": 4.739,
+          "bytes": 81034,
+          "sha256": "b46bda160a24a1c206b7a4260f76d95f94ebb6ba926dd6e42ae454bc0643d755"
+        }
+      ]
+    },
+    {
+      "durationSeconds": 5.115078,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "60000/1001",
+      "classification": "gym interior",
+      "id": "clip-10",
+      "samples": [
+        {
+          "seconds": 0.512,
+          "bytes": 81135,
+          "sha256": "cfd648f2c872dffb798d9014b44041cede50173252a9e736159f4e29b585cd1a"
+        },
+        {
+          "seconds": 2.558,
+          "bytes": 78125,
+          "sha256": "a8b32427d5fad661940663fd02dce45a24816906be9756638f9415fe45948c8b"
+        },
+        {
+          "seconds": 4.604,
+          "bytes": 69687,
+          "sha256": "94761594e71280026487e82340c7282786791106cb68f5babc5f91655ba2f6dd"
+        }
+      ]
+    },
+    {
+      "durationSeconds": 19.407222,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "60000/1001",
+      "classification": "gym interior",
+      "id": "clip-11",
+      "samples": [
+        {
+          "seconds": 1.941,
+          "bytes": 51418,
+          "sha256": "d946a09df44d2e134f9f1c801528118d0bb58bf9442518fecdce4428bf8f29b2"
+        },
+        {
+          "seconds": 9.704,
+          "bytes": 60346,
+          "sha256": "77157b81bb1b90c63ce3f442fd7a41039cb12a999186847fc54e8bd1f1f3a118"
+        },
+        {
+          "seconds": 17.466,
+          "bytes": 51746,
+          "sha256": "dce8c4ecb5d9f1ed4d68af513f5049b5e75ecc30504f4cd4efa78c69e9d1ad65"
+        }
+      ]
+    },
+    {
+      "durationSeconds": 5.148533,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "60000/1001",
+      "classification": "gym interior",
+      "id": "clip-12",
+      "samples": [
+        {
+          "seconds": 0.515,
+          "bytes": 58070,
+          "sha256": "ff77add7b22a2cd9133a6be492e9f18b1caff790598dfb3693e600836c2414d8"
+        },
+        {
+          "seconds": 2.574,
+          "bytes": 59290,
+          "sha256": "4f8ee4a2e574795aada11d85e54e4a446304f631759f637695d453d28b525207"
+        },
+        {
+          "seconds": 4.634,
+          "bytes": 72648,
+          "sha256": "fd8e685c93fd418a6ffe9953d8169bf870496ca08960343156081e49b52b2507"
+        }
+      ]
+    },
+    {
+      "durationSeconds": 3.125356,
+      "width": 1280,
+      "height": 720,
+      "frameRate": "90000/1",
+      "classification": "gym interior",
+      "id": "clip-13",
+      "samples": [
+        {
+          "seconds": 0.313,
+          "bytes": 78493,
+          "sha256": "1d2b0b7719fe9e83c92ce069c773feda448bdebaecde10c91c7fe0a075352c57"
+        },
+        {
+          "seconds": 1.563,
+          "bytes": 77782,
+          "sha256": "3564071738b2d16b6ccedfda824bd3d1b42e008bdfcd8b6dc3459a6e1e3a0901"
+        },
+        {
+          "seconds": 2.813,
+          "bytes": 77200,
+          "sha256": "f0fceee09d9d696b31d554ead4d214c5904828389fba3566684b6f8c319ebef8"
+        }
+      ]
+    },
+    {
+      "durationSeconds": 4.105633,
+      "width": 1280,
+      "height": 720,
+      "frameRate": "90000/1",
+      "classification": "gym interior",
+      "id": "clip-14",
+      "samples": [
+        {
+          "seconds": 0.411,
+          "bytes": 84854,
+          "sha256": "37985c329c957864bb446426db2dcd9f7d385b668b883c394952e065cbee67bb"
+        },
+        {
+          "seconds": 2.053,
+          "bytes": 85227,
+          "sha256": "e5737c9ddfa94d7ac0ed87912a59142a0864492d87dc6253f219238ba368485b"
+        },
+        {
+          "seconds": 3.695,
+          "bytes": 83778,
+          "sha256": "32f41e88ca1e6f501b45e5ff561acb64e8116e14defc3a634306356e8ab4fdf2"
+        }
+      ]
+    },
+    {
+      "durationSeconds": 4.902856,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30000/1001",
+      "classification": "gym interior",
+      "id": "clip-15",
+      "samples": [
+        {
+          "seconds": 0.49,
+          "bytes": 109220,
+          "sha256": "6a88fe9345a1afe31aca73f20174c925286ad6d42d84338a6ca13aaebfeb4af7"
+        },
+        {
+          "seconds": 2.451,
+          "bytes": 114335,
+          "sha256": "5fb77e4627b0c91bbcb2f1900e8fe149faf63a2b70414308216ba285337edcbf"
+        },
+        {
+          "seconds": 4.413,
+          "bytes": 88580,
+          "sha256": "3d54377e32fc627b406d53fa5aaca1563fb1c1967ed70682f167e3c98dd7e090"
+        }
+      ]
+    },
+    {
+      "durationSeconds": 3.739656,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30000/1001",
+      "classification": "gym interior",
+      "id": "clip-16",
+      "samples": [
+        {
+          "seconds": 0.374,
+          "bytes": 123013,
+          "sha256": "345484c655a63075bb4b5d8e064397339ceafc4426159495548a333af133371b"
+        },
+        {
+          "seconds": 1.87,
+          "bytes": 120340,
+          "sha256": "a964ba16455bf4a6c8fd62067c651bd2522687307cc48ef40951de0a98f9b323"
+        },
+        {
+          "seconds": 3.366,
+          "bytes": 122361,
+          "sha256": "7913d266d473a4cae5f1922d0357159a48afa1a7b2166ce66f56005e98afd29a"
+        }
+      ]
+    },
+    {
+      "durationSeconds": 5.265644,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30/1",
+      "classification": "gym interior",
+      "id": "clip-17",
+      "samples": [
+        {
+          "seconds": 0.527,
+          "bytes": 99265,
+          "sha256": "eca3ffa0788d9f9113012324027f6cd28722dbc2a0a36883071c1a1cc93d4100"
+        },
+        {
+          "seconds": 2.633,
+          "bytes": 97695,
+          "sha256": "6e4bf3ad4557a0c40a008df3ff9ad4cade3133e3e978dfcc484e209d64597cfd"
+        },
+        {
+          "seconds": 4.739,
+          "bytes": 93475,
+          "sha256": "a6816f650137ae0659acfd2953e5c42b5e17759858c404b957f90470020026c0"
+        }
+      ]
+    },
+    {
+      "durationSeconds": 3.999222,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30/1",
+      "classification": "gym interior",
+      "id": "clip-18",
+      "samples": [
+        {
+          "seconds": 0.4,
+          "bytes": 85421,
+          "sha256": "05e126ef4e7accdd1954210793c73ff9d42677a7ee03e238bebc2f60bf83aabd"
+        },
+        {
+          "seconds": 2.0,
+          "bytes": 89619,
+          "sha256": "e35f7af673b6e7305fd0dd917a27c67da2e1869570840ddf8666a177a629e9a2"
+        },
+        {
+          "seconds": 3.599,
+          "bytes": 36106,
+          "sha256": "79829cdb135e9730c71409bac0c8589dabf860491a1340ff54e223fcde09f938"
+        }
+      ]
+    },
+    {
+      "durationSeconds": 12.164378,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30/1",
+      "classification": "other school/outdoor footage; excluded from gym model",
+      "id": "clip-19",
+      "samples": [
+        {
+          "seconds": 1.216
+        },
+        {
+          "seconds": 6.082
+        },
+        {
+          "seconds": 10.948
+        }
+      ]
+    },
+    {
+      "durationSeconds": 13.330833,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30/1",
+      "classification": "other school/outdoor footage; excluded from gym model",
+      "id": "clip-20",
+      "samples": [
+        {
+          "seconds": 1.333
+        },
+        {
+          "seconds": 6.665
+        },
+        {
+          "seconds": 11.998
+        }
+      ]
+    },
+    {
+      "durationSeconds": 5.765489,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30/1",
+      "classification": "other school/outdoor footage; excluded from gym model",
+      "id": "clip-21",
+      "samples": [
+        {
+          "seconds": 0.577
+        },
+        {
+          "seconds": 2.883
+        },
+        {
+          "seconds": 5.189
+        }
+      ]
+    },
+    {
+      "durationSeconds": 9.031611,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30/1",
+      "classification": "other school/outdoor footage; excluded from gym model",
+      "id": "clip-22",
+      "samples": [
+        {
+          "seconds": 0.903
+        },
+        {
+          "seconds": 4.516
+        },
+        {
+          "seconds": 8.128
+        }
+      ]
+    },
+    {
+      "durationSeconds": 13.630744,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30/1",
+      "classification": "other school/outdoor footage; excluded from gym model",
+      "id": "clip-23",
+      "samples": [
+        {
+          "seconds": 1.363
+        },
+        {
+          "seconds": 6.815
+        },
+        {
+          "seconds": 12.268
+        }
+      ]
+    },
+    {
+      "durationSeconds": 12.264344,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30/1",
+      "classification": "other school/outdoor footage; excluded from gym model",
+      "id": "clip-24",
+      "samples": [
+        {
+          "seconds": 1.226
+        },
+        {
+          "seconds": 6.132
+        },
+        {
+          "seconds": 11.038
+        }
+      ]
+    },
+    {
+      "durationSeconds": 25.728456,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30/1",
+      "classification": "other school/outdoor footage; excluded from gym model",
+      "id": "clip-25",
+      "samples": [
+        {
+          "seconds": 2.573
+        },
+        {
+          "seconds": 12.864
+        },
+        {
+          "seconds": 23.156
+        }
+      ]
+    },
+    {
+      "durationSeconds": 4.099333,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30/1",
+      "classification": "other school/outdoor footage; excluded from gym model",
+      "id": "clip-26",
+      "samples": [
+        {
+          "seconds": 0.41
+        },
+        {
+          "seconds": 2.05
+        },
+        {
+          "seconds": 3.689
+        }
+      ]
+    },
+    {
+      "durationSeconds": 13.3974,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30/1",
+      "classification": "other school/outdoor footage; excluded from gym model",
+      "id": "clip-27",
+      "samples": [
+        {
+          "seconds": 1.34
+        },
+        {
+          "seconds": 6.699
+        },
+        {
+          "seconds": 12.058
+        }
+      ]
+    },
+    {
+      "durationSeconds": 23.795422,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30/1",
+      "classification": "other school/outdoor footage; excluded from gym model",
+      "id": "clip-28",
+      "samples": [
+        {
+          "seconds": 2.38
+        },
+        {
+          "seconds": 11.898
+        },
+        {
+          "seconds": 21.416
+        }
+      ]
+    },
+    {
+      "durationSeconds": 10.897856,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30/1",
+      "classification": "other school/outdoor footage; excluded from gym model",
+      "id": "clip-29",
+      "samples": [
+        {
+          "seconds": 1.09
+        },
+        {
+          "seconds": 5.449
+        },
+        {
+          "seconds": 9.808
+        }
+      ]
+    },
+    {
+      "durationSeconds": 47.514589,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30/1",
+      "classification": "other school/outdoor footage; excluded from gym model",
+      "id": "clip-30",
+      "samples": [
+        {
+          "seconds": 4.751
+        },
+        {
+          "seconds": 23.757
+        },
+        {
+          "seconds": 42.763
+        }
+      ]
+    }
+  ]
+}

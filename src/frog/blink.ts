@@ -1,6 +1,8 @@
 import { FLIGHT_DURATION } from "./flightPath.ts";
+import { easeUnit as ease } from "../easing.ts";
 
 /** Fixed seed makes blink timing identical in Studio, stills, and video renders. */
+/** @internal Test/build inspection API; retained outside the render graph. */
 export const BLINK_STARTS = (() => {
   const starts: number[] = [];
   let seed = 0x5eed1234;
@@ -12,11 +14,6 @@ export const BLINK_STARTS = (() => {
   }
   return starts;
 })();
-
-const ease = (value: number) => {
-  const x = Math.max(0, Math.min(1, value));
-  return x * x * (3 - 2 * x);
-};
 
 /** Close in 80 ms, pause for 30 ms, reopen over 130 ms. */
 export const blinkAmount = (seconds: number) => {

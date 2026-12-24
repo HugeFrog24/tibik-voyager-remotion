@@ -1,0 +1,1256 @@
+{
+  "generator": "@dgreenheck/ez-tree",
+  "version": "1.1.0",
+  "coordinateSystem": "root zero; height 1; radial bound 1",
+  "lodDistances": [
+    0,
+    65,
+    140
+  ],
+  "variants": [
+    {
+      "seed": 1837,
+      "options": {
+        "seed": 1837,
+        "type": "deciduous",
+        "bark": {
+          "type": "oak",
+          "tint": 16777215,
+          "flatShading": false,
+          "textured": true,
+          "textureScale": {
+            "x": 1,
+            "y": 1
+          }
+        },
+        "branch": {
+          "levels": 3,
+          "angle": {
+            "1": 48,
+            "2": 55,
+            "3": 52
+          },
+          "children": {
+            "0": 14,
+            "1": 7,
+            "2": 5
+          },
+          "force": {
+            "direction": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "strength": 0.045
+          },
+          "gnarliness": {
+            "0": 0.035,
+            "1": 0.12,
+            "2": 0.22,
+            "3": 0.15
+          },
+          "length": {
+            "0": 6,
+            "1": 3.7,
+            "2": 1.55,
+            "3": 0.55
+          },
+          "radius": {
+            "0": 0.26,
+            "1": 0.4,
+            "2": 0.37,
+            "3": 0.3
+          },
+          "sections": {
+            "0": 10,
+            "1": 6,
+            "2": 4,
+            "3": 3
+          },
+          "segments": {
+            "0": 8,
+            "1": 5,
+            "2": 4,
+            "3": 3
+          },
+          "start": {
+            "1": 0.45,
+            "2": 0.1,
+            "3": 0.1
+          },
+          "taper": {
+            "0": 0.7,
+            "1": 0.7,
+            "2": 0.7,
+            "3": 0.7
+          },
+          "twist": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "leaves": {
+          "type": "oak",
+          "billboard": "double",
+          "angle": 10,
+          "count": 5,
+          "start": 0.1,
+          "size": 0.48,
+          "sizeVariance": 0.35,
+          "tint": 16777215,
+          "alphaTest": 0.5
+        },
+        "trellis": {
+          "enabled": false,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": -2
+          },
+          "width": 10,
+          "height": 20,
+          "spacing": 2,
+          "force": {
+            "strength": 0.02,
+            "maxDistance": 3,
+            "falloff": 1
+          },
+          "cylinderRadius": 0.05,
+          "visible": true,
+          "color": 9127187
+        }
+      },
+      "bark": [
+        {
+          "position": {
+            "offset": 0,
+            "count": 51030,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 204120,
+            "count": 51030,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 408240,
+            "count": 34020,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "index": {
+            "offset": 544320,
+            "count": 62040,
+            "type": "u32",
+            "itemSize": 1
+          }
+        },
+        {
+          "position": {
+            "offset": 0,
+            "count": 51030,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 204120,
+            "count": 51030,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 408240,
+            "count": 34020,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "index": {
+            "offset": 792480,
+            "count": 36420,
+            "type": "u32",
+            "itemSize": 1
+          }
+        },
+        {
+          "position": {
+            "offset": 0,
+            "count": 51030,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 204120,
+            "count": 51030,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 408240,
+            "count": 34020,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "index": {
+            "offset": 938160,
+            "count": 24168,
+            "type": "u32",
+            "itemSize": 1
+          }
+        }
+      ],
+      "leaves": [
+        {
+          "position": {
+            "offset": 1034832,
+            "count": 103680,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 1449552,
+            "count": 103680,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 1864272,
+            "count": 69120,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "leafAnchor": {
+            "offset": 2140752,
+            "count": 103680,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "leafPhase": {
+            "offset": 2555472,
+            "count": 34560,
+            "type": "f32",
+            "itemSize": 1
+          },
+          "index": {
+            "offset": 2693712,
+            "count": 51840,
+            "type": "u32",
+            "itemSize": 1
+          }
+        },
+        {
+          "position": {
+            "offset": 2901072,
+            "count": 51912,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 3108720,
+            "count": 51912,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 3316368,
+            "count": 34608,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "leafAnchor": {
+            "offset": 3454800,
+            "count": 51912,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "leafPhase": {
+            "offset": 3662448,
+            "count": 17304,
+            "type": "f32",
+            "itemSize": 1
+          },
+          "index": {
+            "offset": 3731664,
+            "count": 25956,
+            "type": "u32",
+            "itemSize": 1
+          }
+        },
+        {
+          "position": {
+            "offset": 3835488,
+            "count": 26040,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 3939648,
+            "count": 26040,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 4043808,
+            "count": 17360,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "leafAnchor": {
+            "offset": 4113248,
+            "count": 26040,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "leafPhase": {
+            "offset": 4217408,
+            "count": 8680,
+            "type": "f32",
+            "itemSize": 1
+          },
+          "index": {
+            "offset": 4252128,
+            "count": 13020,
+            "type": "u32",
+            "itemSize": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2754,
+      "options": {
+        "seed": 2754,
+        "type": "deciduous",
+        "bark": {
+          "type": "oak",
+          "tint": 16777215,
+          "flatShading": false,
+          "textured": true,
+          "textureScale": {
+            "x": 1,
+            "y": 1
+          }
+        },
+        "branch": {
+          "levels": 3,
+          "angle": {
+            "1": 53,
+            "2": 55,
+            "3": 52
+          },
+          "children": {
+            "0": 15,
+            "1": 7,
+            "2": 5
+          },
+          "force": {
+            "direction": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "strength": 0.045
+          },
+          "gnarliness": {
+            "0": 0.035,
+            "1": 0.12,
+            "2": 0.22,
+            "3": 0.15
+          },
+          "length": {
+            "0": 6,
+            "1": 3.7,
+            "2": 1.55,
+            "3": 0.55
+          },
+          "radius": {
+            "0": 0.26,
+            "1": 0.4,
+            "2": 0.37,
+            "3": 0.3
+          },
+          "sections": {
+            "0": 10,
+            "1": 6,
+            "2": 4,
+            "3": 3
+          },
+          "segments": {
+            "0": 8,
+            "1": 5,
+            "2": 4,
+            "3": 3
+          },
+          "start": {
+            "1": 0.45,
+            "2": 0.1,
+            "3": 0.1
+          },
+          "taper": {
+            "0": 0.7,
+            "1": 0.7,
+            "2": 0.7,
+            "3": 0.7
+          },
+          "twist": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "leaves": {
+          "type": "oak",
+          "billboard": "double",
+          "angle": 10,
+          "count": 5,
+          "start": 0.1,
+          "size": 0.48,
+          "sizeVariance": 0.35,
+          "tint": 16777215,
+          "alphaTest": 0.5
+        },
+        "trellis": {
+          "enabled": false,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": -2
+          },
+          "width": 10,
+          "height": 20,
+          "spacing": 2,
+          "force": {
+            "strength": 0.02,
+            "maxDistance": 3,
+            "falloff": 1
+          },
+          "cylinderRadius": 0.05,
+          "visible": true,
+          "color": 9127187
+        }
+      },
+      "bark": [
+        {
+          "position": {
+            "offset": 4304208,
+            "count": 54378,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 4521720,
+            "count": 54378,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 4739232,
+            "count": 36252,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "index": {
+            "offset": 4884240,
+            "count": 66084,
+            "type": "u32",
+            "itemSize": 1
+          }
+        },
+        {
+          "position": {
+            "offset": 4304208,
+            "count": 54378,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 4521720,
+            "count": 54378,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 4739232,
+            "count": 36252,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "index": {
+            "offset": 5148576,
+            "count": 38802,
+            "type": "u32",
+            "itemSize": 1
+          }
+        },
+        {
+          "position": {
+            "offset": 4304208,
+            "count": 54378,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 4521720,
+            "count": 54378,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 4739232,
+            "count": 36252,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "index": {
+            "offset": 5303784,
+            "count": 25740,
+            "type": "u32",
+            "itemSize": 1
+          }
+        }
+      ],
+      "leaves": [
+        {
+          "position": {
+            "offset": 5406744,
+            "count": 110592,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 5849112,
+            "count": 110592,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 6291480,
+            "count": 73728,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "leafAnchor": {
+            "offset": 6586392,
+            "count": 110592,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "leafPhase": {
+            "offset": 7028760,
+            "count": 36864,
+            "type": "f32",
+            "itemSize": 1
+          },
+          "index": {
+            "offset": 7176216,
+            "count": 55296,
+            "type": "u32",
+            "itemSize": 1
+          }
+        },
+        {
+          "position": {
+            "offset": 7397400,
+            "count": 55320,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 7618680,
+            "count": 55320,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 7839960,
+            "count": 36880,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "leafAnchor": {
+            "offset": 7987480,
+            "count": 55320,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "leafPhase": {
+            "offset": 8208760,
+            "count": 18440,
+            "type": "f32",
+            "itemSize": 1
+          },
+          "index": {
+            "offset": 8282520,
+            "count": 27660,
+            "type": "u32",
+            "itemSize": 1
+          }
+        },
+        {
+          "position": {
+            "offset": 8393160,
+            "count": 27672,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 8503848,
+            "count": 27672,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 8614536,
+            "count": 18448,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "leafAnchor": {
+            "offset": 8688328,
+            "count": 27672,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "leafPhase": {
+            "offset": 8799016,
+            "count": 9224,
+            "type": "f32",
+            "itemSize": 1
+          },
+          "index": {
+            "offset": 8835912,
+            "count": 13836,
+            "type": "u32",
+            "itemSize": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3671,
+      "options": {
+        "seed": 3671,
+        "type": "deciduous",
+        "bark": {
+          "type": "oak",
+          "tint": 16777215,
+          "flatShading": false,
+          "textured": true,
+          "textureScale": {
+            "x": 1,
+            "y": 1
+          }
+        },
+        "branch": {
+          "levels": 3,
+          "angle": {
+            "1": 58,
+            "2": 55,
+            "3": 52
+          },
+          "children": {
+            "0": 16,
+            "1": 7,
+            "2": 5
+          },
+          "force": {
+            "direction": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "strength": 0.045
+          },
+          "gnarliness": {
+            "0": 0.035,
+            "1": 0.12,
+            "2": 0.22,
+            "3": 0.15
+          },
+          "length": {
+            "0": 6,
+            "1": 3.7,
+            "2": 1.55,
+            "3": 0.55
+          },
+          "radius": {
+            "0": 0.26,
+            "1": 0.4,
+            "2": 0.37,
+            "3": 0.3
+          },
+          "sections": {
+            "0": 10,
+            "1": 6,
+            "2": 4,
+            "3": 3
+          },
+          "segments": {
+            "0": 8,
+            "1": 5,
+            "2": 4,
+            "3": 3
+          },
+          "start": {
+            "1": 0.45,
+            "2": 0.1,
+            "3": 0.1
+          },
+          "taper": {
+            "0": 0.7,
+            "1": 0.7,
+            "2": 0.7,
+            "3": 0.7
+          },
+          "twist": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "leaves": {
+          "type": "oak",
+          "billboard": "double",
+          "angle": 10,
+          "count": 5,
+          "start": 0.1,
+          "size": 0.48,
+          "sizeVariance": 0.35,
+          "tint": 16777215,
+          "alphaTest": 0.5
+        },
+        "trellis": {
+          "enabled": false,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": -2
+          },
+          "width": 10,
+          "height": 20,
+          "spacing": 2,
+          "force": {
+            "strength": 0.02,
+            "maxDistance": 3,
+            "falloff": 1
+          },
+          "cylinderRadius": 0.05,
+          "visible": true,
+          "color": 9127187
+        }
+      },
+      "bark": [
+        {
+          "position": {
+            "offset": 8891256,
+            "count": 57726,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 9122160,
+            "count": 57726,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 9353064,
+            "count": 38484,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "index": {
+            "offset": 9507000,
+            "count": 70128,
+            "type": "u32",
+            "itemSize": 1
+          }
+        },
+        {
+          "position": {
+            "offset": 8891256,
+            "count": 57726,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 9122160,
+            "count": 57726,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 9353064,
+            "count": 38484,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "index": {
+            "offset": 9787512,
+            "count": 41184,
+            "type": "u32",
+            "itemSize": 1
+          }
+        },
+        {
+          "position": {
+            "offset": 8891256,
+            "count": 57726,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 9122160,
+            "count": 57726,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 9353064,
+            "count": 38484,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "index": {
+            "offset": 9952248,
+            "count": 27312,
+            "type": "u32",
+            "itemSize": 1
+          }
+        }
+      ],
+      "leaves": [
+        {
+          "position": {
+            "offset": 10061496,
+            "count": 117504,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 10531512,
+            "count": 117504,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 11001528,
+            "count": 78336,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "leafAnchor": {
+            "offset": 11314872,
+            "count": 117504,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "leafPhase": {
+            "offset": 11784888,
+            "count": 39168,
+            "type": "f32",
+            "itemSize": 1
+          },
+          "index": {
+            "offset": 11941560,
+            "count": 58752,
+            "type": "u32",
+            "itemSize": 1
+          }
+        },
+        {
+          "position": {
+            "offset": 12176568,
+            "count": 58776,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 12411672,
+            "count": 58776,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 12646776,
+            "count": 39184,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "leafAnchor": {
+            "offset": 12803512,
+            "count": 58776,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "leafPhase": {
+            "offset": 13038616,
+            "count": 19592,
+            "type": "f32",
+            "itemSize": 1
+          },
+          "index": {
+            "offset": 13116984,
+            "count": 29388,
+            "type": "u32",
+            "itemSize": 1
+          }
+        },
+        {
+          "position": {
+            "offset": 13234536,
+            "count": 29424,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 13352232,
+            "count": 29424,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 13469928,
+            "count": 19616,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "leafAnchor": {
+            "offset": 13548392,
+            "count": 29424,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "leafPhase": {
+            "offset": 13666088,
+            "count": 9808,
+            "type": "f32",
+            "itemSize": 1
+          },
+          "index": {
+            "offset": 13705320,
+            "count": 14712,
+            "type": "u32",
+            "itemSize": 1
+          }
+        }
+      ]
+    },
+    {
+      "seed": 4588,
+      "options": {
+        "seed": 4588,
+        "type": "deciduous",
+        "bark": {
+          "type": "oak",
+          "tint": 16777215,
+          "flatShading": false,
+          "textured": true,
+          "textureScale": {
+            "x": 1,
+            "y": 1
+          }
+        },
+        "branch": {
+          "levels": 3,
+          "angle": {
+            "1": 63,
+            "2": 55,
+            "3": 52
+          },
+          "children": {
+            "0": 17,
+            "1": 7,
+            "2": 5
+          },
+          "force": {
+            "direction": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "strength": 0.045
+          },
+          "gnarliness": {
+            "0": 0.035,
+            "1": 0.12,
+            "2": 0.22,
+            "3": 0.15
+          },
+          "length": {
+            "0": 6,
+            "1": 3.7,
+            "2": 1.55,
+            "3": 0.55
+          },
+          "radius": {
+            "0": 0.26,
+            "1": 0.4,
+            "2": 0.37,
+            "3": 0.3
+          },
+          "sections": {
+            "0": 10,
+            "1": 6,
+            "2": 4,
+            "3": 3
+          },
+          "segments": {
+            "0": 8,
+            "1": 5,
+            "2": 4,
+            "3": 3
+          },
+          "start": {
+            "1": 0.45,
+            "2": 0.1,
+            "3": 0.1
+          },
+          "taper": {
+            "0": 0.7,
+            "1": 0.7,
+            "2": 0.7,
+            "3": 0.7
+          },
+          "twist": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "leaves": {
+          "type": "oak",
+          "billboard": "double",
+          "angle": 10,
+          "count": 5,
+          "start": 0.1,
+          "size": 0.48,
+          "sizeVariance": 0.35,
+          "tint": 16777215,
+          "alphaTest": 0.5
+        },
+        "trellis": {
+          "enabled": false,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": -2
+          },
+          "width": 10,
+          "height": 20,
+          "spacing": 2,
+          "force": {
+            "strength": 0.02,
+            "maxDistance": 3,
+            "falloff": 1
+          },
+          "cylinderRadius": 0.05,
+          "visible": true,
+          "color": 9127187
+        }
+      },
+      "bark": [
+        {
+          "position": {
+            "offset": 13764168,
+            "count": 61074,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 14008464,
+            "count": 61074,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 14252760,
+            "count": 40716,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "index": {
+            "offset": 14415624,
+            "count": 74172,
+            "type": "u32",
+            "itemSize": 1
+          }
+        },
+        {
+          "position": {
+            "offset": 13764168,
+            "count": 61074,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 14008464,
+            "count": 61074,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 14252760,
+            "count": 40716,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "index": {
+            "offset": 14712312,
+            "count": 43566,
+            "type": "u32",
+            "itemSize": 1
+          }
+        },
+        {
+          "position": {
+            "offset": 13764168,
+            "count": 61074,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 14008464,
+            "count": 61074,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 14252760,
+            "count": 40716,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "index": {
+            "offset": 14886576,
+            "count": 28884,
+            "type": "u32",
+            "itemSize": 1
+          }
+        }
+      ],
+      "leaves": [
+        {
+          "position": {
+            "offset": 15002112,
+            "count": 124416,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 15499776,
+            "count": 124416,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 15997440,
+            "count": 82944,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "leafAnchor": {
+            "offset": 16329216,
+            "count": 124416,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "leafPhase": {
+            "offset": 16826880,
+            "count": 41472,
+            "type": "f32",
+            "itemSize": 1
+          },
+          "index": {
+            "offset": 16992768,
+            "count": 62208,
+            "type": "u32",
+            "itemSize": 1
+          }
+        },
+        {
+          "position": {
+            "offset": 17241600,
+            "count": 62280,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 17490720,
+            "count": 62280,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 17739840,
+            "count": 41520,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "leafAnchor": {
+            "offset": 17905920,
+            "count": 62280,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "leafPhase": {
+            "offset": 18155040,
+            "count": 20760,
+            "type": "f32",
+            "itemSize": 1
+          },
+          "index": {
+            "offset": 18238080,
+            "count": 31140,
+            "type": "u32",
+            "itemSize": 1
+          }
+        },
+        {
+          "position": {
+            "offset": 18362640,
+            "count": 31200,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "normal": {
+            "offset": 18487440,
+            "count": 31200,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "uv": {
+            "offset": 18612240,
+            "count": 20800,
+            "type": "f32",
+            "itemSize": 2
+          },
+          "leafAnchor": {
+            "offset": 18695440,
+            "count": 31200,
+            "type": "f32",
+            "itemSize": 3
+          },
+          "leafPhase": {
+            "offset": 18820240,
+            "count": 10400,
+            "type": "f32",
+            "itemSize": 1
+          },
+          "index": {
+            "offset": 18861840,
+            "count": 15600,
+            "type": "u32",
+            "itemSize": 1
+          }
+        }
+      ]
+    }
+  ]
+}

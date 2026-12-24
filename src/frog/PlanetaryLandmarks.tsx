@@ -1,3 +1,4 @@
+import { noise3Source } from "./noise3Source";
 import { useMemo } from "react";
 import { Color, DoubleSide } from "three";
 import { PLANETS_BY_PASS, POV_PASS, type PlanetSpec } from "./flightPath";
@@ -17,22 +18,7 @@ const planetVertex = `
 `;
 
 const noiseSource = `
-  float hash31(vec3 p) {
-    p = fract(p * vec3(127.1, 311.7, 74.7));
-    p += dot(p, p.yzx + 19.19);
-    return fract((p.x + p.y) * p.z);
-  }
-  float noise3(vec3 p) {
-    vec3 i = floor(p);
-    vec3 f = fract(p);
-    vec3 u = f * f * (3.0 - 2.0 * f);
-    float a = mix(hash31(i), hash31(i + vec3(1.0, 0.0, 0.0)), u.x);
-    float b = mix(hash31(i + vec3(0.0, 1.0, 0.0)), hash31(i + vec3(1.0, 1.0, 0.0)), u.x);
-    float c = mix(hash31(i + vec3(0.0, 0.0, 1.0)), hash31(i + vec3(1.0, 0.0, 1.0)), u.x);
-    float d = mix(hash31(i + vec3(0.0, 1.0, 1.0)), hash31(i + vec3(1.0, 1.0, 1.0)), u.x);
-    return mix(mix(a, b, u.y), mix(c, d, u.y), u.z);
-  }
-  float fbm3(vec3 p) {
+${noise3Source}  float fbm3(vec3 p) {
     float result = 0.0;
     float weight = 0.5;
     for (int i = 0; i < 4; i++) {
@@ -126,7 +112,16 @@ const ringFragment = `
   }
 `;
 
-const GasPlanet = ({ position, radius, orientation = [0, 0, 0], belt, zone, cloud, frequency, ring }: {
+const GasPlanet = ({
+  position,
+  radius,
+  orientation = [0, 0, 0],
+  belt,
+  zone,
+  cloud,
+  frequency,
+  ring,
+}: {
   position: Point3;
   radius: number;
   orientation?: Point3;
@@ -134,33 +129,66 @@ const GasPlanet = ({ position, radius, orientation = [0, 0, 0], belt, zone, clou
   zone: string;
   cloud: string;
   frequency: number;
-  ring?: PlanetSpec["ring"];
+  ring?: NonNullable<PlanetSpec["ring"]>;
 }) => {
-  const uniforms = useMemo(() => ({
-    uBelt: { value: new Color(belt) },
-    uZone: { value: new Color(zone) },
-    uCloud: { value: new Color(cloud) },
-    uBandFrequency: { value: frequency },
-  }), [belt, zone, cloud, frequency]);
+  const uniforms = useMemo(
+    () => ({
+      uBelt: { value: new Color(belt) },
+      uZone: { value: new Color(zone) },
+      uCloud: { value: new Color(cloud) },
+      uBandFrequency: { value: frequency },
+    }),
+    [belt, zone, cloud, frequency],
+  );
   return (
     <group position={position} rotation={orientation}>
-      {ring ? <mesh rotation={ring.rotation}>
-        <ringGeometry args={[ring.innerRadius, ring.outerRadius, 160]} />
-        <shaderMaterial vertexShader={ringVertex} fragmentShader={ringFragment} uniforms={{ uInnerRadius: { value: ring.innerRadius }, uOuterRadius: { value: ring.outerRadius } }} side={DoubleSide} transparent depthWrite={false} toneMapped={false} />
-      </mesh> : null}
+      {ring ? (
+        <mesh rotation={ring.rotation}>
+          <ringGeometry args={[ring.innerRadius, ring.outerRadius, 160]} />
+          <shaderMaterial
+            vertexShader={ringVertex}
+            fragmentShader={ringFragment}
+            uniforms={{
+              uInnerRadius: { value: ring.innerRadius },
+              uOuterRadius: { value: ring.outerRadius },
+            }}
+            side={DoubleSide}
+            transparent
+            depthWrite={false}
+            toneMapped={false}
+          />
+        </mesh>
+      ) : null}
       <mesh>
         <sphereGeometry args={[radius, 96, 64]} />
-        <shaderMaterial vertexShader={planetVertex} fragmentShader={gasFragment} uniforms={uniforms} toneMapped={false} />
+        <shaderMaterial
+          vertexShader={planetVertex}
+          fragmentShader={gasFragment}
+          uniforms={uniforms}
+          toneMapped={false}
+        />
       </mesh>
     </group>
   );
 };
 
-const RockyPlanet = ({ position, radius, orientation = [0, 0, 0] }: { position: Point3; radius: number; orientation?: Point3 }) => (
+const RockyPlanet = ({
+  position,
+  radius,
+  orientation = [0, 0, 0],
+}: {
+  position: Point3;
+  radius: number;
+  orientation?: Point3;
+}) => (
   <group position={position} rotation={orientation}>
     <mesh>
       <sphereGeometry args={[radius, 96, 64]} />
-      <shaderMaterial vertexShader={planetVertex} fragmentShader={rockyFragment} toneMapped={false} />
+      <shaderMaterial
+        vertexShader={planetVertex}
+        fragmentShader={rockyFragment}
+        toneMapped={false}
+      />
     </mesh>
   </group>
 );
@@ -170,22 +198,87 @@ export const PlanetaryLandmarks = ({ passIndex }: { passIndex: number }) => {
   const planets = PLANETS_BY_PASS[passIndex];
   if (passIndex >= 5 && passIndex !== POV_PASS) return null;
   if (passIndex === POV_PASS) {
-    return <GasPlanet position={planets[0].center} radius={planets[0].radius} orientation={planets[0].orientation} belt="#3a668a" zone="#80abc1" cloud="#c6dce7" frequency={29} />;
+    return (
+      <GasPlanet
+        position={planets[0].center}
+        radius={planets[0].radius}
+        orientation={planets[0].orientation}
+        belt="#3a668a"
+        zone="#80abc1"
+        cloud="#c6dce7"
+        frequency={29}
+      />
+    );
   }
   if (passIndex === 0) {
-    return <GasPlanet position={planets[0].center} radius={planets[0].radius} orientation={planets[0].orientation} belt="#aa8c73" zone="#dbc5a9" cloud="#f2e7d4" frequency={37} ring={planets[0].ring} />;
+    return (
+      <GasPlanet
+        position={planets[0].center}
+        radius={planets[0].radius}
+        orientation={planets[0].orientation}
+        belt="#aa8c73"
+        zone="#dbc5a9"
+        cloud="#f2e7d4"
+        frequency={37}
+        ring={planets[0].ring}
+      />
+    );
   }
   if (passIndex === 1) {
-    return <GasPlanet position={planets[0].center} radius={planets[0].radius} orientation={planets[0].orientation} belt="#527f97" zone="#84b7c5" cloud="#d7e5e9" frequency={30} />;
+    return (
+      <GasPlanet
+        position={planets[0].center}
+        radius={planets[0].radius}
+        orientation={planets[0].orientation}
+        belt="#527f97"
+        zone="#84b7c5"
+        cloud="#d7e5e9"
+        frequency={30}
+      />
+    );
   }
   if (passIndex === 2) {
-    return <>
-      <RockyPlanet position={planets[0].center} radius={planets[0].radius} orientation={planets[0].orientation} />
-      <GasPlanet position={planets[1].center} radius={planets[1].radius} orientation={planets[1].orientation} belt="#45617d" zone="#98aec2" cloud="#dfeaf1" frequency={25} />
-    </>;
+    return (
+      <>
+        <RockyPlanet
+          position={planets[0].center}
+          radius={planets[0].radius}
+          orientation={planets[0].orientation}
+        />
+        <GasPlanet
+          position={planets[1].center}
+          radius={planets[1].radius}
+          orientation={planets[1].orientation}
+          belt="#45617d"
+          zone="#98aec2"
+          cloud="#dfeaf1"
+          frequency={25}
+        />
+      </>
+    );
   }
   if (passIndex === 3) {
-    return <GasPlanet position={planets[0].center} radius={planets[0].radius} orientation={planets[0].orientation} belt="#716482" zone="#ad9fb2" cloud="#d9cbd7" frequency={32} />;
+    return (
+      <GasPlanet
+        position={planets[0].center}
+        radius={planets[0].radius}
+        orientation={planets[0].orientation}
+        belt="#716482"
+        zone="#ad9fb2"
+        cloud="#d9cbd7"
+        frequency={32}
+      />
+    );
   }
-  return <GasPlanet position={planets[0].center} radius={planets[0].radius} orientation={planets[0].orientation} belt="#987b5c" zone="#c6a579" cloud="#e9d8b8" frequency={34} />;
+  return (
+    <GasPlanet
+      position={planets[0].center}
+      radius={planets[0].radius}
+      orientation={planets[0].orientation}
+      belt="#987b5c"
+      zone="#c6a579"
+      cloud="#e9d8b8"
+      frequency={34}
+    />
+  );
 };

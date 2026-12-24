@@ -4,6 +4,8 @@
     "module": "Preserve",
     "moduleResolution": "Bundler",
     "allowImportingTsExtensions": true,
+    "allowJs": true,
+    "checkJs": false,
     "jsx": "react-jsx",
     "strict": true,
     "noEmit": true,
@@ -11,7 +13,9 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "noUnusedLocals": true
+    "noUnusedLocals": true,
+    "types": ["web", "node"]
   },
+  "include": ["src/**/*", "tests/**/*", "scripts/**/*"],
   "exclude": ["remotion.config.ts"]
 }

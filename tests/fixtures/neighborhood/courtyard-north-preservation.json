@@ -1,0 +1,47 @@
+{
+  "buildings": {
+    "before": "93e75912c5763619f1b3a6e53a1e5e35365f91688ad6d098ae8759bdfc28ff52",
+    "after": "93e75912c5763619f1b3a6e53a1e5e35365f91688ad6d098ae8759bdfc28ff52",
+    "unchanged": true
+  },
+  "terrain": {
+    "before": "21204eafbb9427ecc5425d0cc499cdba802779f6e3001821395d55c5e8d620ad",
+    "after": "21204eafbb9427ecc5425d0cc499cdba802779f6e3001821395d55c5e8d620ad",
+    "unchanged": true
+  },
+  "trees": {
+    "before": "b3a74d95dc4b6ec8131e37802442ddf1b3c790dc2194eaacd708adb8c3c8a303",
+    "after": "b3a74d95dc4b6ec8131e37802442ddf1b3c790dc2194eaacd708adb8c3c8a303",
+    "unchanged": true
+  },
+  "westGroundTrees": {
+    "before": "5ea7f0b4ebd6eb9126a4deb10398dcf805d0181a441ed51903fbf06ba32ab2d3",
+    "after": "5ea7f0b4ebd6eb9126a4deb10398dcf805d0181a441ed51903fbf06ba32ab2d3",
+    "unchanged": true
+  },
+  "perimeterTrees": {
+    "before": "6c5c2c8ee2a6939ed9ed6ddc459be4b18bd1f9455b019b48101da12f03c6d649",
+    "after": "6c5c2c8ee2a6939ed9ed6ddc459be4b18bd1f9455b019b48101da12f03c6d649",
+    "unchanged": true
+  },
+  "orthophoto.jpg": {
+    "before": "578d578215eb599657b5da1241ba4dd060030e31c8744f9f1bdf4cc115b7277a",
+    "after": "578d578215eb599657b5da1241ba4dd060030e31c8744f9f1bdf4cc115b7277a",
+    "unchanged": true
+  },
+  "sources/buildings-lod2.gml": {
+    "before": "72b198b8197cbe87ea5f18e73a4558c0adc38432dc274ad022693045b322140b",
+    "after": "72b198b8197cbe87ea5f18e73a4558c0adc38432dc274ad022693045b322140b",
+    "unchanged": true
+  },
+  "sources/dom1.tif": {
+    "before": "7203ab03642a3a47954183b1c50462a8aba3f1ea9e7b2c50f978246c5f9f54a7",
+    "after": "7203ab03642a3a47954183b1c50462a8aba3f1ea9e7b2c50f978246c5f9f54a7",
+    "unchanged": true
+  },
+  "sources/dgm1.tif": {
+    "before": "d3439e9b7343a2039303ec97e953b6c48e7e5e6f7c054847e514286ac615f31e",
+    "after": "d3439e9b7343a2039303ec97e953b6c48e7e5e6f7c054847e514286ac615f31e",
+    "unchanged": true
+  }
+}

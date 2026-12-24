@@ -1,0 +1,192 @@
+{
+  "retrievedAt": "2026-12-23T18:28:53.756817+00:00",
+  "boundsUTM32": [
+    702344.1464445918, 5706337.107194726, 702844.1464445918, 5706837.107194726
+  ],
+  "requests": [
+    {
+      "cacheFile": "orthophoto.jpg",
+      "url": "https://www.geodatenportal.sachsen-anhalt.de/wss/service/ST_LVermGeo_DOP_WMS_OpenData/guest?service=WMS&version=1.1.1&request=GetMap&layers=lsa_lvermgeo_dop20_2&styles=&srs=EPSG%3A25832&bbox=702344.1464445918%2C5706337.107194726%2C702844.1464445918%2C5706837.107194726&width=2500&height=2500&format=image%2Fjpeg"
+    },
+    {
+      "cacheFile": "dgm1-response.bin",
+      "url": "https://geodatenportal.sachsen-anhalt.de/ows_WCS_ST_DGM1?service=WCS&version=2.0.1&request=GetCoverage&coverageid=ST_DGM1&subset=x%28702344.1464445918%2C702844.1464445918%29&subset=y%285706337.107194726%2C5706837.107194726%29&format=image%2Ftiff"
+    },
+    {
+      "cacheFile": "dom1-response.bin",
+      "url": "https://geodatenportal.sachsen-anhalt.de/ows_WCS_ST_DOM1?service=WCS&version=2.0.1&request=GetCoverage&coverageid=Coverage1&subset=x%28702344.1464445918%2C702844.1464445918%29&subset=y%285706337.107194726%2C5706837.107194726%29&format=image%2Ftiff"
+    },
+    {
+      "cacheFile": "lod2-downloader.html",
+      "url": "https://www.geodatenportal.sachsen-anhalt.de/gfds/de/gdp-download-lod2.html"
+    },
+    {
+      "cacheFile": "lod2.zip",
+      "url": "https://www.geodatenportal.sachsen-anhalt.de/gfds/de/mod/4,1965,501/ajax/1/prepare/?items=690438&format=zip"
+    },
+    {
+      "cacheFile": "osm.json",
+      "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A35%5D%3B%28nwr%5Bbuilding%5D%2851.4714%2C11.9130%2C51.4770%2C11.9217%29%3Bway%5Bhighway%5D%2851.4714%2C11.9130%2C51.4770%2C11.9217%29%3Bnwr%5Blanduse%5D%2851.4714%2C11.9130%2C51.4770%2C11.9217%29%3Bnwr%5Bnatural%5D%2851.4714%2C11.9130%2C51.4770%2C11.9217%29%3B%29%3Bout+geom%3B"
+    },
+    {
+      "cacheFile": "perimeter-osm.xml",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=11.9157%2C51.4733%2C11.9208%2C51.4751"
+    }
+  ],
+  "stateAttribution": "\u00a9 GeoBasis-DE / LVermGeo ST, dl-de/by-2-0",
+  "stateLicense": "https://www.govdata.de/dl-de/by-2-0",
+  "osmAttribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0",
+  "osmLicense": "https://www.openstreetmap.org/copyright",
+  "noStandardBuildingDimensionsUsed": true,
+  "noStandardDimensionsUsed": false,
+  "standardDimensionExceptions": ["zebra crossing signs and markings"],
+  "measurementPriority": [
+    "official georeferenced LoD2/DGM/DOM geometry",
+    "other municipal records and building plans",
+    "georeferenced imagery and scaled photographs",
+    "applicable DDR TGL/DIN standard only when building type is established"
+  ],
+  "limitations": [
+    "LoD2 has generalized roof geometry and no surveyed facade openings",
+    "aerial image contains existing shadows and perspective displacement on roofs",
+    "OSM and state data may have different survey dates; retrieval date is not survey date",
+    "500 m crop cuts buildings at the boundary",
+    "source height accuracy follows source product specifications; mesh decimals do not imply millimeter accuracy"
+  ],
+  "westGroundsReconstruction": {
+    "sandAerialPolygons": [
+      [
+        [987, 1291],
+        [1062, 1295],
+        [1062, 1339],
+        [1049, 1344],
+        [1055, 1364],
+        [1039, 1379],
+        [987, 1379],
+        [978, 1353],
+        [978, 1311]
+      ],
+      [
+        [988, 1380],
+        [1022, 1377],
+        [1039, 1383],
+        [1058, 1390],
+        [1064, 1412],
+        [1052, 1422],
+        [988, 1422],
+        [980, 1407]
+      ]
+    ]
+  },
+  "westGroundsUserCorrections": {
+    "southSandOffsetLocalXZ": [-0.6, 3.4]
+  },
+  "zebraCrossingRefinement": {
+    "source": "user-marked July 2022 Street View, panorama 3v9UTXAqt4ThDovjvCJHSw, heading 88.02 degrees; compared with retained DOP20",
+    "referenceFile": "references/zebra-crossing-sign-reference.png",
+    "centerLocalXZ": [-22.099, 53.932],
+    "aerialPixel": [1139.505, 1519.66],
+    "roadEastTangentXZ": [0.9994721, -0.0324897],
+    "stripeCount": 7,
+    "stripeWidthMeters": 0.5,
+    "stripeGapMeters": 0.5,
+    "stripeLengthMeters": 3.0,
+    "signs": {
+      "format": "VZ 350, 750 x 750 mm",
+      "roadsideCount": 2,
+      "curvedMastOverheadCount": 1,
+      "bothFaces": true,
+      "overheadMinimumRoadClearanceMeters": 5.0,
+      "roadsideBottomHeightMeters": 2.1,
+      "nominalFlatPlateThicknessMeters": 0.003,
+      "overheadBoxDepthMeters": 0.12
+    },
+    "dimensionReferences": [
+      {
+        "url": "https://www.swarco-dambach-shop.de/fussganger",
+        "supports": "VZ 350-10/-20 and illuminated 350-40, 750 x 750 mm, curved Peitschenmast installation with 5.00 m clearance"
+      },
+      {
+        "url": "https://anwendungen.bielefeld.de/bi/getfile.asp?id=607028&type=do",
+        "supports": "RMS description of Zeichen 293: 0.50 m stripes, 0.50 m gaps, at least 3.0 m depth"
+      },
+      {
+        "url": "https://www.dinmedia.de/de/norm/din-en-12899-1/97988189",
+        "supports": "DIN EN 12899-1 covers fixed vertical road traffic signs and essential components; sign format dimensions are recorded separately from manufacturer/VzKat references"
+      }
+    ],
+    "accuracy": "marking center and rotation aerial-registered; nominal sign/stripe dimensions researched; mast curve, roadside post heights, plate details and placement offsets are image estimates; original terrain retained",
+    "inspectionComposition": "HalleSchoolZebraCrossing",
+    "googleGeometryOrImageryEmbedded": false
+  },
+  "files": {
+    "mural-stitched.png": {
+      "bytes": 9434711,
+      "sha256": "7c32f37d82ef9555d23575d34a143cd2cf7b5de4cf5a0c30534fa44d28566a27"
+    },
+    "orthophoto.jpg": {
+      "bytes": 4159349,
+      "sha256": "578d578215eb599657b5da1241ba4dd060030e31c8744f9f1bdf4cc115b7277a"
+    },
+    "PHOTO-CREDITS.md": {
+      "bytes": 961,
+      "sha256": "3b9e08e0280e0ce4803e47363c6914b960bcd347723f0607636714ae9c17eef7"
+    },
+    "scene.json": {
+      "bytes": 969973,
+      "sha256": "5de82568a404a8c4f466cfda1d76397c5cb47e7bd05208220e1bb597b39d0141"
+    },
+    "school-bell.wav": {
+      "bytes": 2826644,
+      "sha256": "db79d91b9e8055f9c0711112bfbd000d9a2e0556193ab4643852e8ae0f892b37"
+    },
+    "foliage/bark.png": {
+      "bytes": 46592,
+      "sha256": "5a00bdc08f863abbc18dcfd4eeed91cea5d993028b660f631afee272ba1939ec"
+    },
+    "foliage/EZ-TREE-LICENSE.txt": {
+      "bytes": 1073,
+      "sha256": "20e4afadfb10c67952b3d73cd2982d21d165ab4ae82b0dd9e4d6f2166ee349b6"
+    },
+    "foliage/leaf-0.png": {
+      "bytes": 74727,
+      "sha256": "975c1b9f8d8ad34c51d29c4625702f47f7742211abc0c5e1a68dd99d29ad8b8a"
+    },
+    "foliage/leaf-1.png": {
+      "bytes": 74592,
+      "sha256": "7fb8437de18eeda1eb2d3956e492a2f9b8f8561ac1a598f9464a6d6f0699a5ba"
+    },
+    "foliage/leaf-2.png": {
+      "bytes": 73688,
+      "sha256": "35f7c3f6bb9e58b78b31ccf218883fa23832e4a8fd55df165adf0d9d2dca1b6e"
+    },
+    "foliage/trees.bin": {
+      "bytes": 18924240,
+      "sha256": "9b07296159640c2f520ef9bf1b172eebd19f29bebf5659706307f330800e52ed"
+    },
+    "foliage/trees.json": {
+      "bytes": 28138,
+      "sha256": "82aacf4348d5f365dbd171f4d4acb724acd87a4f0714ab639d47e6657384e303"
+    },
+    "sources/buildings-lod2.gml": {
+      "bytes": 3854284,
+      "sha256": "72b198b8197cbe87ea5f18e73a4558c0adc38432dc274ad022693045b322140b"
+    },
+    "sources/dgm1.tif": {
+      "bytes": 1049861,
+      "sha256": "d3439e9b7343a2039303ec97e953b6c48e7e5e6f7c054847e514286ac615f31e"
+    },
+    "sources/dom1.tif": {
+      "bytes": 1049110,
+      "sha256": "7203ab03642a3a47954183b1c50462a8aba3f1ea9e7b2c50f978246c5f9f54a7"
+    },
+    "sources/lvermgeo-terms.pdf": {
+      "bytes": 550149,
+      "sha256": "52e8bf52048703e489380fa57f37026efc12e9b922e2d2579d178434d3e42bbc"
+    },
+    "textures/zebra-crossing-sign.png": {
+      "bytes": 56520,
+      "sha256": "d5926865cb032b85350667cd856d991290bea01651d105d2ab2c2386b1ae12f9"
+    }
+  }
+}

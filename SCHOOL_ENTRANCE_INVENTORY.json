@@ -1,0 +1,256 @@
+{
+  "scope": "school only; saved before joinery edits",
+  "reference": "references/entrance-joinery-revision.png",
+  "layoutRevisionGroups": 12,
+  "layoutRevisionLeaves": 24,
+  "records": [
+    {
+      "id": "west-corridor",
+      "area": "west",
+      "sourceWall": 2,
+      "courtyard": null,
+      "worldCenterXZ": [
+        -0.5130381948943898,
+        13.059972572741813
+      ],
+      "floor": 8.573889502565263,
+      "width": 3.2,
+      "height": 2.4,
+      "recess": 0.12,
+      "wallTop": 14.361,
+      "revision": "sketch layout and red handles"
+    },
+    {
+      "id": "south-1",
+      "area": "south",
+      "sourceWall": 72,
+      "courtyard": null,
+      "worldCenterXZ": [
+        1.369028559291521,
+        25.85204551501285
+      ],
+      "floor": 8.545328118259034,
+      "width": 3.24,
+      "height": 2.4,
+      "recess": 0.12,
+      "wallTop": 14.986,
+      "revision": "sketch layout and red handles"
+    },
+    {
+      "id": "south-2",
+      "area": "south",
+      "sourceWall": 72,
+      "courtyard": null,
+      "worldCenterXZ": [
+        19.517695225958185,
+        25.35204551501285
+      ],
+      "floor": 8.575653098626203,
+      "width": 3.24,
+      "height": 2.4,
+      "recess": 0.12,
+      "wallTop": 14.986,
+      "revision": "sketch layout and red handles"
+    },
+    {
+      "id": "south-3",
+      "area": "south",
+      "sourceWall": 72,
+      "courtyard": null,
+      "worldCenterXZ": [
+        37.666361892624856,
+        24.85204551501285
+      ],
+      "floor": 8.592994880643772,
+      "width": 3.24,
+      "height": 2.4,
+      "recess": 0.12,
+      "wallTop": 14.986,
+      "revision": "sketch layout and red handles"
+    },
+    {
+      "id": "courtyard-wall-64",
+      "area": "courtyard",
+      "sourceWall": 64,
+      "courtyard": "north-west",
+      "worldCenterXZ": [
+        2.224582496693266,
+        -10.896721292504926
+      ],
+      "floor": 8.488369615120071,
+      "width": 3.24,
+      "height": 2.4,
+      "recess": 0.12,
+      "wallTop": 15.565,
+      "revision": "sketch layout and red handles"
+    },
+    {
+      "id": "courtyard-wall-99",
+      "area": "courtyard",
+      "sourceWall": 99,
+      "courtyard": "north-west",
+      "worldCenterXZ": [
+        16.811714650913437,
+        -11.203272009536596
+      ],
+      "floor": 8.384595155067561,
+      "width": 3.24,
+      "height": 2.4,
+      "recess": 0.12,
+      "wallTop": 15.565,
+      "revision": "sketch layout and red handles"
+    },
+    {
+      "id": "courtyard-wall-100",
+      "area": "courtyard",
+      "sourceWall": 100,
+      "courtyard": "north-east",
+      "worldCenterXZ": [
+        19.955139778365766,
+        -11.296751386849609
+      ],
+      "floor": 8.37156630655621,
+      "width": 3.24,
+      "height": 2.4,
+      "recess": 0.12,
+      "wallTop": 15.565,
+      "revision": "sketch layout and red handles"
+    },
+    {
+      "id": "courtyard-wall-75",
+      "area": "courtyard",
+      "sourceWall": 75,
+      "courtyard": "north-east",
+      "worldCenterXZ": [
+        34.681731773726774,
+        -11.703336819952693
+      ],
+      "floor": 8.39033895476767,
+      "width": 3.24,
+      "height": 2.4,
+      "recess": 0.12,
+      "wallTop": 15.565,
+      "revision": "sketch layout and red handles"
+    },
+    {
+      "id": "courtyard-wall-3",
+      "area": "courtyard",
+      "sourceWall": 3,
+      "courtyard": "south-west",
+      "worldCenterXZ": [
+        2.8830334991349704,
+        13.003343375746635
+      ],
+      "floor": 8.578867350959065,
+      "width": 3.24,
+      "height": 2.4,
+      "recess": 0.12,
+      "wallTop": 14.361,
+      "revision": "sketch layout and red handles"
+    },
+    {
+      "id": "courtyard-wall-5",
+      "area": "courtyard",
+      "sourceWall": 5,
+      "courtyard": "south-west",
+      "worldCenterXZ": [
+        17.465578761806242,
+        12.576664739561329
+      ],
+      "floor": 8.584819623699504,
+      "width": 3.24,
+      "height": 2.4,
+      "recess": 0.12,
+      "wallTop": 14.361,
+      "revision": "sketch layout and red handles"
+    },
+    {
+      "id": "courtyard-wall-4",
+      "area": "courtyard",
+      "sourceWall": 4,
+      "courtyard": "south-east",
+      "worldCenterXZ": [
+        21.019976924974653,
+        12.473346360171666
+      ],
+      "floor": 8.596923559436588,
+      "width": 3.24,
+      "height": 2.4,
+      "recess": 0.12,
+      "wallTop": 14.361,
+      "revision": "sketch layout and red handles"
+    },
+    {
+      "id": "courtyard-wall-108",
+      "area": "courtyard",
+      "sourceWall": 108,
+      "courtyard": "south-east",
+      "worldCenterXZ": [
+        35.344953274729576,
+        12.0866515852033
+      ],
+      "floor": 8.594605903980877,
+      "width": 3.24,
+      "height": 2.4,
+      "recess": 0.12,
+      "wallTop": 14.361,
+      "revision": "sketch layout and red handles"
+    }
+  ],
+  "otherPerimeterGlassEntrances": [
+    {
+      "id": "east-connector",
+      "sourceWall": 106,
+      "leaves": 2,
+      "revision": "red handles only; preserve two-leaf layout"
+    },
+    {
+      "id": "east-turnhalle",
+      "sourceWall": 110,
+      "leaves": 2,
+      "revision": "red handles only; preserve stair entrance layout"
+    },
+    {
+      "id": "north-main",
+      "sourceWall": "photo-modeled main frontage",
+      "leaves": "two active outer leaves in three-panel assembly",
+      "revision": "red handles only; preserve photo-specific layout"
+    },
+    {
+      "id": "north-alternative",
+      "sourceWall": 33,
+      "leaves": "two paired door sets",
+      "revision": "red handles only; preserve photo-specific layout"
+    }
+  ],
+  "excluded": [
+    "Aula solid cellar door",
+    "north cellar/service doors",
+    "north-ramp and side access doors",
+    "interior room/fire doors",
+    "vehicle doors",
+    "AWO/residential entrances"
+  ],
+  "notes": [
+    "Aula west curtain wall has no separately modeled operable entrance group; preserve its glazing and terrace.",
+    "Existing door footprints, floor/terrain connections and source walls are retained; frame and pane divisions are the revision target."
+  ],
+  "protectedServiceDoorFiles": [
+    {
+      "path": "src/neighborhood/aulaCellarLayout.ts",
+      "sha256": "c8812894e7435b2060f17cb78ac7283996494e155f86aba0b79f94d294d1f622"
+    },
+    {
+      "path": "src/neighborhood/northSideAccessLayout.ts",
+      "sha256": "93aca79e56b70aa293c0d1ec0f60f9bdedfed64b072721a388e22cdabe94e925"
+    },
+    {
+      "path": "src/neighborhood/SchoolAulaCellar.tsx",
+      "sha256": "35b34a869d025aab054e553fbfe8ec012f1ea471db7f7c1688e21fd79b7f2be3"
+    },
+    {
+      "path": "src/neighborhood/SchoolNorthSideAccess.tsx",
+      "sha256": "1d2058fea3fba243702270cb26dd1c1fcfb752eac8339fd5814939420f734b6f"
+    }
+  ]
+}
