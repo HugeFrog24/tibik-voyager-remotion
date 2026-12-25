@@ -140,8 +140,14 @@ test("seated chalkboard framing and handheld motion remain subtle and random-see
     1920,
   );
   let first: Vector3 | undefined;
+  const reflectionProbe = classroomPovLayout(data, 0).reflectionProbe;
   for (let f = 0; f < 270; f++) {
     const p = classroomPovLayout(data, f / 30);
+    assert.deepEqual(
+      p.reflectionProbe,
+      reflectionProbe,
+      "mirror reflection viewpoint must not depend on camera/seek history",
+    );
     first ??= p.eye.clone();
     assert.ok(
       p.eye.distanceTo(first) < 0.015,

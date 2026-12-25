@@ -109,7 +109,7 @@ const View = ({
           </group>
         </group>
       ) : null}
-      <SceneReflections />
+      <SceneReflections probePosition={p.reflectionProbe} />
     </>
   );
 };

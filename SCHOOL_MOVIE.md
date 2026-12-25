@@ -13,7 +13,7 @@ or repeated footage. `HalleSchoolMovieSafeArea` shows the editing guides.
 | Plush frog approaching the west entrance |               10 | Built: high roof overview with continuous descent and a gentle rear-following arc throughout the walk                  |
 | Classroom 306 stair landing / door plate |                3 | Built: leftward camera turn with a centered plate close-up                                                             |
 | Classroom desk POV / chalkboard          |                9 | Built: seated P5 desk, restrained handheld pan, shared plush arms and the 07:30 bell                                    |
-| Aquarium and braille board               |                9 | Built: swimming fish, bubbles, rippling water and a slow pan to the board                                              |
+| Aquarium and braille board               |                9 | Built: fixed-position handheld optical zoom, fish macro hold, then focus pull/pan to R/S/T letter detail                |
 | Aula dining / performer panorama         |                8 | Planned                                                                                                                |
 | Aula balcony facing performer            |                4 | Planned; retained as its own idea                                                                                      |
 | Turnhalle interior pan                   |                6 | Planned                                                                                                                |
@@ -334,6 +334,30 @@ All 271 code tests, lint, strict Knip and dependency checks pass. The fish-hold
 and letter-detail PNGs match their main-timeline frames 825 and 990 byte for
 byte on fresh pages. The close-up also exposed a tail/body seam; a small caudal
 joint now closes it within the existing conservative fish collision envelope.
+
+The complete macro revision is now exported as `renders/school-movie-34s.mp4`
+using six chunks (five six-second chunks and a final four-second chunk). Review
+artifacts are under `outputs/school-movie-34s-review/`. All 1,020 decoded native
+frames have regular timestamps and no duplicates. Thirteen fresh-page PNG
+replays, including classroom and aquarium chunk boundaries, match byte for byte.
+That review exposed a classroom mirror/window reflection discrepancy: the
+nearest-surface probe could read the default or previous camera during frame
+commit. The seated shot now uses a fixed probe in front of the mirror; only its
+three affected chunks were rebuilt after the initial complete export.
+
+The unchanged strict optical-flow screen retains 62 aquarium candidates and one
+motion candidate, so it is **not an automatic all-clear**. Exact fixed-eye
+rotation/zoom alignment clears the static-edge zoom/pan candidates with the same
+residual thresholds; four remaining residuals are on the continuously turning
+fish's tail. Native adjacent-frame inspection and denser encoded pan samples
+found no confirmed flash or focus pop. Injected global/local flashes still flag.
+The optical focus changes by at most 2.65cm per frame, without history-dependent
+autofocus. The telephoto sweep is brisk; these checks do not certify every
+perceptual motion preference or subpixel shimmer. The final 1,632,000 audio
+samples have no interior silent windows or clipping, correlate 0.999935 with the
+reference mix, and preserve the bells at 16s and 25s. Audio was checked
+programmatically, without a listening claim. All 271 code tests, eight Python
+QA controls, lint/type checks, strict Knip and dependency checks pass.
 
 ## Classroom dressing
 

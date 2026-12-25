@@ -5,6 +5,7 @@ import {
   classroomBoardZ,
   classroomDesks,
   classroomRegistration,
+  classroomSink,
   classroomWorldPoint,
 } from "./classroomLayout.ts";
 import type { NeighborhoodData } from "./neighborhoodData.ts";
@@ -83,6 +84,13 @@ export const classroomPovLayout = (data: NeighborhoodData, seconds: number) => {
     room,
     desk,
     eye: classroomWorldPoint(room, eye.toArray()),
+    // A fixed probe in front of the mirror avoids reading the previous render's
+    // camera while React commits the new frame (or the default camera on mount).
+    reflectionProbe: classroomWorldPoint(room, [
+      0.8,
+      classroomSink().mirrorBottom + classroomSink().mirrorHeight / 2,
+      classroomSink().z,
+    ]),
     target: classroomWorldPoint(room, target.toArray()),
     roll: 0.0018 * Math.sin(t * 1.1),
     fov: 90,
