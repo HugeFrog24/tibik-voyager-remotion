@@ -15,7 +15,7 @@
       "eastLoggias": 9,
       "cellarWells": 4
     },
-    "limitations": "Tree-hidden repeats and sealing occupancy inferred from the visible rhythm. User correction confines each cellar stair flight to the far half of both length and width. Well dimensions, depth, landings, weathering, paving and stair details are visual estimates, not a measured survey. Terrain cuts affect rendered geometry only; preserved DGM/LoD2 assets are unchanged. South/west facades and street lanterns/markings deferred.",
+    "limitations": "Tree-hidden repeats and sealing occupancy inferred from the visible rhythm. User correction confines each cellar stair flight to the far half of both length and width. Well dimensions, depth, landings, weathering, paving and stair details are visual estimates, not a measured survey. Terrain cuts affect rendered geometry only; preserved DGM/LoD2 assets are unchanged. Subsequent rear-facade and street-fixture entries complete the formerly deferred scope.",
     "inspectionCompositions": [
       "HalleZscherbener12To15North",
       "HalleZscherbener12To15Screens",
@@ -41,13 +41,34 @@
       "southernSealedGroundUnits": 42,
       "westLoggias": 9
     },
-    "limitations": "Reconstructed schedule, not an unobscured census. Vegetation hides lower bays and parts of the long frontage. Exact bay dimensions, shading, shutter choices, damage, service-pipe dimensions and recess depths are interpreted. Supersedes the earlier west/south deferral for the existing four source parts only. Real tags/private interiors are not reproduced. Street lanterns/markings remain a later pass.",
+    "limitations": "Reconstructed schedule, not an unobscured census. Vegetation hides lower bays and parts of the long frontage. Exact bay dimensions, shading, shutter choices, damage, service-pipe dimensions and recess depths are interpreted. Supersedes the earlier west/south deferral for the existing four source parts only. Real tags/private interiors are not reproduced. The subsequent street-fixture entry completes lanterns and markings.",
     "inspectionCompositions": [
       "HalleZscherbener12To15West",
       "HalleZscherbener12To15Southwest",
       "HalleZscherbener12To15South",
       "HalleZscherbener12To15SouthWindows",
       "HalleZscherbener12To15SouthGround"
+    ]
+  },
+  "zscherbener12To15StreetFixtures": {
+    "imageryDate": "July 2022 Google Street View",
+    "references": [
+      "https://www.google.com/maps/@?api=1&map_action=pano&pano=w5Hyv9DHWF74r_W60Z2qJQ&heading=277.37",
+      "https://www.google.com/maps/@?api=1&map_action=pano&pano=-qyub16feP-WajK34S8aug&heading=277.37",
+      "https://www.google.com/maps/@?api=1&map_action=pano&pano=zLmSgMGSSE6k3vwvg8EbvQ&heading=101.19",
+      "https://www.google.com/maps/@?api=1&map_action=pano&pano=LoGOYGcaPxqgQVzQeVuwmg&heading=101.19",
+      "https://www.google.com/maps/@?api=1&map_action=pano&pano=n88AFjX8ZPO08RUUraThDA&heading=174.84"
+    ],
+    "method": "Live traversal from eastern zebra west along Zscherbener frontage, then west and rear Harzgeroder access and eastern Schoenebecker edge. Rotated to inspect heads, curb positions and paint. Matched roots/head locations to retained DOP20 and original OSM/DGM geometry; no Google pixels embedded.",
+    "fixtures": "Nine lamps: four tall galvanized single curved-arm luminaires on north main-street sidewalk; one on western access road, two beside east end; one short pale compact-head and one short green/dark broad-head lamp at southern access lane. Original taper, shallow oblong housings, arms and base hatches interpreted.",
+    "markings": "Broken white main-road center, two opposing stop lines and dashed pedestrian-guide boundaries at the western signal-controlled crossing, main-priority side-mouth dashes. Five-bay rear forecourt separator schedule interpreted. Narrow side/rear access lanes remain unmarked; existing eastern zebra component and its seven stripes retained byte-identical.",
+    "registration": "Lamp roots use terrainSurfaceHeight. Flush paint clips to original terrain triangles at +8 mm. Main axis reuses source way 159845921 and the preserved crossing endpoint. Root/building and paint/building clearances regression-checked; rear parking group shifted west to clear retained Hort footprint.",
+    "limitations": "Exact roots, heights, optics, head dimensions, paint widths/dash rhythm and hidden paint are photographic estimates, not measured street-asset data. The traffic-signal system itself is outside this lantern/paint pass. Night warm-white output is interpreted: all housings emit, with lightweight terrain-following diffuse light pools rather than additional global scene lights. No private signs, advertising or residents reproduced.",
+    "inspectionCompositions": [
+      "HalleZscherbener12To15StreetOverview",
+      "HalleZscherbener12To15StreetLamp",
+      "HalleZscherbener12To15RearStreet",
+      "HalleZscherbener12To15StreetNight"
     ]
   },
   "sportsLandscapeRefinements": {

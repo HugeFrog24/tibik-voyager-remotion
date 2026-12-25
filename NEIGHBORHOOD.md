@@ -164,9 +164,9 @@ The reference is navigated Google Street View, July 2022, along Zscherbener and
 Schönebecker streets, supplemented by the user's close cellar reference at
 no. 14. Tree-hidden sealing schedules and cellar repeats, opening dimensions,
 recess depths, paving and weathering are interpretations rather than measured
-construction data. No Google pixels are embedded. Street lanterns and street
-markings remain deferred. Original roofs, footprints, protected source assets
-and all earlier inspection presets are retained.
+construction data. No Google pixels are embedded. The later street-fixture pass
+below completes the lanterns and road paint. Original roofs, footprints, protected
+source assets and all earlier inspection presets are retained.
 
 Inspect `HalleZscherbener12To15North`, `HalleZscherbener12To15Screens`,
 `HalleZscherbener12To15SealedGround`, `HalleZscherbener12To15Cellar` and
@@ -196,6 +196,32 @@ Inspect `HalleZscherbener12To15West`, `HalleZscherbener12To15Southwest`,
 `HalleZscherbener12To15SouthGround` in the same residential bin, under `West-end`
 and `South-rear-facade`. Generated facade meshes follow the source geometry;
 the individual camera presets remain editable in Studio.
+
+The street-fixture pass follows a separate July 2022 Street View traversal of
+Zscherbener, Harzgeroder and Schönebecker streets, correlated with the retained
+DOP20/OSM layout. Nine lamps distinguish seven taller galvanized single-arm
+street fixtures from the two shorter pale and green rear-lane variants. Their
+roots touch the actual DGM triangles; shallow oblong housings, curved necks and
+base hatches follow the visible designs. Heights and exact offsets remain estimates.
+
+Main-road paint includes the broken center line, opposing stop lines and dashed
+pedestrian-guide boundaries at the western signal crossing, plus side-mouth
+priority dashes. Five rear parking bays use interpreted faded separator ticks;
+the narrow access lanes stay unmarked. All paint is clipped to the original
+terrain at +8 mm and clears retained building footprints. The existing eastern
+zebra, all building profiles, cellar terrain cuts and prior 143 presets are retained.
+Traffic signals themselves are outside this lantern/paint pass.
+
+Inspect `HalleZscherbener12To15StreetOverview`, `HalleZscherbener12To15StreetLamp`,
+`HalleZscherbener12To15RearStreet` and `HalleZscherbener12To15StreetNight` under
+`Residential/Zscherbener-Strasse-12-15/Street-lanterns-and-markings`. The generated
+survey fixtures form a shared code-controlled layer; the four camera presets
+remain editable in Studio. Blue-hour illumination is an estimate: solar altitude
+drives all glowing housings, with lightweight terrain-following diffuse light pools.
+These avoid increasing the light count in every neighborhood material and do not
+simulate measured optics. No source panorama pixels are shipped.
+For cold CLI exports of the blue-hour view, allow `--timeout=90000` for the full
+neighborhood GPU warm-up; the bundled-browser QA still was verified with that budget.
 
 ## Sources and credits
 

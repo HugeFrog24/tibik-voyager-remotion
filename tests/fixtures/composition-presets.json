@@ -882,6 +882,38 @@
       "defaultPropsSha256": "aa733fa86e8ea9793bc8c189a247d1b5629c2bd99c5dbe4ff69224ba70ddcb7c"
     },
     {
+      "id": "HalleZscherbener12To15StreetOverview",
+      "width": 2880,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "0fa9a6ec1651f8da0f29c02fd9eb613701d7734b77064fd7d2c24399934afb6c"
+    },
+    {
+      "id": "HalleZscherbener12To15StreetLamp",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "b4f6e52861ecd4769d5b35a7cdfd3b6ed22e9699cf5fef47c91296a4f675ab04"
+    },
+    {
+      "id": "HalleZscherbener12To15RearStreet",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "1249245ecb559530e3c9fdceebba844e7362d678e2f2ad188513eecfef15c7f3"
+    },
+    {
+      "id": "HalleZscherbener12To15StreetNight",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "25e556eaabd0bf0b022448bc992be11aa41eabaca64af7dc6a67c6abc8094da3"
+    },
+    {
       "id": "HalleZerbsterRowNorth",
       "width": 1920,
       "height": 1080,

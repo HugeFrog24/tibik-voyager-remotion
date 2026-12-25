@@ -1,0 +1,102 @@
+{
+  "baselineRevision": "7a0969e",
+  "files": {
+    "src/neighborhood/ZscherbenerSealedFacade.tsx": "9886b25a0ef17ab248ad2149640fbedbe2ae08cb77cbebaab32035930d4afce1",
+    "src/neighborhood/zscherbenerSealedLayout.ts": "12a34e0092d4db8f88f78cbda3c7ecb4c62fb03aca2e8707ba1f4234b3434056",
+    "src/neighborhood/ZscherbenerRearFacade.tsx": "4fe0306633d85a7faae1a30673a795ab2379bedc1a39730bb2d16f16704d0c2a",
+    "src/neighborhood/zscherbenerRearLayout.ts": "014b23ac7cb347406b8d10b118f613010d8c1faeedfa2f124b99dfa3eda9341b",
+    "src/neighborhood/terrainOpeningGeometry.ts": "778ea7a2d863e03c7e5e8d265a1a480e619313f20ee3e76458b307c681280885",
+    "src/neighborhood/zebraCrossingLayout.ts": "43d5147aefa203e2cce69406cc5c30081abd0f5471c01477055205744e83a1d3",
+    "src/neighborhood/ZebraCrossing.tsx": "1db40a6ea14ff3e791a9ec46005d69148d8e053b8b5dfff04245e8817fe47a56"
+  },
+  "presets": [
+    {
+      "id": "HalleSchoolZebraCrossing",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "efa4306b58f2a8fdd8a488a40c8a6db867271fe562a56c3ecfeb6479cdcb20b6"
+    },
+    {
+      "id": "HalleZscherbener12To15North",
+      "width": 2880,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "5e4b8cd2c5972663afcded8b2d3c56f3ce2d7928218ac052bfafc0f774a1d1fd"
+    },
+    {
+      "id": "HalleZscherbener12To15Screens",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "62f929d7b1506b389fbba2d0596cbadaac50bee02982b52ebdc995432e0c8d25"
+    },
+    {
+      "id": "HalleZscherbener12To15SealedGround",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "6d9f4753f260ff23567e6e948f1924f02ec2a34d964031c0202925ee09ec83f1"
+    },
+    {
+      "id": "HalleZscherbener12To15Cellar",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "036bca6541afd929af489334843beba1f78da7d329f4552e27e36feac77b57b7"
+    },
+    {
+      "id": "HalleZscherbener12To15East",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "e3e1b38341e5a2b6ca5d3f0cd742c18d64d944dc2a8eebb2971b98474c34ddd8"
+    },
+    {
+      "id": "HalleZscherbener12To15West",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "a28cca1d073d48398ace7f5ebeb54c1e245a73975fb16966d70c705d8b81b8c7"
+    },
+    {
+      "id": "HalleZscherbener12To15Southwest",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "388e62f82c1b1da99db1d8cb9c11ca4b1af5b56a05155b4c9e3696034f3a47aa"
+    },
+    {
+      "id": "HalleZscherbener12To15South",
+      "width": 2880,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "be6f8dc47d39680c6604badd9fd89ac6b2e111bbe84ad23f82124d7383bc0e51"
+    },
+    {
+      "id": "HalleZscherbener12To15SouthWindows",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "b13cb50cff54d91ea56e5f00c5abf25bad9ae7a67e68fc95928855e18088fd30"
+    },
+    {
+      "id": "HalleZscherbener12To15SouthGround",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "aa733fa86e8ea9793bc8c189a247d1b5629c2bd99c5dbe4ff69224ba70ddcb7c"
+    }
+  ]
+}
