@@ -157,8 +157,11 @@ export const westPavingZones = (): PavingZone[] => {
   add(-20, -4.8, 11.5, 12.0, "sett");
   add(-20, -4.8, 12.0, 14.2, "slab");
   add(-20, -4.8, 14.2, 16.3, "sett");
-  add(-4.8, -0.3, 11.5, 16.3, "slab");
-  zones[zones.length - 1].role = "pad";
+  // User correction: continue the same 2.2m red-edged path to the west door,
+  // with gray sett shoulders instead of the former widening white pad.
+  add(-4.8, -0.3, 11.5, 12.0, "sett");
+  add(-4.8, -0.3, 12.0, 14.2, "slab");
+  add(-4.8, -0.3, 14.2, 16.3, "sett");
   // Southern return and the landing at the newly positioned terrace stair foot.
   const bed = APRON_SHRUB_BED;
   add(-20, bed.minX, 24, bed.maxZ, "slab");
