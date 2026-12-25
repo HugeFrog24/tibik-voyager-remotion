@@ -5,13 +5,11 @@ import {
   Color,
   ConeGeometry,
   DoubleSide,
-  ExtrudeGeometry,
   InstancedMesh,
   Matrix4,
   MeshStandardMaterial,
   QuadraticBezierCurve3,
   Quaternion,
-  Shape,
   SphereGeometry,
   TubeGeometry,
   BufferGeometry,
@@ -19,6 +17,7 @@ import {
   Vector3,
 } from "three";
 import { FROG_COLORS, fleeceTexture } from "./fleece";
+import { plushFinGeometry, plushFinShape } from "./plushFinGeometry";
 import { blinkAmount } from "./blink";
 import { headRotationAt } from "./headMotion";
 import {
@@ -39,6 +38,9 @@ export type PlushFrogRigProps = {
   pose?: FrogPose;
   timeSeconds?: number;
   targets?: FrogTargets;
+  /** Optional local foot orientations for grounded locomotion; Voyager defaults stay intact. */
+  footRotations?: Partial<Record<"left" | "right", readonly [number, number, number, number]>>;
+  settling?: boolean;
   showRibbon?: boolean;
   scale?: number;
 };
@@ -371,40 +373,8 @@ const CurvedLimb = ({
 /** One padded fabric piece, with three shallow scallops cut into its outline.
  * The digits share the same surface rather than sitting on a separate palm. */
 const FanFin = ({ sole = false }: { sole?: boolean }) => {
-  const outline = useMemo(() => {
-    const shape = new Shape();
-    // Narrow, rounded cuff reaches back over the limb so the paw grows out of it.
-    shape.moveTo(-0.07, 0.42);
-    shape.quadraticCurveTo(-0.13, 0.24, -0.34, 0.04);
-    shape.quadraticCurveTo(-0.4, -0.12, -0.4, -0.27);
-    shape.quadraticCurveTo(-0.4, -0.43, -0.3, -0.45);
-    shape.quadraticCurveTo(-0.21, -0.49, -0.17, -0.17);
-    shape.quadraticCurveTo(-0.14, -0.1, -0.105, -0.31);
-    shape.quadraticCurveTo(-0.1, -0.52, 0, -0.52);
-    shape.quadraticCurveTo(0.1, -0.52, 0.105, -0.31);
-    shape.quadraticCurveTo(0.14, -0.1, 0.17, -0.17);
-    shape.quadraticCurveTo(0.21, -0.49, 0.3, -0.45);
-    shape.quadraticCurveTo(0.4, -0.43, 0.4, -0.27);
-    shape.quadraticCurveTo(0.4, -0.12, 0.34, 0.04);
-    shape.quadraticCurveTo(0.13, 0.24, 0.07, 0.42);
-    shape.quadraticCurveTo(0, 0.47, -0.07, 0.42);
-    shape.closePath();
-    return shape;
-  }, []);
-  const geometry = useMemo(() => {
-    const body = new ExtrudeGeometry(outline, {
-      depth: 0.02,
-      steps: 1,
-      bevelEnabled: true,
-      bevelSize: 0.085,
-      bevelThickness: 0.2,
-      bevelSegments: 16,
-      curveSegments: 20,
-    });
-    body.translate(0, 0, -0.01);
-    body.computeVertexNormals();
-    return body;
-  }, [outline]);
+  const outline = useMemo(plushFinShape, []);
+  const geometry = useMemo(() => plushFinGeometry(outline), [outline]);
   useEffect(() => () => geometry.dispose(), [geometry]);
   const olive = useMemo(
     () => fleeceTexture(FROG_COLORS.olive, sole ? 41 : 17),
@@ -456,10 +426,11 @@ const Hand = ({ position, elbow }: { position: Point3; elbow: Point3 }) => {
   );
 };
 
-const Foot = ({ position, side }: { position: Point3; side: -1 | 1 }) => (
+const Foot = ({ position, side, rotation }: { position: Point3; side: -1 | 1; rotation?: readonly [number, number, number, number] }) => (
   <group
     position={position}
-    rotation={[-1.9, side * 0.15, side * 0.06]}
+    rotation={rotation ? undefined : [-1.9, side * 0.15, side * 0.06]}
+    quaternion={rotation}
     scale={[0.86, 1.55, 1.12]}
   >
     <group position={[0, -0.3, 0]}>
@@ -824,11 +795,13 @@ export const PlushFrogRig = ({
   pose = "rest",
   timeSeconds = 0,
   targets,
+  footRotations,
+  settling = true,
   showRibbon = true,
   scale = 1,
 }: PlushFrogRigProps) => {
   const joints = computeFrogJoints(pose, timeSeconds, targets);
-  const squash = springOffset(Math.max(0, timeSeconds), 0.025, 210, 1.7, 0.42);
+  const squash = settling ? springOffset(Math.max(0, timeSeconds), 0.025, 210, 1.7, 0.42) : 0;
   return (
     <group scale={scale} position={[0, -squash, 0]}>
       <Torso />
@@ -855,10 +828,10 @@ export const PlushFrogRig = ({
               color={FROG_COLORS.olive}
               seed={41}
               position={[leg.end[0], leg.end[1] + 0.06, leg.end[2] + 0.03]}
-              scale={[0.27, 0.32, 0.28]}
+              scale={[0.27, footRotations ? 0.28 : 0.32, 0.28]}
               softShape
             />
-            <Foot position={leg.end} side={side} />
+            <Foot position={leg.end} side={side} rotation={footRotations?.[side === -1 ? "left" : "right"]} />
           </group>
         );
       })}

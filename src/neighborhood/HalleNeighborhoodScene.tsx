@@ -18,6 +18,7 @@ import {
   DoubleSide,
   Float32BufferAttribute,
   PCFShadowMap,
+  PerspectiveCamera,
   Plane,
   SRGBColorSpace,
   Texture,
@@ -141,9 +142,17 @@ import { NEST_SWING } from "./nestSwingLayout";
 import { AWO_BUILDING_IDS, UTILITY_SHED_ID } from "./awoLayout";
 import { UtilityShed } from "./UtilityShed";
 
+import { SchoolArrivalFrog } from "./SchoolArrivalFrog";
+import { SOCIAL_SAFE_FRAME } from "../socialSafeFrame";
+import { schoolArrivalCamera, schoolEstablishCamera, type SchoolArrivalSettings } from "./schoolArrivalLayout";
+
 const ASSETS = "neighborhood/halle-oebisfelder/";
 
 export type HalleNeighborhoodProps = {
+  arrivalShot?: SchoolArrivalSettings;
+  establishShot?: boolean;
+  socialSafeFrame?: boolean;
+  showAttribution?: boolean;
   inspection?: import("./inspectionMetadata").InspectionMetadata;
   azimuth: number;
   altitude: number;
@@ -467,9 +476,29 @@ const ApprovedTreeAdditions = ({ data }: { data: NeighborhoodData }) => {
 
 const Camera = (props: HalleNeighborhoodProps & { data: NeighborhoodData }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
   const { camera } = useThree();
   useLayoutEffect(() => {
+    if (camera instanceof PerspectiveCamera) {
+      if (props.socialSafeFrame) camera.setViewOffset(width, height, (0.5 - SOCIAL_SAFE_FRAME.centerX) * width, (0.5 - SOCIAL_SAFE_FRAME.centerY) * height, width, height);
+      else if (camera.view?.enabled) camera.clearViewOffset();
+    }
+    if (props.establishShot) {
+      const view = schoolEstablishCamera(props.data, frame / fps);
+      camera.position.copy(view.eye);
+      camera.up.set(0, 1, 0);
+      camera.lookAt(view.target);
+      camera.updateMatrixWorld();
+      return;
+    }
+    if (props.arrivalShot) {
+      const view = schoolArrivalCamera(props.data, frame / fps, props.arrivalShot);
+      camera.position.copy(view.eye);
+      camera.up.set(0, 1, 0);
+      camera.lookAt(view.target);
+      camera.updateMatrixWorld();
+      return;
+    }
     if (props.westGroundView) {
       const view = westGroundHallCamera(
         props.data,
@@ -517,6 +546,11 @@ const Camera = (props: HalleNeighborhoodProps & { data: NeighborhoodData }) => {
     camera,
     frame,
     fps,
+    props.arrivalShot,
+    props.establishShot,
+    props.socialSafeFrame,
+    width,
+    height,
     props.azimuth,
     props.altitude,
     props.distance,
@@ -569,6 +603,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
           camera={{
             fov: props.hallway ? 64 : (props.fieldOfView ?? 40),
             near:
+              props.arrivalShot ||
               props.classroomView?.length ||
               props.aulaView ||
               props.westGroundView
@@ -619,6 +654,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
               </>
             )}
             <SurveyGeometry {...assets} />
+            {props.arrivalShot ? <SchoolArrivalFrog data={assets.data} settings={props.arrivalShot} /> : null}
             <AwoBuilding data={assets.data} />
             <ResidentialBlock data={assets.data} />
             <ZscherbenerSealedFacade data={assets.data} />
@@ -812,12 +848,14 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
           </div>
         </Interactive.Div>
       ) : null}
-      <Interactive.Div
+      {props.showAttribution !== false ? <Interactive.Div
         name="Geodata attribution"
         style={{
           position: "absolute",
-          bottom: 30,
-          left: 40,
+          bottom: props.socialSafeFrame ? undefined : 30,
+          top: props.socialSafeFrame ? "61.5%" : undefined,
+          left: props.socialSafeFrame ? "6%" : 40,
+          maxWidth: props.socialSafeFrame ? "86%" : undefined,
           color: "#243b43",
           backgroundColor: "#f6faf8e8",
           padding: "10px 15px",
@@ -832,7 +870,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
           Mural: user-supplied details + Catatine / Wikimedia Commons ·
           photographic composite · CC BY-SA 4.0
         </div>
-      </Interactive.Div>
+      </Interactive.Div> : null}
     </AbsoluteFill>
   );
 };

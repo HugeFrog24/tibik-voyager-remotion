@@ -1,5 +1,46 @@
 {
   "retrievedAt": "2026-12-23T18:28:53.756817+00:00",
+  "schoolMovieOpening": {
+    "reviewedAt": "2026-12-25T14:47:55.885100+00:00",
+    "target": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "proposedSeconds": 60,
+      "authoredSeconds": 16
+    },
+    "shots": {
+      "northEstablishment": {
+        "seconds": 6,
+        "camera": "School-side north sidewalk, northwest of Haupteingang, looking southeast; eye1.65m over paving;0.9m move"
+      },
+      "westArrival": {
+        "seconds": 10,
+        "actor": "Existing Voyager PlushFrogRig, scale0.27;18 alternating contact-aware steps",
+        "camera": "240-degree circling crane; shortened route to fit a natural ten-second walk"
+      }
+    },
+    "priorArt": {
+      "repository": "https://github.com/HugeFrog24/tibik-papiertonne",
+      "revision": "fc317341b3824263be0f390e04345430350952e8",
+      "files": [
+        "src/characters/gait.ts",
+        "src/characters/walkPath.ts",
+        "src/physics/collision.ts",
+        "src/characters/legs.ts",
+        "src/Tibik/walkingArms.ts"
+      ],
+      "adaptation": "World foot plants, terrain support and reach checks reimplemented for Voyager anatomy. No wholesale import; free hanging arm swing rather than belly hold."
+    },
+    "references": [
+      "https://www.remotion.dev/docs/three",
+      "https://threejs.org/docs/pages/Curve.html",
+      "https://threejs.org/docs/pages/Raycaster.html",
+      "https://www.animationmentor.com/blog/tutorial-animating-human-walk-cycle/"
+    ],
+    "credits": "Movie overlays omitted by user request; standalone inspections and source/license records retained. See SCHOOL_MOVIE.md.",
+    "limitations": "Kinematic contact-aware gait and authored static-scene clearance checks. Six remaining story units plus optional balcony remain planned; no final60-second export."
+  },
   "vehicleCabAndSealsRevision": {
     "reviewedAt": "2026-12-25T14:08:31.754Z",
     "scope": "User-requested lower red courtyard Ford Transit cab and corrected Oebisfelder north fleet glazing seals",

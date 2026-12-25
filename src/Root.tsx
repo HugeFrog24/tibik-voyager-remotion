@@ -11,6 +11,7 @@ import { HalleNeighborhoodScene } from "./neighborhood/HalleNeighborhoodScene";
 import { SchoolGymScene } from "./neighborhood/SchoolGymScene";
 import { ClassroomScene } from "./neighborhood/ClassroomScene";
 import { AulaScene } from "./neighborhood/AulaScene";
+import { SchoolArrivalShot, SchoolEstablishShot, SchoolMovieTimeline } from "./neighborhood/SchoolMovieTimeline";
 import { SchoolFloorScene } from "./neighborhood/SchoolFloorScene";
 
 type OutputSettings = Pick<
@@ -61,6 +62,14 @@ const calculateVastSpaceMetadata: CalculateMetadataFunction<VastSpaceStudyProps>
 export const RemotionRoot = () => (
   <>
     <Folder name="Halle">
+      <Folder name="Movie">
+        <Composition id="HalleSchoolMovie" component={SchoolMovieTimeline} durationInFrames={480} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: false }} />
+        <Composition id="HalleSchoolMovieSafeArea" component={SchoolMovieTimeline} durationInFrames={480} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: true }} />
+        <Folder name="Shots">
+          <Composition id="HalleSchoolEstablishShot" component={SchoolEstablishShot} durationInFrames={180} fps={30} width={1080} height={1920} defaultProps={{ showAttribution: true }} />
+          <Composition id="HalleSchoolArrivalShot" component={SchoolArrivalShot} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ frogScale: 0.27, craneHeight: 6.8, orbitDegrees: 240, showAttribution: true }} />
+        </Folder>
+      </Folder>
       <Composition
         id="HalleNeighborhood"
         component={HalleNeighborhoodScene}
