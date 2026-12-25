@@ -115,7 +115,7 @@ export const streetWalkOffset = (x: number) => {
 
 export const easternStreetLamps = (data: NeighborhoodData) => {
   const axis = easternStreetAxis(data);
-  const sites = [10.5, 47.5, 84, 122, 171].map((x, i) => {
+  const sites = [10.5, 47.5, 84, 122, 171, 213.4].map((x, i) => {
     const a = onAxis(axis, x),
       b = onAxis(axis, x, 1);
     return {
@@ -380,7 +380,6 @@ export const easternStreetPlan = (data: NeighborhoodData) => {
   for (const [a, b, side] of [
     [-75, -55.4, -1],
     [-35.9, -25, 1],
-    [128, 147, 1],
     [179, 191, -1],
   ]) {
     for (let x = a, i = 0; x < b; x += 3.8, i++)
@@ -393,15 +392,46 @@ export const easternStreetPlan = (data: NeighborhoodData) => {
         0.14,
       );
   }
+  // The return survey resolves a long solid south-side edge, rather than the
+  // previously interpreted short dashes. Keep it separate from centre paint.
+  paint("south-frontage-solid-edge", "edge", 148.75, 3.35, 41.5, 0.14);
   // Broad broken priority line at the real eastern northbound street mouth.
   for (let x = 197.8, i = 0; x < 205.8; x += 2, i++)
     paint(`tangermuender-mouth-${i}`, "mouth", x, -3.45, 1.1, 0.25);
+
+  // A small white X lies in the opposite lane, visible from Tangermuender.
+  // Photo interpretation; this is not an extra crossing or a stop bar.
+  const cross = onAxis(axis, 201.6, 1.65),
+    before = onAxis(axis, 200.6),
+    after = onAxis(axis, 202.6),
+    roadYaw = Math.atan2(after[1] - before[1], after[0] - before[0]);
+  for (const [i, angle] of [-0.55, 0.55].entries()) {
+    const a = roadYaw + angle,
+      c = Math.cos(a),
+      s = Math.sin(a);
+    marks.push({
+      id: `tangermuender-opposite-cross-${i}`,
+      kind: "mouth",
+      polygon: [
+        [-1.5, -0.065],
+        [1.5, -0.065],
+        [1.5, 0.065],
+        [-1.5, 0.065],
+      ].map(
+        ([u, v]): GroundPoint => [
+          cross[0] + u * c - v * s,
+          cross[1] + u * s + v * c,
+        ],
+      ),
+    });
+  }
 
   const kerbs = edges.map((e) =>
     surface(e.id, ribbon(e.points, c.kerbWidth, e.side), "#b0afa2"),
   );
   const covers = [
     [-48, 1.1],
+    [-36.8, -2.75],
     [-3.4, 0.8],
     [50.4, 0.7],
     [101.8, 0.7],

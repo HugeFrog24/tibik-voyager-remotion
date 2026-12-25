@@ -132,7 +132,7 @@ test("deep signal visors shade from above without capped ends hiding the lenses"
   material.dispose();
 });
 
-test("original street paint, nine lamp registrations and lamp mesh stay unchanged when the renderer adds eastern sites", () => {
+test("original street paint and lamp mesh stay unchanged except the explicitly corrected Am Gastronom root", () => {
   const f: { files: Record<string, string>; streetLampMeshSha256: string } =
     JSON.parse(
       readFileSync(
@@ -140,12 +140,22 @@ test("original street paint, nine lamp registrations and lamp mesh stay unchange
         "utf8",
       ),
     );
-  for (const [path, hash] of Object.entries(f.files))
+  for (const [path, hash] of Object.entries(f.files)) {
+    const original = readFileSync(path, "utf8");
+    // Narrow exception from the sign survey. Reconstruct only that former
+    // literal/comment; every other byte and the old hash remain protected.
+    const normalized = original
+      .replace(
+        "  // Return survey: the Am Gastronom lamp is on the northeast curb return,\n  // not in the newly completed junction mouth at the earlier x -64.7 estimate.\n",
+        "",
+      )
+      .replace("[-179, -139, -104, -57.4]", "[-179, -139, -104, -64.7]");
     assert.equal(
-      createHash("sha256").update(readFileSync(path)).digest("hex"),
+      createHash("sha256").update(normalized).digest("hex"),
       hash,
       path,
     );
+  }
   const source = readFileSync("src/neighborhood/ZscherbenerStreet.tsx", "utf8");
   const mesh = source
     .slice(

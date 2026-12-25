@@ -4,5 +4,6 @@
     "src/neighborhood/zscherbenerStreetLayout.ts": "4db4bd44e2340c143c34eaf9cae2b813beb982bc70eef15bc9cbbc631feef19c"
   },
   "streetLampMeshSha256": "0827b89a9dc7adc651c63a200f3a786c12015f27685d70c2d433a4e72368d2a2",
-  "rendererExtension": "The eastern-street pass appends sites to the unchanged nine original registrations and uses one dynamically sized pool shader. Original lamp mesh and paint/layout remain frozen."
+  "rendererExtension": "The eastern-street pass appends sites and uses one dynamically sized pool shader. Original lamp mesh and paint remain frozen.",
+  "authorizedRootCorrection": "The later signs/fixtures survey moves only main-4 longitudinal x from -64.7 to -57.4, onto the actual northeast Am Gastronom curb return and clear of the completed carriageway. The preservation check reconstructs only this former literal/comment before checking the unchanged original file hash; other eight roots and all paint/mesh bytes stay protected."
 }

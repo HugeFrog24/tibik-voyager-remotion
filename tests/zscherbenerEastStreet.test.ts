@@ -173,11 +173,11 @@ test("every shallow surface follows source DGM triangles, with low kerbs at the 
   Object.values(g).forEach((r) => r.dispose());
 });
 
-test("six additional lanterns sit on sidewalks clear of the original nine fixtures and face the carriageway", () => {
+test("seven eastern lanterns sit on sidewalks clear of the original nine fixtures and face the carriageway", () => {
   const lamps = easternStreetLamps(data),
     old = streetLampsLayout(data);
-  assert.equal(lamps.length, 6);
-  assert.equal(new Set([...lamps, ...old].map((l) => l.id)).size, 15);
+  assert.equal(lamps.length, 7);
+  assert.equal(new Set([...lamps, ...old].map((l) => l.id)).size, 16);
   for (const l of lamps) {
     const [x, y, z] = l.position;
     assert.ok(

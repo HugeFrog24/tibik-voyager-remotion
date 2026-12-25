@@ -74,6 +74,57 @@ export const RemotionRoot = () => (
         <Folder name="Exterior">
           <Folder name="Surrounding-streets">
             <Folder name="Zscherbener-east-to-Tangermuender">
+              <Folder name="Signs-and-fixtures">
+                <Composition id="HalleZscherbenerSchoenebeckerSigns" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080} defaultProps={{
+                  inspection: {
+                    location: "Schönebecker / Zscherbener Straße",
+                    subject: "Paired blue street names, faded priority plate and red-white electrical cabinets",
+                    addressCertainty: "July 2022 live Street View in both directions, registered OSM/DOP20/DGM; sizes, offsets and partly obscured details interpreted",
+                    title: "Schönebecker / Zscherbener Straße · Street signs and fixtures",
+                    view: "Shared code-controlled fixture layer. Central unreadable plate has only its observed plain back; no invented wording. Supersedes earlier deferred-signs metadata.",
+                  },
+                  azimuth: -135,
+                  altitude: 11.5,
+                  distance: 16,
+                  fieldOfView: 60,
+                  orbit: false,
+                  showTrees: false,
+                  showLabels: false,
+                  focusX: -37.5,
+                  focusZ: 60.3,
+                  targetHeight: 10.5,
+                  movieClock: {
+                    start: "2022-07-15T13:00:00+02:00",
+                    timeScale: 0,
+                  },
+                }} />
+                <Composition id="HalleZscherbenerAmGastronomSigns" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080} defaultProps={{"inspection":{"location":"Am Gastronom / Zscherbener Straße","subject":"Calmed area, dead-end plate and corrected northeast lamp support","addressCertainty":"July 2022 live Street View in both directions, registered OSM/DOP20/DGM; sizes, offsets and partly obscured details interpreted","title":"Am Gastronom / Zscherbener Straße · Street signs and fixtures","view":"Shared code-controlled fixture layer. Central unreadable plate has only its observed plain back; no invented wording. Supersedes earlier deferred-signs metadata."},"azimuth":40,"altitude":11.3,"distance":15,"fieldOfView":65,"orbit":false,"showTrees":false,"showLabels":false,"focusX":-61,"focusZ":44,"targetHeight":10.5,"movieClock":{"start":"2022-07-15T13:00:00+02:00","timeScale":0}}} />
+                <Composition id="HalleZscherbenerTangermuenderSigns" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080} defaultProps={{
+                  inspection: {
+                    location: "Tangermünder / Zscherbener Straße",
+                    subject: "East-approach priority plate, junction names and opposite-lane white cross",
+                    addressCertainty: "July 2022 live Street View in both directions, registered OSM/DOP20/DGM; sizes, offsets and partly obscured details interpreted",
+                    title: "Tangermünder / Zscherbener Straße · Street signs and fixtures",
+                    view: "Shared code-controlled fixture layer. Central unreadable plate has only its observed plain back; no invented wording. Supersedes earlier deferred-signs metadata.",
+                  },
+                  azimuth: 45,
+                  altitude: 11.5,
+                  distance: 9,
+                  fieldOfView: 54,
+                  orbit: false,
+                  showTrees: false,
+                  showLabels: false,
+                  focusX: 193.3,
+                  focusZ: 29.3,
+                  targetHeight: 11,
+                  movieClock: {
+                    start: "2022-07-15T13:00:00+02:00",
+                    timeScale: 0,
+                  },
+                }} />
+                <Composition id="HalleZscherbenerTangermuenderApproach" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080} defaultProps={{"inspection":{"location":"Tangermünder Straße toward Zscherbener Straße","subject":"Southbound yield approach, 30-zone back and junction clearances","addressCertainty":"July 2022 live Street View in both directions, registered OSM/DOP20/DGM; sizes, offsets and partly obscured details interpreted","title":"Tangermünder Straße toward Zscherbener Straße · Street signs and fixtures","view":"Shared code-controlled fixture layer. Central unreadable plate has only its observed plain back; no invented wording. Supersedes earlier deferred-signs metadata."},"azimuth":180,"altitude":11.3,"distance":21,"fieldOfView":64,"orbit":false,"showTrees":false,"showLabels":false,"focusX":201,"focusZ":24,"targetHeight":10.6,"movieClock":{"start":"2022-07-15T13:00:00+02:00","timeScale":0}}} />
+                <Composition id="HalleZscherbenerSchoolWarningSigns" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080} defaultProps={{"inspection":{"location":"Zscherbener Straße, west of Tangermünder junction","subject":"Children warning and no-stopping plates on the existing curved-arm lantern","addressCertainty":"July 2022 live Street View in both directions, registered OSM/DOP20/DGM; sizes, offsets and partly obscured details interpreted","title":"Zscherbener Straße, west of Tangermünder junction · Street signs and fixtures","view":"Shared code-controlled fixture layer. Central unreadable plate has only its observed plain back; no invented wording. Supersedes earlier deferred-signs metadata."},"azimuth":100,"altitude":11,"distance":13,"fieldOfView":52,"orbit":false,"showTrees":false,"showLabels":false,"focusX":171,"focusZ":34,"targetHeight":11,"movieClock":{"start":"2022-07-15T13:00:00+02:00","timeScale":0}}} />
+              </Folder>
               <Composition id="HalleZscherbenerEastStreetMap" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={2880} height={1080} defaultProps={{"inspection":{"location":"Zscherbener Str., Am Gastronom junction through zebra to eastern school perimeter / Tangermuender Str.","subject":"North-up inspection of carriageway, sidewalks and source-fit junction mouths","addressCertainty":"Retained OSM/DGM/DOP20 and July 2022 live Street View; dimensions and obscured details interpreted","title":"Zscherbener Str. east · Surface and junction plan","view":"Generated street layer; existing facade/cellar/zebra geometry retained; further street signs and signposts deferred"},"azimuth":0,"altitude":210,"distance":0.1,"fieldOfView":32,"orbit":false,"showTrees":false,"showLabels":false,"focusX":69,"focusZ":49,"targetHeight":8.5,"movieClock":{"start":"2022-07-15T13:00:00+02:00","timeScale":0}}} />
               <Composition id="HalleZscherbenerEastStreet" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={2880} height={1080} defaultProps={{"inspection":{"location":"Zscherbener Str., Am Gastronom junction through zebra to eastern school perimeter / Tangermuender Str.","subject":"Main street, southern access fork and lighting continuation","addressCertainty":"Retained OSM/DGM/DOP20 and July 2022 live Street View; dimensions and obscured details interpreted","title":"Zscherbener Str. east · Street continuation overview","view":"Generated street layer; existing facade/cellar/zebra geometry retained; further street signs and signposts deferred"},"azimuth":0,"altitude":95,"distance":100,"fieldOfView":52,"orbit":false,"showTrees":true,"showLabels":false,"focusX":69,"focusZ":49,"targetHeight":10,"movieClock":{"start":"2022-07-15T13:00:00+02:00","timeScale":0}}} />
               <Composition id="HalleZscherbenerZebraStreet" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080} defaultProps={{"inspection":{"location":"Zscherbener Str., Am Gastronom junction through zebra to eastern school perimeter / Tangermuender Str.","subject":"Retained seven-stripe zebra, approach paint and lowered curb connections","addressCertainty":"Retained OSM/DGM/DOP20 and July 2022 live Street View; dimensions and obscured details interpreted","title":"Zscherbener Str. east · Zebra and surface tie-in","view":"Generated street layer; existing facade/cellar/zebra geometry retained; further street signs and signposts deferred"},"azimuth":-100,"altitude":16,"distance":29,"fieldOfView":64,"orbit":false,"showTrees":true,"showLabels":false,"focusX":-22,"focusZ":54,"targetHeight":10.4,"movieClock":{"start":"2022-07-15T13:00:00+02:00","timeScale":0}}} />

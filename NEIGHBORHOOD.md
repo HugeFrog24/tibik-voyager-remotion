@@ -276,6 +276,40 @@ source-footprint clearance, ramp/fixture placement and preservation of the zebra
 and western signal assemblies. Local review overlays/stills are under
 `outputs/zscherbener-east-street-review/` and are excluded from publication.
 
+## Zscherbener street signs and missed fixtures
+
+A second live July 2022 Street View survey navigated and rotated through the
+completed corridor and into Tangermünder Straße. Twelve support sites carry
+seven blue street-name blades, ten identified regulatory plates and one observed
+unreadable metal back. Plates have separate printed fronts, metal rear caps and
+brackets; only street-name blades have readable artwork on both sides. Locally
+drawn symbols include priority diamonds, the children/no-stopping stack, faded
+no-parking disc, traffic-calmed/dead-end stack, yield and the 30-zone entrance.
+No panorama pixels or municipal artwork are embedded.
+
+The audit also adds two red/white utility cabinets, three open concrete bins,
+one north-lane cover, a terminal main-road lantern and the small white X opposite
+Tangermünder. The southern frontage edge is corrected to the observed longer
+solid segment. Only the older Am Gastronom lamp estimate moves, from x -64.7 to
+-57.4, onto its northeast curb return rather than inside the completed mouth.
+The preservation test allows only that literal/comment exception against its
+original hash; the other eight roots and original paint/mesh remain protected.
+The eastern lamp array now has seven entries, with sixteen street/rear lanterns
+in total sharing the existing night-pool shader.
+
+Offsets, sizes, weathering and obscured fixtures are photo interpretations.
+The central lamp plate's front remains unresolved: its modeled plain metal
+appearance records the visible back without inventing text. No unobserved extra
+electrical box is asserted at Tangermünder. Required source arrays and completed
+facade/cellar/zebra/western signals remain intact. These generated fixture meshes
+share one code-controlled layer, while five new literal inspection cameras live
+under `Zscherbener-east-to-Tangermuender/Signs-and-fixtures`. All 157 prior IDs and
+default values are retained. Earlier deferred-sign wording describes the prior
+pass and is superseded by this section and `zscherbenerStreetSigns` in sources.json.
+Local review stills and the registration audit are in the ignored
+`outputs/zscherbener-signs-review/`; regression coverage is in
+`tests/zscherbenerSigns.test.ts`.
+
 ## Sources and credits
 
 - Official LoD2 buildings, DGM1/DOM1 height rasters and DOP20 imagery:

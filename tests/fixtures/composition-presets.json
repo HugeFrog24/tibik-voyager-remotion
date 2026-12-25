@@ -10,6 +10,26 @@
       "defaultPropsSha256": "ec60f29a458bdc7e79528f1f6abac2fa9239118d802dd3d16d86b8e526d36f15"
     },
     {
+      "id": "HalleZscherbenerSchoenebeckerSigns",
+      "defaultPropsSha256": "2c246d7c17a615fcda56e57d054add49892183d49b5dc2073cfa6dc43e0d1422"
+    },
+    {
+      "id": "HalleZscherbenerAmGastronomSigns",
+      "defaultPropsSha256": "0a43a4967040b64047c3ae1c039f88d25f640c27584bc4034c9646303b8824ff"
+    },
+    {
+      "id": "HalleZscherbenerTangermuenderSigns",
+      "defaultPropsSha256": "f1856d4783ce7ae4ea2c8c7f7ad09fae35a69d7e15ea77650e699abc41b04144"
+    },
+    {
+      "id": "HalleZscherbenerTangermuenderApproach",
+      "defaultPropsSha256": "4b3bb8d03e1d99d20b5dd83daa1e4965aaf0385ae20de123f4eb477b09aabc4e"
+    },
+    {
+      "id": "HalleZscherbenerSchoolWarningSigns",
+      "defaultPropsSha256": "75df4cb4e2e1ae2f720705ac42e60082e4e2bfb7d809dda5f4e50e77f8601f93"
+    },
+    {
       "id": "HalleZscherbenerEastStreetMap",
       "width": 2880,
       "height": 1080,

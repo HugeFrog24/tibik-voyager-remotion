@@ -1,5 +1,83 @@
 {
   "retrievedAt": "2026-12-23T18:28:53.756817+00:00",
+  "zscherbenerStreetSigns": {
+    "imageryDate": "July 2022 live Google Street View, viewed without downloading source images",
+    "references": [
+      {
+        "area": "Am Gastronom / Schönebecker corners, both directions and side view",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=V5ISEBLcib2ki8_RQR_--Q"
+      },
+      {
+        "area": "West approach / faded priority face / southwest street names",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=x_ZZf15ipfRAfbpBBPRr8g"
+      },
+      {
+        "area": "Missing north-lane road cover",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=3v9UTXAqt4ThDovjvCJHSw"
+      },
+      {
+        "area": "Zebra north litter bin / grate and retained signs",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Ye2iv7P9QBn8cc-shKCbtA"
+      },
+      {
+        "area": "Central unreadable lamp plate, observed metal back only",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=I2DjdcxD6tgth8cdntNQfQ"
+      },
+      {
+        "area": "Southern accesses; construction fencing excluded from completed-building model",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=QV32aeBdrlAeW19xQor04w"
+      },
+      {
+        "area": "Faded no-parking plate at residential access",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=QDYDOHWEcTFxkIyWf4ZInw"
+      },
+      {
+        "area": "Tangermünder mouth, street names and zoomed children/no-stopping faces",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=9O7aw3MWvrYvV5bmrbQyyQ"
+      },
+      {
+        "area": "Terminal main-road lantern and priority plate, east approach reverse view",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=A90l-6FuEpJcWV-fDhZVNg"
+      },
+      {
+        "area": "Side street navigation / yield back and opposite-lane white X",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=_-ezo137H5cIMmqRGfgRiQ"
+      },
+      {
+        "area": "Tangermünder reverse approach; yield front and zone-plate metal back",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=3VO90MPaw6hAh9UYyclWug"
+      }
+    ],
+    "method": "Live navigation between road panoramas and into Tangermünder Straße; rotations and zooms to inspect fronts, metal backs, mounting and junction markings. Retained OSM/DOP20/DGM set the source geometry. Original generic vector sign artwork is generated locally. No Google pixels, advertising, people, registration plates or real graffiti are reproduced.",
+    "scope": "Completed Zscherbener corridor from Am Gastronom/Schönebecker to the Tangermünder junction; fixtures at the short existing curb returns only. Supersedes earlier deferred-signs wording and the previous interpreted fixture schedule.",
+    "observed": "Blue white-letter street-name blades at both Schönebecker corners and Tangermünder corner; lamp-mounted Am Gastronom blade; priority diamonds; children warning and no-stopping stack; faded no-parking disc; traffic-calmed area with dead-end plate; yield and 30-zone entrance controls. Two red/white utility cabinets at AWO corner, three small open concrete litter bins, a missed north-lane manhole and a missed terminal main-road lantern. White X opposite Tangermünder and a longer solid south frontage edge.",
+    "modelSchedule": {
+      "supportSites": 12,
+      "platesIncludingUnreadableBack": 18,
+      "streetNameBlades": 7,
+      "identifiedRegulatoryPlates": 10,
+      "unreadableCentralBacks": 1,
+      "electricalCabinets": 2,
+      "smallConcreteBins": 3,
+      "additionalLanternsThisPass": 1,
+      "easternLanternsNow": 7,
+      "allStreetLanternsNow": 16,
+      "additionalRoadCoversThisPass": 1,
+      "easternRoadCoversNow": 7,
+      "oppositeLaneCrossStrokes": 2
+    },
+    "rootCorrection": "Only original main-4 longitudinal x changes from -64.7 to -57.4: return survey places it on the northeast Am Gastronom curb, clear of the completed junction mouth. All other eight original roots, lamp mesh and original road paint remain protected by the earlier fixture hash with this one literal/comment exception.",
+    "registration": "Existing lamp centres are reused as supports without duplicate posts. Other roots use original DGM plus the shallow modeled sidewalk offset. Cabinet extents, source-building and carriageway clearances are tested; calmed/dead-end support fits the narrow space between the Am Gastronom curb and school fence. Original survey arrays, facade/cellar/zebra and western traffic signals are unchanged.",
+    "limitations": "Photo-based dimensions, root offsets, weathering and partially obscured details are interpretations, not a measured engineering survey or exhaustive hidden-fixture census. The central horizontal lamp plate has an unreadable front and only its observed plain-metal back appearance is modeled; no wording is guessed. Street-name blades use original generic typography, not exact municipal artwork. Utility internals and cabinet graphics are not inferred. No additional unobserved electrical cabinet is asserted at the eastern junction.",
+    "inspectionCompositions": [
+      "HalleZscherbenerSchoenebeckerSigns",
+      "HalleZscherbenerAmGastronomSigns",
+      "HalleZscherbenerTangermuenderSigns",
+      "HalleZscherbenerTangermuenderApproach",
+      "HalleZscherbenerSchoolWarningSigns"
+    ],
+    "editing": "Metric fixture layer is intentionally shared/code-controlled in the existing ThreeCanvas. Five literal camera presets have independent Studio-saveable defaults; all 157 prior presets are unchanged."
+  },
   "zscherbenerEasternStreets": {
     "references": [
       {

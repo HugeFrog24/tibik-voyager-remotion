@@ -32,7 +32,9 @@ type Lamp = {
   kind: "street" | "compact" | "old-green";
 };
 const ZSCHERBENER_STREET_LAMPS: Lamp[] = [
-  ...[-179, -139, -104, -64.7].map(
+  // Return survey: the Am Gastronom lamp is on the northeast curb return,
+  // not in the newly completed junction mouth at the earlier x -64.7 estimate.
+  ...[-179, -139, -104, -57.4].map(
     (x, i): Lamp => ({
       id: `main-${i + 1}`,
       center: zscherbenerStreetPoint(x, -5.05),
