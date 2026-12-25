@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+import { schoolFilmBellEvents } from "./schoolFilmSchedule";
 import { SchoolClassroomPOVShot } from "./SchoolClassroomPOVShot";
 import { SchoolScheduledBells } from "./SchoolScheduledBells";
 import { SchoolClassroomDoorShot } from "./SchoolClassroomDoorShot";
@@ -119,11 +121,15 @@ export const SchoolEstablishShot = Interactive.create({
 const SchoolFilmAudio = () => {
   const frame = useCurrentFrame(),
     { fps, durationInFrames } = useVideoConfig();
+  const bells = useMemo(
+    () => schoolFilmBellEvents(fps, durationInFrames).map((e) => e.frame / fps),
+    [fps, durationInFrames],
+  );
   return (
     <Track name="School day — continuous placeholder ambience and scheduled bells">
       <Html5Audio
         src={staticFile(SCHOOL_PLACEHOLDER_AUDIO.file)}
-        volume={schoolAudioGain(frame / fps, durationInFrames / fps)}
+        volume={schoolAudioGain(frame / fps, durationInFrames / fps, bells)}
       />
       <SchoolScheduledBells />
     </Track>

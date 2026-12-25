@@ -211,7 +211,11 @@ and extended to 28 seconds with 0.25-second equal-power crossfades into its own
 opening ambience; its first 15.75 seconds are unchanged. The timeline/exporter
 applies 0.32 gain and half-second outer fades. Original take and continuation
 stay private. The supplied school
-bell remains unchanged and is mixed at scheduled events. Future extensions
+bell remains unchanged and is mixed at scheduled events. The ambience dips to
+15% of its usual level under each bell, with a 0.25-second approach and
+0.35-second recovery, preserving headroom without changing the bell recording.
+Studio and the exporter's [sample-based FFmpeg envelope](https://ffmpeg.org/ffmpeg-filters.html#aeval)
+share these parameters. Future extensions
 beyond the current source length require a longer soundtrack; the exporter
 rejects an undersized source instead of introducing silence.
 
@@ -239,9 +243,18 @@ The reviewed opening has 450 native frames at 30fps, zero detected flash
 candidates, duplicate frames or motion spikes, and timestamp spacing within
 0.7 microseconds of the expected interval. Its 720,000 audio samples have no
 interior silent windows or clipping and correlate 0.999699 with the continuous
-source. Six discontinuous native PNG replays from the publication-tree bundle
-match the captured frames byte for byte. The JSON report records the video and
+source. Four discontinuous native PNG replays from the current export bundle
+match the captured frames byte for byte, including both ends of the revised
+North shot. The JSON report records the video and
 source-audio SHA-256 values; these results retain the screening limits above.
+
+The seated POV export has 270 native frames, no detected flash candidates,
+duplicate frames or motion spikes, and a 0.999990 correlation with the unchanged
+bell recording. The assembled 28-second soundtrack is also checked after AAC
+encoding: no clipped samples or interior silent windows. A regression mixes the
+actual bell and ambience samples and reproduces the original peak overrun when
+the ambience dip is removed. All 264 code tests and eight Python QA controls
+passed in this review. Local reports are under `outputs/classroom-pov-review/`.
 
 ## Classroom dressing
 

@@ -16,6 +16,7 @@ import {
 } from "./lib/chunk-plan.mjs";
 import { schoolFilmBellEvents } from "../src/neighborhood/schoolFilmSchedule.ts";
 import { SCHOOL_PLACEHOLDER_AUDIO } from "../src/schoolFilmAudio.ts";
+import { schoolBellDuckExpression } from "./lib/school-audio.mjs";
 import { silenceIntervals } from "./lib/silence-intervals.mjs";
 
 const root = resolve(import.meta.dirname, "..");
@@ -340,7 +341,10 @@ const bellFile = join(
   root,
   "public/neighborhood/halle-oebisfelder/school-bell.wav",
 );
-const ambienceFilter = `atrim=duration=${duration},asetpts=PTS-STARTPTS,volume=${a.gain},afade=t=in:st=0:d=${a.fadeIn},afade=t=out:st=${duration - a.fadeOut}:d=${a.fadeOut}`;
+const duck = bells.length
+  ? `,aeval='val(ch)*${schoolBellDuckExpression(bells.map((e) => e.frame / fps))}':c=same`
+  : "";
+const ambienceFilter = `atrim=duration=${duration},asetpts=PTS-STARTPTS,volume=${a.gain},afade=t=in:st=0:d=${a.fadeIn},afade=t=out:st=${duration - a.fadeOut}:d=${a.fadeOut}${duck}`;
 const audioFilters = [
   `[1:a]${ambienceFilter}[amb]`,
   ...bells.map(
