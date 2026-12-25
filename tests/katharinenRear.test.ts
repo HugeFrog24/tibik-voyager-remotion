@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import test from "node:test";
-import ts from "typescript";
+import { presetHash, readPresetProps } from "./helpers/compositionPresets.ts";
 import {
   BufferGeometry,
   DoubleSide,
@@ -214,66 +214,43 @@ test("completed east facade schedules and all eight camera registrations remain 
       createHash("sha256").update(readFileSync(file)).digest("hex"),
       expected,
     );
+  // Freeze the captured runtime values; inline metadata and JSX formatting may change.
   const expected = new Map([
     [
       "HalleKatharinenFacade",
-      "24f757ca74430c736206c656b8c5d3db171ffa1c69609761a3e76b579f018d37",
+      "53de790e1e7a31b3999455e11756c045ec161672dcddffa82cbde3221dc67521",
     ],
     [
       "HalleKatharinenStreetView",
-      "fe92e3d6db2d311cd956e85db31ad2e4098878bc1dc244cd40091dba38023b25",
+      "7fe77d5c68ec5902dd3b66f9d3c2d40c8666375e1e1b36a0bac66bba9d189d4e",
     ],
     [
       "HalleKatharinenFlowers",
-      "0adc7df0aac63351bceeec76b2bfa31a7549d530aa8955fe20b1aab03f817c7e",
+      "79336e3752729ccda20466a3d3261f326678ee0c86a2c166d2a9819860c8032c",
     ],
     [
       "HalleKatharinenService",
-      "d7cc0b4be88e0291359923c87487408d659151e30ae2d4587cf7d8aefec7d33e",
+      "52af4f28d28579d94c464a6f696021ebe871e68f4bc93d5935db0c79cdbadb3d",
     ],
     [
       "HalleKatharinenAttachedFacade",
-      "bb3624f02e64afe4659792ae810fa9e0c5aea4c14dca2dd57328aee3c72ee8cb",
+      "b8a6d8e6b0857c333499ef380fcc276976b9e170193605c10f68007af9e86575",
     ],
     [
       "HalleKatharinenAttachedEntrance",
-      "537909e2eb7a062d1f6ea88cedb7b35080d5158fa52914faa236fe61db36c4c3",
+      "459ec13abef18e4e09bc73aed549ead2c9fb83792ee8cbf0b72de616a7413bf8",
     ],
     [
       "HalleKatharinenAttachedScreens",
-      "89552600f548ee2a99cadb7809ca4decefb6f4aaabd14ad7733c7c99914b0e25",
+      "6c14d981c971345ab934d306918eea468e291a50b0d70e68b60d83e84357b62f",
     ],
     [
       "HalleKatharinenAttachedNorth",
-      "b12b45d7c50765033c5392313cafcbca0a07bf43ffbad97c9e9e792943ddab90",
+      "0745794c9e142f85f7623c735fe948cd10af7f03a459712d0d33b9b0b982a004",
     ],
   ]);
-  const file = ts.createSourceFile(
-    "Root.tsx",
-    readFileSync("src/Root.tsx", "utf8"),
-    ts.ScriptTarget.Latest,
-    true,
-    ts.ScriptKind.TSX,
-  );
-  let found = 0;
-  const visit = (node: ts.Node) => {
-    if (ts.isJsxSelfClosingElement(node)) {
-      const attrs = node.attributes.properties.filter(ts.isJsxAttribute);
-      const id = attrs.find((a) => a.name.getText(file) === "id")?.initializer;
-      if (id && ts.isStringLiteral(id) && expected.has(id.text)) {
-        const props = attrs
-          .find((a) => a.name.getText(file) === "defaultProps")!
-          .initializer!.getText(file);
-        assert.equal(
-          createHash("sha256").update(props).digest("hex"),
-          expected.get(id.text),
-          id.text,
-        );
-        found++;
-      }
-    }
-    ts.forEachChild(node, visit);
-  };
-  visit(file);
-  assert.equal(found, 8);
+  const source = readFileSync("src/Root.tsx", "utf8");
+  for (const [id, hash] of expected)
+    assert.equal(presetHash(readPresetProps(source, id)), hash, id);
+  assert.equal(expected.size, 8);
 });

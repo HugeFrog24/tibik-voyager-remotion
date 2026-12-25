@@ -12,7 +12,6 @@ import { SchoolGymScene } from "./neighborhood/SchoolGymScene";
 import { ClassroomScene } from "./neighborhood/ClassroomScene";
 import { AulaScene } from "./neighborhood/AulaScene";
 import { SchoolFloorScene } from "./neighborhood/SchoolFloorScene";
-import { inspectionMetadata } from "./neighborhood/inspectionMetadata";
 
 type OutputSettings = Pick<
   VoyagerProps,
@@ -58,6 +57,7 @@ const calculateVastSpaceMetadata: CalculateMetadataFunction<VastSpaceStudyProps>
   props,
 }) => ({ ...outputMetadata(props), durationInFrames: Math.ceil(FLIGHT_DURATION * props.outputFps) });
 
+// Studio saves these presets to source. Keep IDs literal and defaults as inline data.
 export const RemotionRoot = () => (
   <>
     <Folder name="Halle">
@@ -454,17 +454,24 @@ export const RemotionRoot = () => (
               defaultProps={{ azimuth: -140, altitude: 66, distance: 82, orbit: false, showTrees: true, showLabels: false, focusX: 18, focusZ: -2, targetHeight: 12,
                 movieClock: { start: "2026-05-13T11:19:55+02:00", timeScale: 1 }, showMovieClock: true, schoolBells: true }}
             />
-            {(["Day", "Night"] as const).map(period => <Composition
-              key={period}
-              id={`HalleSchoolGlass${period}`}
+            <Composition
+              id="HalleSchoolGlassDay"
               component={HalleNeighborhoodScene}
               durationInFrames={300}
               fps={30}
               width={1920}
               height={1080}
-              defaultProps={{ azimuth: 179.5, altitude: 12.9, distance: 25.5, orbit: false, showTrees: true, showLabels: false, focusX: 9.03, focusZ: -27.5, targetHeight: 12.4,
-                movieClock: { start: period === "Day" ? "2026-05-13T11:20:00+02:00" : "2026-05-13T22:00:00+02:00", timeScale: 1 }, showMovieClock: true }}
-            />)}
+              defaultProps={{"azimuth":179.5,"altitude":12.9,"distance":25.5,"orbit":false,"showTrees":true,"showLabels":false,"focusX":9.03,"focusZ":-27.5,"targetHeight":12.4,"movieClock":{"start":"2026-05-13T11:20:00+02:00","timeScale":1},"showMovieClock":true}}
+            />
+            <Composition
+              id="HalleSchoolGlassNight"
+              component={HalleNeighborhoodScene}
+              durationInFrames={300}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{"azimuth":179.5,"altitude":12.9,"distance":25.5,"orbit":false,"showTrees":true,"showLabels":false,"focusX":9.03,"focusZ":-27.5,"targetHeight":12.4,"movieClock":{"start":"2026-05-13T22:00:00+02:00","timeScale":1},"showMovieClock":true}}
+            />
             <Composition
               id="HalleSchoolSunrise"
               component={HalleNeighborhoodScene}
@@ -746,7 +753,7 @@ export const RemotionRoot = () => (
           fps={30}
           width={1920}
           height={1080}
-          defaultProps={{ inspection: inspectionMetadata.HalleAwoBuilding, azimuth: -88, altitude: 34, distance: 94, orbit: false, showTrees: false, showLabels: false, focusX: -11, focusZ: 101, targetHeight: 12.5 }}
+          defaultProps={{ inspection: {"location":"AWO complex across Zscherbener Str. from the school","subject":"AWO building ensemble","addressCertainty":"Site established; house number not asserted","title":"AWO · Zscherbener Str. · ensemble","view":"Overview"}, azimuth: -88, altitude: 34, distance: 94, orbit: false, showTrees: false, showLabels: false, focusX: -11, focusZ: 101, targetHeight: 12.5 }}
         />
         <Composition
           id="HalleAwoFacade"
@@ -755,7 +762,7 @@ export const RemotionRoot = () => (
           fps={30}
           width={1920}
           height={1080}
-          defaultProps={{ inspection: inspectionMetadata.HalleAwoFacade, azimuth: -84, altitude: 13.2, distance: 45, fieldOfView: 46, orbit: false, showTrees: false, showLabels: false, focusX: -14, focusZ: 88.5, targetHeight: 14.3 }}
+          defaultProps={{ inspection: {"location":"AWO complex across Zscherbener Str. from the school","subject":"AWO green leaf-shaped wing","addressCertainty":"Site established; house number not asserted","title":"AWO · Zscherbener Str. · green wing facade","view":"Green wing facade"}, azimuth: -84, altitude: 13.2, distance: 45, fieldOfView: 46, orbit: false, showTrees: false, showLabels: false, focusX: -14, focusZ: 88.5, targetHeight: 14.3 }}
         />
         <Composition
           id="HalleAwoEntrance"
@@ -764,66 +771,66 @@ export const RemotionRoot = () => (
           fps={30}
           width={1920}
           height={1080}
-          defaultProps={{ inspection: inspectionMetadata.HalleAwoEntrance, azimuth: -102, altitude: 13.5, distance: 43, orbit: false, showTrees: false, showLabels: false, focusX: -24, focusZ: 116.5, targetHeight: 11.6 }}
+          defaultProps={{ inspection: {"location":"AWO complex across Zscherbener Str. from the school","subject":"AWO glazed entrance pavilion","addressCertainty":"Site established; house number not asserted","title":"AWO · Zscherbener Str. · pavilion entrance","view":"Pavilion entrance"}, azimuth: -102, altitude: 13.5, distance: 43, orbit: false, showTrees: false, showLabels: false, focusX: -24, focusZ: 116.5, targetHeight: 11.6 }}
         />
       </Folder>
       <Folder name="Residential">
         <Folder name="Zerbster-Strasse-1-23">
           <Folder name="North-entrance-facade">
             <Composition id="HalleZerbsterRowNorth" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-            defaultProps={{ inspection: inspectionMetadata.HalleZerbsterRowNorth,azimuth:180,altitude:21,distance:48,fieldOfView:100,orbit:false,showTrees:false,showLabels:false,focusX:89,focusZ:-89,targetHeight:16}} />
+            defaultProps={{ inspection: {"location":"Zerbster Str. 1–23, north of the school","subject":"Five-storey residential row","addressCertainty":"Whole-row range confirmed; individual entrance numbers are not assigned","title":"Zerbster Str. 1–23 · north entrance facade","view":"North facade"},azimuth:180,altitude:21,distance:48,fieldOfView:100,orbit:false,showTrees:false,showLabels:false,focusX:89,focusZ:-89,targetHeight:16}} />
             <Composition id="HalleZerbsterRowEntrance" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-            defaultProps={{ inspection: inspectionMetadata.HalleZerbsterRowEntrance,azimuth:178,altitude:10.2,distance:25,fieldOfView:50,orbit:false,showTrees:false,showLabels:false,focusX:161,focusZ:-91,targetHeight:15.4}} />
+            defaultProps={{ inspection: {"location":"Zerbster Str. 1–23, north of the school","subject":"Five-storey residential row","addressCertainty":"Whole-row range confirmed; individual entrance numbers are not assigned","title":"Zerbster Str. 1–23 · eastern north-facade entrance","view":"East-end entrance detail; individual house number unassigned"},azimuth:178,altitude:10.2,distance:25,fieldOfView:50,orbit:false,showTrees:false,showLabels:false,focusX:161,focusZ:-91,targetHeight:15.4}} />
           </Folder>
           <Folder name="South-balcony-facade">
             <Composition id="HalleZerbsterRowSouth" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-            defaultProps={{ inspection: inspectionMetadata.HalleZerbsterRowSouth,azimuth:0,altitude:22,distance:135,fieldOfView:44,orbit:false,showTrees:true,showLabels:false,focusX:89,focusZ:-79,targetHeight:16}} />
+            defaultProps={{ inspection: {"location":"Zerbster Str. 1–23, north of the school","subject":"Five-storey residential row","addressCertainty":"Whole-row range confirmed; individual entrance numbers are not assigned","title":"Zerbster Str. 1–23 · south balcony facade","view":"South facade; tree-hidden repeats remain provisional"},azimuth:0,altitude:22,distance:135,fieldOfView:44,orbit:false,showTrees:true,showLabels:false,focusX:89,focusZ:-79,targetHeight:16}} />
             <Composition id="HalleZerbsterRowBalconies" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-            defaultProps={{ inspection: inspectionMetadata.HalleZerbsterRowBalconies,azimuth:8,altitude:11,distance:27,fieldOfView:50,orbit:false,showTrees:false,showLabels:false,focusX:86,focusZ:-79,targetHeight:15.5}} />
+            defaultProps={{ inspection: {"location":"Zerbster Str. 1–23, north of the school","subject":"Five-storey residential row","addressCertainty":"Whole-row range confirmed; individual entrance numbers are not assigned","title":"Zerbster Str. 1–23 · south balcony detail","view":"South balcony detail"},azimuth:8,altitude:11,distance:27,fieldOfView:50,orbit:false,showTrees:false,showLabels:false,focusX:86,focusZ:-79,targetHeight:15.5}} />
           </Folder>
           <Folder name="End-gables">
             <Composition id="HalleZerbsterRowWestEnd" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-            defaultProps={{ inspection: inspectionMetadata.HalleZerbsterRowWestEnd,azimuth:-70,altitude:14,distance:32,fieldOfView:48,orbit:false,showTrees:false,showLabels:false,focusX:10,focusZ:-82,targetHeight:16}} />
+            defaultProps={{ inspection: {"location":"Zerbster Str. 1–23, north of the school","subject":"Five-storey residential row","addressCertainty":"Whole-row range confirmed; individual entrance numbers are not assigned","title":"Zerbster Str. 1–23 · west end gable","view":"West end"},azimuth:-70,altitude:14,distance:32,fieldOfView:48,orbit:false,showTrees:false,showLabels:false,focusX:10,focusZ:-82,targetHeight:16}} />
             <Composition id="HalleZerbsterRowEastEnd" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-            defaultProps={{ inspection: inspectionMetadata.HalleZerbsterRowEastEnd,azimuth:70,altitude:14,distance:32,fieldOfView:48,orbit:false,showTrees:false,showLabels:false,focusX:168,focusZ:-86,targetHeight:16}} />
+            defaultProps={{ inspection: {"location":"Zerbster Str. 1–23, north of the school","subject":"Five-storey residential row","addressCertainty":"Whole-row range confirmed; individual entrance numbers are not assigned","title":"Zerbster Str. 1–23 · east end gable","view":"East end"},azimuth:70,altitude:14,distance:32,fieldOfView:48,orbit:false,showTrees:false,showLabels:false,focusX:168,focusZ:-86,targetHeight:16}} />
           </Folder>
         </Folder>
         <Folder name="Katharinen-Wohnanlage-Zerbster-Strasse">
           <Folder name="East-facade-First-16-pairs">
             <Composition id="HalleKatharinenFacade" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-              defaultProps={{inspection:inspectionMetadata.HalleKatharinenFacade,azimuth:90,altitude:24.6,distance:32,fieldOfView:68,orbit:false,showTrees:false,showLabels:false,focusX:-40.35,focusZ:-75.35,targetHeight:23.6,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}} />
+              defaultProps={{inspection:{"location":"Katharinen-Wohnanlage, Zerbster Str., northwest of the school","subject":"First ten-storey compound-house section: sixteen paired bays and south screen gable","addressCertainty":"Site identified by the user and map; Street View road label is not assigned as a verified building house number","sourceBuildingId":"DEST_DESTLIKA0000SG2W","title":"Katharinen-Wohnanlage · first 16 pairs · east facade","view":"East facade; first sixteen paired bays only"},azimuth:90,altitude:24.6,distance:32,fieldOfView:68,orbit:false,showTrees:false,showLabels:false,focusX:-40.35,focusZ:-75.35,targetHeight:23.6,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}} />
             <Composition id="HalleKatharinenStreetView" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-              defaultProps={{inspection:inspectionMetadata.HalleKatharinenStreetView,azimuth:24,altitude:10.4,distance:42,fieldOfView:64,orbit:false,showTrees:false,showLabels:false,focusX:-40.35,focusZ:-75.35,targetHeight:23,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}} />
+              defaultProps={{inspection:{"location":"Katharinen-Wohnanlage, Zerbster Str., northwest of the school","subject":"First ten-storey compound-house section: sixteen paired bays and south screen gable","addressCertainty":"Site identified by the user and map; Street View road label is not assigned as a verified building house number","sourceBuildingId":"DEST_DESTLIKA0000SG2W","title":"Katharinen-Wohnanlage · southern street perspective","view":"Oblique east frontage from Oebisfelder Weg end"},azimuth:24,altitude:10.4,distance:42,fieldOfView:64,orbit:false,showTrees:false,showLabels:false,focusX:-40.35,focusZ:-75.35,targetHeight:23,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}} />
             <Composition id="HalleKatharinenFlowers" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-              defaultProps={{inspection:inspectionMetadata.HalleKatharinenFlowers,azimuth:90,altitude:16.7,distance:12,fieldOfView:48,orbit:false,showTrees:false,showLabels:false,focusX:-40.2,focusZ:-69,targetHeight:16.7,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}} />
+              defaultProps={{inspection:{"location":"Katharinen-Wohnanlage, Zerbster Str., northwest of the school","subject":"First ten-storey compound-house section: sixteen paired bays and south screen gable","addressCertainty":"Site identified by the user and map; Street View road label is not assigned as a verified building house number","sourceBuildingId":"DEST_DESTLIKA0000SG2W","title":"Katharinen-Wohnanlage · alternating flower-box cages","view":"East middle/lower detail; hidden bloom occupancy estimated"},azimuth:90,altitude:16.7,distance:12,fieldOfView:48,orbit:false,showTrees:false,showLabels:false,focusX:-40.2,focusZ:-69,targetHeight:16.7,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}} />
             <Composition id="HalleKatharinenService" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-              defaultProps={{inspection:inspectionMetadata.HalleKatharinenService,azimuth:65,altitude:10.5,distance:15,fieldOfView:62,orbit:false,showTrees:false,showLabels:false,focusX:-37.7,focusZ:-54.5,targetHeight:10.4,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}} />
+              defaultProps={{inspection:{"location":"Katharinen-Wohnanlage, Zerbster Str., northwest of the school","subject":"First ten-storey compound-house section: sixteen paired bays and south screen gable","addressCertainty":"Site identified by the user and map; Street View road label is not assigned as a verified building house number","sourceBuildingId":"DEST_DESTLIKA0000SG2W","title":"Katharinen-Wohnanlage · three service doors and construction skip","view":"Southern east facade, paved apron and two round covers"},azimuth:65,altitude:10.5,distance:15,fieldOfView:62,orbit:false,showTrees:false,showLabels:false,focusX:-37.7,focusZ:-54.5,targetHeight:10.4,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}} />
           </Folder>
           <Folder name="East-facade-Attached-sections">
             <Composition id="HalleKatharinenAttachedFacade" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={2880} height={1080}
-              defaultProps={{inspection:inspectionMetadata.HalleKatharinenAttachedFacade,azimuth:90,altitude:24.2,distance:40,fieldOfView:76,orbit:false,showTrees:false,showLabels:false,focusX:-45.8,focusZ:-185.3,targetHeight:23.6,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}}/>
+              defaultProps={{inspection:{"location":"Katharinen-Wohnanlage, Zerbster Str., attached sections R–V","subject":"East facade within retained scene extent","addressCertainty":"Site identified; individual house numbers unassigned","title":"Katharinen-Wohnanlage · attached east facade","view":"Panoramic inspection; facade continues beyond the northern scene boundary"},azimuth:90,altitude:24.2,distance:40,fieldOfView:76,orbit:false,showTrees:false,showLabels:false,focusX:-45.8,focusZ:-185.3,targetHeight:23.6,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}}/>
             <Composition id="HalleKatharinenAttachedEntrance" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-              defaultProps={{inspection:inspectionMetadata.HalleKatharinenAttachedEntrance,azimuth:90,altitude:11.2,distance:20,fieldOfView:58,orbit:false,showTrees:false,showLabels:false,focusX:-45.3,focusZ:-112.6,targetHeight:15,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}}/>
+              defaultProps={{inspection:{"location":"Katharinen-Wohnanlage, first attached tiled connector","subject":"Recessed entrance and three-pane glazing","addressCertainty":"Street View road labels are not verified house numbers","sourceBuildingId":"DEST_DESTLIKA0000SG2R","title":"Katharinen-Wohnanlage · southern tiled connector","view":"East entrance and join to the preserved 16-pair section"},azimuth:90,altitude:11.2,distance:20,fieldOfView:58,orbit:false,showTrees:false,showLabels:false,focusX:-45.3,focusZ:-112.6,targetHeight:15,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}}/>
             <Composition id="HalleKatharinenAttachedScreens" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-              defaultProps={{inspection:inspectionMetadata.HalleKatharinenAttachedScreens,azimuth:90,altitude:18,distance:29,fieldOfView:64,orbit:false,showTrees:false,showLabels:false,focusX:-45.0,focusZ:-159.3,targetHeight:20.5,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}}/>
+              defaultProps={{inspection:{"location":"Katharinen-Wohnanlage, attached white wing","subject":"White screen bands and pale tiled entrance porch","addressCertainty":"Individual entrance numbers unassigned","sourceBuildingId":"DEST_DESTLIKA0000SG2S","title":"Katharinen-Wohnanlage · attached screens and porch","view":"East detail; three screen rows and recessed porch entrance"},azimuth:90,altitude:18,distance:29,fieldOfView:64,orbit:false,showTrees:false,showLabels:false,focusX:-45.0,focusZ:-159.3,targetHeight:20.5,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}}/>
             <Composition id="HalleKatharinenAttachedNorth" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-              defaultProps={{inspection:inspectionMetadata.HalleKatharinenAttachedNorth,azimuth:90,altitude:18,distance:32,fieldOfView:58,orbit:false,showTrees:false,showLabels:false,focusX:-48.5,focusZ:-237.0,targetHeight:23,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}}/>
+              defaultProps={{inspection:{"location":"Katharinen-Wohnanlage, northern connector within scene","subject":"Second tiled connector and northern partial white section","addressCertainty":"Facade continues beyond retained model; no end gable asserted","title":"Katharinen-Wohnanlage · northern tiled connector","view":"East detail within existing source geometry"},azimuth:90,altitude:18,distance:32,fieldOfView:58,orbit:false,showTrees:false,showLabels:false,focusX:-48.5,focusZ:-237.0,targetHeight:23,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}}/>
           </Folder>
           <Folder name="West-rear-facade">
             <Composition id="HalleKatharinenRear" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={3840} height={1080}
-              defaultProps={{inspection:inspectionMetadata.HalleKatharinenRear,azimuth:-90,altitude:24.2,distance:40,fieldOfView:84,orbit:false,showTrees:false,showLabels:false,focusX:-57.4,focusZ:-154.2,targetHeight:23.6,movieClock:{start:"2022-07-15T16:00:00+02:00",timeScale:0}}}/>
+              defaultProps={{inspection:{"location":"Katharinen-Wohnanlage, park-facing west facade","subject":"Rear facade of source sections SG2W and SG2R–V","addressCertainty":"Site identified; individual entrance numbers not asserted","title":"Katharinen-Wohnanlage · west rear panorama","view":"Existing source extent only; northern boundary remains a scene cutoff"},azimuth:-90,altitude:24.2,distance:40,fieldOfView:84,orbit:false,showTrees:false,showLabels:false,focusX:-57.4,focusZ:-154.2,targetHeight:23.6,movieClock:{start:"2022-07-15T16:00:00+02:00",timeScale:0}}}/>
             <Composition id="HalleKatharinenRearFirstSection" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-              defaultProps={{inspection:inspectionMetadata.HalleKatharinenRearFirstSection,azimuth:-90,altitude:24.6,distance:34,fieldOfView:68,orbit:false,showTrees:false,showLabels:false,focusX:-57.1,focusZ:-75.0,targetHeight:23.6,movieClock:{start:"2022-07-15T16:00:00+02:00",timeScale:0}}}/>
+              defaultProps={{inspection:{"location":"Katharinen-Wohnanlage, Zerbster Str., northwest of the school","subject":"First ten-storey compound-house section: sixteen paired bays and south screen gable","addressCertainty":"Site identified by the user and map; Street View road label is not assigned as a verified building house number","sourceBuildingId":"DEST_DESTLIKA0000SG2W","title":"Katharinen-Wohnanlage · first section · west rear","view":"Paired windows and alternating flower-box cages on the park side"},azimuth:-90,altitude:24.6,distance:34,fieldOfView:68,orbit:false,showTrees:false,showLabels:false,focusX:-57.1,focusZ:-75.0,targetHeight:23.6,movieClock:{start:"2022-07-15T16:00:00+02:00",timeScale:0}}}/>
             <Composition id="HalleKatharinenRearBalconies" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-              defaultProps={{inspection:inspectionMetadata.HalleKatharinenRearBalconies,azimuth:-90,altitude:20,distance:22,fieldOfView:64,orbit:false,showTrees:false,showLabels:false,focusX:-58.0,focusZ:-172.0,targetHeight:22,movieClock:{start:"2022-07-15T16:00:00+02:00",timeScale:0}}}/>
+              defaultProps={{inspection:{"location":"Katharinen-Wohnanlage, west side of the attached wing","subject":"Recessed loggias with pale fronts and metal rails","addressCertainty":"Bay count follows visible repeat; tree-hidden details remain estimated","title":"Katharinen-Wohnanlage · rear loggias","view":"Park-side balcony detail; occasional striped awnings and planters"},azimuth:-90,altitude:20,distance:22,fieldOfView:64,orbit:false,showTrees:false,showLabels:false,focusX:-58.0,focusZ:-172.0,targetHeight:22,movieClock:{start:"2022-07-15T16:00:00+02:00",timeScale:0}}}/>
             <Composition id="HalleKatharinenRearEntrance" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-              defaultProps={{inspection:inspectionMetadata.HalleKatharinenRearEntrance,azimuth:-90,altitude:23,distance:28,fieldOfView:64,orbit:false,showTrees:false,showLabels:false,focusX:-54.1,focusZ:-112.57,targetHeight:23.5,movieClock:{start:"2022-07-15T16:00:00+02:00",timeScale:0}}}/>
+              defaultProps={{inspection:{"location":"Katharinen-Wohnanlage, southern tiled connector on the park side","subject":"West passage, tiled glazing strip and adjoining rear profiles","addressCertainty":"Source-registered entrance; hardware and steps interpreted","sourceBuildingId":"DEST_DESTLIKA0000SG2R","title":"Katharinen-Wohnanlage · west entrance junction","view":"Rear side of the existing through-passage"},azimuth:-90,altitude:23,distance:28,fieldOfView:64,orbit:false,showTrees:false,showLabels:false,focusX:-54.1,focusZ:-112.57,targetHeight:23.5,movieClock:{start:"2022-07-15T16:00:00+02:00",timeScale:0}}}/>
           </Folder>
           <Folder name="South-screen-gable">
             <Composition id="HalleZerbsterSouth" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-            defaultProps={{ inspection: inspectionMetadata.HalleZerbsterSouth,azimuth:14,altitude:21,distance:46,fieldOfView:44,orbit:false,showTrees:false,showLabels:false,focusX:-47.92,focusZ:-44.28,targetHeight:23.6}} />
+            defaultProps={{ inspection: {"location":"Katharinen-Wohnanlage, Zerbster Str., northwest of the school","subject":"First ten-storey compound-house section: sixteen paired bays and south screen gable","addressCertainty":"Site identified by the user and map; Street View road label is not assigned as a verified building house number","sourceBuildingId":"DEST_DESTLIKA0000SG2W","title":"Katharinen-Wohnanlage · south screen gable","view":"South gable"},azimuth:14,altitude:21,distance:46,fieldOfView:44,orbit:false,showTrees:false,showLabels:false,focusX:-47.92,focusZ:-44.28,targetHeight:23.6}} />
             <Composition id="HalleZerbsterScreenDetail" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-            defaultProps={{ inspection: inspectionMetadata.HalleZerbsterScreenDetail,azimuth:22,altitude:13.0,distance:8,fieldOfView:50,orbit:false,showTrees:false,showLabels:false,focusX:-51.0,focusZ:-44.20,targetHeight:13.8}} />
+            defaultProps={{ inspection: {"location":"Katharinen-Wohnanlage, Zerbster Str., northwest of the school","subject":"First ten-storey compound-house section: sixteen paired bays and south screen gable","addressCertainty":"Site identified by the user and map; Street View road label is not assigned as a verified building house number","sourceBuildingId":"DEST_DESTLIKA0000SG2W","title":"Katharinen-Wohnanlage · patterned screen detail","view":"South screen detail"},azimuth:22,altitude:13.0,distance:8,fieldOfView:50,orbit:false,showTrees:false,showLabels:false,focusX:-51.0,focusZ:-44.20,targetHeight:13.8}} />
           </Folder>
         </Folder>
         <Folder name="Zscherbener-Strasse">
@@ -836,7 +843,7 @@ export const RemotionRoot = () => (
               fps={30}
               width={1920}
               height={1080}
-              defaultProps={{ inspection: inspectionMetadata.HalleResidentialBlock, azimuth: 179, altitude: 27, distance: 108, orbit: false, showTrees: false, showLabels: false, focusX: 112, focusZ: 77, targetHeight: 15.5 }}
+              defaultProps={{ inspection: {"location":"Zscherbener Str., residential row east of AWO","subject":"Five-storey row with projecting glazed stair entrances","addressCertainty":"Entrance no. 3 identified; full modeled row number range not verified","title":"Zscherbener Str. · row east of AWO · north facade","view":"North facade overview"}, azimuth: 179, altitude: 27, distance: 108, orbit: false, showTrees: false, showLabels: false, focusX: 112, focusZ: 77, targetHeight: 15.5 }}
               />
             </Folder>
           </Folder>
@@ -849,31 +856,43 @@ export const RemotionRoot = () => (
               fps={30}
               width={1920}
               height={1080}
-              defaultProps={{ inspection: inspectionMetadata.HalleResidentialEntrance, azimuth: 175, altitude: 11.2, distance: 24.5, fieldOfView: 50, orbit: false, showTrees: false, showLabels: false, focusX: 163.5, focusZ: 72.8, targetHeight: 16.5 }}
+              defaultProps={{ inspection: {"location":"Zscherbener Str., residential row east of AWO","subject":"Five-storey row with projecting glazed stair entrances","addressCertainty":"Entrance no. 3 identified; full modeled row number range not verified","title":"Zscherbener Str. 3 · glazed stair entrance","view":"North entrance detail","sourceBuildingId":"DEST_DESTLIKA0000SG1v"}, azimuth: 175, altitude: 11.2, distance: 24.5, fieldOfView: 50, orbit: false, showTrees: false, showLabels: false, focusX: 163.5, focusZ: 72.8, targetHeight: 16.5 }}
               />
             </Folder>
           </Folder>
         </Folder>
       </Folder>
     </Folder>
-    {(["quiet-void", "remote-galaxy", "stellar-drift"] as const).map((design) => <Composition
-      key={design}
-      id={`VastSpace${design === "quiet-void" ? "QuietVoid" : design === "remote-galaxy" ? "RemoteGalaxy" : "StellarDrift"}`}
+    <Composition
+      id="VastSpaceQuietVoid"
       component={VastSpaceStudyScene}
       durationInFrames={FLIGHT_DURATION * 30}
       fps={30}
       width={1080}
       height={1920}
       calculateMetadata={calculateVastSpaceMetadata}
-      defaultProps={{
-        outputWidth: 1080,
-        outputHeight: 1920,
-        outputFps: 30,
-        variant: "balanced",
-        cameraDesign: "broadcast",
-        design,
-      }}
-    />)}
+      defaultProps={{"outputWidth":1080,"outputHeight":1920,"outputFps":30,"variant":"balanced","cameraDesign":"broadcast","design":"quiet-void"}}
+    />
+    <Composition
+      id="VastSpaceRemoteGalaxy"
+      component={VastSpaceStudyScene}
+      durationInFrames={FLIGHT_DURATION * 30}
+      fps={30}
+      width={1080}
+      height={1920}
+      calculateMetadata={calculateVastSpaceMetadata}
+      defaultProps={{"outputWidth":1080,"outputHeight":1920,"outputFps":30,"variant":"balanced","cameraDesign":"broadcast","design":"remote-galaxy"}}
+    />
+    <Composition
+      id="VastSpaceStellarDrift"
+      component={VastSpaceStudyScene}
+      durationInFrames={FLIGHT_DURATION * 30}
+      fps={30}
+      width={1080}
+      height={1920}
+      calculateMetadata={calculateVastSpaceMetadata}
+      defaultProps={{"outputWidth":1080,"outputHeight":1920,"outputFps":30,"variant":"balanced","cameraDesign":"broadcast","design":"stellar-drift"}}
+    />
     <Composition
       id="FrogVoyagerPortraitSafeArea"
       component={FrogVoyagerPortraitSafeAreaScene}

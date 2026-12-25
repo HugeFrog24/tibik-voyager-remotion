@@ -1,0 +1,1069 @@
+{
+  "baselineRevision": "1df023e",
+  "presets": [
+    {
+      "id": "HalleNeighborhood",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "ec60f29a458bdc7e79528f1f6abac2fa9239118d802dd3d16d86b8e526d36f15"
+    },
+    {
+      "id": "HalleSchoolRoofs",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "d7552d97adb8b36dc7120101dae581a8de4935e73d1556d915adf98e8e194a51"
+    },
+    {
+      "id": "HalleSchoolCourtyards",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "1fd1047831e3fe3d20ade186a65b90270adc1b6b118d38bc746ae13931554124"
+    },
+    {
+      "id": "HalleSchoolNorth",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "ae2cbe9984439fb925b18274cec5bc33a63304c111eb3f8a8df98b9899a367fe"
+    },
+    {
+      "id": "HalleSchoolEntrance",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "755de0a5128aebfd85fdcdc32e6801032d65b04fc4d4026c719f56a75a1a9073"
+    },
+    {
+      "id": "HalleSchoolNorthAlternativeEntrance",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "4b231c9ed60e2eeb4c0b3efb2ca07b874f071813598821e40cfd0b2b7afd70a0"
+    },
+    {
+      "id": "HalleSchoolForecourt",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "bcc7102f79cdaefa2fcbe5dcd7742defa59f3e6ee60525076d6a19dafe8ac3c2"
+    },
+    {
+      "id": "HalleSchoolNorthPlanting",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "4595ebf71cf714105499d0fe2487b5a3dcd9ff6155328b3a5342f6358e066c5c"
+    },
+    {
+      "id": "HalleSchoolNorthSideAccess",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "dba4167ad5ab1efb257c6965804fbb61202e18c475638bcc86d7092510339cf2"
+    },
+    {
+      "id": "HalleSchoolNorthUtilities",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "d3d6e90fdd5b6ffc504498e5ae44ca15cf00d6577496fb0a655c05c1ae081d46"
+    },
+    {
+      "id": "HalleSchoolEast",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "fa3832dd4c0dc772757d33a25d9fb7f7a77f920b55b05dbfab4db5919515cfcf"
+    },
+    {
+      "id": "HalleSchoolEastEntrance",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "cd18dd4c8189318616127e31b758f39ac4f2830d0063390a0094e0654b0bbf6d"
+    },
+    {
+      "id": "HalleSchoolSouth",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "4a0abc588619aac1930f690279de856b21e12fe9ae402e05d20718440cf8873e"
+    },
+    {
+      "id": "HalleSchoolSouthEntrance",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "979092ef71cd112260f39ca76bbb37e81c1ba5a0c277782c869920b6dcafdc22"
+    },
+    {
+      "id": "HalleClassroomExterior",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "87ee4e4ffc55c4b8e1652396d473488c26195a6c340e7f801ee45c3c176834e2"
+    },
+    {
+      "id": "HalleSchoolWest",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "ab898681d11386502ac5f3fd9d66a1f5c018524a7058b7e49239882ae4ea4f9b"
+    },
+    {
+      "id": "HalleSchoolWestEntrance",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "802157d4ec092dcf0342839cbc6b267eb3bc1a944e0906c876a2ae100b7f3ce8"
+    },
+    {
+      "id": "HalleSchoolAula",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "b15688e8aa147674f9f4ae609ba48440b1cabb3abe3567e993ed7d33a005399f"
+    },
+    {
+      "id": "HalleSchoolAulaCellar",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "80b79d5d9f444b3e57f29c239bdbd837a726b8a1fe410871ed7e5a953332097d"
+    },
+    {
+      "id": "HalleSchoolWestVan",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "f7b7bf7d1c8a12a95e73eba94bc15726d9be572c61c7e27e2bd26523c173ae87"
+    },
+    {
+      "id": "HalleSchoolWestGrounds",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "c6fbffad9e0f43ffd59381065f3d8210dcb6bbb84ea3ffa08d172a2bd98e36e2"
+    },
+    {
+      "id": "HalleSchoolWestYardDetail",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "83c66d8e641cd93a097f566b515143bbd37367815037847fe84e2e36c41be72a"
+    },
+    {
+      "id": "HalleSchoolCourtyardEntrance",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "d7db165a452cf8acf74b98e934831f88a8890346e090f8e53c1ae41ba7f5f743"
+    },
+    {
+      "id": "HalleSchoolSports",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "d61ac744ab20a1f91c38a30a8773f5eadc0b2b0cda558f02deec4ad51126018c"
+    },
+    {
+      "id": "HalleSchoolRunningTrack",
+      "width": 1080,
+      "height": 1440,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "03112c86b9b92cf8e95ec54b113f4eebac3ec9740da161b91f4b15908e8394d4"
+    },
+    {
+      "id": "HalleSchoolSportsTable",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "f7a066f904f09f552e712fddcf61fb1c82ff87adee555039437a7e2f35edc001"
+    },
+    {
+      "id": "HalleSchoolTrampoline",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "c13675602327ca03a0ca82d5b739ce087c43e6b54b17b1e348e907ec08eaad47"
+    },
+    {
+      "id": "HalleSchoolSportsCorner",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "9db598e8d41a994646fad6683cfaf7083485efa9fbbc5cac87b524a1f28ff11f"
+    },
+    {
+      "id": "HalleSchoolSportsTrees",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "98cad14dbb6b55836c5f7c8ead703bf58b2a5b9b433aad754c24ca90d4b7bb2b"
+    },
+    {
+      "id": "HalleSchoolApronGarden",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "cff3a125b855b3012a922ee7611a26d349c2071b941ee021f665a74344444c2e"
+    },
+    {
+      "id": "HalleSchoolBalancePlayground",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "cc47384efa7f4c3bedbd262787039ec168c86472f21189ee1183fc96ffad6233"
+    },
+    {
+      "id": "HalleSchoolPlayHills",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "a4ef1be01ee6c543a108cdb907c910cc7cc470ae924c91f90ca99ebe5a91d3c8"
+    },
+    {
+      "id": "HalleSchoolYardPaint",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "008d14c1ed02cac7ef886eb3916364cf65c12cdb5e33545e1d4797f387600b33"
+    },
+    {
+      "id": "HalleSchoolFanBench",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "1ab2d0398603cd963f6580af3073e65e7698390dc6f792be1bd8709f17117874"
+    },
+    {
+      "id": "HalleSchoolBenchGrove",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "95aaa4844c690804836c09249987c97a2042b8fd6642c447ffda39c52d795bb9"
+    },
+    {
+      "id": "HalleSchoolGroundBells",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "92aaa542d17a36006effa96cec52f6ea047efac58031ed74e43be5fd2f3d18aa"
+    },
+    {
+      "id": "HalleSchoolNestSwing",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "317c387e28007dadacc1788079506a5bffaaa6cb0c118c7f0e0c6edff4f7ef07"
+    },
+    {
+      "id": "HalleSchoolPlayground",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "5bbc53bcfc30002eb4701094a564d15166433eb96ab5d4e11f280e81dd50fd70"
+    },
+    {
+      "id": "HalleSchoolPerimeter",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "913ddb751736a441dac17845e852de72e0cc0077effda5245d6a11108b2f207a"
+    },
+    {
+      "id": "HalleSchoolFenceDetail",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "378b5e07d59d22619ba7573de6b6cfc47ece4f67bc1e8dcbdadf01a590e954f4"
+    },
+    {
+      "id": "HalleSchoolSouthGate",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "e9af183e189e6938e90687c64bd69ff626fe64eacabb949a481a530be61c1fcf"
+    },
+    {
+      "id": "HalleSchoolZebraCrossing",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "efa4306b58f2a8fdd8a488a40c8a6db867271fe562a56c3ecfeb6479cdcb20b6"
+    },
+    {
+      "id": "HalleSchoolSunPosition",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "9af0cfa9b9e1ac4d35c8c7d9f33260c77ada85a2beed0ea1f8b4388d412afecd"
+    },
+    {
+      "id": "HalleSchoolBell",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 600,
+      "defaultPropsSha256": "7d921091bb84c35aa21fd4d64ed231641bfc8c7153acf8dcff239437a44c5e51"
+    },
+    {
+      "id": "HalleSchoolGlassDay",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 300,
+      "defaultPropsSha256": "6efc25a1da5d95ccd2bd988cd15a80db8dbabe480d5a1e8b82c16f0bef8b7083"
+    },
+    {
+      "id": "HalleSchoolGlassNight",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 300,
+      "defaultPropsSha256": "61faacfe91020d51786b70b8e7d6e451fc8431ae42aac7110aa78a8970d06c65"
+    },
+    {
+      "id": "HalleSchoolSunrise",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 300,
+      "defaultPropsSha256": "2b05f18bc50b5f97ccd2c05447cab70d1ff4b2607e51dc9e36093639a4f8c3c5"
+    },
+    {
+      "id": "HalleSchoolNoon",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 300,
+      "defaultPropsSha256": "5ab0b2f8a447f7cd3bba47e54c3caf86afdfd1a2dc01971d4d9ad4c5d6e5449d"
+    },
+    {
+      "id": "HalleSchoolSunset",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 300,
+      "defaultPropsSha256": "28e9100352dfd17a8a7076953e49c564270da90ca42ece626f2d89c250cbf25e"
+    },
+    {
+      "id": "HalleSchoolSunDay",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "9bddbe39241325c0540c6b0bf953fe05fd9f22ffea728cea293b90801df8d356"
+    },
+    {
+      "id": "HalleSchoolCellar",
+      "width": 1920,
+      "height": 1600,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "639927cadc245abb9dceef3b77e412f9c8f62e291da6e53ceac97add13621e67"
+    },
+    {
+      "id": "HalleSchoolErdgeschoss",
+      "width": 1920,
+      "height": 1600,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "cc132ae7fb1354d85bca86adc947d137aa689ffa8a80666faa8efc1cd8d26996"
+    },
+    {
+      "id": "HalleWestGroundHallway",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "c7aebb64b7708351d35e9b1ef93b317484af61345e3d200d13f2d8e9c7358a19"
+    },
+    {
+      "id": "HalleWestGroundHallwaySouth",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "eb6cc6a3dd9dd8a3db4dda23330f5dbaedd620501bb53309600e30dd21d1ee17"
+    },
+    {
+      "id": "HalleWestGroundHallwayEntrances",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "d145337ab2d66d498258c2b4142f225df40ce8a1cbe83cb3c3e7feb57bcd7d05"
+    },
+    {
+      "id": "HalleSchoolFloor1",
+      "width": 1920,
+      "height": 1600,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "a75034a7ae0ae4a07d5f7142deba61434b23330bd8870ab7c2c37bd951b8d8b7"
+    },
+    {
+      "id": "HalleAulaNorth",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "b00dea07349a41c10dde56baf6f3f4693e7f2008503396f62dd0c3167150f414"
+    },
+    {
+      "id": "HalleAulaService",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "a2d893ce6328e027bc3c82775c63e7a7129d0db5cd54f06d3cd13db90ae3d42b"
+    },
+    {
+      "id": "HalleAulaServiceInSchool",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "2ef384da47e7a1e9337e82bb73d71ae201ff5aa03a668515672a7bf93a5c61d7"
+    },
+    {
+      "id": "HalleAulaTrayRack",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "ff427debd9ecba642cba84b33f072a960b493a94fb6e46ccff7a0de3e2f572ae"
+    },
+    {
+      "id": "HalleAulaEntrances",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "702c54260f20ca84549e6bd3d9b8cc5c84a53bd23f2cc0d8de1d10b6ae7ea940"
+    },
+    {
+      "id": "HalleAulaTrolley",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "9ab97b3ef4d8a82b6a61c9247a037f8915d4f62f22110117edbabd7a174f6176"
+    },
+    {
+      "id": "HalleAulaStage",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "074c6add06c12d44c54dab6d62c6c70b5a7329cf239f02d681ef973a2f2ad23d"
+    },
+    {
+      "id": "HalleAulaStageSteps",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "bde12c8f13f2ef89001fa6303844ac49a7c44ccfe3000d50630d1e61a9d0e7ed"
+    },
+    {
+      "id": "HalleAulaInSchool",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "97a0d6469112dd73c99403467467587d600e40411fa9fee7ac6be22b75f72cc3"
+    },
+    {
+      "id": "HalleAulaMap",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "89b2a01d85ddfee01a46e00efe9842303e71a78f1a842179d6d09710c8b2fe56"
+    },
+    {
+      "id": "HalleAulaKitchen",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "4cd6eb8e06a95248fb9053a7e578d1e7584222d47cf60b81622027d1f285440e"
+    },
+    {
+      "id": "HalleAulaKitchenInSchool",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "d80c491702fd26128cb5e3733a685f58c48497ac549355d3763d58bf6c6c2c44"
+    },
+    {
+      "id": "HalleAulaKitchenMap",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "2e39fa47bed994fb0a1c54059a76999173205f6ea2956e07a5945d32eafa39e2"
+    },
+    {
+      "id": "HalleServiceConnectionMap",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "7194f3cfd3927f0194ccbfcf64b61b8bdf3952a4e7732df0386f41079cc05904"
+    },
+    {
+      "id": "HalleNorthHallwayReference",
+      "width": 1080,
+      "height": 1440,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "02fa3e0f72d74dbefdaa52ab2d9b13c9c18e33f885b76bcb781eee3a388fc83f"
+    },
+    {
+      "id": "HalleServiceHallDoor",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "8682604fa1ac3e58d84d74a85acc931fd22e62d2b5f7116c7f89bf5174fc3f99"
+    },
+    {
+      "id": "HalleWestHallway",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "0af90e0f25ea2567246caa2e9579f679b9ee7ff1f99988445b952432154a4433"
+    },
+    {
+      "id": "HalleWestHallwayStairs",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "2ba2a0011c44e6cc90f5d58d637f77e5f95c9d4d1a2477b9da4fbde161549a39"
+    },
+    {
+      "id": "HalleWestHallwayAquarium",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "545f73362ad007d64cf719f9b4fc7015c3823444d58129d2823168ae6ad3b98c"
+    },
+    {
+      "id": "HalleWestHallwayMap",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "2a9f2f708a038193ea3ae28543703bda1a05c23b03f54a50f1857d13aad0b26e"
+    },
+    {
+      "id": "HalleTurnhalleInterior",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "b00dea07349a41c10dde56baf6f3f4693e7f2008503396f62dd0c3167150f414"
+    },
+    {
+      "id": "HalleTurnhalleSouth",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "8714f3a5735e1cef93df2e5f8c8b082b64120a15e51b6afb0d7eeda01097dfff"
+    },
+    {
+      "id": "HalleTurnhalleInnerWall",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "b919f0f4bfa88377048697a8519dffb6084e7f50ce9de24de4498b0fc7fabbd1"
+    },
+    {
+      "id": "HalleTurnhalleMap",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "89b2a01d85ddfee01a46e00efe9842303e71a78f1a842179d6d09710c8b2fe56"
+    },
+    {
+      "id": "HalleSchoolFloor2",
+      "width": 1920,
+      "height": 1600,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "bc9d225cf2f858de18e8176983af556237b2818f7a8d38477316e7be755104e9"
+    },
+    {
+      "id": "HalleAulaBalcony",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "feb5023e2685c0f84240226043558d8cd79574a005c8d44b18ad86b2daaea225"
+    },
+    {
+      "id": "HalleSchoolFloor3",
+      "width": 1920,
+      "height": 1600,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "d1ac17b6d1ae5572788220b60c70eb7d91c4570ff704aef948a9fac8de421559"
+    },
+    {
+      "id": "HalleSchoolFloor4",
+      "width": 1920,
+      "height": 1600,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "b443954cd7ab29e51f0217e8e9ab04c8ed7b5778260a4f2dd990de8e63e751cd"
+    },
+    {
+      "id": "HalleClassroomEast",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "3808b52507b8062c28e1b25d705056fd03ac1653f6c644ca5679cebcf455f51e"
+    },
+    {
+      "id": "HalleClassroomInSchool",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "127e20ce9796f85a88559e679f890184b62931e2a8cc0f621b54450315ee86e9"
+    },
+    {
+      "id": "HalleClassroomWest",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "1f3c609948750123e798df4f3d585c42bcb7dc0dcd47f6d1edc069b5f8c4883f"
+    },
+    {
+      "id": "HalleClassroomWashbasin",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "c606d45432b1ad6b32042156fdabdc7f82ee9bac29b4ee8547a12e1df6e2068b"
+    },
+    {
+      "id": "HalleClassroomWindows",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "b1947c8b3b98991a231283e105ea5308553735bfa79481d5adaba716ec77b77c"
+    },
+    {
+      "id": "HalleClassroomMap",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "89b2a01d85ddfee01a46e00efe9842303e71a78f1a842179d6d09710c8b2fe56"
+    },
+    {
+      "id": "HalleAulaToWestGroundHallway",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 1140,
+      "defaultPropsSha256": "f43da227ddc1ee46c80dea18edb9b95589eb1d36b585dc58dd6e553227c6a424"
+    },
+    {
+      "id": "HalleWestGroundHallwayToAula",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 1140,
+      "defaultPropsSha256": "7e2bb7b2d564cd9762e4deb3ad5a031967e50e47ee02e1fc7f05e6eaf659afa3"
+    },
+    {
+      "id": "HalleNorthHallway",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "5d27982913ce82a8cd0727c008423f488deb34237fdbf1516c0591dd61bd045b"
+    },
+    {
+      "id": "HalleNorthToWestHallway",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 1080,
+      "defaultPropsSha256": "a816d1aaa2931748ce0551afe0dc95a3affec8e7508b40920a9f2132f18d3e21"
+    },
+    {
+      "id": "HalleWestToNorthHallway",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 1080,
+      "defaultPropsSha256": "5576785d538e1b1f7b4c8f9d20c25c0c344c48d902443327b6e85472f352b7b1"
+    },
+    {
+      "id": "HalleServiceFromHallway",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 1080,
+      "defaultPropsSha256": "39649d37b0e94a0fceda7dcdc4a1036ea7ba3fad8034994ea5f245896c92dd5f"
+    },
+    {
+      "id": "HalleServiceToHallway",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 1080,
+      "defaultPropsSha256": "24db6bac694daf4dbfb42095e603d1e28ce8bfbccbd83ffb3422831a0b0fe1b1"
+    },
+    {
+      "id": "HalleAwoBuilding",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "b9675173636359a8885d4ce6c018795608d9b45686a4858a3e2dcc4ddfa41549"
+    },
+    {
+      "id": "HalleAwoFacade",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "c64ae24006d36aaab0e14cc42aff1c439f115ebbf9b04531b4fc3e4248b1e987"
+    },
+    {
+      "id": "HalleAwoEntrance",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "0764036d408682dc920fbc4e63a5b5678b4391d812977732c9e729c92b3a2290"
+    },
+    {
+      "id": "HalleZerbsterRowNorth",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "d2ae0f8c1de79f4499c834e0ef7ed87c3dea835062b8dcd48b15c81efd5bf389"
+    },
+    {
+      "id": "HalleZerbsterRowEntrance",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "8ed70029e8949c96f56ec2e0f30f1a1e4eb0c9e6b33a84c52a7f932e7ed02b37"
+    },
+    {
+      "id": "HalleZerbsterRowSouth",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "2acc3c6c4596a63afada8dfe90533d51f0242cc57f0bac035bb2c71acdc0c73b"
+    },
+    {
+      "id": "HalleZerbsterRowBalconies",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "19f151841e7c120553df844944e400dbf1913fdeb388f3cf444c43d07704c5d7"
+    },
+    {
+      "id": "HalleZerbsterRowWestEnd",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "5e0ed95a36a824634664b4624cf6005e9ed4d6f98cb876a8919776204bed7e67"
+    },
+    {
+      "id": "HalleZerbsterRowEastEnd",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "3b93458057f977fb47d145ac64464740e4e2271b06863e8926b10d103fcb72f9"
+    },
+    {
+      "id": "HalleKatharinenFacade",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "53de790e1e7a31b3999455e11756c045ec161672dcddffa82cbde3221dc67521"
+    },
+    {
+      "id": "HalleKatharinenStreetView",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "7fe77d5c68ec5902dd3b66f9d3c2d40c8666375e1e1b36a0bac66bba9d189d4e"
+    },
+    {
+      "id": "HalleKatharinenFlowers",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "79336e3752729ccda20466a3d3261f326678ee0c86a2c166d2a9819860c8032c"
+    },
+    {
+      "id": "HalleKatharinenService",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "52af4f28d28579d94c464a6f696021ebe871e68f4bc93d5935db0c79cdbadb3d"
+    },
+    {
+      "id": "HalleKatharinenAttachedFacade",
+      "width": 2880,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "b8a6d8e6b0857c333499ef380fcc276976b9e170193605c10f68007af9e86575"
+    },
+    {
+      "id": "HalleKatharinenAttachedEntrance",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "459ec13abef18e4e09bc73aed549ead2c9fb83792ee8cbf0b72de616a7413bf8"
+    },
+    {
+      "id": "HalleKatharinenAttachedScreens",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "6c14d981c971345ab934d306918eea468e291a50b0d70e68b60d83e84357b62f"
+    },
+    {
+      "id": "HalleKatharinenAttachedNorth",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "0745794c9e142f85f7623c735fe948cd10af7f03a459712d0d33b9b0b982a004"
+    },
+    {
+      "id": "HalleKatharinenRear",
+      "width": 3840,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "e08f88a0bf344f3173292f85ce0fc7476ab0ed1b553666023e59d301d2292269"
+    },
+    {
+      "id": "HalleKatharinenRearFirstSection",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "93744c16c8b3caa311e8e1977b43791d8a7eeb3e25126d28ab6a0ea3c7cdcb44"
+    },
+    {
+      "id": "HalleKatharinenRearBalconies",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "e57ade6f9d9850405c2bfaa674ad9013b75b737b38c18e0df9fd8cf8698c293c"
+    },
+    {
+      "id": "HalleKatharinenRearEntrance",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "dfe131d43c3b7ae0b7a21f2e2af0ac15b67a3f59a62665a43135a419f79a69b7"
+    },
+    {
+      "id": "HalleZerbsterSouth",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "189ed23c4bcc9a6970ba56bd41e92154d418f786aaacbb40c2a4e12c6b231168"
+    },
+    {
+      "id": "HalleZerbsterScreenDetail",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "fa6855809bad3613aa37e73368e40c6fad404887266f5477524da8101148e2fd"
+    },
+    {
+      "id": "HalleResidentialBlock",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "18596d6f29fbfe430dd7ee311f21bf24cd3bfd71082d2546d298bf73f6922929"
+    },
+    {
+      "id": "HalleResidentialEntrance",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "dd98fdd6a90e6eb18d3816fb634ada34196668b3eb04d965493e952f1de50442"
+    },
+    {
+      "id": "VastSpaceQuietVoid",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 1800,
+      "defaultPropsSha256": "c0bc54bac948a5a4eb805d56abf65e7e11e6b2333b99d769c954c5989229a67b"
+    },
+    {
+      "id": "VastSpaceRemoteGalaxy",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 1800,
+      "defaultPropsSha256": "c66a5cac34f48ccbf5b0d1388d28f6b9104e8854f40d2a9b46ef03e200e59a0a"
+    },
+    {
+      "id": "VastSpaceStellarDrift",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 1800,
+      "defaultPropsSha256": "151e5f89cd5387118ff87ea30c7a5164b04c25233fe8201f142b47fb2e0fe382"
+    },
+    {
+      "id": "FrogVoyagerPortraitSafeArea",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 1800,
+      "defaultPropsSha256": "12cc4b6f04c6eaea5610cecc715eaa51e0070bfed53f242e2e45348834a9ed02"
+    },
+    {
+      "id": "FrogVoyagerPortraitMotionBlur",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 1800,
+      "defaultPropsSha256": "12cc4b6f04c6eaea5610cecc715eaa51e0070bfed53f242e2e45348834a9ed02"
+    },
+    {
+      "id": "FrogVoyagerPortrait",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 1800,
+      "defaultPropsSha256": "12cc4b6f04c6eaea5610cecc715eaa51e0070bfed53f242e2e45348834a9ed02"
+    },
+    {
+      "id": "FrogVoyagerMotionBlur",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 1800,
+      "defaultPropsSha256": "2e941e40f1364db93025bc34c25d73b399ad532bd0e22c09f0ad349116a79d9b"
+    },
+    {
+      "id": "FrogVoyager",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 1800,
+      "defaultPropsSha256": "2e941e40f1364db93025bc34c25d73b399ad532bd0e22c09f0ad349116a79d9b"
+    },
+    {
+      "id": "PlushFrogRig",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 240,
+      "defaultPropsSha256": "b1d6176d41ec23d162e783bcda282b365f5203f9ef76069e6ad50287a90794b1"
+    },
+    {
+      "id": "Voyager1",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 240,
+      "defaultPropsSha256": "8403a7a048184eb31df4cc2308056fb2d1d49534594a5ed225dd7a7d5e3c3fcc"
+    },
+    {
+      "id": "ImpactStudy",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 240,
+      "defaultPropsSha256": "6bbc6170337d94ef46ebe1a33abab94b12e15bdd60e893efc6845cf1ea6e27cd"
+    }
+  ]
+}

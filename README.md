@@ -70,7 +70,7 @@ Additional geodata and audit utilities have separate optional dependencies in
 `scripts/neighborhood-requirements.txt` and `scripts/audit-requirements.txt`.
 See [PUBLICATION.md](PUBLICATION.md) for the private/public asset boundary.
 The latest [fresh-checkout validation](CLONE_CHECK.md) records tested runtimes,
-render checks and the remaining non-blocking Studio/dependency findings.
+render comparisons, Studio prop-saving checks and the clean dependency audit.
 
 ## Export
 
