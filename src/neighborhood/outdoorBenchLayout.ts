@@ -2,7 +2,7 @@ import {
   terrainSurfaceHeight,
   type NeighborhoodData,
 } from "./neighborhoodData.ts";
-import type { PlayBox } from "./schoolPlaygroundLayout.ts";
+import type { PlayBox } from "./playgroundTypes.ts";
 
 /** Timber slats on a dark frame, north-south long axis and east-facing seat. */
 export const eastFacingOutdoorBench = (

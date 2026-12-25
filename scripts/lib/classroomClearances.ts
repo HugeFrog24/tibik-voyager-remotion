@@ -18,7 +18,14 @@ export const classroomClearanceReport = (r: ClassroomRegistration) => {
     .map((desk) => {
       const dx = Math.cos(desk.yaw),
         dz = -Math.sin(desk.yaw),
-        reach = CLASSROOM_CHAIR.seatOffset + CLASSROOM_CHAIR.backReach,
+        seatOffset =
+          desk.kind === "teacher"
+            ? CLASSROOM_CHAIR.teacherSeatOffset
+            : CLASSROOM_CHAIR.seatOffset,
+        chairWidth = desk.kind === "teacher" ? 0.64 : CLASSROOM_CHAIR.width,
+        reach =
+          seatOffset +
+          (desk.kind === "teacher" ? 0.32 : CLASSROOM_CHAIR.backReach),
         sink = classroomSink();
       const candidates = [
         {
@@ -65,17 +72,31 @@ export const classroomClearanceReport = (r: ClassroomRegistration) => {
         },
       ];
       for (const other of obstacles) {
-        const x = other.x - desk.x,
-          z = other.z - desk.z,
-          along = x * dx + z * dz,
-          cross = -x * dz + z * dx,
-          halfAlong = (Math.abs(dx) * other.w + Math.abs(dz) * other.h) / 2,
-          halfAcross = (Math.abs(dz) * other.w + Math.abs(dx) * other.h) / 2;
-        if (
-          along + halfAlong > desk.depth / 2 &&
-          Math.abs(cross) < halfAcross + CLASSROOM_CHAIR.width / 2
-        )
-          candidates.push({ id: other.id, distance: along - halfAlong });
+        // Slab intersection with the swept chair-width strip. Projecting the
+        // entire cupboard onto an angled heading incorrectly shortened the gap.
+        const pads = [
+          (Math.abs(dz) * chairWidth) / 2,
+          (Math.abs(dx) * chairWidth) / 2,
+        ];
+        let entry = 0,
+          exit = Infinity;
+        for (const [center, half, origin, direction, pad] of [
+          [other.x, other.w / 2, desk.x, dx, pads[0]],
+          [other.z, other.h / 2, desk.z, dz, pads[1]],
+        ]) {
+          const low = center - half - pad,
+            high = center + half + pad;
+          if (Math.abs(direction) < 1e-10) {
+            if (origin < low || origin > high) exit = -Infinity;
+          } else {
+            const a = (low - origin) / direction,
+              b = (high - origin) / direction;
+            entry = Math.max(entry, Math.min(a, b));
+            exit = Math.min(exit, Math.max(a, b));
+          }
+        }
+        if (exit >= entry && exit > desk.depth / 2)
+          candidates.push({ id: other.id, distance: entry });
       }
       const obstacle = candidates.sort((a, b) => a.distance - b.distance)[0];
       const gap = obstacle.distance - reach;
@@ -92,8 +113,7 @@ export const classroomClearanceReport = (r: ClassroomRegistration) => {
         pullbackMeters: CLASSROOM_CHAIR.pullback,
         remainingAfterPullbackMeters: gap - CLASSROOM_CHAIR.pullback,
         seatTuckedUnderDesktopMeters:
-          desk.depth / 2 -
-          (CLASSROOM_CHAIR.seatOffset - CLASSROOM_CHAIR.seatDepth / 2),
+          desk.depth / 2 - (seatOffset - CLASSROOM_CHAIR.seatDepth / 2),
       };
     });
   const pupils = chairs.filter((c) => c.id.startsWith("P"));

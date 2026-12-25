@@ -114,3 +114,10 @@ The three optional `VastSpaceQuietVoid`, `VastSpaceRemoteGalaxy`, and `VastSpace
 ## Incremental renders
 
 `npm run render:chunks -- --composition FrogVoyagerPortraitMotionBlur --output renders/movie.mp4 --seed renders/previous.mp4 --changed 0` renders the changed opening shot and reuses unchanged six-second chunks when the previous matching export has keyframes at their boundaries. Shot indexes are 0–9; list every affected shot in `--changed`, such as `0,3`. Use `--changed none` to remux an existing set of cached chunks without re-rendering them. The seed must have the same composition, dimensions, and duration. A chunk can be copied only if the seed has a keyframe on its exact boundary; otherwise Remotion renders that chunk. With no `--changed`, all ten chunks render. The script stitches the H.264 video without re-encoding it, applies the timeline's gain and fades directly to `public/audio/theme.mp3`, then muxes it into the final MP4. It rejects a result with unintended mid-film audio gaps. Chunk files live in ignored `renders/chunks/` for later reuse.
+
+The same exporter supports `HalleSchoolMovie`, with optional `--seconds 15`,
+partial final chunks, validated cache manifests and `--capture-frames` for PNG
+quality review. Its own continuous placeholder ambience and scheduled bells
+are separate from the Voyager theme. See [school export commands and review
+limits](SCHOOL_MOVIE.md#incremental-export-and-quality-review), the
+[clock inventory](CLOCK_INVENTORY.md) and the proposed school-day schedule.

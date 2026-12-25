@@ -1,3 +1,4 @@
+import { SchoolClassroomDoorShot } from "./neighborhood/SchoolClassroomDoorShot";
 import { Composition, Folder, type CalculateMetadataFunction } from "remotion";
 import { Movie, type MovieProps } from "./Movie";
 import { VoyagerScene, type VoyagerProps } from "./VoyagerScene";
@@ -63,11 +64,12 @@ export const RemotionRoot = () => (
   <>
     <Folder name="Halle">
       <Folder name="Movie">
-        <Composition id="HalleSchoolMovie" component={SchoolMovieTimeline} durationInFrames={480} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: false }} />
-        <Composition id="HalleSchoolMovieSafeArea" component={SchoolMovieTimeline} durationInFrames={480} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: true }} />
+        <Composition id="HalleSchoolMovie" component={SchoolMovieTimeline} durationInFrames={570} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: false }} />
+        <Composition id="HalleSchoolMovieSafeArea" component={SchoolMovieTimeline} durationInFrames={570} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: true }} />
         <Folder name="Shots">
           <Composition id="HalleSchoolEstablishShot" component={SchoolEstablishShot} durationInFrames={180} fps={30} width={1080} height={1920} defaultProps={{ showAttribution: true }} />
-          <Composition id="HalleSchoolArrivalShot" component={SchoolArrivalShot} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ frogScale: 0.27, craneHeight: 6.8, orbitDegrees: 240, showAttribution: true }} />
+          <Composition id="HalleSchoolArrivalShot" component={SchoolArrivalShot} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ frogScale: 0.27, craneHeight: 4.8, orbitDegrees: 60, showAttribution: true }} />
+          <Composition id="HalleSchoolClassroomEastDoorShot" component={SchoolClassroomDoorShot} durationInFrames={90} fps={30} width={1080} height={1920} defaultProps={{ inspection: false, showAttribution: true }} />
         </Folder>
       </Folder>
       <Composition
@@ -773,6 +775,7 @@ export const RemotionRoot = () => (
             <Folder name="East">
               <Composition id="HalleClassroomEast" component={ClassroomScene} durationInFrames={720} fps={30} width={1920} height={1080}
                 defaultProps={{view:"east",lightsOn:true,showLegend:false}} />
+              <Composition id="HalleClassroomEastDoorPlate" component={SchoolClassroomDoorShot} durationInFrames={90} fps={30} width={1920} height={1080} defaultProps={{ inspection: true, showAttribution: true }} />
               <Composition id="HalleClassroomInSchool" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
                 defaultProps={{azimuth:0,altitude:16,distance:7,orbit:false,showTrees:false,showLabels:false,focusX:13.6,focusZ:6.96,targetHeight:15.939,fieldOfView:48,classroomView:"east"}} />
             </Folder>

@@ -1,6 +1,7 @@
 import { boxAdder } from "./boxLayout";
 import { useEffect, useMemo } from "react";
-import { ExtrudeGeometry, Shape } from "three";
+import { DoubleSide, ExtrudeGeometry, Shape } from "three";
+import { braillePaperGeometry, braillePaperPoint } from "./braillePaper";
 import { CLASSROOM, CLASSROOM_BRAILLER as B } from "./classroomLayout";
 import { FacadeBatch } from "./SchoolCourtyardFacades";
 import { FacadeRail } from "./FacadeRail";
@@ -9,6 +10,8 @@ import type { FacadeBox } from "./sceneTypes.ts";
 /** Appearance reference: classic mechanical Perkins-style brailler. No branding
  * or assertion of the exact photographed model. Keys face the seated user (+X). */
 export const BrailleTypewriter = () => {
+  const paper = useMemo(() => braillePaperGeometry(), []);
+  useEffect(() => () => paper.dispose(), [paper]);
   const housing = useMemo(() => {
     const s = new Shape();
     s.moveTo(-0.15, 0);
@@ -45,15 +48,17 @@ export const BrailleTypewriter = () => {
   add(-0.085, 0.145, 0, 0.016, 0.018, 0.37, "#b9c3c4");
   add(-0.047, 0.17, 0.025, 0.052, 0.025, 0.028, "#798c94");
   // Unlabelled paper with small raised-dot samples rather than lesson text.
-  add(-0.136, 0.247, 0, 0.004, 0.19, 0.3, "#eeeedd");
   for (let cell = 0; cell < 8; cell++)
     for (const dot of [0, 1, 3]) {
       const col = dot % 2,
         row = Math.floor(dot / 2);
+      const v = (0.235 + row * 0.007 - 0.159) / 0.19,
+        z = -0.105 + cell * 0.028 + col * 0.007;
+      const point = braillePaperPoint(v, z);
       add(
-        -0.132,
-        0.235 + row * 0.007,
-        -0.105 + cell * 0.028 + col * 0.007,
+        point.x + 0.001,
+        point.y + 0.0005,
+        point.z,
         0.002,
         0.003,
         0.003,
@@ -78,6 +83,18 @@ export const BrailleTypewriter = () => {
         />
       </mesh>
       <FacadeBatch boxes={boxes} />
+      <mesh
+        name="Thin backward-curled braille sheet"
+        geometry={paper}
+        castShadow
+        receiveShadow
+      >
+        <meshStandardMaterial
+          color="#eeeedd"
+          roughness={0.95}
+          side={DoubleSide}
+        />
+      </mesh>
       {/* Platen and paper-feed knobs run across the keyboard width. */}
       <mesh
         position={[-0.095, 0.157, 0]}

@@ -1,13 +1,18 @@
+import { SchoolChairs } from "./SchoolChairs";
+import { ClassroomOfficeChair } from "./ClassroomOfficeChair";
+import { ClassroomStationery } from "./ClassroomStationery";
+import { SchoolWallClock } from "./SchoolWallClock";
+import { ClassroomTeachingTools } from "./ClassroomTeachingTools";
 import { horizontalBasisRotation } from "./sceneGeometry";
 import { appendBox } from "./boxLayout";
 import { useEffect, useMemo } from "react";
 import {
   CanvasTexture,
+  ExtrudeGeometry,
   BufferGeometry,
   Float32BufferAttribute,
   CatmullRomCurve3,
   DoubleSide,
-  ExtrudeGeometry,
   RepeatWrapping,
   Shape,
   SRGBColorSpace,
@@ -30,9 +35,11 @@ import {
   classroomCeilingAt,
   classroomDesks,
   classroomDoors,
+  classroomDoorHardware,
   classroomRegistration,
   classroomStorage,
   classroomSink,
+  classroomWallClock,
   classroomSouthJoinery,
   classroomClerestoryClip,
   type ClassroomRegistration,
@@ -118,7 +125,7 @@ const RoomDoor = ({
     d.width + 0.11,
     "#4d528b",
   );
-  const handleZ = d.center + (wall === "east" ? -0.34 : 0.32);
+  const { handleZ, hingeZ } = classroomDoorHardware(r, wall);
   add(boxes, x + sign * 0.072, 0.99, handleZ, 0.025, 0.17, 0.045, "#bbc2ba");
   add(
     boxes,
@@ -131,16 +138,7 @@ const RoomDoor = ({
     "#d3d4c3",
   );
   for (const y of [0.23, 1.85])
-    add(
-      boxes,
-      x + sign * 0.061,
-      y,
-      d.center - sign * d.width * 0.46,
-      0.033,
-      0.08,
-      0.028,
-      "#989e96",
-    );
+    add(boxes, x + sign * 0.061, y, hingeZ, 0.033, 0.08, 0.028, "#989e96");
   return (
     <group name={d.id}>
       <FacadeBatch boxes={boxes} />
@@ -265,7 +263,7 @@ const ClassroomBlinds = ({ r }: { r: ClassroomRegistration }) => {
   );
 };
 
-const ClassroomSink = () => {
+const ClassroomSink = ({ time }: { time?: Date }) => {
   const placement = classroomSink(),
     s = { ...placement, x: placement.localX, z: placement.localZ };
   const bowl = useMemo(() => {
@@ -417,6 +415,14 @@ const ClassroomSink = () => {
         <planeGeometry args={[s.mirrorWidth, s.mirrorHeight]} />
         <meshPhysicalMaterial {...MIRROR_MATERIAL} />
       </mesh>
+      <group
+        name="Round analog clock above classroom washbasin mirror"
+        position={[...classroomWallClock().center]}
+        rotation={[0, classroomWallClock().yaw, 0]}
+        scale={classroomWallClock().diameter / 0.49}
+      >
+        <SchoolWallClock time={time} />
+      </group>
     </group>
   );
 };
@@ -657,7 +663,20 @@ const Chalkboard = ({ r }: { r: ClassroomRegistration }) => {
     );
   }
   add(b, 0.125, bottom + h / 2, z, 0.04, h, 0.034, "#aeb4a7");
-  add(b, 0.19, bottom - 0.045, z, 0.28, 0.045, width + 0.18, "#c1c6b6");
+  // Shallow, bottom-mounted U tray: base, raised front lip and end caps.
+  add(b, 0.185, bottom - 0.045, z, 0.14, 0.025, width + 0.18, "#c1c6b6");
+  add(b, 0.25, bottom - 0.019, z, 0.012, 0.04, width + 0.18, "#a4afa8");
+  for (const side of [-1, 1])
+    add(
+      b,
+      0.185,
+      bottom - 0.019,
+      z + (side * (width + 0.168)) / 2,
+      0.14,
+      0.04,
+      0.012,
+      "#a4afa8",
+    );
   add(b, 0.23, bottom - 0.16, z + 0.73, 0.31, 0.16, 0.29, "#a6ada2");
   // Screen remains rolled up, as seen in the west-wall clip.
   add(b, 0.17, bottom + h + 0.18, z, 0.21, 0.15, width + 0.38, "#dfdfd1");
@@ -674,6 +693,13 @@ const Chalkboard = ({ r }: { r: ClassroomRegistration }) => {
       position={[0, 0, classroomBoardZ(r) - 2.2]}
     >
       <FacadeBatch boxes={b} />
+      <mesh
+        name="Yellow chalkboard sponge resting in tray"
+        position={[0.18, bottom - 0.01, z - 0.85]}
+      >
+        <boxGeometry args={[0.085, 0.045, 0.14]} />
+        <meshStandardMaterial color="#e4c343" roughness={1} />
+      </mesh>
       {outlets.map((u) => (
         <mesh
           key={u}
@@ -908,11 +934,12 @@ const Desk = ({
 }: {
   desk: ReturnType<typeof classroomDesks>[number];
 }) => {
-  const wood = useSurface("wood");
   const b: Box[] = [],
-    woodBoxes: Box[] = [],
     { depth: d, width: w } = desk,
-    seatX = CLASSROOM_CHAIR.seatOffset;
+    seatX =
+      desk.kind === "teacher"
+        ? CLASSROOM_CHAIR.teacherSeatOffset
+        : CLASSROOM_CHAIR.seatOffset;
   add(b, 0, 0.745, 0, d, 0.038, w, C.colors.desktop);
   add(b, 0.01, 0.69, 0, d - 0.07, 0.05, w - 0.06, "#818d85");
   for (const sign of [-1, 1]) {
@@ -941,38 +968,11 @@ const Desk = ({
   }
   add(b, -0.03, 0.565, 0, d - 0.12, 0.022, w - 0.12, "#b7bdb0");
   add(b, -d / 2 + 0.035, 0.605, 0, 0.024, 0.08, w - 0.12, "#9aa49a");
-  // Plywood seat/back remain separately shaped from the gray tubular frame.
-  const shape = useMemo(() => {
-    const s = new Shape();
-    s.moveTo(-0.19, 0);
-    s.lineTo(0.19, 0);
-    s.lineTo(0.19, 0.27);
-    s.quadraticCurveTo(0.19, 0.31, 0.15, 0.31);
-    s.lineTo(-0.15, 0.31);
-    s.quadraticCurveTo(-0.19, 0.31, -0.19, 0.27);
-    s.closePath();
-    return new ExtrudeGeometry(s, {
-      depth: 0.014,
-      bevelEnabled: true,
-      bevelSegments: 2,
-      steps: 1,
-      bevelSize: 0.008,
-      bevelThickness: 0.004,
-    });
-  }, []);
-  useEffect(() => () => shape.dispose(), [shape]);
   const chair = desk.kind !== "equipment";
-  if (chair)
-    add(
-      woodBoxes,
-      seatX,
-      0.455,
-      0,
-      CLASSROOM_CHAIR.seatDepth,
-      0.025,
-      CLASSROOM_CHAIR.width,
-      "#b98b55",
-    );
+  const chairs = useMemo(
+    () => [{ x: seatX, z: 0, yaw: -Math.PI / 2, id: desk.id }],
+    [seatX, desk.id],
+  );
   return (
     <group
       position={[desk.x, 0, desk.z]}
@@ -980,7 +980,6 @@ const Desk = ({
       name={`Classroom desk ${desk.id}`}
     >
       <FacadeBatch boxes={b} />
-      <FacadeBatch boxes={woodBoxes} surfaceMap={wood} />
       {[-1, 1].map((sign) => (
         <FacadeRail
           key={sign}
@@ -990,40 +989,16 @@ const Desk = ({
           radius={0.017}
         />
       ))}
-      {chair ? (
-        <group name="Bent plywood chair">
-          <mesh
-            geometry={shape}
-            position={[seatX + 0.2, 0.53, 0.0]}
-            rotation={[0, Math.PI / 2, -0.07]}
-            castShadow
-          >
-            <meshStandardMaterial color="#b98b55" map={wood} roughness={0.62} />
-          </mesh>
-          {[-1, 1].flatMap((a) =>
-            [-1, 1].map((z) => (
-              <FacadeRail
-                key={`${a}${z}`}
-                a={[seatX + a * 0.19, 0.018, z * 0.19]}
-                b={[seatX + a * 0.145, 0.45, z * 0.145]}
-                color="#8f9993"
-                radius={0.014}
-              />
-            )),
-          )}
-          {[-1, 1].map((z) => (
-            <FacadeRail
-              key={z}
-              a={[seatX + 0.14, 0.42, z * 0.15]}
-              b={[seatX + 0.22, 0.79, z * 0.15]}
-              color="#919b95"
-              radius={0.012}
-            />
-          ))}
+      {desk.kind === "teacher" ? (
+        <group position={[seatX, 0, 0]}>
+          <ClassroomOfficeChair />
         </group>
+      ) : chair ? (
+        <SchoolChairs placements={chairs} />
       ) : null}
       {desk.lamp ? <TaskLamp equipment={desk.kind === "equipment"} /> : null}
       {desk.kind === "braille" ? <BrailleTypewriter /> : null}
+      <ClassroomStationery desk={desk} />
       {desk.kind === "equipment" ? (
         <group name="Low-vision reading workstation">
           <mesh
@@ -1074,17 +1049,24 @@ const NorthDetails = ({
     add(b, 3.55 + side * 1.47, 1.46, 0.08, 0.045, 1.13, 0.05, "#b78e58");
   }
   add(b, 4.38, 1.49, 0.082, 0.86, 0.88, 0.008, "#477054");
-  for (let i = 0; i < 5; i++)
+  const pageTilts = [-0.06, 0.07, -0.04, 0.045, -0.075];
+  for (let i = 0; i < 5; i++) {
+    const px = 2.3 + (i % 3) * 0.42 + [0.01, -0.025, 0.02, -0.02, 0.015][i];
+    const py =
+      1.18 + Math.floor(i / 3) * 0.48 + [0.02, -0.015, 0.03, -0.025, 0.005][i];
+    add(b, px, py, 0.086, 0.25, 0.36, 0.005, "#e9eadf");
+    b[b.length - 1].rotationZ = pageTilts[i];
     add(
       b,
-      2.3 + (i % 3) * 0.42,
-      1.18 + Math.floor(i / 3) * 0.48,
-      0.086,
-      0.25,
-      0.36,
-      0.005,
-      "#e9eadf",
+      px - 0.162 * Math.sin(pageTilts[i]),
+      py + 0.162 * Math.cos(pageTilts[i]),
+      0.094,
+      0.009,
+      0.009,
+      0.006,
+      i % 2 ? "#a84e43" : "#4e677a",
     );
+  }
   const pierZ = classroomBayAt(r, r.width) + 0.06;
   add(b, r.width - 0.05, 3.03, pierZ, 0.05, 0.37, 0.38, "#d1d7ce");
   add(b, r.width - 0.045, 1.34, pierZ, 0.05, 0.07, 0.22, "#d9d9ca");
@@ -1152,11 +1134,13 @@ export const ClassroomInterior = ({
   cutaway = false,
   standalone = false,
   lightsOn = true,
+  time,
 }: {
   data: NeighborhoodData;
   cutaway?: boolean;
   standalone?: boolean;
   lightsOn?: boolean;
+  time?: Date;
 }) => {
   const r = useMemo(() => classroomRegistration(data), [data]);
   const northClip = useMemo(() => classroomClerestoryClip(r), [r]);
@@ -1187,7 +1171,8 @@ export const ClassroomInterior = ({
         <ClassroomCeiling r={r} cutaway={cutaway} lightsOn={lightsOn} />
         <BayStructure r={r} cutaway={cutaway} />
         <Chalkboard r={r} />
-        <ClassroomSink />
+        <ClassroomSink time={time} />
+        <ClassroomTeachingTools />
         <ClassroomBlinds r={r} />
         <Storage r={r} />
         <NorthDetails r={r} cutaway={cutaway} />

@@ -1,26 +1,35 @@
 # School short film
 
-The target is approximately 60 seconds at 1080 × 1920, 30 fps. The current
-`HalleSchoolMovie` is the **16-second opening assembly**, containing the two
+The initial target was approximately 60 seconds at 1080 × 1920, 30 fps. All
+shot ideas are retained; duration can grow or the film can become two logical,
+self-contained parts. The current `HalleSchoolMovie` is the **19-second opening
+assembly**, containing the three
 completed shots below. Unfinished shots have not been filled with black frames
 or repeated footage. `HalleSchoolMovieSafeArea` shows the editing guides.
 
-| Shot | Proposed seconds | State |
-| --- | ---: | --- |
-| North Haupteingang establishment | 6 | Built: pedestrian eye height on the school-side sidewalk northwest of the entrance, looking southeast with a 0.9m move |
-| Plush frog approaching the west entrance | 10 | Built: Voyager plush model, contact-aware walk and circling crane |
-| Classroom desk POV / chalkboard | 8 | Planned; restrained handheld pan |
-| Aula dining / performer panorama | 8 | Planned |
-| Aula balcony facing performer | 4 | Optional; first candidate to omit if the edit feels rushed |
-| Turnhalle interior pan | 6 | Planned |
-| Frog riding the courtyard swing | 8 | Planned; requires a separate checked swing/contact animation |
-| South courtyard crane | 5 | Planned |
-| Sportplatz pan | 5 | Planned |
+| Shot                                     | Proposed seconds | State                                                                                                                  |
+| ---------------------------------------- | ---------------: | ---------------------------------------------------------------------------------------------------------------------- |
+| North Haupteingang establishment         |                6 | Built: pedestrian eye height on the school-side sidewalk northwest of the entrance, looking southeast with a 0.9m move |
+| Plush frog approaching the west entrance |               10 | Built: high roof overview with continuous descent and a gentle rear-following arc throughout the walk                  |
+| Classroom 306 stair landing / door plate |                3 | Built: leftward camera turn with a centered plate close-up                                                             |
+| Classroom desk POV / chalkboard          |                8 | Planned; restrained handheld pan                                                                                       |
+| Aquarium and braille board               |                5 | Planned; moving fish, bubbles, surface ripples and slow zoom/pan                                                       |
+| Aula dining / performer panorama         |                8 | Planned                                                                                                                |
+| Aula balcony facing performer            |                4 | Planned; retained as its own idea                                                                                      |
+| Turnhalle interior pan                   |                6 | Planned                                                                                                                |
+| Frog riding the courtyard swing          |                8 | Planned; requires a separate checked swing/contact animation                                                           |
+| South courtyard crane                    |                5 | Planned                                                                                                                |
+| Sportplatz pan                           |                5 | Planned                                                                                                                |
 
-These editorial allocations sum to 60 seconds and remain a proposal. Allow any
-future transition overlap inside that budget. Scene timing and individual shot
+These editorial allocations now sum to 68 seconds and remain a proposal,
+before any second establishment shot or transitions. Nothing is shortened or
+replaced to enforce the original target. A possible split is a morning part
+(arrival, classroom and aquarium), then an afternoon part with another school
+establishment, Aula, gym and outdoor activities. The split and extra establishment
+are editorial options, not authored footage. Scene timing and individual shot
 props live inline in `SchoolMovieTimeline.tsx`. The connected standalone shots
-are `HalleSchoolEstablishShot` and `HalleSchoolArrivalShot`; double-click their
+are `HalleSchoolEstablishShot`, `HalleSchoolArrivalShot` and
+`HalleSchoolClassroomEastDoorShot`; double-click their
 clips to open them. Generated terrain, vegetation and character joints are one
 procedural template per shot, rather than individually editable timeline clips.
 
@@ -57,6 +66,22 @@ the feet remain planted. Freely hanging arms swing in opposition, with mostly
 extended elbows and no belly hold. This is deterministic kinematic animation
 with contact/clearance constraints, not a general rigid-body walking simulator.
 
+The crane opens 140m above the highest school roof, backed off far enough to
+capture the building. It descends continuously throughout the ten-second walk,
+with geometric distance interpolation for a steady visual approach. It reaches
+the close following position at the end, rather than diving early and waiting.
+A gentle 60-degree rear arc develops during the descent; the camera stays behind
+Tibik and finishes 6.5m away horizontally and 4.8m above the courtyard. Source
+surface/segment and conservative tree-crown checks cover the whole move. This
+is a cinematic camera path, not a physical drone flight simulation.
+
+The aerial uses a distance-adaptive perspective near plane (0.15–8m), updating
+the projection each frame. Retaining the close-up 0.025m near plane at the high
+camera caused visible depth fighting between millimetre-offset paving and
+terrain. Before/after native stills confirm that the camera precision change
+removes those broken surface patches without moving the paving. This uses the
+documented [Three.js perspective camera API](https://threejs.org/docs/pages/PerspectiveCamera.html).
+
 Useful ideas were studied in the user's [Papiertonne gait](https://github.com/HugeFrog24/tibik-papiertonne/blob/fc317341b3824263be0f390e04345430350952e8/src/characters/gait.ts),
 [arc-length walk path](https://github.com/HugeFrog24/tibik-papiertonne/blob/fc317341b3824263be0f390e04345430350952e8/src/characters/walkPath.ts)
 and [collision helpers](https://github.com/HugeFrog24/tibik-papiertonne/blob/fc317341b3824263be0f390e04345430350952e8/src/physics/collision.ts).
@@ -77,10 +102,147 @@ every stance at 60 samples/second, both initial plants and all 18 steps, terrain
 clearance/contact, a separate sloped-ground fixture, reachable hanging arms,
 contact-boundary continuity, random-seek determinism, source wall and fixture
 clearance, camera sightlines, portrait reserves and sidewalk camera placement.
-The remaining tests protect the existing school/vehicle geometry and all 180
-pre-existing composition presets. Four new movie/shot/guide compositions bring
-the registry to 184 unique IDs.
+The remaining tests protect the existing school/vehicle geometry and the
+composition registry. Six new movie/shot/guide/landing compositions bring the
+registry to 186 unique IDs. Existing IDs are preserved; the arrival shot's
+camera defaults were deliberately revised at the user's request.
 
 Local review renders and motion samples are under `outputs/school-movie-review/`
-(ignored). A working composition is provided; a final 60-second film/export has
+(ignored). A working composition is provided; the complete planned film/export has
 not yet been authored.
+
+## Proposed school-day timing
+
+The editorial day is 13 May 2026 in Europe/Berlin. This is a fictional shot
+schedule, aligned with the existing eight-lesson bell timetable, rather than a
+claim about a particular pupil's real timetable.
+
+| Shot                                  | Story time  |
+| ------------------------------------- | ----------- |
+| North entrance establishment          | 07:20–07:21 |
+| West entrance arrival                 | 07:21–07:28 |
+| Stair landing / room 306 plate        | 07:28–07:30 |
+| Classroom, seated at the first bell   | 07:30–08:15 |
+| Aquarium / braille board during break | 08:15–08:20 |
+| Aula lunch / performance              | 13:00–13:20 |
+| Aula balcony                          | 13:20–13:25 |
+| Turnhalle, seventh lesson             | 13:30–14:15 |
+| Swing after the eighth lesson         | 15:10–15:20 |
+| South courtyard                       | 15:20–15:25 |
+| Sports field                          | 15:25–15:30 |
+
+`schoolFilmSchedule.ts` maps frames proportionally to these intervals. Missing
+hours are skipped at cuts. Sun/sky, analog hands, digital scene time and bell
+events consume that mapping. Wind, gait and camera motion retain physical movie
+seconds. The current opening ends before the 07:30 bell; the classroom shot is
+still planned. See [the clock inventory](CLOCK_INVENTORY.md).
+
+Reminder for the next shot pass: keep the **aquarium and braille-board shot**
+alongside the balcony idea. Include moving fish, air bubbles, rippling water and
+a slow zoom/pan. Add corals and underwater flowers, checking
+fish/plant/glass/substrate clearance. These additions remain pending, rather
+than being represented by placeholder footage.
+
+## Classroom landing shot
+
+The east landing shares the actual classroom door, threshold and surveyed roof
+registration. Its short descending stair and interior finishes are interpreted,
+not a measured stair survey. The blue leaf has cream hardware and blue reveal
+liners closing the plaster gap. The white plate reads blue “Raum 306” and black
+“Klasse 10” / “und Tibik”, in a grey U holder with no upper rail. The joke and
+sticky note from the reference are omitted.
+
+The portrait movie camera turns left while approaching around the plate,
+keeping it centered in the usable portrait area; the close-up card is over 500
+pixels high at native resolution. `HalleClassroomEastDoorPlate` is a separate wide inspection of that same
+geometry under 4-OG / Classroom / East. The main movie hides credits; standalone
+views retain them. The 19-second assembly stops at this lead-in: the seated
+classroom shot and its 07:30 bell have yet to be authored.
+
+## Incremental export and quality review
+
+Export the first 15 seconds at native 1080 × 1920 / 30 fps:
+
+```sh
+npm run render:chunks -- --composition HalleSchoolMovie --seconds 15 --capture-frames --output renders/school-opening-15s.mp4
+```
+
+This uses the Voyager workflow: muted H.264 video chunks followed by one
+continuous soundtrack mux, avoiding independently encoded audio joins. The
+chunks cover frames 0–179, 180–359 and 360–449. Omit `--seconds` for the whole
+current 19-second assembly (four chunks; the last ends at frame 569).
+
+```sh
+# Rerender only the last three seconds, reusing chunks 0 and 1:
+npm run render:chunks -- --composition HalleSchoolMovie --seconds 15 --capture-frames --changed 2 --output renders/school-opening-15s.mp4
+# Reuse all matching cached video chunks and remux the audio:
+npm run render:chunks -- --composition HalleSchoolMovie --seconds 15 --capture-frames --changed none --output renders/school-opening-15s.mp4
+```
+
+Chunk indexes start at zero. Cache manifests validate range, dimensions, fps,
+render profile and composition props. **Source dependency invalidation is
+manual:** list every affected index when changing shared geometry, lighting or
+materials, or omit `--changed` to render all chunks. Capture mode retains PNGs
+for review; retain the same flag when reusing that cache. Cached exports and
+quality artifacts remain under ignored `renders/` and `outputs/` directories.
+
+The school placeholder is non-musical ventilation/courtyard hum generated with
+Sound. The original 16-second take is uniformly amplified (+40 dB, 24-bit PCM)
+and extended to 19 seconds with a 0.25-second equal-power crossfade into its own
+opening ambience; its first 15.75 seconds are unchanged. The timeline/exporter
+applies 0.32 gain and half-second outer fades. Original take and continuation
+stay private. The supplied school
+bell remains unchanged and is mixed at scheduled events. Future extensions
+beyond the current source length require a longer soundtrack; the exporter
+rejects an undersized source instead of introducing silence.
+
+`scripts/check-film-quality.py` examines every decoded frame's timing and native
+checksum, then screens RGB triplets using optical-flow registration, subpixel
+edge uncertainty and forward/backward flow consistency. It excludes the intentional
+six-second cut. It also checks decoded audio against the expected continuous
+source, interior silence, clipping and the six-/twelve-second joins. Optional
+analysis dependencies are `numpy` and `opencv-python-headless`; install them in
+an isolated environment. Synthetic controls include an injected full-frame
+flash, a local colored pop and normal camera translation, accelerating zoom and JSON-safe low-confidence reporting.
+
+```sh
+python scripts/check-film-quality.py renders/school-opening-15s.mp4 --source-audio public/audio/school-opening-placeholder.wav --report outputs/school-render-review/quality.json
+node scripts/check-school-render.mjs renders/chunks/HalleSchoolMovie/bundle
+```
+
+The latter compares native PNG hashes at discontinuous fresh-page seeks versus
+captured export frames, including cut/chunk boundaries. The screen is evidence
+against flashes, state/history dependence, missing frames and soundtrack gaps;
+it cannot certify the absence of all fine texture shimmer or subjective pan
+judder. Review flagged regions and actual images before accepting an export.
+
+The reviewed opening has 450 native frames at 30fps, zero detected flash
+candidates, duplicate frames or motion spikes, and timestamp spacing within
+0.7 microseconds of the expected interval. Its 720,000 audio samples have no
+interior silent windows or clipping and correlate 0.999699 with the continuous
+source. Six discontinuous native PNG replays from the publication-tree bundle
+match the captured frames byte for byte. The JSON report records the video and
+source-audio SHA-256 values; these results retain the screening limits above.
+
+## Classroom dressing
+
+The classroom now has a shared scheduled analog clock over the relocated basin
+and mirror, a shorter teaching-tool board with full-size demonstration tools,
+and a bottom chalk tray with a yellow sponge. The west door has classroom-side
+hinges on the left and its handle on the right. Pinned pages are individually
+skewed.
+
+Student chairs use the same `SchoolChairs` factory as the Aula and corridor,
+including the curved lower sled loops and level backrests. The teacher instead
+has a black five-caster office chair without arms/pedal and a two-metre desk.
+The computer desks retain their original placements. Student rows are denser,
+with a narrow window-side gap and a larger north/braille-side aisle; small,
+visible yaw differences are checked for tabletop intersections and chair travel.
+
+Seeded folders, ruled pads, pencil cases and writing tools have separate
+in-plane angles. Deterministic rejection packing keeps them within their desk,
+away from lamps/brailler and from one another. Each student has one pencil case;
+the teacher has none and instead has a blue 21.5 × 30.4 cm Klassenbuch with blank
+identification fields. The brailler's emerged paper is a thin backward-curled
+surface with raised-dot samples following its curve. The emerged sheet rises
+only 5.5cm and bends 17cm backward, ending almost horizontal within the desk.

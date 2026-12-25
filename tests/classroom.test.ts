@@ -130,7 +130,10 @@ test("door left-hand locations, cabinet, and nonuniform table trace have clear p
       if (f !== other) assert.ok(!overlap(f, other), `${f.id}/${other.id}`);
   }
   for (const d of desks.filter((d) => d.kind === "pupil"))
-    assert.equal(d.yaw, 0, "pupils face west");
+    assert.ok(
+      Math.abs(d.yaw) < (5 * Math.PI) / 180,
+      "pupils face west with the requested slight yaw skew",
+    );
   assert.notEqual(
     desks[0].z,
     desks[2].z,
@@ -154,7 +157,7 @@ test("user revisions put teacher chair west of east-facing desk, fill P7 gap and
     p7 = desks.find((d) => d.id === "P7")!,
     sink = classroomSink();
   assert.equal(teacher.kind, "teacher");
-  assert.equal(teacher.yaw, Math.PI);
+  assert.ok(Math.abs(teacher.yaw - Math.PI) < (5 * Math.PI) / 180);
   const teacherBackX =
     teacher.x +
     (CLASSROOM_CHAIR.seatOffset + CLASSROOM_CHAIR.backReach) *
@@ -300,7 +303,7 @@ test("long north-bay braille desk faces south, fits its equipment and clears the
   assert.equal(desk.kind, "braille");
   assert.ok(desk.width > p1.width + 0.5);
   assert.ok(
-    Math.abs(Math.cos(desk.yaw)) < 1e-10 && Math.sin(desk.yaw) > 0.999,
+    Math.abs(Math.cos(desk.yaw)) < 0.09 && Math.sin(desk.yaw) > 0.995,
     "seated pupil faces +Z/south",
   );
   assert.ok(

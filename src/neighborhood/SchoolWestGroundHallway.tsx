@@ -8,7 +8,7 @@ import {
 } from "three";
 import type { NeighborhoodData } from "./neighborhoodData";
 import { FacadeBatch } from "./SchoolCourtyardFacades";
-import { AulaChairs } from "./AulaInterior";
+import { SchoolChairs } from "./SchoolChairs";
 import { FacadeRail } from "./FacadeRail";
 import {
   westGroundHallLayout,
@@ -145,7 +145,7 @@ export const SchoolWestGroundHallway = ({
           G.guestbookStation.chairZ,
         ]}
       >
-        <AulaChairs
+        <SchoolChairs
           placements={[
             {
               id: "west-ground-guestbook",

@@ -41,6 +41,28 @@ const formatter = new Intl.DateTimeFormat("de-DE", {
 });
 export const formatMovieTime = (date: Date) => formatter.format(date);
 
+const clockFormatter = new Intl.DateTimeFormat("en-GB", {
+  timeZone: HALLE_TIME_ZONE,
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hourCycle: "h23",
+});
+/** Shared civil-time dial math for all future analog clocks; includes fractional hands. */
+export const analogClockAngles = (date: Date) => {
+  const parts = clockFormatter.formatToParts(date);
+  const number = (type: Intl.DateTimeFormatPartTypes) =>
+    Number(parts.find((p) => p.type === type)!.value);
+  const seconds = number("second") + date.getUTCMilliseconds() / 1000;
+  const minutes = number("minute") + seconds / 60;
+  const hours = (number("hour") % 12) + minutes / 60;
+  return {
+    hour: (-hours * Math.PI) / 6,
+    minute: (-minutes * Math.PI) / 30,
+    second: (-seconds * Math.PI) / 30,
+  };
+};
+
 export type SchoolCalendar = {
   from: string;
   through: string;

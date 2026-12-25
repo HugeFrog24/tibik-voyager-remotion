@@ -1,19 +1,14 @@
+import { SchoolChairs } from "./SchoolChairs";
+import { SchoolWallClock } from "./SchoolWallClock";
 import { horizontalBasisRotation } from "./sceneGeometry";
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo } from "react";
 import {
   CanvasTexture,
-  CurvePath,
-  LineCurve3,
-  QuadraticBezierCurve3,
   DoubleSide,
   ExtrudeGeometry,
-  InstancedMesh,
-  Object3D,
   RepeatWrapping,
   Shape,
   SRGBColorSpace,
-  TubeGeometry,
-  Vector3,
 } from "three";
 import type { NeighborhoodData } from "./neighborhoodData";
 import { FacadeBatch } from "./SchoolCourtyardFacades";
@@ -28,7 +23,6 @@ import {
   aulaStageCenter,
   aulaStageSteps,
   aulaStageLanding,
-  type AulaChairPlacement,
   type AulaRegistration,
 } from "./aulaLayout";
 import { AulaServiceArea } from "./AulaServiceArea";
@@ -153,115 +147,6 @@ const Parquet = ({
       <planeGeometry args={[width, length]} />
       <meshStandardMaterial map={map} roughness={0.5} metalness={0.02} />
     </mesh>
-  );
-};
-
-export const AulaChairs = ({
-  placements,
-}: {
-  placements: AulaChairPlacement[];
-}) => {
-  const ref = useRef<InstancedMesh>(null);
-  const model = useMemo(() => {
-    const boxes: Box[] = [];
-    placements.forEach((p, i) => {
-      const local = (
-        x: number,
-        y: number,
-        z: number,
-        w: number,
-        h: number,
-        d: number,
-        color = i % 5 === 0 ? "#a97542" : "#b88a51",
-      ) =>
-        add(
-          boxes,
-          p.x + x * Math.cos(p.yaw) + z * Math.sin(p.yaw),
-          y,
-          p.z - x * Math.sin(p.yaw) + z * Math.cos(p.yaw),
-          w,
-          h,
-          d,
-          color,
-          p.yaw,
-        );
-      local(0, 0.438, 0, AULA.chair.width, 0.028, 0.38);
-      local(0, 0.692, -0.205, AULA.chair.width - 0.012, 0.275, 0.025);
-      // Short floor glides support the newly visible lower metal loops.
-      for (const side of [-1, 1])
-        for (const z of [-0.12, 0.12])
-          local(
-            side * 0.17,
-            0.006 + AULA.chair.glideHeight / 2,
-            z,
-            0.032,
-            AULA.chair.glideHeight,
-            0.045,
-            "#4b504c",
-          );
-    });
-    // Explicit straight runs and tight corner bends prevent spline overshoot
-    // below the parquet, and avoid the earlier broad, round lower arc.
-    const curve = new CurvePath<Vector3>(),
-      base = AULA.chair.runnerBaseHeight;
-    const p = (y: number, z: number) => new Vector3(0, y, z);
-    curve.add(new LineCurve3(p(0.7, -0.218), p(base + 0.04, -0.218)));
-    curve.add(
-      new QuadraticBezierCurve3(
-        p(base + 0.04, -0.218),
-        p(base, -0.218),
-        p(base, -0.178),
-      ),
-    );
-    curve.add(new LineCurve3(p(base, -0.178), p(base, 0.18)));
-    curve.add(
-      new QuadraticBezierCurve3(
-        p(base, 0.18),
-        p(base, 0.22),
-        p(base + 0.04, 0.22),
-      ),
-    );
-    curve.add(new LineCurve3(p(base + 0.04, 0.22), p(0.385, 0.22)));
-    curve.add(
-      new QuadraticBezierCurve3(p(0.385, 0.22), p(0.415, 0.22), p(0.415, 0.19)),
-    );
-    curve.add(new LineCurve3(p(0.415, 0.19), p(0.415, 0)));
-    return { boxes, tube: new TubeGeometry(curve, 48, 0.0115, 8, false) };
-  }, [placements]);
-  useLayoutEffect(() => {
-    const o = new Object3D();
-    placements.forEach((p, i) =>
-      [-1, 1].forEach((side, j) => {
-        o.position.set(
-          p.x + side * 0.17 * Math.cos(p.yaw),
-          0,
-          p.z - side * 0.17 * Math.sin(p.yaw),
-        );
-        o.rotation.set(0, p.yaw, 0);
-        o.updateMatrix();
-        ref.current!.setMatrixAt(i * 2 + j, o.matrix);
-      }),
-    );
-    ref.current!.instanceMatrix.needsUpdate = true;
-    ref.current!.computeBoundingSphere();
-  }, [placements]);
-  useEffect(() => () => model.tube.dispose(), [model]);
-  return (
-    <group name="Plywood chairs with tubular sled frames">
-      <FacadeBatch boxes={model.boxes} />
-      <instancedMesh
-        ref={ref}
-        args={[model.tube, undefined, placements.length * 2]}
-        castShadow
-        receiveShadow
-      >
-        <meshStandardMaterial
-          color="#b9c3c4"
-          metalness={0.8}
-          roughness={0.27}
-        />
-      </instancedMesh>
-    </group>
   );
 };
 
@@ -1007,10 +892,12 @@ export const AulaInterior = ({
   cutaway = false,
   lightsOn = false,
   serviceDoorOpen = 1,
+  time,
 }: {
   data: NeighborhoodData;
   cutaway?: boolean;
   lightsOn?: boolean;
+  time?: Date;
   serviceDoorOpen?: number;
 }) => {
   const r = useMemo(() => aulaRegistration(data), [data]);
@@ -1055,10 +942,10 @@ export const AulaInterior = ({
       <Parquet room={r} />
       <WallsAndDoors room={r} cutaway={cutaway} wood={wood} />
       <Stage room={r} wood={wood} lightsOn={lightsOn} cutaway={cutaway} />
-      <AulaChairs placements={audience} />
+      <SchoolChairs placements={audience} />
       <group name="Six dining tables, six chairs each">
         <FacadeBatch boxes={tables} surfaceMap={wood} />
-        <AulaChairs placements={dining.chairs} />
+        <SchoolChairs placements={dining.chairs} />
       </group>
       <NorthArea
         room={r}
@@ -1076,40 +963,7 @@ export const AulaInterior = ({
           position={[r.width - 0.035, 3.85, 13.2]}
           rotation={[0, -Math.PI / 2, 0]}
         >
-          <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[0.245, 0.245, 0.035, 32]} />
-            <meshStandardMaterial
-              color="#8c9991"
-              metalness={0.6}
-              roughness={0.4}
-            />
-          </mesh>
-          <mesh position={[0, 0, 0.022]}>
-            <circleGeometry args={[0.217, 32]} />
-            <meshStandardMaterial color="#eee9d8" />
-          </mesh>
-          {Array.from({ length: 12 }, (_, i) => (
-            <mesh
-              key={i}
-              position={[
-                Math.sin((i * Math.PI) / 6) * 0.188,
-                Math.cos((i * Math.PI) / 6) * 0.188,
-                0.026,
-              ]}
-              rotation={[0, 0, (-i * Math.PI) / 6]}
-            >
-              <boxGeometry args={[0.009, 0.028, 0.004]} />
-              <meshStandardMaterial color="#48554e" />
-            </mesh>
-          ))}
-          <mesh position={[0.053, 0.035, 0.03]} rotation={[0, 0, -0.95]}>
-            <boxGeometry args={[0.015, 0.145, 0.008]} />
-            <meshStandardMaterial color="#334139" />
-          </mesh>
-          <mesh position={[-0.024, 0.071, 0.032]} rotation={[0, 0, 0.3]}>
-            <boxGeometry args={[0.012, 0.17, 0.009]} />
-            <meshStandardMaterial color="#334139" />
-          </mesh>
+          <SchoolWallClock time={time} />
         </group>
       ) : null}
       {lightsOn

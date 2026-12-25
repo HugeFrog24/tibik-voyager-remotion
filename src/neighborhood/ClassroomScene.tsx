@@ -2,7 +2,13 @@ import { useSchoolData } from "./useSchoolData";
 import { useLayoutEffect, useMemo } from "react";
 import { useThree } from "@react-three/fiber";
 import { ThreeCanvas } from "@remotion/three";
-import { AbsoluteFill, Interactive, useVideoConfig } from "remotion";
+import {
+  AbsoluteFill,
+  Interactive,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
+import { movieTimeAtFrame, type MovieClockConfig } from "./movieClock";
 import { PCFShadowMap } from "three";
 import type { NeighborhoodData } from "./neighborhoodData";
 import {
@@ -14,7 +20,12 @@ import {
 import { ClassroomInterior } from "./ClassroomInterior";
 import { SceneReflections } from "./SceneReflections";
 
-type Props = { view: ClassroomView; lightsOn: boolean; showLegend: boolean };
+type Props = {
+  view: ClassroomView;
+  lightsOn: boolean;
+  showLegend: boolean;
+  movieClock?: MovieClockConfig;
+};
 const Camera = ({
   data,
   view,
@@ -35,8 +46,17 @@ const Camera = ({
   }, [camera, data, view]);
   return null;
 };
-export const ClassroomScene = ({ view, lightsOn, showLegend }: Props) => {
-  const { width, height } = useVideoConfig();
+export const ClassroomScene = ({
+  view,
+  lightsOn,
+  showLegend,
+  movieClock,
+}: Props) => {
+  const { width, height, fps } = useVideoConfig();
+  const frame = useCurrentFrame();
+  const time = movieClock
+    ? movieTimeAtFrame(movieClock, frame, fps)
+    : undefined;
   const data = useSchoolData(
     "Loading registered rooftop classroom",
     "Classroom shell",
@@ -88,6 +108,7 @@ export const ClassroomScene = ({ view, lightsOn, showLegend }: Props) => {
             shadow-normalBias={0.005}
           />
           <ClassroomInterior
+            time={time}
             data={data}
             standalone
             cutaway={view === "map"}

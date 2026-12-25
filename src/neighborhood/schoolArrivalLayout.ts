@@ -1,4 +1,4 @@
-import { CubicBezierCurve3, Vector3 } from "three";
+import { Box3, CubicBezierCurve3, Vector3 } from "three";
 import { plushWalkRoot } from "../frog/plushWalk.ts";
 import {
   terrainSurfaceHeight,
@@ -6,6 +6,7 @@ import {
 } from "./neighborhoodData.ts";
 import { ENTRANCE_PAVING, SCHOOL_NORTH } from "./schoolNorthLayout.ts";
 import { westGroundHallRegistration } from "./westGroundHallLayout.ts";
+import { SCHOOL_BUILDING_ID } from "./schoolRoofLayout.ts";
 
 export type SchoolArrivalSettings = {
   frogScale: number;
@@ -32,8 +33,19 @@ const makeLayout = (data: NeighborhoodData) => {
   );
   path.arcLengthDivisions = 2048;
   path.updateArcLengths();
+  const roof = new Box3().setFromArray(
+    data.buildings.find((b) => b.id === SCHOOL_BUILDING_ID)!.roofs,
+  );
+  const aerialTarget = roof.getCenter(new Vector3());
+  const aerialEye = aerialTarget
+    .clone()
+    .addScaledVector(outward, 160)
+    .addScaledVector(hall.south, 38)
+    .setY(roof.max.y + 140);
   return {
     path,
+    aerialEye,
+    aerialTarget,
     entrance: hall.westPoint,
     ground: (x: number, z: number) => terrainSurfaceHeight(data, x, z) + 0.003,
   };
@@ -58,29 +70,43 @@ export const schoolArrivalCamera = (
   seconds: number,
   settings: SchoolArrivalSettings,
 ) => {
-  const { path, ground } = schoolArrivalLayout(data);
+  const { path, ground, aerialEye, aerialTarget } = schoolArrivalLayout(data);
   const root = plushWalkRoot(
     path,
     arrivalWalkSettings(settings.frogScale),
     seconds,
   );
+  // Spread the aerial descent across his complete walk. Geometric distance
+  // interpolation keeps the visual approach steady rather than rushing the
+  // last few metres or reaching the follow position early and waiting.
   const u = Math.max(0, Math.min(1, seconds / 10));
-  const eased = u * u * (3 - 2 * u);
-  const azimuth = ((-35 + settings.orbitDegrees * eased) * Math.PI) / 180;
-  const radius = 3.8 + 1.0 * eased;
+  const eased = u;
+  const arc = Math.max(0, Math.min(90, settings.orbitDegrees));
+  const azimuth = ((-arc / 2 + arc * eased) * Math.PI) / 180;
+  const radius = 5.8 + 0.7 * eased;
   const floor = ground(root.position.x, root.position.z);
+  const forward = new Vector3(Math.sin(root.yaw), 0, Math.cos(root.yaw));
+  const right = new Vector3(forward.z, 0, -forward.x);
   const eye = root.position
     .clone()
-    .add(
-      new Vector3(
-        Math.cos(azimuth) * radius,
-        floor + 1.8 + (settings.craneHeight - 1.8) * eased,
-        Math.sin(azimuth) * radius,
-      ),
-    );
-  // Remain locked to the actor while gradually revealing the school behind him.
+    .addScaledVector(forward, -Math.cos(azimuth) * radius)
+    .addScaledVector(right, Math.sin(azimuth) * radius);
+  eye.y = floor + 3 + (settings.craneHeight - 3) * eased;
+  // Stay behind the walking direction; the wider radius reveals the Schulhof.
   const target = root.position.clone().setY(floor + settings.frogScale * 2.8);
-  return { eye, target };
+  const wideDistance = aerialEye.distanceTo(aerialTarget);
+  const closeDistance = eye.distanceTo(target);
+  const distance = wideDistance * Math.pow(closeDistance / wideDistance, u);
+  const dive = (wideDistance - distance) / (wideDistance - closeDistance);
+  const finalEye = aerialEye.clone().lerp(eye, dive);
+  const finalTarget = aerialTarget.clone().lerp(target, dive);
+  return {
+    eye: finalEye,
+    target: finalTarget,
+    // A close-up 25mm near plane wastes depth precision at aerial distances,
+    // making the millimetre-offset terrain/paving layers fight each other.
+    near: Math.max(0.15, Math.min(8, finalEye.distanceTo(finalTarget) / 25)),
+  };
 };
 
 /** Pedestrian-eye camera on the actual school-side sidewalk, looking southeast. */
@@ -109,5 +135,6 @@ export const schoolEstablishCamera = (
     terrainSurfaceHeight(data, eye.x, eye.z) +
     ENTRANCE_PAVING.surfaceHeight +
     1.65;
-  return { eye, target: world(0, 13.4, SCHOOL_NORTH.wallZ) };
+  // Aim at the projecting entrance/stair landing, not the wall behind its side return.
+  return { eye, target: world(0, 12.9, SCHOOL_NORTH.stairTopZ) };
 };

@@ -4,21 +4,8 @@ import {
 } from "./neighborhoodData.ts";
 import { eastFacingOutdoorBench } from "./outdoorBenchLayout.ts";
 
-export type PlayPoint = [number, number, number];
-export type PlayBox = {
-  position: PlayPoint;
-  scale: PlayPoint;
-  color: string;
-  material: "wood" | "concrete" | "paint";
-  rotationY?: number;
-};
-export type PlayBar = {
-  a: PlayPoint;
-  b: PlayPoint;
-  radius: number;
-  color: string;
-  material: "wood" | "rope" | "metal";
-};
+import type { PlayPoint, PlayBox, PlayBar } from "./playgroundTypes.ts";
+export type { PlayPoint, PlayBox, PlayBar } from "./playgroundTypes.ts";
 
 // User sketch: east-side tower, ladder immediately west, net farther west.
 // The slide leaves the north side. Dimensions are interpreted, not surveyed.

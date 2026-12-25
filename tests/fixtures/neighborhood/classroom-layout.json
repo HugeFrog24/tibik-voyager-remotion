@@ -319,7 +319,7 @@
       "center": 6.321206091087222,
       "width": 0.9,
       "height": 2.1,
-      "evidence": "User: left when facing west; weather clip 0\u201320s"
+      "evidence": "User: left when facing west; weather clip 0–20s"
     },
     {
       "id": "east-staircase-door",
@@ -334,30 +334,30 @@
     {
       "id": "P1",
       "x": 2.12,
-      "z": 1.65,
+      "z": 2.3,
       "width": 1.04,
       "depth": 0.68,
-      "yaw": 0,
+      "yaw": -0.06283185307179587,
       "kind": "pupil",
       "lamp": true
     },
     {
       "id": "P2",
       "x": 2.12,
-      "z": 3.55,
+      "z": 3.99,
       "width": 1.04,
       "depth": 0.68,
-      "yaw": 0,
+      "yaw": -0.07330382858376185,
       "kind": "pupil",
       "lamp": false
     },
     {
       "id": "P3",
       "x": 3.62,
-      "z": 3.49,
+      "z": 3.99,
       "width": 1.04,
       "depth": 0.68,
-      "yaw": 0,
+      "yaw": 0.07853981633974483,
       "kind": "pupil",
       "lamp": false
     },
@@ -367,17 +367,17 @@
       "z": 5.1,
       "width": 1.04,
       "depth": 0.68,
-      "yaw": 0,
+      "yaw": -0.05585053606381855,
       "kind": "pupil",
       "lamp": false
     },
     {
       "id": "P5",
       "x": 5.12,
-      "z": 3.47,
+      "z": 3.99,
       "width": 1.04,
       "depth": 0.68,
-      "yaw": 0,
+      "yaw": 0.06632251157578452,
       "kind": "pupil",
       "lamp": false
     },
@@ -387,7 +387,7 @@
       "z": 5.1,
       "width": 1.04,
       "depth": 0.68,
-      "yaw": 0,
+      "yaw": -0.08377580409572781,
       "kind": "pupil",
       "lamp": false
     },
@@ -397,7 +397,7 @@
       "z": 5.1,
       "width": 1.04,
       "depth": 0.68,
-      "yaw": 0,
+      "yaw": 0.059341194567807204,
       "kind": "pupil",
       "lamp": false
     },
@@ -425,19 +425,19 @@
       "id": "T1",
       "x": 1.35,
       "z": 4.202122740026707,
-      "width": 1.16,
+      "width": 2,
       "depth": 0.6,
-      "yaw": 3.141592653589793,
+      "yaw": 3.0892327760299634,
       "kind": "teacher",
       "lamp": false
     },
     {
       "id": "B1",
-      "x": 4.25,
-      "z": 1.02,
+      "x": 3.5,
+      "z": 1.67,
       "width": 1.8,
       "depth": 0.68,
-      "yaw": 1.5707963267948966,
+      "yaw": 1.642354826126664,
       "kind": "braille",
       "lamp": false
     }
@@ -456,7 +456,7 @@
   },
   "sink": {
     "x": 0.28,
-    "z": 0.75,
+    "z": 1.3,
     "width": 0.48,
     "depth": 0.6,
     "rimHeight": 0.84,
@@ -465,7 +465,7 @@
     "mirrorWidth": 0.54,
     "wall": "west",
     "localX": 0.28,
-    "localZ": 0.75,
+    "localZ": 1.3,
     "groupX": 0,
     "yaw": 0
   },
@@ -911,86 +911,86 @@
           "id": "P1",
           "obstruction": "east-cupboard",
           "rowPitchMeters": null,
-          "chairBackClearanceMeters": 3.6248160255159156,
+          "chairBackClearanceMeters": 3.6905476282575,
           "pullbackMeters": 0.25,
-          "remainingAfterPullbackMeters": 3.3748160255159156,
-          "seatTuckedUnderDesktopMeters": 0.11500000000000005
+          "remainingAfterPullbackMeters": 3.4405476282575,
+          "seatTuckedUnderDesktopMeters": 0.18000000000000005
         },
         {
           "id": "P2",
           "obstruction": "P3",
-          "rowPitchMeters": 1.5,
-          "chairBackClearanceMeters": 0.5,
+          "rowPitchMeters": 1.4959717158366872,
+          "chairBackClearanceMeters": 0.518395262555808,
           "pullbackMeters": 0.25,
-          "remainingAfterPullbackMeters": 0.25,
-          "seatTuckedUnderDesktopMeters": 0.11500000000000005
+          "remainingAfterPullbackMeters": 0.26839526255580803,
+          "seatTuckedUnderDesktopMeters": 0.18000000000000005
         },
         {
           "id": "P3",
           "obstruction": "P5",
-          "rowPitchMeters": 1.5,
-          "chairBackClearanceMeters": 0.5,
+          "rowPitchMeters": 1.495376000599692,
+          "chairBackClearanceMeters": 0.5238306739333557,
           "pullbackMeters": 0.25,
-          "remainingAfterPullbackMeters": 0.25,
-          "seatTuckedUnderDesktopMeters": 0.11500000000000005
+          "remainingAfterPullbackMeters": 0.2738306739333557,
+          "seatTuckedUnderDesktopMeters": 0.18000000000000005
         },
         {
           "id": "P4",
           "obstruction": "P6",
-          "rowPitchMeters": 1.5,
-          "chairBackClearanceMeters": 0.5,
+          "rowPitchMeters": 1.4976611462729714,
+          "chairBackClearanceMeters": 0.5181038898363678,
           "pullbackMeters": 0.25,
-          "remainingAfterPullbackMeters": 0.25,
-          "seatTuckedUnderDesktopMeters": 0.11500000000000005
+          "remainingAfterPullbackMeters": 0.2681038898363678,
+          "seatTuckedUnderDesktopMeters": 0.18000000000000005
         },
         {
           "id": "P5",
           "obstruction": "east-cupboard",
           "rowPitchMeters": null,
-          "chairBackClearanceMeters": 0.6248160255159154,
+          "chairBackClearanceMeters": 0.6841969230223516,
           "pullbackMeters": 0.25,
-          "remainingAfterPullbackMeters": 0.3748160255159154,
-          "seatTuckedUnderDesktopMeters": 0.11500000000000005
+          "remainingAfterPullbackMeters": 0.4341969230223516,
+          "seatTuckedUnderDesktopMeters": 0.18000000000000005
         },
         {
           "id": "P6",
           "obstruction": "east-cupboard",
           "rowPitchMeters": null,
-          "chairBackClearanceMeters": 0.6248160255159154,
+          "chairBackClearanceMeters": 0.6823335149596571,
           "pullbackMeters": 0.25,
-          "remainingAfterPullbackMeters": 0.3748160255159154,
-          "seatTuckedUnderDesktopMeters": 0.11500000000000005
+          "remainingAfterPullbackMeters": 0.4323335149596571,
+          "seatTuckedUnderDesktopMeters": 0.18000000000000005
         },
         {
           "id": "P7",
           "obstruction": "P4",
-          "rowPitchMeters": 1.5,
-          "chairBackClearanceMeters": 0.5,
+          "rowPitchMeters": 1.497359741885648,
+          "chairBackClearanceMeters": 0.5314673925212728,
           "pullbackMeters": 0.25,
-          "remainingAfterPullbackMeters": 0.25,
-          "seatTuckedUnderDesktopMeters": 0.11500000000000005
+          "remainingAfterPullbackMeters": 0.28146739252127284,
+          "seatTuckedUnderDesktopMeters": 0.18000000000000005
         },
         {
           "id": "T1",
           "obstruction": "west-board-ledge",
           "rowPitchMeters": null,
-          "chairBackClearanceMeters": 0.30500000000000016,
+          "chairBackClearanceMeters": 0.29955382451742063,
           "pullbackMeters": 0.25,
-          "remainingAfterPullbackMeters": 0.05500000000000016,
-          "seatTuckedUnderDesktopMeters": 0.07500000000000001
+          "remainingAfterPullbackMeters": 0.04955382451742063,
+          "seatTuckedUnderDesktopMeters": 0.15999999999999998
         },
         {
           "id": "B1",
           "obstruction": "north-wall",
           "rowPitchMeters": null,
-          "chairBackClearanceMeters": 0.3600000000000001,
+          "chairBackClearanceMeters": 1.08,
           "pullbackMeters": 0.25,
-          "remainingAfterPullbackMeters": 0.1100000000000001,
-          "seatTuckedUnderDesktopMeters": 0.11500000000000005
+          "remainingAfterPullbackMeters": 0.8300000000000001,
+          "seatTuckedUnderDesktopMeters": 0.18000000000000005
         }
       ],
-      "minPupilChairBackClearanceMeters": 0.5,
-      "minPupilRemainingAfterPullbackMeters": 0.25,
+      "minPupilChairBackClearanceMeters": 0.5181038898363678,
+      "minPupilRemainingAfterPullbackMeters": 0.2681038898363678,
       "allChairsCanPullBack": true,
       "units": "metres",
       "scope": "Nominal chairs plus 0.25 m rearward travel; conservative back/frame bounds, no body or accessibility simulation."
@@ -999,5 +999,20 @@
     "minCeilingClearanceMeters": 0.13976047956685989,
     "units": "metres",
     "scope": "Exact agreement of modeled interior/exterior joinery and retained roof envelope; not an as-built interior survey."
-  }
+  },
+  "provenance": {
+    "source": "Private architectural reference footage and retained public survey geometry; source media is not distributed."
+  },
+  "braillerReference": {
+    "url": "https://www.perkins.org/perkins-brailler/",
+    "blueReference": "https://brailler.perkins.org/collections/perkins-braillers/products/perkins-brailler",
+    "scope": "Generic classic mechanical appearance; exact historic classroom device not identified."
+  },
+  "reviewFlags": [
+    "Exact as-built partition thickness/line within retained envelope",
+    "Partially occluded furniture dimensions and offsets",
+    "Existing interpreted north exterior window schedule is retained; not independently established by interior footage",
+    "Hidden utility connections and device functions",
+    "Difference between 2012 and 2016 furniture"
+  ]
 }

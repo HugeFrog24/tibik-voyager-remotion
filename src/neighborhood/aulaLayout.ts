@@ -1,3 +1,7 @@
+import {
+  SCHOOL_CHAIR,
+  type SchoolChairPlacement,
+} from "./schoolChairLayout.ts";
 import { Vector3 } from "three";
 import type { FacadeBox } from "./sceneTypes.ts";
 import type { NeighborhoodData } from "./neighborhoodData";
@@ -28,13 +32,7 @@ export const AULA = {
     rowPitch: 0.76,
     frontRow: 13.65,
   },
-  chair: {
-    width: 0.405,
-    depth: 0.43,
-    height: 0.83,
-    runnerBaseHeight: 0.0335,
-    glideHeight: 0.016,
-  },
+  chair: SCHOOL_CHAIR,
   diningSouthShift: 1.2,
   diningEastClusterShift: 0.55,
   trolley: { wallInset: 0.4, z: 5.55, width: 0.52, length: 0.96, height: 1.04 },
@@ -247,12 +245,7 @@ export const aulaWallOpenings = (r: AulaRegistration) => [
   ...aulaDoors(r).map((d) => ({ ...d, kind: "door" as const })),
   AULA_SERVICE.hatch,
 ];
-export type AulaChairPlacement = {
-  x: number;
-  z: number;
-  yaw: number;
-  id: string;
-};
+export type AulaChairPlacement = SchoolChairPlacement;
 export const aulaAudience = (r: AulaRegistration): AulaChairPlacement[] => {
   const a = AULA.audience,
     pitch = (r.width - 2 * a.sideAisle - a.aisle) / (a.banks * a.columns);

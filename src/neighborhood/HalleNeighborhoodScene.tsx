@@ -1,3 +1,5 @@
+import { ClassroomLanding } from "./ClassroomLanding";
+import { useSchoolStoryTime } from "./SchoolStoryTime";
 import { westGroundHallCamera } from "./westGroundHallCamera";
 import { aulaCameras } from "./aulaCameras";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
@@ -117,7 +119,11 @@ import { ZerbsterSouthFacade } from "./ZerbsterSouthFacade";
 import { KatharinenFacade } from "./KatharinenFacade";
 import { KatharinenAttachedFacade } from "./KatharinenAttachedFacade";
 import { KatharinenRearFacade } from "./KatharinenRearFacade";
-import { katharinenAllContextWalls, katharinenRearOwnedFaces, KATHARINEN_REAR_BUILDINGS } from "./katharinenRearLayout";
+import {
+  katharinenAllContextWalls,
+  katharinenRearOwnedFaces,
+  KATHARINEN_REAR_BUILDINGS,
+} from "./katharinenRearLayout";
 import { zerbsterContextWallPositions } from "./zerbsterLayout";
 import { ZerbsterRow } from "./ZerbsterRow";
 import { zerbsterRowContextWalls } from "./zerbsterRowLayout";
@@ -144,7 +150,11 @@ import { UtilityShed } from "./UtilityShed";
 
 import { SchoolArrivalFrog } from "./SchoolArrivalFrog";
 import { SOCIAL_SAFE_FRAME } from "../socialSafeFrame";
-import { schoolArrivalCamera, schoolEstablishCamera, type SchoolArrivalSettings } from "./schoolArrivalLayout";
+import {
+  schoolArrivalCamera,
+  schoolEstablishCamera,
+  type SchoolArrivalSettings,
+} from "./schoolArrivalLayout";
 
 const ASSETS = "neighborhood/halle-oebisfelder/";
 
@@ -270,7 +280,10 @@ const SurveyGeometry = ({
     terrain.setIndex(indices);
     terrain.setAttribute("uv", new Float32BufferAttribute(uv, 2));
     terrain.computeVertexNormals();
-    const openedTerrain = terrainOpeningGeometry(terrain, sealedCellarWells(data).map(w => w.polygon));
+    const openedTerrain = terrainOpeningGeometry(
+      terrain,
+      sealedCellarWells(data).map((w) => w.polygon),
+    );
     terrain.dispose();
     return {
       terrain: openedTerrain,
@@ -283,7 +296,20 @@ const SurveyGeometry = ({
               !RESIDENTIAL_IDS.includes(b.id) &&
               b.id !== UTILITY_SHED_ID,
           )
-          .flatMap((b) => KATHARINEN_REAR_BUILDINGS.includes(b.id) ? katharinenAllContextWalls(b,data) : zerbsterContextWallPositions({...b,walls:zerbsterRowContextWalls({...b, walls: sealedRowAllContextWalls(b,data)})},data)),
+          .flatMap((b) =>
+            KATHARINEN_REAR_BUILDINGS.includes(b.id)
+              ? katharinenAllContextWalls(b, data)
+              : zerbsterContextWallPositions(
+                  {
+                    ...b,
+                    walls: zerbsterRowContextWalls({
+                      ...b,
+                      walls: sealedRowAllContextWalls(b, data),
+                    }),
+                  },
+                  data,
+                ),
+          ),
         data.sizeMeters,
         false,
       ),
@@ -480,7 +506,15 @@ const Camera = (props: HalleNeighborhoodProps & { data: NeighborhoodData }) => {
   const { camera } = useThree();
   useLayoutEffect(() => {
     if (camera instanceof PerspectiveCamera) {
-      if (props.socialSafeFrame) camera.setViewOffset(width, height, (0.5 - SOCIAL_SAFE_FRAME.centerX) * width, (0.5 - SOCIAL_SAFE_FRAME.centerY) * height, width, height);
+      if (props.socialSafeFrame)
+        camera.setViewOffset(
+          width,
+          height,
+          (0.5 - SOCIAL_SAFE_FRAME.centerX) * width,
+          (0.5 - SOCIAL_SAFE_FRAME.centerY) * height,
+          width,
+          height,
+        );
       else if (camera.view?.enabled) camera.clearViewOffset();
     }
     if (props.establishShot) {
@@ -492,7 +526,15 @@ const Camera = (props: HalleNeighborhoodProps & { data: NeighborhoodData }) => {
       return;
     }
     if (props.arrivalShot) {
-      const view = schoolArrivalCamera(props.data, frame / fps, props.arrivalShot);
+      const view = schoolArrivalCamera(
+        props.data,
+        frame / fps,
+        props.arrivalShot,
+      );
+      if (camera instanceof PerspectiveCamera) {
+        camera.near = view.near;
+        camera.updateProjectionMatrix();
+      }
       camera.position.copy(view.eye);
       camera.up.set(0, 1, 0);
       camera.lookAt(view.target);
@@ -571,9 +613,10 @@ const Camera = (props: HalleNeighborhoodProps & { data: NeighborhoodData }) => {
 export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
   const { width, height, fps } = useVideoConfig();
   const frame = useCurrentFrame();
+  const story = useSchoolStoryTime();
   const movieTime = props.movieClock
     ? movieTimeAtFrame(props.movieClock, frame, fps)
-    : null;
+    : (story?.instant ?? null);
   const movieTimestamp = movieTime?.getTime();
   const assets = useNeighborhood();
   const sun = useMemo(
@@ -624,11 +667,12 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
             sunDirection={sun?.direction}
             sunPower={sun?.directIntensity ?? 2.2}
             timeOffset={
-              props.movieClock
+              story?.animationOffset ??
+              (props.movieClock
                 ? (Date.parse(props.movieClock.start) % 86400000) / 1000
-                : 0
+                : 0)
             }
-            timeScale={props.movieClock?.timeScale ?? 1}
+            timeScale={story ? 1 : (props.movieClock?.timeScale ?? 1)}
           >
             {sun ? (
               <AstronomicalLighting
@@ -654,7 +698,12 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
               </>
             )}
             <SurveyGeometry {...assets} />
-            {props.arrivalShot ? <SchoolArrivalFrog data={assets.data} settings={props.arrivalShot} /> : null}
+            {props.arrivalShot ? (
+              <SchoolArrivalFrog
+                data={assets.data}
+                settings={props.arrivalShot}
+              />
+            ) : null}
             <AwoBuilding data={assets.data} />
             <ResidentialBlock data={assets.data} />
             <ZscherbenerSealedFacade data={assets.data} />
@@ -665,7 +714,10 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
             <ZscherbenerStreetSigns data={assets.data} />
             <ZerbsterSouthFacade data={assets.data} />
             <KatharinenFacade data={assets.data} />
-            <KatharinenAttachedFacade data={assets.data} excludeSourceFaces={katharinenRearOwnedFaces} />
+            <KatharinenAttachedFacade
+              data={assets.data}
+              excludeSourceFaces={katharinenRearOwnedFaces}
+            />
             <KatharinenRearFacade data={assets.data} />
             <ZerbsterRow data={assets.data} />
             <UtilityShed data={assets.data} />
@@ -683,7 +735,9 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
                 ).altitude < 4,
               )}
             />
+            <ClassroomLanding data={assets.data} />
             <ClassroomInterior
+              time={movieTime ?? undefined}
               data={assets.data}
               lightsOn={Boolean(
                 movieTime &&
@@ -695,6 +749,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
               )}
             />
             <AulaInterior
+              time={movieTime ?? undefined}
               data={assets.data}
               lightsOn={Boolean(
                 props.aulaView ||
@@ -736,7 +791,9 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
             <SchoolGroundBells data={assets.data} />
             <SchoolPlayHills data={assets.data} />
             <SchoolSports data={assets.data} />
-            {props.showTrees || props.showTrampolineTrees ? <SportsTrees data={assets.data} /> : null}
+            {props.showTrees || props.showTrampolineTrees ? (
+              <SportsTrees data={assets.data} />
+            ) : null}
             <SchoolLitterBins data={assets.data} />
             <SchoolApronGarden data={assets.data} />
             <SchoolBenchGrove data={assets.data} />
@@ -848,29 +905,31 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
           </div>
         </Interactive.Div>
       ) : null}
-      {props.showAttribution !== false ? <Interactive.Div
-        name="Geodata attribution"
-        style={{
-          position: "absolute",
-          bottom: props.socialSafeFrame ? undefined : 30,
-          top: props.socialSafeFrame ? "61.5%" : undefined,
-          left: props.socialSafeFrame ? "6%" : 40,
-          maxWidth: props.socialSafeFrame ? "86%" : undefined,
-          color: "#243b43",
-          backgroundColor: "#f6faf8e8",
-          padding: "10px 15px",
-          fontFamily: "Arial, sans-serif",
-          fontSize: 16,
-          borderRadius: 3,
-        }}
-      >
-        © GeoBasis-DE / LVermGeo ST · dl-de/by-2-0 · © OpenStreetMap
-        contributors · ODbL 1.0
-        <div style={{ marginTop: 4, fontSize: 14 }}>
-          Mural: user-supplied details + Catatine / Wikimedia Commons ·
-          photographic composite · CC BY-SA 4.0
-        </div>
-      </Interactive.Div> : null}
+      {props.showAttribution !== false ? (
+        <Interactive.Div
+          name="Geodata attribution"
+          style={{
+            position: "absolute",
+            bottom: props.socialSafeFrame ? undefined : 30,
+            top: props.socialSafeFrame ? "61.5%" : undefined,
+            left: props.socialSafeFrame ? "6%" : 40,
+            maxWidth: props.socialSafeFrame ? "86%" : undefined,
+            color: "#243b43",
+            backgroundColor: "#f6faf8e8",
+            padding: "10px 15px",
+            fontFamily: "Arial, sans-serif",
+            fontSize: 16,
+            borderRadius: 3,
+          }}
+        >
+          © GeoBasis-DE / LVermGeo ST · dl-de/by-2-0 · © OpenStreetMap
+          contributors · ODbL 1.0
+          <div style={{ marginTop: 4, fontSize: 14 }}>
+            Mural: user-supplied details + Catatine / Wikimedia Commons ·
+            photographic composite · CC BY-SA 4.0
+          </div>
+        </Interactive.Div>
+      ) : null}
     </AbsoluteFill>
   );
 };

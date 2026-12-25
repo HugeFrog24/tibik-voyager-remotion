@@ -1,3 +1,4 @@
+import { ClassroomLanding } from "./ClassroomLanding";
 import { useSchoolData } from "./useSchoolData";
 import { useEffect, useLayoutEffect, useMemo } from "react";
 import { useThree } from "@react-three/fiber";
@@ -248,7 +249,10 @@ const SchoolFloorInner = ({ level, title, note, showLabels }: Props) => {
             ) : null}
             {plan.layers.gym ? <SchoolGymInterior data={data} cutaway /> : null}
             {plan.layers.classroom ? (
-              <ClassroomInterior data={data} cutaway standalone />
+              <>
+                <ClassroomInterior data={data} cutaway standalone />
+                <ClassroomLanding data={data} cutaway />
+              </>
             ) : null}
             {plan.layers.cellar ? <SchoolAulaCellar data={data} /> : null}
           </SchoolFoliageProvider>

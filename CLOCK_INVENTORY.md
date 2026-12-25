@@ -1,0 +1,43 @@
+# Clock and time-display inventory
+
+Code/geometry inventory, including the user-requested classroom addition. A model
+inventory cannot establish which unmodeled objects exist at the real school.
+
+| Object                                               | Location / implementation                                                                              | Time source and action                                                                                                                                                                                                   |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Analog wall clock                                    | Aula east wall, room-local `(width − 0.035, 3.85, 13.2)`; `AulaInterior.tsx`                           | Previously two fixed, off-center hand meshes. Now shared `SchoolWallClock`, hands pivoting at the center and driven by the scene's Berlin civil time.                                                                    |
+| New round analog clock                               | Classroom west wall, centered above the washbasin/mirror; `classroomWallClock()`                       | 34 cm diameter; positive-X face toward the room; same civil-time source and hand math as the Aula. Added at the user's request, rather than asserted from a photograph.                                                  |
+| High round wall unit, identity unconfirmed           | Classroom north details near the northeast bay; 27 cm circular face on a square backing, height 3.03 m | Clock-shaped candidate, but the original reference notes explicitly leave its function unknown. Retained as an unidentified round utility: no invented hands or clock function. It is separate from the new basin clock. |
+| Digital date/time overlay                            | Dated Halle inspection compositions; `HalleNeighborhoodScene.tsx`                                      | Already uses `formatMovieTime(movieTime)`. Shares the instant used for sun/atmosphere and now the physical clocks. The main film keeps this overlay hidden.                                                              |
+| Elapsed-time camera readouts, landscape and portrait | Separate Voyager film, `TechnicalCameraHUD.tsx` / `PortraitCameraHUD.tsx`                              | Frame-derived `T+… S` and frame counter. Mission elapsed time, not a local school-day wall clock; not present in the school movie.                                                                                       |
+| Circular radar sweep / course graphic                | Same Voyager HUDs                                                                                      | Time-animated navigation graphics; not civil-time dials. Kept in their existing Voyager animation domain.                                                                                                                |
+
+No additional analog/digital clock, wristwatch, stopwatch, gym scoreboard timer
+or bell countdown was found in the procedural school, vehicle or residential
+models. The sole packaged GLB is the Voyager probe, not a clock model.
+Clock-position labels (`3:00`, `4:30`, etc.) in `fanBenchLayout.ts` describe seat
+directions. Its circular stump rings, classroom sink drains, Turnhalle floor
+sockets, manholes, traffic lamps and circular road signs are not clock faces.
+
+## Shared story time
+
+`schoolFilmSchedule.ts` is the proposed editorial school day, on 13 May 2026 in
+Europe/Berlin. It preserves the existing eight-lesson bell timetable. Scene
+instants are calculated directly from local clip frame/FPS, interpolating
+proportionally within each shot and skipping off-screen hours at cuts. No
+system clock, accumulated delta or browser playback timer is used.
+
+`SchoolStoryTime` supplies one instant to daylight, sky, physical clock hands and
+any digital scene readout. The film bell planner uses the same shot mappings;
+it emits only bells whose instants are actually shown. The supplied bell
+recording retains its natural speed and full duration. At the planned classroom
+cut (film second 19 / frame 570), the scene starts at 07:30 and the first-lesson
+bell starts at that same frame. The current 19-second opening therefore has no
+bell yet. The full proposed schedule retains every shot idea and runs 68
+seconds before an optional second establishment for a two-part edit.
+
+Walking, camera motion and wind use movie seconds rather than the accelerated
+civil time. Existing undated inspections retain their original lighting and
+use a seekable 07:20 clock fallback. Explicit inspection `movieClock` settings
+override this fallback. Future time-telling props must consume the shared scene
+instant / `useSchoolClockTime`, rather than hardcoding pointer angles or text.

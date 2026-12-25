@@ -1,3 +1,4 @@
+import { SCHOOL_CHAIR } from "./schoolChairLayout.ts";
 import { Vector3 } from "three";
 import type { NeighborhoodData } from "./neighborhoodData";
 import { courtyardPanels, facadePanel } from "./schoolCourtyardLayout.ts";
@@ -34,9 +35,10 @@ export const CLASSROOM = {
 
 /** Plywood chair geometry uses these same offsets; pullback is tested separately. */
 export const CLASSROOM_CHAIR = {
-  seatOffset: 0.42,
-  seatDepth: 0.39,
-  width: 0.4,
+  seatOffset: 0.35,
+  teacherSeatOffset: 0.33,
+  seatDepth: SCHOOL_CHAIR.seatDepth,
+  width: SCHOOL_CHAIR.width,
   backReach: 0.24,
   pullback: 0.25,
 } as const;
@@ -233,21 +235,32 @@ export const classroomDoors = (r: ClassroomRegistration) => [
     evidence: "User-confirmed lower-ceiling north bay; WA0017 0s / WA0011 4s",
   },
 ];
+/** Handing as seen from inside: the west door's hinges are screen-left (+Z). */
+export const classroomDoorHardware = (
+  r: ClassroomRegistration,
+  wall: "west" | "east",
+) => {
+  const door = classroomDoors(r).find((d) => d.wall === wall)!;
+  return {
+    handleZ: door.center - (wall === "west" ? 0.32 : 0.34),
+    hingeZ: door.center + door.width * 0.46,
+  };
+};
 
 /** Nonuniform 2016 arrangement, updated by the user's annotated plan.
  * Seven west-facing pupil tables, two window stations, teacher and north braille desk.
  * Repeated edited footage WA0081 is corroboration, not another set of furniture. */
 export const classroomDesks = (r: ClassroomRegistration) => {
   const pupil = [
-    ["P1", 2.12, 1.65],
-    ["P2", 2.12, 3.55],
-    ["P3", 3.62, 3.49],
+    ["P1", 2.12, 2.3],
+    ["P2", 2.12, 3.99],
+    ["P3", 3.62, 3.99],
     ["P4", 3.62, 5.1],
-    ["P5", 5.12, 3.47],
+    ["P5", 5.12, 3.99],
     ["P6", 5.12, 5.1],
     ["P7", 2.12, 5.1],
   ] as const;
-  return [
+  const desks = [
     ...pupil.map(([id, x, z]) => ({
       id,
       x,
@@ -282,7 +295,7 @@ export const classroomDesks = (r: ClassroomRegistration) => {
       id: "T1",
       x: 1.35,
       z: classroomBoardZ(r) + 0.42,
-      width: 1.16,
+      width: 2.0,
       depth: 0.6,
       yaw: Math.PI,
       kind: "teacher" as const,
@@ -290,8 +303,8 @@ export const classroomDesks = (r: ClassroomRegistration) => {
     },
     {
       id: "B1",
-      x: 4.25,
-      z: 1.02,
+      x: 3.5,
+      z: 1.67,
       width: 1.8,
       depth: 0.68,
       yaw: Math.PI / 2,
@@ -299,6 +312,21 @@ export const classroomDesks = (r: ClassroomRegistration) => {
       lamp: false,
     },
   ];
+  const offsets: Record<string, number> = {
+    P1: -3.6,
+    P2: -4.2,
+    P3: 4.5,
+    P4: -3.2,
+    P5: 3.8,
+    P6: -4.8,
+    P7: 3.4,
+    T1: -3.0,
+    B1: 4.1,
+  };
+  return desks.map((desk) => ({
+    ...desk,
+    yaw: desk.yaw + ((offsets[desk.id] ?? 0) * Math.PI) / 180,
+  }));
 };
 
 /** South joinery is the exact exterior factory, including source opening indices
@@ -345,7 +373,7 @@ export const classroomClerestoryClip = (
 };
 export const classroomSink = () => ({
   x: 0.28,
-  z: 0.75,
+  z: 1.3,
   width: 0.48,
   depth: 0.6,
   rimHeight: 0.84,
@@ -354,10 +382,31 @@ export const classroomSink = () => ({
   mirrorWidth: 0.54,
   wall: "west" as const,
   localX: 0.28,
-  localZ: 0.75,
+  localZ: 1.3,
   groupX: 0,
   yaw: 0,
 });
+/** User-requested addition, centered over the existing west-wall basin mirror. */
+export const classroomWallClock = () => {
+  const sink = classroomSink();
+  return {
+    center: [
+      0.043,
+      sink.mirrorBottom + sink.mirrorHeight + 0.32,
+      sink.z,
+    ] as const,
+    diameter: 0.34,
+    yaw: Math.PI / 2,
+  };
+};
+/** Old basin position, leaving the electrical plates between basin and chalkboard clear. */
+export const CLASSROOM_TOOL_BOARD = {
+  x: 0.04,
+  z: 0.56,
+  centerY: 1.58,
+  width: 0.88,
+  height: 1.75,
+} as const;
 /** @internal Test/build inspection API; retained outside the render graph. */
 export const classroomDeskFootprint = (
   d: ReturnType<typeof classroomDesks>[number],
@@ -383,7 +432,7 @@ export const classroomCameras = (
   const w = r.width,
     d = r.depth;
   if (view === "washbasin")
-    return { eye: [1.6, 1.28, 1.35], target: [0.22, 1.02, 0.75], fov: 48 };
+    return { eye: [2.45, 1.55, 2.0], target: [0.16, 1.36, 1.1], fov: 56 };
   return view === "map"
     ? { eye: [w / 2, 11.9, d / 2], target: [w / 2, 0, d / 2], fov: 43 }
     : view === "west"

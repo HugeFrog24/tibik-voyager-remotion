@@ -1,4 +1,17 @@
-import { Interactive, Track, useVideoConfig } from "remotion";
+import { SchoolClassroomDoorShot } from "./SchoolClassroomDoorShot";
+import {
+  Html5Audio,
+  Interactive,
+  Sequence,
+  staticFile,
+  Track,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
+import { SchoolStoryTime } from "./SchoolStoryTime";
+import { schoolFilmBellEvents } from "./schoolFilmSchedule";
+import { SCHOOL_BELL_DURATION_SECONDS } from "./schoolBellSchedule";
+import { schoolAudioGain, SCHOOL_PLACEHOLDER_AUDIO } from "../schoolFilmAudio";
 import { HalleNeighborhoodScene } from "./HalleNeighborhoodScene";
 import type { SchoolArrivalSettings } from "./schoolArrivalLayout";
 import { SocialSafeArea } from "../SocialSafeArea";
@@ -9,21 +22,23 @@ const ArrivalInner = ({
   orbitDegrees,
   showAttribution = true,
 }: SchoolArrivalSettings & { showAttribution?: boolean }) => (
-  <HalleNeighborhoodScene
-    arrivalShot={{ frogScale, craneHeight, orbitDegrees }}
-    showAttribution={showAttribution}
-    socialSafeFrame
-    azimuth={0}
-    altitude={12}
-    distance={20}
-    orbit={false}
-    focusX={-9}
-    focusZ={13}
-    targetHeight={9.1}
-    fieldOfView={54}
-    showTrees={true}
-    showLabels={false}
-  />
+  <SchoolStoryTime shot="arrival">
+    <HalleNeighborhoodScene
+      arrivalShot={{ frogScale, craneHeight, orbitDegrees }}
+      showAttribution={showAttribution}
+      socialSafeFrame
+      azimuth={0}
+      altitude={12}
+      distance={20}
+      orbit={false}
+      focusX={-9}
+      focusZ={13}
+      targetHeight={9.1}
+      fieldOfView={54}
+      showTrees={true}
+      showLabels={false}
+    />
+  </SchoolStoryTime>
 );
 
 export const SchoolArrivalShot = Interactive.create({
@@ -48,7 +63,7 @@ export const SchoolArrivalShot = Interactive.create({
     craneHeight: {
       type: "number",
       hiddenFromList: false,
-      default: 6.8,
+      default: 4.8,
       min: 4,
       max: 10,
       step: 0.1,
@@ -57,11 +72,11 @@ export const SchoolArrivalShot = Interactive.create({
     orbitDegrees: {
       type: "number",
       hiddenFromList: false,
-      default: 240,
-      min: 200,
-      max: 260,
+      default: 60,
+      min: 20,
+      max: 90,
       step: 1,
-      description: "Circling crane sweep in degrees",
+      description: "Rear following arc in degrees",
     },
   },
 });
@@ -71,21 +86,23 @@ const EstablishInner = ({
 }: {
   showAttribution?: boolean;
 }) => (
-  <HalleNeighborhoodScene
-    establishShot
-    showAttribution={showAttribution}
-    socialSafeFrame
-    azimuth={179}
-    altitude={14.2}
-    distance={28}
-    orbit={false}
-    focusX={9.03}
-    focusZ={-26.5}
-    targetHeight={12.35}
-    fieldOfView={54}
-    showTrees={true}
-    showLabels={false}
-  />
+  <SchoolStoryTime shot="establish">
+    <HalleNeighborhoodScene
+      establishShot
+      showAttribution={showAttribution}
+      socialSafeFrame
+      azimuth={179}
+      altitude={14.2}
+      distance={28}
+      orbit={false}
+      focusX={9.03}
+      focusZ={-26.5}
+      targetHeight={12.35}
+      fieldOfView={54}
+      showTrees={true}
+      showLabels={false}
+    />
+  </SchoolStoryTime>
 );
 export const SchoolEstablishShot = Interactive.create({
   Component: EstablishInner,
@@ -100,7 +117,33 @@ export const SchoolEstablishShot = Interactive.create({
   },
 });
 
-/** Opening assembly. The remaining 44 seconds of the proposed film are not yet authored. */
+const SchoolFilmAudio = () => {
+  const frame = useCurrentFrame(),
+    { fps, durationInFrames } = useVideoConfig();
+  return (
+    <Track name="School day — continuous placeholder ambience and scheduled bells">
+      <Html5Audio
+        src={staticFile(SCHOOL_PLACEHOLDER_AUDIO.file)}
+        volume={schoolAudioGain(frame / fps, durationInFrames / fps)}
+      />
+      {schoolFilmBellEvents(fps, durationInFrames).map((event) => (
+        <Sequence
+          key={`${event.day}-${event.time}`}
+          from={event.frame}
+          durationInFrames={Math.ceil(SCHOOL_BELL_DURATION_SECONDS * fps)}
+          name={`School bell · ${event.time}`}
+        >
+          <Html5Audio
+            src={staticFile("neighborhood/halle-oebisfelder/school-bell.wav")}
+            volume={1}
+          />
+        </Sequence>
+      ))}
+    </Track>
+  );
+};
+
+/** Opening assembly. The remaining planned scenes are not yet authored. */
 export const SchoolMovieTimeline = ({
   showSafeArea = false,
 }: {
@@ -109,6 +152,7 @@ export const SchoolMovieTimeline = ({
   const { fps } = useVideoConfig();
   return (
     <>
+      <SchoolFilmAudio />
       <Track name="School film — shots">
         <SchoolEstablishShot
           name="01 · North school facade — establishment"
@@ -117,13 +161,20 @@ export const SchoolMovieTimeline = ({
           durationInFrames={6 * fps}
         />
         <SchoolArrivalShot
-          name="02 · West courtyard arrival — circling crane"
+          name="02 · West courtyard arrival — continuous aerial descent and rear follow"
           showAttribution={false}
           from={6 * fps}
           durationInFrames={10 * fps}
           frogScale={0.27}
-          craneHeight={6.8}
-          orbitDegrees={240}
+          craneHeight={4.8}
+          orbitDegrees={60}
+        />
+        <SchoolClassroomDoorShot
+          name="03 · Classroom east stair landing — room 306"
+          from={16 * fps}
+          durationInFrames={3 * fps}
+          inspection={false}
+          showAttribution={false}
         />
       </Track>
       {showSafeArea ? <SocialSafeArea /> : null}

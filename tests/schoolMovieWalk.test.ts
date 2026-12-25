@@ -16,7 +16,11 @@ import {
   Triangle,
   Vector3,
 } from "three";
-import { planPlushWalk, plushWalkPose } from "../src/frog/plushWalk.ts";
+import {
+  planPlushWalk,
+  plushWalkPose,
+  plushWalkRoot,
+} from "../src/frog/plushWalk.ts";
 import {
   plushFinGeometry,
   plushFootPoints,
@@ -29,6 +33,7 @@ import {
   schoolEstablishCamera,
 } from "../src/neighborhood/schoolArrivalLayout.ts";
 import { SOCIAL_SAFE_FRAME } from "../src/socialSafeFrame.ts";
+import { SCHOOL_BUILDING_ID } from "../src/neighborhood/schoolRoofLayout.ts";
 import {
   ENTRANCE_PAVING,
   SCHOOL_NORTH,
@@ -65,7 +70,7 @@ const data: NeighborhoodData = JSON.parse(
   readFileSync("public/neighborhood/halle-oebisfelder/scene.json", "utf8"),
 );
 const layout = schoolArrivalLayout(data);
-const settings = { frogScale: 0.27, craneHeight: 6.8, orbitDegrees: 240 };
+const settings = { frogScale: 0.27, craneHeight: 4.8, orbitDegrees: 60 };
 const plan = planPlushWalk(
   layout.path,
   layout.ground,
@@ -73,6 +78,101 @@ const plan = planPlushWalk(
 );
 const sideNames = ["left", "right"] as const;
 const pavingZones = westPavingZones();
+
+test("arrival crane descends throughout the walk, always behind Tibik", () => {
+  const roof = new Box3().setFromArray(
+    data.buildings.find((b) => b.id === SCHOOL_BUILDING_ID)!.roofs,
+  );
+  assert.ok(schoolArrivalCamera(data, 0, settings).eye.y > roof.max.y + 100);
+  assert.ok(
+    schoolArrivalCamera(data, 0.8, settings).eye.y <
+      schoolArrivalCamera(data, 0, settings).eye.y - 10,
+  );
+  for (let frame = 0; frame <= 300; frame++) {
+    const seconds = frame / 30;
+    const root = plushWalkRoot(
+      layout.path,
+      arrivalWalkSettings(settings.frogScale),
+      seconds,
+    );
+    const view = schoolArrivalCamera(data, seconds, settings);
+    const offset = view.eye.clone().sub(root.position).setY(0);
+    const forward = new Vector3(Math.sin(root.yaw), 0, Math.cos(root.yaw));
+    assert.ok(
+      offset.dot(forward) < -5,
+      "camera must remain behind the walking direction",
+    );
+    assert.ok(offset.length() >= 5.8 - 1e-10);
+    if (seconds === 10) assert.ok(offset.length() <= 6.5 + 1e-10);
+  }
+});
+
+test("the high aerial includes every source roof vertex inside the portrait reserves", () => {
+  const camera = new PerspectiveCamera(54, 1080 / 1920, 0.025, 3000);
+  camera.setViewOffset(
+    1080,
+    1920,
+    (0.5 - SOCIAL_SAFE_FRAME.centerX) * 1080,
+    (0.5 - SOCIAL_SAFE_FRAME.centerY) * 1920,
+    1080,
+    1920,
+  );
+  const roofs = data.buildings.find((b) => b.id === SCHOOL_BUILDING_ID)!.roofs;
+  for (const time of [0, 0.4, 0.8]) {
+    const view = schoolArrivalCamera(data, time, settings);
+    camera.near = view.near;
+    camera.updateProjectionMatrix();
+    camera.position.copy(view.eye);
+    camera.lookAt(view.target);
+    camera.updateMatrixWorld();
+    for (let i = 0; i < roofs.length; i += 3) {
+      const p = new Vector3(...roofs.slice(i, i + 3)).project(camera);
+      const x = (p.x + 1) / 2,
+        y = (1 - p.y) / 2;
+      assert.ok(
+        x > SOCIAL_SAFE_FRAME.left &&
+          x < SOCIAL_SAFE_FRAME.right &&
+          y > SOCIAL_SAFE_FRAME.top &&
+          y < SOCIAL_SAFE_FRAME.bottom,
+        `roof clipped at aerial time ${time}`,
+      );
+    }
+  }
+});
+
+test("aerial depth precision resolves paving and approach speed stays steady across the whole shot", () => {
+  for (const time of [0, 0.8, 1.5, 2.5, 3.2, 10]) {
+    const view = schoolArrivalCamera(data, time, settings);
+    const depth = view.eye.distanceTo(view.target);
+    const oneDepthUnit =
+      (depth * depth * (3000 - view.near)) / (3000 * view.near * (2 ** 24 - 1));
+    assert.ok(
+      oneDepthUnit < 0.001,
+      "24-bit depth quantization must stay below 1mm at the target",
+    );
+  }
+  for (const time of [0.8, 3.2, 5, 7, 9.5]) {
+    const h = 0.0001;
+    const before = schoolArrivalCamera(data, time - h, settings),
+      at = schoolArrivalCamera(data, time, settings),
+      after = schoolArrivalCamera(data, time + h, settings);
+    for (const key of ["eye", "target"] as const) {
+      const a = at[key].clone().sub(before[key]).divideScalar(h);
+      const b = after[key].clone().sub(at[key]).divideScalar(h);
+      assert.ok(a.distanceTo(b) < 0.05, `camera velocity jump at ${time}`);
+    }
+  }
+  for (let second = 0; second < 10; second++) {
+    const a = schoolArrivalCamera(data, second, settings),
+      b = schoolArrivalCamera(data, second + 1, settings);
+    const ratio = b.eye.distanceTo(b.target) / a.eye.distanceTo(a.target);
+    assert.ok(
+      ratio > 0.6 && ratio < 0.85,
+      `approach stalled or surged at ${second}s: ${ratio}`,
+    );
+    assert.ok(b.eye.y < a.eye.y, "descent must continue while he walks");
+  }
+});
 
 test("planted Voyager soles stay fixed in world space while IK hips travel past them — no sliding", () => {
   const previous = new Map<string, { points: Vector3[]; body: Vector3 }>();
@@ -261,13 +361,21 @@ test("walk poses have smooth liftoff/touchdown and are identical after random se
     }
 });
 
-test("courtyard route and circling crane clear source walls, terrace, van, fixtures and trunks", () => {
+test("courtyard walk and aerial dive clear source walls, roofs, terrace, van, fixtures and trees", () => {
   const walls = data.buildings.flatMap((b) => [...b.walls, ...b.roofs]);
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new Float32BufferAttribute(walls, 3));
   const material = new MeshBasicMaterial({ side: DoubleSide });
   const mesh = new Mesh(geometry, material);
   mesh.updateMatrixWorld();
+  const flightBounds = new Box3()
+    .setFromPoints(
+      Array.from(
+        { length: 101 },
+        (_, i) => schoolArrivalCamera(data, i / 10, settings).eye,
+      ),
+    )
+    .expandByScalar(2);
   const triangles: Triangle[] = [];
   for (let i = 0; i < walls.length; i += 9) {
     const t = new Triangle(
@@ -276,7 +384,10 @@ test("courtyard route and circling crane clear source walls, terrace, van, fixtu
       new Vector3(...walls.slice(i + 6, i + 9)),
     );
     const b = new Box3().setFromPoints([t.a, t.b, t.c]);
-    if (b.min.x < 0 && b.max.x > -24 && b.min.z < 24 && b.max.z > 3)
+    if (
+      flightBounds.intersectsBox(b) ||
+      (b.min.x < 0 && b.max.x > -24 && b.min.z < 24 && b.max.z > 3)
+    )
       triangles.push(t);
   }
   const terrace = westPanels(data).find((p) => p.source.profile === "aula")!;
@@ -299,9 +410,25 @@ test("courtyard route and circling crane clear source walls, terrace, van, fixtu
   const nearest = new Vector3();
   let minWall = Infinity,
     minCamera = Infinity;
-  for (let t = 0; t <= 10; t += 0.1) {
+  let previousEye: Vector3 | null = null;
+  for (let frame = 0; frame <= 600; frame++) {
+    const t = frame / 60;
     const pose = plushWalkPose(plan, t);
     const camera = schoolArrivalCamera(data, t, settings);
+    if (previousEye) {
+      const step = camera.eye.clone().sub(previousEye);
+      assert.equal(
+        new Raycaster(
+          previousEye,
+          step.clone().normalize(),
+          0,
+          step.length(),
+        ).intersectObject(mesh).length,
+        0,
+        `camera crossed a source surface at ${t}`,
+      );
+    }
+    previousEye = camera.eye;
     for (const [p, r] of [
       [pose.position.clone().add(new Vector3(0, 0.2, 0)), 0.46],
       [camera.eye, 0.18],
@@ -336,6 +463,18 @@ test("courtyard route and circling crane clear source walls, terrace, van, fixtu
               r + 0.3,
             `tree trunk at ${t}`,
           );
+      if (p === camera.eye)
+        for (const tree of trees) {
+          if (
+            p.y > tree.position[1] + tree.height * 0.25 &&
+            p.y < tree.position[1] + tree.height + 0.3
+          )
+            assert.ok(
+              Math.hypot(p.x - tree.position[0], p.z - tree.position[2]) >
+                tree.crownRadius + 0.5,
+              `camera entered a conservative crown envelope at ${t}`,
+            );
+        }
       const lx = WEST_YARD_LANTERN.center[0],
         lz = WEST_YARD_LANTERN.center[1];
       if (p.y < terrainSurfaceHeight(data, lx, lz) + 4.5)
@@ -396,7 +535,7 @@ test("new movie and connected opening shot are source-saveable; original fin geo
   );
   assert.match(source, /<Track name="School film/);
   assert.match(source, /durationInFrames=\{10 \* fps\}/);
-  assert.doesNotMatch(source, /ThemeMusic|Audio|FrogVoyagerTimeline/);
+  assert.doesNotMatch(source, /ThemeMusic|theme\.mp3|FrogVoyagerTimeline/);
   const g = plushFinGeometry();
   g.computeBoundingBox();
   const hash = createHash("sha256");
@@ -429,6 +568,8 @@ test("9:16 walk keeps the entire plush silhouette within the Voyager reaction-pa
   for (let frame = 0; frame < 300; frame++) {
     const pose = plushWalkPose(plan, frame / 30),
       view = schoolArrivalCamera(data, frame / 30, settings);
+    camera.near = view.near;
+    camera.updateProjectionMatrix();
     camera.position.copy(view.eye);
     camera.lookAt(view.target);
     camera.updateMatrixWorld();
@@ -509,7 +650,11 @@ test("north establishment stays at pedestrian eye height on the sidewalk and fac
     );
     const toward = view.target.clone().sub(view.eye);
     assert.ok(
-      toward.x > 15 && toward.z > 12,
+      toSchoolNorthLocal(...view.target.toArray())[2] < 0,
+      "aim at the projecting stair landing rather than the recessed wall",
+    );
+    assert.ok(
+      toward.x > 15 && toward.z > 7,
       "look southeast, not square-on from across the road",
     );
     camera.position.copy(view.eye);
@@ -543,8 +688,8 @@ test("north establishment stays at pedestrian eye height on the sidewalk and fac
   );
   assert.equal(
     (timeline.match(/showAttribution=\{false\}/g) ?? []).length,
-    2,
-    "both movie shots are free of attribution overlays",
+    3,
+    "all movie shots are free of attribution overlays",
   );
   assert.deepEqual(
     readPresetProps(

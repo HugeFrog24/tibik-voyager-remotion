@@ -15,7 +15,15 @@
     },
     {
       "id": "HalleSchoolArrivalShot",
-      "defaultPropsSha256": "f0880f32ca9d7cd7b7bad1cbdbf0c2b335a472ddf6284626405941f139884fea"
+      "defaultPropsSha256": "3679d119dfddc3cd6ee48021d3345b5f43c4d5d411eb26db699c220f5422bc4b"
+    },
+    {
+      "id": "HalleSchoolClassroomEastDoorShot",
+      "defaultPropsSha256": "51daad908a6c5a50d53194503a56a32eae3da871f1f4859df418260bf914d60a",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 90
     },
     {
       "id": "HalleNeighborhood",
@@ -844,6 +852,14 @@
       "fps": 30,
       "durationInFrames": 720,
       "defaultPropsSha256": "3808b52507b8062c28e1b25d705056fd03ac1653f6c644ca5679cebcf455f51e"
+    },
+    {
+      "id": "HalleClassroomEastDoorPlate",
+      "defaultPropsSha256": "e1be2be55e6c4bbe1548fea94325ff9d3e8beec84a76af2e2c452e901e86275c",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 90
     },
     {
       "id": "HalleClassroomInSchool",
