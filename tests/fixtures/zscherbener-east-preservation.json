@@ -1,0 +1,8 @@
+{
+  "baselineRevision": "4c01a2f",
+  "files": {
+    "src/neighborhood/ZscherbenerCrossingSignals.tsx": "2abc7a519c4bdcc332fc59a652cdb50b94ec355917ae0bac55a5153e0dc72fb6",
+    "src/neighborhood/zscherbenerSignalsLayout.ts": "6cccc0a90b893723609adbde9017318e854d8223744c5cb76bec3fae32ff61b9",
+    "src/neighborhood/crossingSignalGeometry.ts": "5ad462a0a708e9313545d51ac7f1b94bbd0665eed944ad9a7dfd6f5bf5d2995b"
+  }
+}

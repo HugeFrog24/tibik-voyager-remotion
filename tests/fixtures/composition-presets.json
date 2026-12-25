@@ -10,6 +10,62 @@
       "defaultPropsSha256": "ec60f29a458bdc7e79528f1f6abac2fa9239118d802dd3d16d86b8e526d36f15"
     },
     {
+      "id": "HalleZscherbenerEastStreetMap",
+      "width": 2880,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "6eb9107b79c718aca1cbf8a8fb7f0d21f6e5841fd5f709e6304ee99834e6ed5c"
+    },
+    {
+      "id": "HalleZscherbenerEastStreet",
+      "width": 2880,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "8fb8ed88b7b1f81c9279078e36a71293df7e5e8ba306fc1ceb0f451df6902d35"
+    },
+    {
+      "id": "HalleZscherbenerZebraStreet",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "36b6fe7e119b421f8ba4f4ef1b66559f63ef05b9ed584ebc2bf8b2abb8adba75"
+    },
+    {
+      "id": "HalleZscherbenerAccessJunctions",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "e468a222cd9f6adc697e7e240d4af01c82c150c92e767bdb6f286090b3315bf2"
+    },
+    {
+      "id": "HalleZscherbenerTangermuenderJunction",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "9361c4b769a02684590722e7d8e0f9dcafd6edaa07c854491d5639303770353b"
+    },
+    {
+      "id": "HalleZscherbenerEastStreetLevel",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "1a31a48224ab2a81ee388d009412cee16a9d8b137f7827dc47e6e5d32c0fa534"
+    },
+    {
+      "id": "HalleZscherbenerEastStreetNight",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "4c52a49012d9be5f88f3a5a237003e1ee518465cb67bccb41b7a91aa543dd432"
+    },
+    {
       "id": "HalleSchoolRoofs",
       "width": 1920,
       "height": 1080,

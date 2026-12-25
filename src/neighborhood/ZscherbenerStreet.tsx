@@ -8,6 +8,7 @@ import {
   Vector3,
 } from "three";
 import type { NeighborhoodData } from "./neighborhoodData";
+import { easternStreetLamps } from "./zscherbenerEastStreetLayout";
 import { groundSurfaceGeometry } from "./groundSurfaceGeometry";
 import {
   streetLampsLayout,
@@ -106,7 +107,7 @@ export const ZscherbenerStreet = ({
   data: NeighborhoodData;
   sunAltitude?: number;
 }) => {
-  const lamps = useMemo(() => streetLampsLayout(data), [data]);
+  const lamps = useMemo(() => [...streetLampsLayout(data), ...easternStreetLamps(data)], [data]);
   const paint = useMemo(
     () =>
       groundSurfaceGeometry(
@@ -175,8 +176,8 @@ export const ZscherbenerStreet = ({
               tint: { value: new Color("#ffdb9e") },
             }}
             vertexShader={`varying vec2 groundXZ; void main(){groundXZ=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`}
-            fragmentShader={`uniform float night; uniform vec2 centers[9]; uniform float radii[9]; uniform vec3 tint; varying vec2 groundXZ;
-          void main(){float strength=0.;for(int i=0;i<9;i++){float d=distance(groundXZ,centers[i])/radii[i];strength=max(strength,pow(max(0.,1.-d*d),2.));}
+            fragmentShader={`uniform float night; uniform vec2 centers[${lamps.length}]; uniform float radii[${lamps.length}]; uniform vec3 tint; varying vec2 groundXZ;
+          void main(){float strength=0.;for(int i=0;i<${lamps.length};i++){float d=distance(groundXZ,centers[i])/radii[i];strength=max(strength,pow(max(0.,1.-d*d),2.));}
           gl_FragColor=vec4(tint,night*.22*strength);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>

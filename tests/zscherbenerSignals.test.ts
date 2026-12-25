@@ -132,17 +132,29 @@ test("deep signal visors shade from above without capped ends hiding the lenses"
   material.dispose();
 });
 
-test("completed street paint and lantern implementations stay byte-identical to the previous pass", () => {
-  const f: { files: Record<string, string> } = JSON.parse(
-    readFileSync(
-      "tests/fixtures/zscherbener-signals-preservation.json",
-      "utf8",
-    ),
-  );
+test("original street paint, nine lamp registrations and lamp mesh stay unchanged when the renderer adds eastern sites", () => {
+  const f: { files: Record<string, string>; streetLampMeshSha256: string } =
+    JSON.parse(
+      readFileSync(
+        "tests/fixtures/zscherbener-signals-preservation.json",
+        "utf8",
+      ),
+    );
   for (const [path, hash] of Object.entries(f.files))
     assert.equal(
       createHash("sha256").update(readFileSync(path)).digest("hex"),
       hash,
       path,
     );
+  const source = readFileSync("src/neighborhood/ZscherbenerStreet.tsx", "utf8");
+  const mesh = source
+    .slice(
+      source.indexOf("const StreetLamp ="),
+      source.indexOf("/** Survey-generated"),
+    )
+    .replace(/\r\n/g, "\n");
+  assert.equal(
+    createHash("sha256").update(mesh).digest("hex"),
+    f.streetLampMeshSha256,
+  );
 });

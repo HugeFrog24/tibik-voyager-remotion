@@ -243,6 +243,39 @@ three editable literal camera presets live in
 `HalleZscherbener12To15CrossingSignals`, `HalleZscherbener12To15NorthSignal` and
 `HalleZscherbener12To15SouthSignal`. All earlier IDs and default values are preserved.
 
+## Zscherbener eastern street continuation
+
+The new corridor runs from Am Gastronom, local X -76, through the existing zebra
+to the eastern school/field boundary and the Tangermünder junction returns at
+X 214. Live July 2022 Street View was traversed eastward and reviewed in reverse;
+side views covered the southern accesses, sidewalk material and eastern junction.
+Street-map/satellite topology was compared with the retained official DOP20 and
+OSM geometry. The main road, short side-street returns, southern access fork and
+adjoining residential frontage lane now have continuous terrain-following asphalt,
+slab sidewalks, shallow curb ramps, curb faces, approach/center/priority paint,
+interpreted covers and drains. Public sidewalks use their observed muted gray
+palette, independently of the school-yard paving theme.
+
+Five additional school-side curved-arm lanterns and one eastern-return fixture
+reuse the unchanged original lamp mesh. The original nine registrations remain
+fixed. The common renderer appends new sites and sizes its single solar-driven
+night-pool shader accordingly; no extra global point/spot lights are introduced.
+The seven zebra stripes/hardware, western signals, completed facades/cellar cuts,
+original road paint and all source survey/raster arrays are retained. The source
+reader confirms every earlier composition's ID/default values remain unchanged.
+
+Offsets, dimensions, bonds, hidden repeats, repairs, covers/drains and night output
+are interpretations rather than a measured engineering survey or complete census.
+No Google panorama/satellite pixels or advertising are included. Street signs and
+signposts are reserved for the next requested pass. Generated road/paving/fixture
+meshes form a shared code-controlled layer. Seven editable camera presets live in
+`School/Exterior/Surrounding-streets/Zscherbener-east-to-Tangermuender`: map, overview,
+zebra, access junctions, Tangermünder junction, street level and blue hour.
+`tests/zscherbenerEastStreet.test.ts` checks rendered road continuity, DGM contact,
+source-footprint clearance, ramp/fixture placement and preservation of the zebra
+and western signal assemblies. Local review overlays/stills are under
+`outputs/zscherbener-east-street-review/` and are excluded from publication.
+
 ## Sources and credits
 
 - Official LoD2 buildings, DGM1/DOM1 height rasters and DOP20 imagery:

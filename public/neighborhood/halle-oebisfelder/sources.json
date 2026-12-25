@@ -1,5 +1,105 @@
 {
   "retrievedAt": "2026-12-23T18:28:53.756817+00:00",
+  "zscherbenerEasternStreets": {
+    "references": [
+      {
+        "area": "crossing / west tie-in",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=3v9UTXAqt4ThDovjvCJHSw",
+        "latitude": 51.4736329,
+        "longitude": 11.9168114
+      },
+      {
+        "area": "east of zebra",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Ye2iv7P9QBn8cc-shKCbtA",
+        "latitude": 51.4736299,
+        "longitude": 11.9171242
+      },
+      {
+        "area": "temporary access",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=I2DjdcxD6tgth8cdntNQfQ",
+        "latitude": 51.4736294,
+        "longitude": 11.9172761
+      },
+      {
+        "area": "access fork",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=QV32aeBdrlAeW19xQor04w",
+        "latitude": 51.4736308,
+        "longitude": 11.9175658
+      },
+      {
+        "area": "central street",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=oL-eHfyzBI0a5_2DTu4N3Q",
+        "latitude": 51.4736323,
+        "longitude": 11.9180234
+      },
+      {
+        "area": "middle reverse view",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=evMHPG6UZWEVazWXsNdbYg",
+        "latitude": 51.4736396,
+        "longitude": 11.9183275
+      },
+      {
+        "area": "east reverse view",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=jmaNRglEVZpvUBvA3C3vOQ",
+        "latitude": 51.4736691,
+        "longitude": 11.9190589
+      },
+      {
+        "area": "southern paving",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Um1S5AjpGdDogtg8BDr3aA",
+        "latitude": 51.4736833,
+        "longitude": 11.919356
+      },
+      {
+        "area": "eastern approach",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=-xLWN8IEKA8hSKaCP3RauA",
+        "latitude": 51.4736907,
+        "longitude": 11.9195037
+      },
+      {
+        "area": "Tangermuender mouth",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=9O7aw3MWvrYvV5bmrbQyyQ",
+        "latitude": 51.4737274,
+        "longitude": 11.9202171
+      },
+      {
+        "area": "beyond endpoint / reverse check",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=QdHzExgXLRg6_FvRlnS7jQ",
+        "latitude": 51.4737374,
+        "longitude": 11.9203571
+      }
+    ],
+    "mapReference": "https://www.google.com/maps/@51.4738,11.9184,18z",
+    "imageryDate": "July 2022 Street View; retained official DOP20 for metric registration",
+    "method": "Live Street View navigation eastward from the zebra to beyond the school property edge, rotations into southern accesses and Tangermuender Str., and reverse views of the middle/eastern spans. Street-map topology and satellite view compared with the offline registered DOP20/OSM. No Google imagery downloaded or embedded.",
+    "scope": "Main corridor local X -76 to 214, from Am Gastronom through the existing zebra to the eastern school/field property edge. Short Am Gastronom, Schoenebecker and Tangermuender junction returns; southern AWO/residential access fork and adjacent frontage lane. Eastern junction curb returns extend a short distance beyond the property corner to finish the junction.",
+    "registration": "Unmodified OSM ways 159845921, 1279374831/32/33, 1051527302 and 28192891; southern access ways 1300227339/40. DOP20 traces the frontage continuation and parking apron without altering source OSM records. Road and paint meshes clip to original DGM triangles; shallow sidewalk ramps add 8–45 mm. Render depth bias avoids overhead surface fighting without moving source terrain.",
+    "observed": "Two-way patched asphalt, slab sidewalks, pale longitudinal replacement slabs on the southern walk, lowered accesses, curved curb returns, broken/short solid center-line sections, edge/priority dashes, road covers and curb drains. Slender galvanized school-side single curved-arm lanterns and a fixture on the eastern return.",
+    "modelSchedule": {
+      "additionalMainStreetLanterns": 5,
+      "additionalTangermuenderReturnLanterns": 1,
+      "retainedPriorLanterns": 9,
+      "retainedZebraStripes": 7,
+      "mainRoadWidthMetres": 7.5,
+      "typicalWalkWidthMetres": 2.4,
+      "mainCenterDashes": 23,
+      "shortSolidCenterSections": 2,
+      "easternPriorityDashes": 4,
+      "interpretedRoadCovers": 6,
+      "interpretedDrainGrates": 10
+    },
+    "preserved": "Original terrain/raster/building arrays, completed facades/cellar cuts, western signal assemblies, all seven zebra stripes and crossing hardware, nine original lamp registrations/meshes and original paint schedule. Earlier 150 composition IDs/default values retained. Shared lamp renderer appends the eastern sites and uses one dynamically sized diffuse night-pool shader, without extra global light sources.",
+    "limitations": "Photo/aerial-based offsets, heights, tile bonds, curb widths, repairs, covers/drains and obscured repeat schedules are visual interpretations, not a measured engineering survey or complete fixture census. The construction-era access is interpreted using the retained completed building geometry. Street signs/signposts are deferred to a separate user-requested pass. Night output remains approximate. These generated surfaces/fixtures are code-controlled; seven literal inspection-camera presets remain editable in Studio.",
+    "inspectionCompositions": [
+      "HalleZscherbenerEastStreetMap",
+      "HalleZscherbenerEastStreet",
+      "HalleZscherbenerZebraStreet",
+      "HalleZscherbenerAccessJunctions",
+      "HalleZscherbenerTangermuenderJunction",
+      "HalleZscherbenerEastStreetLevel",
+      "HalleZscherbenerEastStreetNight"
+    ]
+  },
   "zscherbener12To15CrossingSignals": {
     "references": [
       "https://www.google.com/maps/@?api=1&map_action=pano&pano=-qyub16feP-WajK34S8aug&heading=277&pitch=-2",
