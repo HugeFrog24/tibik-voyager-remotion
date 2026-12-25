@@ -29,12 +29,48 @@ An eight-second Voyager 1 space scene in Remotion and React Three Fiber. The her
 
 ## Preview
 
+Install Git and Node.js 24 or 26 LTS, including npm. Node.js 22.18 or newer
+within the 22.x line also works. The regression suite runs TypeScript directly
+using Node's built-in type stripping, so Node 20 and early Node 22 releases
+cannot run it. See [Node's TypeScript support](https://nodejs.org/api/typescript.html).
+
+For a fresh checkout:
+
 ```bash
-npm install
+git clone https://github.com/HugeFrog24/tibik-voyager-remotion.git
+cd tibik-voyager-remotion
+npm ci
 npm run dev
 ```
 
-Open the printed Studio URL and select **Voyager1**. Run `npm run lint` to check ESLint and TypeScript.
+Open the printed Studio URL. Select **Voyager1** for the spacecraft or
+**HalleNeighborhood** for the school scene. The floor, room and direction
+inspection views are organized under **Halle**. If the default port is busy,
+run `npm run dev -- --port=3100`.
+
+The tracked runtime assets are sufficient for preview, bundle and still export.
+No `.env` file, private references, API keys or copies from another checkout are
+required. The first CLI render may download Remotion's headless Chrome; allow
+network access for dependency and browser installation. Python is optional for
+the media-tooling tests and research scripts; the normal Studio workflow uses npm.
+
+Validate a checkout with:
+
+```bash
+npm test
+npm run lint
+npm run build
+npx remotion still HalleKatharinenRear out/rear-smoke.png --frame=0 --scale=0.5
+```
+
+Two private-frame integrity tests skip when the local reference archive is absent;
+the public geometry tests still run. With Python installed,
+`npm run test:python` runs the three standard-library media-tooling tests.
+Additional geodata and audit utilities have separate optional dependencies in
+`scripts/neighborhood-requirements.txt` and `scripts/audit-requirements.txt`.
+See [PUBLICATION.md](PUBLICATION.md) for the private/public asset boundary.
+The latest [fresh-checkout validation](CLONE_CHECK.md) records tested runtimes,
+render checks and the remaining non-blocking Studio/dependency findings.
 
 ## Export
 
