@@ -262,6 +262,38 @@
       "defaultPropsSha256": "d7db165a452cf8acf74b98e934831f88a8890346e090f8e53c1ae41ba7f5f743"
     },
     {
+      "id": "HalleSchoolNorthParking",
+      "defaultPropsSha256": "cb0e27c62021d9763f2a55072f1b3be50824b80a124b8854d36f3930ba293a92"
+    },
+    {
+      "id": "HalleSchoolNorthParkingMap",
+      "defaultPropsSha256": "967ffb8fe6811d4cd38b1336b3166e7753dd1eb42b28d2e38120149c8e882553"
+    },
+    {
+      "id": "HalleNorthParkingAudi",
+      "defaultPropsSha256": "e4d119bb6cf3d2abf177696a9ad2b72217a0d6ad79e5d9c289f281eaa8c75bcc"
+    },
+    {
+      "id": "HalleNorthParkingBMW",
+      "defaultPropsSha256": "b9ba63a4d121b254897c49ecb22c2b3fbf80bc5e6db38be67ea2e7cc6768b346"
+    },
+    {
+      "id": "HalleNorthParkingNissanRear",
+      "defaultPropsSha256": "7507975202bc602e82f67d98e7ae745aec17bdb0dc8a5bd43c6061540e0905c3"
+    },
+    {
+      "id": "HalleNorthParkingCityCar",
+      "defaultPropsSha256": "9f0e8464441be16234962fad2d37cadec56d8cd4d53356fd41df3e11bede4fbd"
+    },
+    {
+      "id": "HalleNorthParkingShuttle",
+      "defaultPropsSha256": "2d376599ccc9b2db7c6bdd21ed67157c3f5351d0a7522eeece6ac6177c8efa02"
+    },
+    {
+      "id": "HalleNorthParkingEstateRear",
+      "defaultPropsSha256": "c09a7e99d3e5aab4e1d9868d3605e72d73ffcbd4d6ad88a0593c368a17f03b7d"
+    },
+    {
       "id": "HalleZerbsterLandscape",
       "defaultPropsSha256": "cb167d3a06ffe43b016fa98253873cc255cb117d703a0a56c54dbae875c242f7"
     },

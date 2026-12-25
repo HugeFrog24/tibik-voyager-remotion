@@ -15,6 +15,7 @@ import { approvedTreeAdditionsLayout } from "./approvedTreeAdditionsLayout.ts";
 import { westLandscapeLayout } from "./westLandscapeLayout.ts";
 import { perimeterPlantingLayout } from "./perimeterPlantingLayout.ts";
 import type { GroundPoint } from "./sceneTypes.ts";
+import { northParkingGroundLayout } from "./northParkingLayout.ts";
 
 const edgeDistance = (x: number, z: number, polygon: GroundPoint[]) =>
   Math.min(
@@ -33,6 +34,7 @@ const edgeDistance = (x: number, z: number, polygon: GroundPoint[]) =>
 /** Additional vegetation, registered to the retained image/DGM. No original roots move. */
 export const northLandscapeLayout = (data: NeighborhoodData) => {
   const obstacles = northLandscapeExclusions(data);
+  const parking = northParkingGroundLayout().map((p) => p.polygon);
   const clear = (x: number, z: number, radius: number) =>
     !obstacles.some(
       (p) => pointInGroundPolygon(x, z, p) || edgeDistance(x, z, p) < radius,
@@ -98,6 +100,11 @@ export const northLandscapeLayout = (data: NeighborhoodData) => {
           !pointInGroundPolygon(px, pz, bed.polygon) ||
           edgeDistance(px, pz, bed.polygon) < r + 0.15 ||
           !onLawn(px, pz) ||
+          parking.some(
+            (p) =>
+              pointInGroundPolygon(px, pz, p) ||
+              edgeDistance(px, pz, p) < r + 0.2,
+          ) ||
           !clear(px, pz, r + 0.2)
         )
           continue;
@@ -120,11 +127,13 @@ export const northLandscapeLayout = (data: NeighborhoodData) => {
       }
   }
   const lawns = NORTH_LAWN_REGIONS.flatMap((region) =>
-    groundPolygonRemainder([region.polygon], obstacles).map((polygon) => ({
-      id: region.id,
-      scope: region.scope,
-      polygon,
-    })),
+    groundPolygonRemainder([region.polygon], [...obstacles, ...parking]).map(
+      (polygon) => ({
+        id: region.id,
+        scope: region.scope,
+        polygon,
+      }),
+    ),
   );
   return { trees, shrubs, lawns };
 };

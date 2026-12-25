@@ -1,5 +1,168 @@
 {
   "retrievedAt": "2026-12-23T18:28:53.756817+00:00",
+  "schoolNorthParking": {
+    "reviewedAt": "2026-12-25T13:37:21.759Z",
+    "scope": "School north approach parking on Oebisfelder Weg; western perpendicular slab pocket and eastern parallel curb row",
+    "imagery": [
+      "Retained DOP20 orthophoto.jpg: 0.20m/pixel in the unchanged metric scene grid",
+      "Navigated July 2022 Street View: panorama uZ80chgf6os8WOEcbGp_lg at 51.4745065,11.9177321; rotated west/north/east, then advanced east to 6ijaKxLc9twUB9z698VxQQ at 51.4744954,11.9183127",
+      "https://www.google.com/maps/@51.4745065,11.9177321,3a,75y,276h,90t/data=!3m4!1e1!3m2!1suZ80chgf6os8WOEcbGp_lg!2e0"
+    ],
+    "observations": "Western light-grey weed-jointed concrete slabs, no bright bay lines; compact hatchbacks, red SUV and MPV silhouettes. Farther east, cars sit parallel to the north curb of weathered asphalt. Preserve tree islands, sidewalk, school entrance and eastern turning space.",
+    "fleet": {
+      "vehicles": 20,
+      "perpendicular": 9,
+      "parallel": 11,
+      "models": 7,
+      "occupancy": "Representative synthesis around visible aerial footprints; not a current parking census. Models, colours and ownership are not identified from the aerial.",
+      "plates": "Fictional DEMO 01 through DEMO 20, front and rear.",
+      "staffing": "School pages describe educational/advisory, media, administrative and maintenance functions. No reliable aggregate staff total found; parking occupancy is not an employee count.",
+      "officialSchool": "https://www.sos-helmholtz.bildung-lsa.de/schule/schulprogramm/"
+    },
+    "dimensionReferences": [
+      {
+        "id": "a3",
+        "label": "Audi A3 Sportback class, 2020",
+        "style": "hatch",
+        "length": 4.34,
+        "width": 1.82,
+        "mirrorWidth": 2.04,
+        "height": 1.43,
+        "wheelbase": 2.64,
+        "frontOverhang": 0.9,
+        "wheelRadius": 0.31,
+        "track": 1.55,
+        "sources": [
+          "https://uploads.audi-mediacenter.com/system/production/uploaded_files/16638/file/034dd413456320a449d1dea6302f8381f64dd556/PresseInformation_Audi_A3_Sportback.pdf?1585302671=&disposition=attachment"
+        ],
+        "precision": "Rounded published Audi 2020 exterior dimensions. Mirror span and trim-specific details interpreted."
+      },
+      {
+        "id": "bmw3",
+        "label": "BMW 320d saloon, F30 LCI 2015",
+        "style": "saloon",
+        "length": 4.633,
+        "width": 1.811,
+        "mirrorWidth": 2.031,
+        "height": 1.429,
+        "wheelbase": 2.81,
+        "frontOverhang": 0.779,
+        "wheelRadius": 0.316,
+        "track": 1.56,
+        "sources": [
+          "https://www.press.bmwgroup.com/global/article/attachment/T0234765EN/349813/The_new_BMW_3_Series_Sedan_The_new_BMW_3_Series_Touring_Specifications_EN.pdf",
+          "https://www.press.bmwgroup.com/global/article/attachment/T0214827EN/347575"
+        ],
+        "precision": "May 2015 manufacturer specification and exterior dimension drawing; tyre/trim details interpreted."
+      },
+      {
+        "id": "qashqai",
+        "label": "Nissan Qashqai J11, brochure 2017",
+        "style": "suv",
+        "length": 4.377,
+        "width": 1.806,
+        "mirrorWidth": 2.07,
+        "height": 1.59,
+        "wheelbase": 2.646,
+        "frontOverhang": 0.88,
+        "wheelRadius": 0.337,
+        "track": 1.565,
+        "sources": [
+          "https://www.nissan-cdn.net/content/dam/Nissan/ch/fr/brochures/pkw/20170118-nissan-qashqai-chfr-brochure-listedeprix.pdf"
+        ],
+        "precision": "Manufacturer dimension drawings, PDF pages 36-37. 2WD dimensions; body contours and trim interpreted."
+      },
+      {
+        "id": "golf",
+        "label": "Volkswagen Golf VII, standard 2017",
+        "style": "hatch",
+        "length": 4.258,
+        "width": 1.799,
+        "mirrorWidth": 2.03,
+        "height": 1.452,
+        "wheelbase": 2.637,
+        "frontOverhang": 0.87,
+        "wheelRadius": 0.309,
+        "track": 1.54,
+        "sources": [
+          "https://www.volkswagen-newsroom.com/en/vehicle-data-golf-7-profile-20039"
+        ],
+        "precision": "VW factory archive standard 2017 model dimensions; mirror span and trim interpreted."
+      },
+      {
+        "id": "octavia",
+        "label": "Skoda Octavia Combi, 2017 2WD",
+        "style": "estate",
+        "length": 4.667,
+        "width": 1.814,
+        "mirrorWidth": 2.03,
+        "height": 1.465,
+        "wheelbase": 2.686,
+        "frontOverhang": 0.886,
+        "wheelRadius": 0.315,
+        "track": 1.545,
+        "sources": [
+          "https://cdn.skoda-storyboard.com/2017/03/170307-Geneva-2017-Press-Kit.pdf",
+          "https://www.skoda-storyboard.com/en/press-kits/skoda-octavia-bestseller-in-new-top-shape-following-comprehensive-revisions/attachment/sk371_final-3/"
+        ],
+        "precision": "Manufacturer dimensions and orthographic drawing; mirror span, roof fittings and body contours interpreted."
+      },
+      {
+        "id": "up",
+        "label": "Volkswagen up! four-door, 2012",
+        "style": "city",
+        "length": 3.54,
+        "width": 1.641,
+        "mirrorWidth": 1.91,
+        "height": 1.478,
+        "wheelbase": 2.42,
+        "frontOverhang": 0.585,
+        "wheelRadius": 0.282,
+        "track": 1.43,
+        "sources": [
+          "https://www.volkswagen-newsroom.com/en/up-four-door-driving-presentation-3073/up-four-door-overview-3116"
+        ],
+        "precision": "Manufacturer length, width, mirror span, height, wheelbase and overhangs; wheel/trim details interpreted."
+      },
+      {
+        "id": "transit",
+        "label": "Ford Transit MWB medium-roof shuttle, 2007 class",
+        "style": "van",
+        "length": 5.23,
+        "width": 1.974,
+        "mirrorWidth": 2.36,
+        "height": 2.363,
+        "wheelbase": 3.3,
+        "frontOverhang": 0.933,
+        "wheelRadius": 0.335,
+        "track": 1.82,
+        "sources": [
+          "Existing project Ford 2007 technical drawing registration, fordTransitLayout.ts"
+        ],
+        "precision": "Reuses the earlier project manufacturer dimensions; new white shuttle body interpreted. Original red courtyard Transit stays unchanged."
+      }
+    ],
+    "geometry": "Original interpreted body meshes based on manufacturer dimensions and indexed dimension drawings; no manufacturer CAD, image textures or Google pixels redistributed. Real open wheel arches and cabin apertures, interiors, mirrors, unlit projector/stop/reverse/indicator/fog lamps, fictional plates, wipers, antennas, door handles, seams, fuel flap, exhaust, alloy rims/discs/tread. Physical pane and mirror materials participate in the existing scene reflection capture.",
+    "placement": "Four actual DGM-triangle contacts fit body pitch/roll; small independent wheel suspension corrections. Parking surface follows unchanged DGM +4mm and is cut around retained roots and the earlier sidewalk. Lawn/shrub overlays are removed only where the new parking paving requires; all previous northern trees and the original red Ford remain unchanged.",
+    "checks": {
+      "contactResidualMeters": 1.2261431835136616e-9,
+      "maximumSuspensionMeters": 0.010260541436028588,
+      "minimumPaddedCarGapMeters": 0.4050000000000012,
+      "minimumPaddedCarToTrunkCenterMeters": 1.0300000000000011,
+      "retainedNorthernTreesSha256": "6404ff160c95a2077d9952302861292627217b655a5615a1db408fa367cb4b46"
+    },
+    "uncertainty": "Vehicle centres/parking floor edges are image interpretations, allow about +/-1m where shadow/canopy obscures the source. Arithmetic DOP registration and tiny terrain residuals do not establish independent survey accuracy. Manufacturer envelopes do not imply licensed/exact trim CAD.",
+    "inspections": [
+      "HalleSchoolNorthParking",
+      "HalleSchoolNorthParkingMap",
+      "HalleNorthParkingAudi",
+      "HalleNorthParkingBMW",
+      "HalleNorthParkingNissanRear",
+      "HalleNorthParkingCityCar",
+      "HalleNorthParkingShuttle",
+      "HalleNorthParkingEstateRear"
+    ]
+  },
   "zerbsterNorthernLandscape": {
     "reviewedAt": "2026-12-25T12:36:56.769633+00:00",
     "scope": "Zerbster Strasse north of the school, plus missing lawn material and visible round covers across the school grounds",

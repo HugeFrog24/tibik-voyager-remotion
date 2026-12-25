@@ -1,5 +1,6 @@
 // Read-only snapshot of the same filtered layouts used by the scene.
 import fs from 'node:fs';
+import {northParkingGroundLayout} from '../src/neighborhood/northParkingLayout.ts';
 import {northLandscapeLayout} from '../src/neighborhood/northLandscapeLayout.ts';
 import {hundewieseLayout} from '../src/neighborhood/hundewieseLayout.ts';
 import {campusCoverLayout} from '../src/neighborhood/campusCoverLayout.ts';
@@ -114,6 +115,7 @@ trees.push(...approvedTreeAdditionsLayout(data).map(t=>({...t,group:'approved co
 trees.push(...sportsTreesLayout(data).map(t=>({...t,group:'approved sports-field crown additions'})));
 trees.push(...trampolineTreesLayout(data).map(t=>({...t,group:'marked trampoline planting '+t.group})));
 const northLandscape=northLandscapeLayout(data),hundewiese=hundewieseLayout(data);
+northParkingGroundLayout().forEach(p=>add('north parking '+p.id,p.polygon,'surface','DOP20/Street View interpreted parking'));
 northLandscape.lawns.forEach(p=>add('north landscape '+p.id,p.polygon,'lawn'));
 add('Hundewiese meadow floor',hundewiese.boundary,'lawn');
 trees.push(...northLandscape.trees.map(t=>({...t,group:'Zerbster DOP20/DOM canopy registrations'})),...hundewiese.trees.map(t=>({...t,group:'synthesized Hundewiese planting'})));

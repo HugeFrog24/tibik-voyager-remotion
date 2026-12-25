@@ -140,6 +140,11 @@ test("three additional cover candidates stay separated from the retained lids an
 });
 
 test("vegetation layout is deterministic and original official source assets remain unchanged", () => {
+  // Parking may cut turf/shrubs, but never relocate the registered canopy layer.
+  assert.equal(
+    digest(layout.trees),
+    "6404ff160c95a2077d9952302861292627217b655a5615a1db408fa367cb4b46",
+  );
   assert.equal(digest(northLandscapeLayout(data)), digest(layout));
   assert.equal(digest(data), before);
   for (const [file, sha] of Object.entries({
