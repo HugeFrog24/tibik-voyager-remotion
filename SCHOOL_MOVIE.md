@@ -2,18 +2,18 @@
 
 The initial target was approximately 60 seconds at 1080 × 1920, 30 fps. All
 shot ideas are retained; duration can grow or the film can become two logical,
-self-contained parts. The current `HalleSchoolMovie` is the **28-second opening
-assembly**, containing the four
+self-contained parts. The current `HalleSchoolMovie` is the **34-second opening
+assembly**, containing the five
 completed shots below. Unfinished shots have not been filled with black frames
 or repeated footage. `HalleSchoolMovieSafeArea` shows the editing guides.
 
 | Shot                                     | Proposed seconds | State                                                                                                                  |
 | ---------------------------------------- | ---------------: | ---------------------------------------------------------------------------------------------------------------------- |
-| North Haupteingang establishment         |                6 | Built: pedestrian eye height on the school-side sidewalk northwest of the entrance, looking southeast with a 0.9m move |
+| North Haupteingang establishment         |                3 | Built: pedestrian eye height on the school-side sidewalk northwest of the entrance, looking southeast with a 0.9m move |
 | Plush frog approaching the west entrance |               10 | Built: high roof overview with continuous descent and a gentle rear-following arc throughout the walk                  |
 | Classroom 306 stair landing / door plate |                3 | Built: leftward camera turn with a centered plate close-up                                                             |
 | Classroom desk POV / chalkboard          |                9 | Built: seated P5 desk, restrained handheld pan, shared plush arms and the 07:30 bell                                    |
-| Aquarium and braille board               |                5 | Planned; moving fish, bubbles, surface ripples and slow zoom/pan                                                       |
+| Aquarium and braille board               |                9 | Built: swimming fish, bubbles, rippling water and a slow pan to the board                                              |
 | Aula dining / performer panorama         |                8 | Planned                                                                                                                |
 | Aula balcony facing performer            |                4 | Planned; retained as its own idea                                                                                      |
 | Turnhalle interior pan                   |                6 | Planned                                                                                                                |
@@ -21,7 +21,7 @@ or repeated footage. `HalleSchoolMovieSafeArea` shows the editing guides.
 | South courtyard crane                    |                5 | Planned                                                                                                                |
 | Sportplatz pan                           |                5 | Planned                                                                                                                |
 
-These editorial allocations now sum to 69 seconds and remain a proposal,
+These editorial allocations now sum to 70 seconds and remain a proposal,
 before any second establishment shot or transitions. Nothing is shortened or
 replaced to enforce the original target. A possible split is a morning part
 (arrival, classroom and aquarium), then an afternoon part with another school
@@ -29,7 +29,8 @@ establishment, Aula, gym and outdoor activities. The split and extra establishme
 are editorial options, not authored footage. Scene timing and individual shot
 props live inline in `SchoolMovieTimeline.tsx`. The connected standalone shots
 are `HalleSchoolEstablishShot`, `HalleSchoolArrivalShot`,
-`HalleSchoolClassroomEastDoorShot` and `HalleSchoolClassroomPOVShot`; double-click their
+`HalleSchoolClassroomEastDoorShot`, `HalleSchoolClassroomPOVShot` and
+`HalleSchoolAquariumShot`; double-click their
 clips to open them. Generated terrain, vegetation and character joints are one
 procedural template per shot, rather than individually editable timeline clips.
 
@@ -104,7 +105,7 @@ contact-boundary continuity, random-seek determinism, source wall and fixture
 clearance, camera sightlines, portrait reserves and sidewalk camera placement.
 The remaining tests protect the existing school/vehicle geometry and the
 composition registry. The movie/shot/guide/landing compositions bring the
-registry to 187 unique IDs, including the seated POV. Existing IDs are preserved; the arrival shot's
+registry to 188 unique IDs, including the seated POV and aquarium. Existing IDs are preserved; the arrival shot's
 camera defaults were deliberately revised at the user's request.
 
 Local review renders and motion samples are under `outputs/school-movie-review/`
@@ -134,15 +135,10 @@ claim about a particular pupil's real timetable.
 `schoolFilmSchedule.ts` maps frames proportionally to these intervals. Missing
 hours are skipped at cuts. Sun/sky, analog hands, digital scene time and bell
 events consume that mapping. Wind, gait and camera motion retain physical movie
-seconds. The current opening includes the classroom cut at second 19 / frame
-570: its clock and first-lesson bell start together at 07:30. See
+seconds. The current opening includes the classroom cut at second 16 / frame
+480: its clock and first-lesson bell start together at 07:30. The aquarium cut at
+second 25 / frame 750 starts at 08:15 with the end-of-lesson bell. See
 [the clock inventory](CLOCK_INVENTORY.md).
-
-Reminder for the next shot pass: keep the **aquarium and braille-board shot**
-alongside the balcony idea. Include moving fish, air bubbles, rippling water and
-a slow zoom/pan. Add corals and underwater flowers, checking
-fish/plant/glass/substrate clearance. These additions remain pending, rather
-than being represented by placeholder footage.
 
 ## Classroom landing shot
 
@@ -178,6 +174,38 @@ and camera, check fixed wrists and safe chalkboard framing, and verify one
 finish naturally. Story time advances proportionally through the first lesson;
 the subtle camera motion and character motion use movie seconds.
 
+## Aquarium and Braille-board shot
+
+The nine-second shot follows the classroom at film second 25 / frame 750 and
+starts at story time 08:15. It lets the supplied bell finish naturally. The
+camera begins over the tank rim to show the water, then pans toward the full
+Braille board with a mild lens zoom. It stays in the existing first-floor
+Westflur; the cabinet, board and intervening ficus retain their registration.
+The North establishment now lasts three seconds and keeps its complete move.
+
+`SchoolAquarium` is shared with the existing hallway inspections. Eight fish
+follow deterministic elliptical circuits with articulated tails and fins.
+Coral-shaped ornaments and aquatic flowers occupy a separate rear planting
+zone. Two aerator columns fade bubbles at emergence and at the surface. The
+water mesh updates its height and normals from movie seconds, with matching
+frame-driven shader detail and expanding aerator rings. The open upper rim
+exposes the surface. These are procedural animations with checked clearance,
+not a fluid or fish-behaviour simulation.
+
+This shot fixes its reflection-capture position outside the tank. Letting the
+nearest reflective surface choose a new probe position during the pan caused
+visible brightness pops between the tank and the opposite hallway windows.
+Other inspection views retain their existing reflection placement.
+
+All 26 raised-dot letters match the [DBSV A-Z reference](https://www.dbsv.org/wie-die-brailleschrift-funktioniert.html).
+An independent dot-number fixture protects the mapping; projection tests check
+reading orientation and printed-label placement. The enlarged cells teach the
+basic alphabet, with uppercase print labels identifying each letter. They are
+not capital-prefixed text. The [BSKDL reference, section 2.1](https://www.bskdl.org/download/textschrift/bs-2021-07-17-UBP.pdf)
+provides the broader German Braille context.
+This verification covers the alphabet board. The classroom brailler's unlabelled
+paper still contains repeated raised-dot samples rather than authored lesson text.
+
 ## Incremental export and quality review
 
 Export the first 15 seconds at native 1080 × 1920 / 30 fps:
@@ -189,7 +217,7 @@ npm run render:chunks -- --composition HalleSchoolMovie --seconds 15 --capture-f
 This uses the Voyager workflow: muted H.264 video chunks followed by one
 continuous soundtrack mux, avoiding independently encoded audio joins. The
 chunks cover frames 0–179, 180–359 and 360–449. Omit `--seconds` for the whole
-current 28-second assembly (five chunks; the last ends at frame 839).
+current 34-second assembly (six chunks; the last ends at frame 1019).
 
 ```sh
 # Rerender only the last three seconds, reusing chunks 0 and 1:
@@ -201,13 +229,14 @@ npm run render:chunks -- --composition HalleSchoolMovie --seconds 15 --capture-f
 Chunk indexes start at zero. Cache manifests validate range, dimensions, fps,
 render profile and composition props. **Source dependency invalidation is
 manual:** list every affected index when changing shared geometry, lighting or
-materials, or omit `--changed` to render all chunks. Capture mode retains PNGs
+materials, or omit `--changed` to render all chunks. Timing edits invalidate
+every following chunk; the shorter opening requires a fresh export. Capture mode retains PNGs
 for review; retain the same flag when reusing that cache. Cached exports and
 quality artifacts remain under ignored `renders/` and `outputs/` directories.
 
 The school placeholder is non-musical ventilation/courtyard hum generated with
 Sound. The original 16-second take is uniformly amplified (+40 dB, 24-bit PCM)
-and extended to 28 seconds with 0.25-second equal-power crossfades into its own
+and extended to 34 seconds with 0.25-second equal-power crossfades into its own
 opening ambience; its first 15.75 seconds are unchanged. The timeline/exporter
 applies 0.32 gain and half-second outer fades. Original take and continuation
 stay private. The supplied school
@@ -222,14 +251,14 @@ rejects an undersized source instead of introducing silence.
 `scripts/check-film-quality.py` examines every decoded frame's timing and native
 checksum, then screens RGB triplets using optical-flow registration, subpixel
 edge uncertainty and forward/backward flow consistency. It excludes the intentional
-six-second cut. It also checks decoded audio against the expected continuous
+three-second and thirteen-second cuts. It also checks decoded audio against the expected continuous
 source, interior silence, clipping and the six-/twelve-second joins. Optional
 analysis dependencies are `numpy` and `opencv-python-headless`; install them in
 an isolated environment. Synthetic controls include an injected full-frame
 flash, a local colored pop and normal camera translation, accelerating zoom and JSON-safe low-confidence reporting.
 
 ```sh
-python scripts/check-film-quality.py renders/school-opening-15s.mp4 --source-audio public/audio/school-opening-placeholder.wav --report outputs/school-render-review/quality.json
+python scripts/check-film-quality.py renders/school-opening-15s.mp4 --source-audio public/audio/school-opening-placeholder.wav --cuts 90,390 --report outputs/school-render-review/quality.json
 node scripts/check-school-render.mjs renders/chunks/HalleSchoolMovie/bundle
 ```
 
@@ -239,22 +268,40 @@ against flashes, state/history dependence, missing frames and soundtrack gaps;
 it cannot certify the absence of all fine texture shimmer or subjective pan
 judder. Review flagged regions and actual images before accepting an export.
 
-The reviewed opening has 450 native frames at 30fps, zero detected flash
+The previous opening review, before the three-second hook edit, had 450 native frames at 30fps, zero detected flash
 candidates, duplicate frames or motion spikes, and timestamp spacing within
 0.7 microseconds of the expected interval. Its 720,000 audio samples have no
 interior silent windows or clipping and correlate 0.999699 with the continuous
-source. Four discontinuous native PNG replays from the current export bundle
+source. Four discontinuous native PNG replays from that export bundle
 match the captured frames byte for byte, including both ends of the revised
 North shot. The JSON report records the video and
 source-audio SHA-256 values; these results retain the screening limits above.
 
 The seated POV export has 270 native frames, no detected flash candidates,
 duplicate frames or motion spikes, and a 0.999990 correlation with the unchanged
-bell recording. The assembled 28-second soundtrack is also checked after AAC
+bell recording. The earlier assembled 28-second soundtrack was also checked after AAC
 encoding: no clipped samples or interior silent windows. A regression mixes the
 actual bell and ambience samples and reproduces the original peak overrun when
 the ambience dip is removed. All 264 code tests and eight Python QA controls
-passed in this review. Local reports are under `outputs/classroom-pov-review/`.
+passed in that review. Local reports are under `outputs/classroom-pov-review/`.
+
+Current aquarium and hook previews are reviewed under `outputs/aquarium-review/`.
+The new nine-second aquarium export has 270 native frames and the three-second
+North preview has 90. Both pass the existing screen with no flash candidates,
+duplicate frames or motion spikes. Aquarium bell audio correlates 0.999990 with
+the supplied recording. The 34-second AAC soundtrack with bells at seconds 16
+and 25 has no clipped samples or interior silent windows; its peak is 0.987144
+and its correlation with the uncompressed reference mix is 0.999935. A repeated
+fresh-page aquarium seek and its first frame in the main timeline produce
+identical native PNG hashes. All 270 code tests and eight Python QA controls pass.
+These are screening results with the limits described above; the earlier
+`school-opening-15s.mp4` has not been overwritten by this timing edit.
+
+Collision regressions cover two minutes at 120 samples/second. They check
+conservative fish capsules against other fish, the tank, substrate, waterline
+and the rear planting zone; bubbles and rooted decorations have separate bounds.
+Camera checks cover the actual hallway and portrait framing. Audio regressions
+check both complete bell/ambience overlaps. These checks complement visual review.
 
 ## Classroom dressing
 

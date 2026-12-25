@@ -114,7 +114,7 @@ export const schoolEstablishCamera = (
   data: NeighborhoodData,
   seconds: number,
 ) => {
-  const u = Math.max(0, Math.min(1, seconds / 6));
+  const u = Math.max(0, Math.min(1, seconds / 3));
   const s = u * u * (3 - 2 * u);
   const world = (x: number, y: number, z: number) =>
     new Vector3(

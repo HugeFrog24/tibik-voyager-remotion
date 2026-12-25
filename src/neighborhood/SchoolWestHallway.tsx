@@ -1,18 +1,19 @@
+import {
+  BRAILLE_ALPHABET,
+  BRAILLE_BOARD_YAW,
+  brailleBoardCell,
+  brailleBoardDots,
+} from "./brailleAlphabet";
 import { useEffect, useMemo } from "react";
 import { CanvasTexture, SRGBColorSpace, Quaternion, Vector3 } from "three";
-import { random } from "remotion";
+import { SchoolAquarium } from "./SchoolAquarium";
 import { FacadeBatch } from "./SchoolCourtyardFacades";
 import { westHallLayout, WEST_HALL } from "./westHallLayout";
 import type { NeighborhoodData } from "./neighborhoodData";
 import { aulaWorldPoint } from "./aulaLayout";
 import { FoliagePlants, type FoliagePlant } from "./SchoolFoliage";
-import { GLASS_MATERIAL } from "./glassMaterials";
 
 const AlphabetBoard = ({ x, z }: { x: number; z: number }) => {
-  const patterns = [
-    1, 3, 9, 25, 17, 11, 27, 19, 10, 26, 5, 7, 13, 29, 21, 15, 31, 23, 14, 30,
-    37, 39, 58, 45, 61, 53,
-  ];
   const map = useMemo(() => {
     const c = document.createElement("canvas");
     c.width = 1120;
@@ -25,12 +26,14 @@ const AlphabetBoard = ({ x, z }: { x: number; z: number }) => {
     t.fillText("Braille-Alphabet", 30, 46);
     t.font = "bold 40px Arial";
     t.textAlign = "center";
-    for (let i = 0; i < 26; i++)
+    BRAILLE_ALPHABET.forEach((cell, i) => {
+      const p = brailleBoardCell(i);
       t.fillText(
-        String.fromCharCode(65 + i),
-        ((-0.78 + (i % 7) * 0.245 + 0.039) / 1.76 + 0.5) * 1120,
-        (0.5 - (0.56 - Math.floor(i / 7) * 0.39) / 1.79) * 1180,
+        cell.letter,
+        (p.labelX / 1.76 + 0.5) * 1120,
+        (0.5 - p.labelY / 1.79) * 1180,
       );
+    });
     const texture = new CanvasTexture(c);
     texture.colorSpace = SRGBColorSpace;
     return texture;
@@ -40,7 +43,7 @@ const AlphabetBoard = ({ x, z }: { x: number; z: number }) => {
     <group
       name="Raised-dot A–Z Braille alphabet teaching board"
       position={[x, WEST_HALL.boardY, z]}
-      rotation={[0, Math.PI / 2, 0]}
+      rotation={[0, BRAILLE_BOARD_YAW, 0]}
     >
       <mesh>
         <boxGeometry
@@ -52,135 +55,22 @@ const AlphabetBoard = ({ x, z }: { x: number; z: number }) => {
         <planeGeometry args={[1.76, 1.79]} />
         <meshStandardMaterial map={map} roughness={0.8} />
       </mesh>
-      {patterns.flatMap((pattern, i) =>
-        [0, 1, 2, 3, 4, 5]
-          .filter((n) => pattern & (1 << n))
-          .map((n) => (
-            <mesh
-              key={`${i}-${n}`}
-              castShadow
-              receiveShadow
-              position={[
-                -0.78 + (i % 7) * 0.245 + Math.floor(n / 3) * 0.078,
-                0.47 - Math.floor(i / 7) * 0.39 - (n % 3) * 0.078,
-                0.045,
-              ]}
-            >
-              <sphereGeometry args={[WEST_HALL.brailleRadius, 20, 12]} />
-              <meshStandardMaterial color="#cf1f2c" roughness={0.36} />
-            </mesh>
-          )),
+      {BRAILLE_ALPHABET.flatMap((cell, i) =>
+        brailleBoardDots(i).map((dot) => (
+          <mesh
+            key={`${cell.letter}-${dot.number}`}
+            castShadow
+            receiveShadow
+            position={dot.position}
+          >
+            <sphereGeometry args={[WEST_HALL.brailleRadius, 20, 12]} />
+            <meshStandardMaterial color="#cf1f2c" roughness={0.36} />
+          </mesh>
+        )),
       )}
     </group>
   );
 };
-const Aquarium = ({ x, z }: { x: number; z: number }) => (
-  <group name="Living aquarium in timber display cabinet" position={[x, 0, z]}>
-    <mesh position={[0, 0.38, 0]} castShadow receiveShadow>
-      <boxGeometry args={[0.58, 0.76, 1.65]} />
-      <meshStandardMaterial color="#9e7d4d" roughness={0.65} />
-    </mesh>
-    {[-1, 1].map((s) => (
-      <mesh key={s} position={[0.298, 0.42, s * 0.405]}>
-        <boxGeometry args={[0.018, 0.58, 0.76]} />
-        <meshStandardMaterial color="#ad8c57" roughness={0.65} />
-      </mesh>
-    ))}
-    <mesh position={[0.318, 0.46, 0]}>
-      <boxGeometry args={[0.027, 0.16, 0.025]} />
-      <meshStandardMaterial color="#c3cdc5" metalness={0.75} roughness={0.35} />
-    </mesh>
-    <mesh position={[0, 1.025, 0]}>
-      <boxGeometry args={[0.55, 0.5, 1.57]} />
-      <meshPhysicalMaterial
-        {...GLASS_MATERIAL}
-        color="#b9e2dd"
-        roughness={0.08}
-        transmission={0}
-        transparent
-        opacity={0.18}
-        depthWrite={false}
-        userData={{ reflectionSurface: true }}
-        thickness={0.007}
-      />
-    </mesh>
-    <mesh position={[0, 1.01, 0]}>
-      <boxGeometry args={[0.51, 0.44, 1.53]} />
-      <meshPhysicalMaterial
-        color="#7bcbc2"
-        transparent
-        opacity={0.16}
-        roughness={0.18}
-        depthWrite={false}
-      />
-    </mesh>
-    <mesh position={[0, 0.795, 0]}>
-      <boxGeometry args={[0.51, 0.035, 1.53]} />
-      <meshStandardMaterial color="#cbb782" roughness={0.95} />
-    </mesh>
-    {[0.765, 1.29].map((y) => (
-      <mesh key={y} position={[0, y, 0]} castShadow>
-        <boxGeometry args={[0.61, 0.045, 1.69]} />
-        <meshStandardMaterial color="#4c6060" roughness={0.45} />
-      </mesh>
-    ))}
-    {[-0.62, -0.3, 0.57].map((p, i) => (
-      <group key={p} position={[-0.14, 0.81, p]}>
-        {[0, 1, 2].map((n) => (
-          <mesh
-            key={n}
-            position={[
-              0.035 * Math.sin(n + i),
-              0.08 + n * 0.062,
-              0.03 * Math.cos(n),
-            ]}
-            rotation={[0.3 * n, 0, 0.45 * n]}
-            scale={[0.035, 0.13, 0.025]}
-          >
-            <sphereGeometry args={[1, 8, 6]} />
-            <meshStandardMaterial color={i % 2 ? "#3f7b50" : "#568d4c"} />
-          </mesh>
-        ))}
-      </group>
-    ))}
-    {Array.from({ length: 8 }, (_, i) => (
-      <group
-        key={i}
-        position={[
-          (random(`fish-x-${i}`) - 0.5) * 0.24,
-          0.9 + random(`fish-y-${i}`) * 0.23,
-          (random(`fish-z-${i}`) - 0.5) * 1.25,
-        ]}
-        rotation={[0, i % 2 ? Math.PI : 0, 0]}
-      >
-        <mesh scale={[0.028, 0.034, 0.065]}>
-          <sphereGeometry args={[1, 12, 8]} />
-          <meshStandardMaterial
-            color={
-              i % 3 === 0 ? "#dca03a" : i % 3 === 1 ? "#de6a3b" : "#9dafb0"
-            }
-            roughness={0.4}
-          />
-        </mesh>
-        <mesh position={[0, 0, -0.074]} rotation={[Math.PI / 2, 0, 0]}>
-          <coneGeometry args={[0.037, 0.04, 3]} />
-          <meshStandardMaterial color={i % 2 ? "#ce7c3a" : "#d7b05b"} />
-        </mesh>
-        <mesh position={[0.025, 0.01, 0.035]}>
-          <sphereGeometry args={[0.006, 8, 6]} />
-          <meshStandardMaterial color="#243a3c" />
-        </mesh>
-      </group>
-    ))}
-    <pointLight
-      position={[0, 1.24, 0]}
-      intensity={0.6}
-      distance={1.5}
-      color="#ceeee0"
-      decay={2}
-    />
-  </group>
-);
 const Rail = ({ a, b }: { a: number[]; b: number[] }) => {
   const p = new Vector3(...a),
     q = new Vector3(...b),
@@ -265,7 +155,7 @@ export const SchoolWestHallway = ({
         {rails.map((p, i) => (
           <Rail key={i} {...p} />
         ))}
-        <Aquarium x={h.west + 0.32} z={WEST_HALL.aquariumZ} />
+        <SchoolAquarium x={h.west + 0.32} z={WEST_HALL.aquariumZ} />
         <AlphabetBoard x={h.west + 0.035} z={WEST_HALL.boardZ} />
         <group
           name="White ceramic plant pot"

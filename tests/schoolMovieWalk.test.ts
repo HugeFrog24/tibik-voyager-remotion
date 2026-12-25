@@ -642,7 +642,7 @@ test("north establishment stays at pedestrian eye height on the sidewalk and fac
     1080,
     1920,
   );
-  for (let frame = 0; frame < 180; frame++) {
+  for (let frame = 0; frame < 90; frame++) {
     const view = schoolEstablishCamera(data, frame / 30),
       local = toSchoolNorthLocal(...view.eye.toArray());
     assert.ok(
@@ -704,7 +704,7 @@ test("north establishment stays at pedestrian eye height on the sidewalk and fac
   );
   assert.equal(
     (timeline.match(/showAttribution=\{false\}/g) ?? []).length,
-    4,
+    5,
     "all movie shots are free of attribution overlays",
   );
   assert.deepEqual(

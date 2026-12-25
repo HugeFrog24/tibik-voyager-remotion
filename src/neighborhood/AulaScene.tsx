@@ -9,7 +9,11 @@ import {
   useVideoConfig,
   useCurrentFrame,
 } from "remotion";
-import { PCFShadowMap } from "three";
+import { PCFShadowMap, PerspectiveCamera, Object3D } from "three";
+import { aquariumShotCamera } from "./aquariumLayout";
+import { SOCIAL_SAFE_FRAME } from "../socialSafeFrame";
+import { useSchoolStoryTime } from "./SchoolStoryTime";
+import { solarLighting } from "./solarLighting";
 import type { NeighborhoodData } from "./neighborhoodData";
 import { AulaInterior } from "./AulaInterior";
 import { aulaRegistration, aulaWorldPoint, type AulaView } from "./aulaLayout";
@@ -17,7 +21,7 @@ import { SchoolFacadePanel } from "./SchoolCourtyardFacades";
 import { SceneReflections } from "./SceneReflections";
 import { SchoolNorthHallway } from "./SchoolNorthHallway";
 import { SchoolWestHallway } from "./SchoolWestHallway";
-import { westHallLayout } from "./westHallLayout";
+import { westHallLayout, WEST_HALL } from "./westHallLayout";
 import { courtyardPanels } from "./schoolCourtyardLayout";
 import { SchoolFoliageProvider } from "./SchoolFoliage";
 import { serviceWalkDoorOpen } from "./aulaConnectionLayout";
@@ -25,21 +29,39 @@ import { serviceWalkDoorOpen } from "./aulaConnectionLayout";
 const AulaCamera = ({
   data,
   view,
+  aquariumShot,
 }: {
   data: NeighborhoodData;
   view: AulaView;
+  aquariumShot: boolean;
 }) => {
   const { camera } = useThree();
   const frame = useCurrentFrame(),
-    { fps } = useVideoConfig();
+    { fps, width, height } = useVideoConfig();
   useLayoutEffect(() => {
     const r = aulaRegistration(data),
-      c = aulaCameras(r, view, frame / fps);
+      c = aquariumShot
+        ? aquariumShotCamera(data, frame / fps)
+        : aulaCameras(r, view, frame / fps);
     camera.position.copy(aulaWorldPoint(r, c.eye));
     camera.up.set(0, 1, 0);
     camera.lookAt(aulaWorldPoint(r, c.target));
+    if (camera instanceof PerspectiveCamera) {
+      camera.fov = c.fov;
+      if (aquariumShot)
+        camera.setViewOffset(
+          width,
+          height,
+          (0.5 - SOCIAL_SAFE_FRAME.centerX) * width,
+          (0.5 - SOCIAL_SAFE_FRAME.centerY) * height,
+          width,
+          height,
+        );
+      else if (camera.view?.enabled) camera.clearViewOffset();
+      camera.updateProjectionMatrix();
+    }
     camera.updateMatrixWorld();
-  }, [camera, data, view, frame, fps]);
+  }, [camera, data, view, frame, fps, aquariumShot, width, height]);
   return null;
 };
 
@@ -48,15 +70,29 @@ export const AulaScene = ({
   lightsOn,
   showLegend,
   serviceDoorOpen = 1,
+  aquariumShot = false,
 }: {
   view: AulaView;
   lightsOn: boolean;
   showLegend: boolean;
   serviceDoorOpen?: number;
+  aquariumShot?: boolean;
 }) => {
   const { width, height } = useVideoConfig();
   const data = useSchoolData("Loading the registered west Aula", "Aula data");
   const r = useMemo(() => (data ? aulaRegistration(data) : null), [data]);
+  const story = useSchoolStoryTime(),
+    sunTarget = useMemo(() => new Object3D(), []);
+  const sun =
+    aquariumShot && story && data
+      ? solarLighting(
+          story.instant,
+          data.center.lat,
+          data.center.lon,
+          data.gridNorthConvergenceDegrees,
+        )
+      : null;
+  const focus = r ? aulaWorldPoint(r, [r.width + 1.4, 1.3, 8.7]) : null;
   const frame = useCurrentFrame(),
     { fps } = useVideoConfig();
   const kitchen =
@@ -76,12 +112,12 @@ export const AulaScene = ({
           camera={{ near: 0.025, far: 200, fov: aulaCameras(r, view).fov }}
           shadows={{ type: PCFShadowMap }}
         >
-          <SchoolFoliageProvider>
+          <SchoolFoliageProvider timeOffset={story?.animationOffset ?? 0}>
             <color
               attach="background"
               args={[view === "map" ? "#e8e5db" : "#dce5e4"]}
             />
-            <AulaCamera data={data} view={view} />
+            <AulaCamera data={data} view={view} aquariumShot={aquariumShot} />
             <ambientLight
               intensity={plan ? (kitchen ? 0.8 : 1.2) : kitchen ? 0.35 : 0.48}
               color={kitchen ? "#f0f8ff" : "#fff8e7"}
@@ -93,9 +129,24 @@ export const AulaScene = ({
                 kitchen ? 0.35 : 0.65,
               ]}
             />
+            {sun && focus ? (
+              <primitive object={sunTarget} position={focus} />
+            ) : null}
             <directionalLight
-              position={aulaWorldPoint(r, [-9, 15, 7])}
-              intensity={2.2}
+              position={
+                sun && focus
+                  ? focus.clone().addScaledVector(
+                      {
+                        x: sun.direction[0],
+                        y: sun.direction[1],
+                        z: sun.direction[2],
+                      },
+                      15,
+                    )
+                  : aulaWorldPoint(r, [-9, 15, 7])
+              }
+              {...(sun ? { target: sunTarget } : {})}
+              intensity={sun?.directIntensity ?? 2.2}
               color="#fff4df"
               castShadow
               shadow-mapSize={[2048, 2048]}
@@ -155,7 +206,17 @@ export const AulaScene = ({
                 twoSided
               />
             ) : null}
-            <SceneReflections />
+            <SceneReflections
+              probePosition={
+                aquariumShot
+                  ? aulaWorldPoint(r, [
+                      westHallLayout(data).west + 1.1,
+                      1.35,
+                      WEST_HALL.aquariumZ,
+                    ])
+                  : undefined
+              }
+            />
           </SchoolFoliageProvider>
         </ThreeCanvas>
       ) : null}

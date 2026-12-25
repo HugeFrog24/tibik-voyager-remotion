@@ -34,6 +34,14 @@
       "defaultPropsSha256": "6fd970851457cf338bdec25f766ac8bb01b8a6d85b7b8f40f1dc0d2144400863"
     },
     {
+      "id": "HalleSchoolAquariumShot",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 270,
+      "defaultPropsSha256": "d75e97a25772a41d0994b4886b2a461e3412646d6d69433378413b8334076a24"
+    },
+    {
       "id": "HalleNeighborhood",
       "width": 1920,
       "height": 1080,

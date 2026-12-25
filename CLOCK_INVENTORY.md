@@ -31,9 +31,10 @@ system clock, accumulated delta or browser playback timer is used.
 any digital scene readout. The film bell planner uses the same shot mappings;
 it emits only bells whose instants are actually shown. The supplied bell
 recording retains its natural speed and full duration. At the authored classroom
-cut (film second 19 / frame 570), the scene starts at 07:30 and the first-lesson
-bell starts at that same frame. The current 28-second opening includes the
-entire bell recording once. The full proposed schedule retains every shot idea and runs 69
+cut (film second 16 / frame 480), the scene starts at 07:30 and the first-lesson
+bell starts at that same frame. The current 34-second opening includes the
+entire 07:30 recording and the 08:15 end-of-lesson recording. The aquarium
+starts at film second 25 / frame 750. The full proposed schedule retains every shot idea and runs 70
 seconds before an optional second establishment for a two-part edit.
 
 Walking, camera motion and wind use movie seconds rather than the accelerated

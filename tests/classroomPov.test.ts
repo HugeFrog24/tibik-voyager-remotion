@@ -38,10 +38,10 @@ const data: NeighborhoodData = JSON.parse(
 const rigQ = new Quaternion().setFromEuler(new Euler(0, -Math.PI / 2, 0));
 
 test("POV has exactly one first-lesson bell at the classroom cut and enough room for its full recording", () => {
-  const events = schoolFilmBellEvents(30, 840);
+  const events = schoolFilmBellEvents(30, 750);
   assert.deepEqual(
     events.map((e) => [e.frame, e.time]),
-    [[570, "07:30"]],
+    [[480, "07:30"]],
   );
   assert.ok(schoolFilmShot("classroom").seconds > SCHOOL_BELL_DURATION_SECONDS);
   const time = schoolShotTime("classroom", 0, 30);

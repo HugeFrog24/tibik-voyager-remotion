@@ -18,9 +18,9 @@ import {
 test("the authored opening has no bell; classroom begins on the first-lesson bell at 07:30", () => {
   assert.match(formatMovieTime(schoolShotTime("establish", 0, 30)), /07:20:00/);
   assert.match(formatMovieTime(schoolShotTime("arrival", 0, 30)), /07:21:00/);
-  assert.deepEqual(schoolFilmBellEvents(30, 570), []);
+  assert.deepEqual(schoolFilmBellEvents(30, 480), []);
   const first = schoolFilmBellEvents(30, 1800)[0];
-  assert.equal(first.frame, 19 * 30);
+  assert.equal(first.frame, 16 * 30);
   assert.equal(first.time, "07:30");
   assert.equal(first.instant, schoolShotTime("classroom", 0, 30).getTime());
   assert.match(
@@ -59,10 +59,10 @@ test("story time progresses proportionally inside shots, jumps only at cuts and 
     end = finish;
     movieEnd += shot.seconds;
   }
-  assert.equal(movieEnd, 69);
+  assert.equal(movieEnd, 70);
   assert.equal(schoolFilmShot("aula").seconds, 8);
   assert.equal(schoolFilmShot("balcony").seconds, 4);
-  assert.equal(schoolFilmShot("aquarium").seconds, 5);
+  assert.equal(schoolFilmShot("aquarium").seconds, 9);
   assert.ok(
     schoolFilmBellEvents(30, 1800).every((e) => e.time !== "08:25"),
     "skipping off-screen lessons must not emit their bells",

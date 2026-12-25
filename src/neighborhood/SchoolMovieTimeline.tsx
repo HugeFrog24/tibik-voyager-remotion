@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { schoolFilmBellEvents } from "./schoolFilmSchedule";
 import { SchoolClassroomPOVShot } from "./SchoolClassroomPOVShot";
+import { SchoolAquariumShot } from "./SchoolAquariumShot";
 import { SchoolScheduledBells } from "./SchoolScheduledBells";
 import { SchoolClassroomDoorShot } from "./SchoolClassroomDoorShot";
 import {
@@ -126,13 +127,17 @@ const SchoolFilmAudio = () => {
     [fps, durationInFrames],
   );
   return (
-    <Track name="School day — continuous placeholder ambience and scheduled bells">
-      <Html5Audio
-        src={staticFile(SCHOOL_PLACEHOLDER_AUDIO.file)}
-        volume={schoolAudioGain(frame / fps, durationInFrames / fps, bells)}
-      />
-      <SchoolScheduledBells />
-    </Track>
+    <>
+      <Track name="School day — continuous placeholder ambience">
+        <Html5Audio
+          src={staticFile(SCHOOL_PLACEHOLDER_AUDIO.file)}
+          volume={schoolAudioGain(frame / fps, durationInFrames / fps, bells)}
+        />
+      </Track>
+      <Track name="School bells — scheduled lesson and break signals">
+        <SchoolScheduledBells />
+      </Track>
+    </>
   );
 };
 
@@ -151,12 +156,12 @@ export const SchoolMovieTimeline = ({
           name="01 · North school facade — establishment"
           showAttribution={false}
           from={0}
-          durationInFrames={6 * fps}
+          durationInFrames={3 * fps}
         />
         <SchoolArrivalShot
           name="02 · West courtyard arrival — continuous aerial descent and rear follow"
           showAttribution={false}
-          from={6 * fps}
+          from={3 * fps}
           durationInFrames={10 * fps}
           frogScale={0.27}
           craneHeight={4.8}
@@ -164,16 +169,23 @@ export const SchoolMovieTimeline = ({
         />
         <SchoolClassroomDoorShot
           name="03 · Classroom east stair landing — room 306"
-          from={16 * fps}
+          from={13 * fps}
           durationInFrames={3 * fps}
           inspection={false}
           showAttribution={false}
         />
         <SchoolClassroomPOVShot
           name="04 · Classroom seated POV — first lesson at 07:30"
-          from={19 * fps}
+          from={16 * fps}
           durationInFrames={9 * fps}
           showArms={true}
+          playBell={false}
+          showAttribution={false}
+        />
+        <SchoolAquariumShot
+          name="05 · Aquarium and Braille alphabet — 08:15 break"
+          from={25 * fps}
+          durationInFrames={9 * fps}
           playBell={false}
           showAttribution={false}
         />

@@ -4,7 +4,7 @@ import { useCurrentFrame } from "remotion";
 import { CubeCamera, HalfFloatType, InstancedMesh, Matrix4, Mesh, MeshPhysicalMaterial, PMREMGenerator, Vector3, WebGLCubeRenderTarget } from "three";
 
 /** Local cubemap approximation, captured afresh for each requested movie frame. */
-export const SceneReflections = ({ lightingKey }: { lightingKey?: string }) => {
+export const SceneReflections = ({ lightingKey, probePosition }: { lightingKey?: string; probePosition?: Vector3 }) => {
   const { gl, scene, camera } = useThree(), frame = useCurrentFrame();
   const resources = useMemo(() => {
     const cube = new WebGLCubeRenderTarget(256, { type: HalfFloatType });
@@ -33,7 +33,8 @@ export const SceneReflections = ({ lightingKey }: { lightingKey?: string }) => {
       }
     });
     if (!materials.size) return;
-    resources.probe.position.copy(nearest).add(eye.clone().sub(nearest).normalize().multiplyScalar(0.8));
+    if (probePosition) resources.probe.position.copy(probePosition);
+    else resources.probe.position.copy(nearest).add(eye.clone().sub(nearest).normalize().multiplyScalar(0.8));
     const oldTarget = gl.getRenderTarget(), oldShadowUpdate = gl.shadowMap.autoUpdate;
     try {
       hidden.forEach(({ mesh }) => { mesh.visible = false; });
@@ -45,7 +46,7 @@ export const SceneReflections = ({ lightingKey }: { lightingKey?: string }) => {
       hidden.forEach(({ mesh, visible }) => { mesh.visible = visible; });
       gl.shadowMap.autoUpdate = oldShadowUpdate; gl.setRenderTarget(oldTarget);
     }
-  }, [resources, gl, scene, camera, frame, lightingKey]);
+  }, [resources, gl, scene, camera, frame, lightingKey, probePosition]);
   useEffect(() => () => { resources.filtered?.dispose(); resources.pmrem.dispose(); resources.cube.dispose(); }, [resources]);
   return null;
 };

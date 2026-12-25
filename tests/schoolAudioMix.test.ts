@@ -40,28 +40,30 @@ const wav = (file: string) => {
 test("the actual supplied bell plus extended ambience retain headroom without lowering the bell", () => {
   const bed = wav("public/audio/school-opening-placeholder.wav"),
     bell = wav("public/neighborhood/halle-oebisfelder/school-bell.wav"),
-    bells = schoolFilmBellEvents(30, 840).map((e) => e.frame / 30),
-    at = bells[0];
-  assert.equal(bed.count / bed.rate, 28);
+    bells = schoolFilmBellEvents(30, 1020).map((e) => e.frame / 30);
+  assert.equal(bed.count / bed.rate, 34);
   let peak = 0,
     unduckedPeak = 0;
-  for (let i = 0; i < bell.count; i++) {
-    const t = at + i / bell.rate,
-      f = t * bed.rate,
-      lo = Math.floor(f),
-      blend = f - lo;
-    for (let ch = 0; ch < 2; ch++) {
-      const ambient =
-        bed.sample(lo, ch) * (1 - blend) + bed.sample(lo + 1, ch) * blend;
-      const originalBell = bell.sample(i, ch);
-      peak = Math.max(
-        peak,
-        Math.abs(originalBell + ambient * schoolAudioGain(t, 28, bells)),
-      );
-      unduckedPeak = Math.max(
-        unduckedPeak,
-        Math.abs(originalBell + ambient * 0.32),
-      );
+  for (const at of bells) {
+    assert.ok(at + SCHOOL_BELL_DURATION_SECONDS < bed.count / bed.rate);
+    for (let i = 0; i < bell.count; i++) {
+      const t = at + i / bell.rate,
+        f = t * bed.rate,
+        lo = Math.floor(f),
+        blend = f - lo;
+      for (let ch = 0; ch < 2; ch++) {
+        const ambient =
+          bed.sample(lo, ch) * (1 - blend) + bed.sample(lo + 1, ch) * blend;
+        const originalBell = bell.sample(i, ch);
+        peak = Math.max(
+          peak,
+          Math.abs(originalBell + ambient * schoolAudioGain(t, 34, bells)),
+        );
+        unduckedPeak = Math.max(
+          unduckedPeak,
+          Math.abs(originalBell + ambient * 0.32),
+        );
+      }
     }
   }
   assert.ok(
