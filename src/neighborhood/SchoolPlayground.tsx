@@ -14,6 +14,7 @@ import type { NeighborhoodData } from "./neighborhoodData";
 import {
   climbingFrameLayout,
   tableTennisLayout,
+  northwestTennisBenchesLayout,
   type PlayBar,
   type PlayBox,
   type PlayPoint,
@@ -145,7 +146,7 @@ export const SchoolPlayground = ({
     );
     slide.setIndex(frame.slideIndices);
     slide.computeVertexNormals();
-    const boxes = [...frame.boxes, ...table.boxes],
+    const boxes = [...frame.boxes, ...table.boxes, ...northwestTennisBenchesLayout(data).flatMap(b=>b.boxes)],
       bars = [...frame.bars, ...table.bars];
     return {
       frame,

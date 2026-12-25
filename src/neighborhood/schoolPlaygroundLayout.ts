@@ -2,6 +2,7 @@ import {
   terrainSurfaceHeight,
   type NeighborhoodData,
 } from "./neighborhoodData.ts";
+import { eastFacingOutdoorBench } from "./outdoorBenchLayout.ts";
 
 export type PlayPoint = [number, number, number];
 export type PlayBox = {
@@ -41,8 +42,9 @@ export const CLIMBING_FRAME = {
 export const TABLE_TENNIS = {
   centerX: -54.4,
   centerZ: -6.6,
-  length: 2.74,
-  width: 1.525,
+  // User's later visual size correction; interpreted dimensions, not regulation size.
+  length: 3.7,
+  width: 2.05,
   height: 0.76,
 };
 export const TABLE_TENNIS_PAD = [
@@ -51,6 +53,15 @@ export const TABLE_TENNIS_PAD = [
   [-48.5, -1.3],
   [-60.3, -1.3],
 ] as [number, number][];
+
+/** Two photo-confirmed benches at the north-west of the existing tennis platform.
+ * Positions and facing direction interpret the north-up aerial, not a survey.
+ */
+export const northwestTennisBenchesLayout = (data: NeighborhoodData) =>
+  [
+    eastFacingOutdoorBench(data, [-59.2, -9.1], 1.8),
+    eastFacingOutdoorBench(data, [-57.2, -10.8], 1.8, -Math.PI / 2),
+  ];
 
 export const climbingFrameLayout = (data: NeighborhoodData) => {
   const c = CLIMBING_FRAME,
@@ -264,6 +275,8 @@ export const tableTennisLayout = (
   t = TABLE_TENNIS,
   yaw = 0,
 ) => {
+  // Scale horizontal supports with their own table, including the independent sports table.
+  const lengthScale = t.length / 2.74, widthScale = t.width / 1.525;
   const boxes: PlayBox[] = [],
     bars: PlayBar[] = [];
   const point = (p: PlayPoint): PlayPoint => {
@@ -281,7 +294,7 @@ export const tableTennisLayout = (
     Math.max(
       ...[-1, 1].flatMap((sx) =>
         [-1, 1].map((sz) =>
-          groundAt(t.centerX + sx * 0.82, t.centerZ + sz * 0.48),
+          groundAt(t.centerX + sx * 0.82 * lengthScale, t.centerZ + sz * 0.48 * widthScale),
         ),
       ),
     ) + t.height;
@@ -310,14 +323,14 @@ export const tableTennisLayout = (
     "paint",
   );
   for (const side of [-1, 1]) {
-    const px = t.centerX + side * 0.8,
+    const px = t.centerX + side * 0.8 * lengthScale,
       floor = groundAt(px, t.centerZ) + 0.008;
     box(
       [px, (floor + top - 0.1) / 2, t.centerZ],
-      [0.23, top - 0.1 - floor, 1.03],
+      [0.23 * lengthScale, top - 0.1 - floor, 1.03 * widthScale],
       "#a1a99e",
     );
-    box([px, floor + 0.045, t.centerZ], [0.6, 0.09, 1.17], "#b0b6aa");
+    box([px, floor + 0.045, t.centerZ], [0.6 * lengthScale, 0.09, 1.17 * widthScale], "#b0b6aa");
     box(
       [t.centerX, top + 0.013, t.centerZ + side * (t.width / 2 - 0.025)],
       [t.length - 0.035, 0.008, 0.02],

@@ -8,8 +8,15 @@ openings are interpreted reconstructions rather than measured floor plans.
 ## Run and inspect
 
 Run `npm install`, then `npm run dev`. Compositions are grouped under Halle:
-School, AWO, Residential, Floor-inspections and Interiors. The six whole-school
-floor views reuse the same registered geometry. Gray areas have no modeled
+School, Interiors, Walkthroughs, AWO and Residential. School exterior views live
+under `School/Exterior`, grouped by direction, grounds and lighting. Interiors
+use `floor/room/direction`: Keller, Erdgeschoss and 1-OG through 4-OG. Direction
+names describe where the camera looks; `Plan` holds maps. Each floor's overall
+inspection is under `Whole-school/Plan`. Walkthroughs have their own section,
+including a separate `Between-floors` bin. Every existing composition ID and URL
+is retained once; folders do not create copies of scenes or geometry.
+
+The six whole-school floor views reuse the same registered geometry. Gray areas have no modeled
 interior. Aula, Turnhalle and the north/west entrance hallways share the elevated
 1. OG datum; the classroom uses the modeled rooftop level. Partial upper-floor
 and cellar coverage must not be interpreted as a complete building survey.
@@ -19,6 +26,124 @@ buildings and source polygon associations. Ground-height, facade opening, room
 registration and camera-clearance helpers live under `src/neighborhood/`.
 Preserve exact source triangle masks and the distinction between surveyed geometry
 and interpreted dimensions when changing these models.
+
+Zerbster Str. 1–23 uses the twelve original LoD2 row parts. The facade pass follows
+a navigated July 2022 Street View survey: twelve north entrances, 36 ordinary
+window columns across five rows, nine patterned stair panels per entrance, and
+blank end walls. Five balcony levels, white frames and blue-violet panels follow
+visible southern bays; repeats hidden by trees, dimensions and individual
+blind/green-surround schedules remain interpreted. Inspect `HalleZerbsterRowNorth`,
+`South`, `Entrance`, `Balconies`, `WestEnd` and `EastEnd` in Residential.
+
+`HalleZerbsterRowSouth` includes visible sports foliage. Four additional eastern
+crown registrations use retained DOM1–DGM1 heights and the same deterministic
+wind/leaf/shadow shaders as existing trees. `HalleSchoolSportsTrees` shows these
+and the terrain-following paved link between the table-tennis area and runway.
+
+Residential inspection bins now distinguish Zerbster Str. 1–23, the separate
+northwest Katharinen-Wohnanlage, and the Zscherbener Str. row east of AWO. The identified
+glazed entrance is Zscherbener Str. 3; other unverified house numbers are not
+assigned. Twenty-one contextual views expose descriptive `inspection` props.
+Existing composition IDs and URLs remain unchanged. Exterior directional bins
+say `North-facade`, etc.; interior directional bins describe the viewing direction.
+
+The Katharinen-Wohnanlage east facade refines only the first compound-house
+section, source `DEST_DESTLIKA0000SG2W`: sixteen paired bays across ten rows,
+with three single electrical service doors replacing the lowest southern pairs.
+Its 314 windows, alternating shallow metal flower-box cages, pale plaster and
+frames, gray plinth and louvers follow a navigated July 2022 Street View survey.
+The southern paved apron includes the covered green construction skip and two
+round covers; its footprint also follows the retained official aerial. The
+earlier south screen gable is retained. Inspect `HalleKatharinenFacade`, `HalleKatharinenStreetView`,
+`HalleKatharinenFlowers` and `HalleKatharinenService` under
+`Residential/Katharinen-Wohnanlage-Zerbster-Strasse/East-facade-First-16-pairs`.
+Visible lower flower occupancy is transcribed; blurred, distant and hedge-hidden
+pots use sparse estimates. Dimensions, per-window shutters and precise fixture
+positions are interpreted. Frozen morning lighting is chosen for inspection,
+not asserted as the Street View capture time. No Google imagery is embedded.
+
+A separate attached-wing pass now refines source parts SG2R–SG2V within the
+existing scene extent, as requested. The first 16-pair section, its fixtures,
+four cameras and south screen remain unchanged. The navigated July 2022 survey
+resolves ten rows of two-pane units on the white wing, three rows of elongated
+decorative screens, two blue-gray tiled connectors with four groups of three-pane
+glazing across nine rows, and two small tiled entrance porches. Source-fitted
+coverage comprises 43 white-wing column positions: 351 ordinary windows and
+75 screened bays, plus 72 connector window groups. Four ground windows are
+replaced by the two porch entrances. Tree-hidden repeats and individual shutters
+are estimates; the observed screen rhythm is continued only within existing
+source faces. Both connector passages have real openings through duplicate part
+boundaries, warm interior light, stairs and metal rails. The two porch returns
+reuse the exact source outlines and roofs. Original source assets are unchanged.
+The facade continues north beyond this scene: its final source boundary is not
+an asserted real end gable. No extension of the terrain or compound was requested.
+
+Inspect the new `HalleKatharinenAttachedFacade` panoramic view,
+`HalleKatharinenAttachedEntrance`, `HalleKatharinenAttachedScreens` and
+`HalleKatharinenAttachedNorth` under
+`Residential/Katharinen-Wohnanlage-Zerbster-Strasse/East-facade-Attached-sections`.
+
+The west/park-facing Katharinen facade has its own source-fitted profiles.
+The first sixteen-pair section retains shallow alternating flower cages; the
+attached white wing has recessed loggias with pale cream panel fronts, slim
+silver rails, full-height partitions and occasional striped awnings. The two
+blue-gray connector strips retain open passages through the building and have
+rear garden steps. Original footprints and roofs remain unchanged, as do the
+east facade schedules and all eight east inspection camera settings.
+
+Two navigated park-side contribution panoramas supplied the rear reference.
+Their image footer reads June 2020, while the contribution header reads March
+2021. Trees obscure lower bays and parts of the long frontage. The modeled
+schedule continues visible rhythms across those obscured areas: 320 paired
+windows on the first section, 72 connector window groups and 220 loggia fronts
+(including ten partial fronts at the existing northern scene cutoff). These are
+model counts, not a fully unobscured photographic census. Individual awnings,
+flowers, shutters and rear entrance stair dimensions remain interpretations.
+No panorama pixels or private room contents are embedded.
+
+Inspect `HalleKatharinenRear`, `HalleKatharinenRearFirstSection`,
+`HalleKatharinenRearBalconies` and `HalleKatharinenRearEntrance` under
+`Residential/Katharinen-Wohnanlage-Zerbster-Strasse/West-rear-facade`.
+These views use chosen frozen afternoon light and omit trees for inspection.
+
+The south play area has a narrower western hill skirt and an eastward-extended
+woodchip base. The later annotated path request adds three narrow links and a
+south return, with shared gray/brick paving and pale intersection crosses.
+The center link occupies the separation between the woodchips and hills.
+The northwest tennis table has a later interpreted enlarged footprint, with one
+east-facing bench on the west edge and one south-facing bench on the north edge.
+The independent sports-field table retains its dimensions. A further themed
+link runs immediately west of the south tree-and-bench grove, connecting the
+building frontage paving to the southern return. A raised brick flower
+bed is fitted inside the grass pocket between the terrace and garden path,
+clear of both footprints. These refinements interpret user annotations; their
+dimensions are not surveyed. Source terrain and registered tree assets are retained.
+
+The east-yard recess beside the southern connector now has terrain-following gray
+slabs with muted brick edging on the lawn boundaries. Its outline follows the
+retained DOP20 aerial and source building footprint, including the shadowed
+southwest pocket. It reaches the recessed door and joins the east frontage path,
+while retaining the southern lawn bay and outer grass verge. The paving outline,
+joint grid and border dimensions are image interpretations; the aerial capture
+date is unconfirmed. Inspect the result in `HalleSchoolSports`.
+An additional narrow connector crosses the adjacent outer grass gap from this
+main path to the running loop, with its far end fitted to the rotated track edge.
+
+Three marked areas around the trampoline have 17 additional trees: four north,
+four south and nine in the eastern field across the fence. They reuse the existing
+wind/leaf/shadow system and keep full crown plus wind clearance from sports
+surfaces and fences. North/south heights use local DOM1–DGM1 canopy peaks; eastern
+new planting uses nearby canopy heights as references. Root placements, crown
+spreads and species are interpreted. The trampoline close-up shows these sports
+trees while retaining its unobstructed distant-context setting.
+
+The current 500 m coverage review can be regenerated with
+`node scripts/export-perimeter-audit.mjs`, followed by the GIS-environment scripts
+`scripts/audit-terrain-coverage.py` and `scripts/build-terrain-coverage-view.py`.
+Outputs stay in the ignored `outputs/terrain-review/` directory. Aerial-backed
+ground already has DGM terrain geometry: this audit measures custom material and
+structure footprints, canopy support and possible root overlaps, rather than
+certifying visibility, registration, drainage or a complete building survey.
 
 ## Sources and credits
 

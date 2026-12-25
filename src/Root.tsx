@@ -12,6 +12,7 @@ import { SchoolGymScene } from "./neighborhood/SchoolGymScene";
 import { ClassroomScene } from "./neighborhood/ClassroomScene";
 import { AulaScene } from "./neighborhood/AulaScene";
 import { SchoolFloorScene } from "./neighborhood/SchoolFloorScene";
+import { inspectionMetadata } from "./neighborhood/inspectionMetadata";
 
 type OutputSettings = Pick<
   VoyagerProps,
@@ -70,416 +71,674 @@ export const RemotionRoot = () => (
         defaultProps={{ azimuth: -38, altitude: 390, distance: 750, orbit: true, showTrees: true, showLabels: true, focusX: 0, focusZ: 0, targetHeight: 10 }}
       />
       <Folder name="School">
-        <Composition id="HalleSchoolTrampoline" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{azimuth:-25,altitude:12,distance:11,fieldOfView:48,orbit:false,showTrees:false,showLabels:false,focusX:99.2,focusZ:-2.1,targetHeight:8.5}} />
-        <Composition id="HalleSchoolRunningTrack" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1080} height={1440}
-          defaultProps={{azimuth:0,altitude:120,distance:1,fieldOfView:44,orbit:false,showTrees:false,showLabels:false,focusX:84.1,focusZ:1.65,targetHeight:8.5}} />
-        <Composition
-          id="HalleSchoolNorth"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 179, altitude: 14.2, distance: 45, orbit: false, showTrees: true, showLabels: false, focusX: 9.03, focusZ: -27, targetHeight: 12.1 }}
-        />
-        <Composition
-          id="HalleSchoolEntrance"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 179.5, altitude: 12.9, distance: 25.5, orbit: false, showTrees: true, showLabels: false, focusX: 9.03, focusZ: -27.5, targetHeight: 12.4 }}
-        />
-        <Composition
-          id="HalleSchoolForecourt"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 150, altitude: 25, distance: 24, orbit: false, showTrees: true, showLabels: false, focusX: 9.03, focusZ: -34, targetHeight: 8.35 }}
-        />
-        <Composition
-          id="HalleSchoolNorthPlanting"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 178, altitude: 17, distance: 40, fieldOfView: 54, orbit: false, showTrees: true, showLabels: false, focusX: 14, focusZ: -30, targetHeight: 11 }}
-        />
-        <Composition
-          id="HalleSchoolNorthAlternativeEntrance"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 178, altitude: 10.4, distance: 12, orbit: false, showTrees: false, showLabels: false, focusX: 36, focusZ: -29.94, targetHeight: 10.3 }}
-        />
-        <Composition
-          id="HalleSchoolNorthSideAccess"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -165, altitude: 20, distance: 19, orbit: false, showTrees: false, showLabels: false, focusX: -11.2, focusZ: -23.8, targetHeight: 8.6 }}
-        />
-        <Composition
-          id="HalleSchoolRoofs"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -140, altitude: 66, distance: 82, orbit: true, showTrees: true, showLabels: false, focusX: 18, focusZ: -2, targetHeight: 12 }}
-        />
-        <Composition
-          id="HalleSchoolCourtyards"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 35, altitude: 45, distance: 60, orbit: true, showTrees: true, showLabels: false, focusX: 18, focusZ: -2, targetHeight: 12 }}
-        />
-        <Composition
-          id="HalleSchoolCourtyardEntrance"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 90, altitude: 10.4, distance: 8.2, orbit: false, showTrees: false, showLabels: false, focusX: 2.34, focusZ: -10.9, targetHeight: 9.7 }}
-        />
-        <Composition
-          id="HalleSchoolNorthUtilities"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 145, altitude: 11.5, distance: 12, orbit: false, showTrees: true, showLabels: false, focusX: -20.1, focusZ: -34.9, targetHeight: 9.5 }}
-        />
-        <Composition
-          id="HalleSchoolBalancePlayground"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -55, altitude: 15, distance: 16, orbit: false, showTrees: true, showLabels: false, focusX: 28.2, focusZ: 31.8, targetHeight: 9.3 }}
-        />
-        <Composition
-          id="HalleSchoolPlayHills"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -18, altitude: 13.9, distance: 22, orbit: false, showTrees: false, showLabels: false, focusX: 46, focusZ: 32, targetHeight: 9.0 }}
-        />
-        <Composition
-          id="HalleSchoolSportsCorner"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 105, altitude: 12.4, distance: 11.5, orbit: false, showTrees: false, showLabels: false, focusX: 50, focusZ: -26.1, targetHeight: 9.1 }}
-        />
-        <Composition
-          id="HalleSchoolSports"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 125, altitude: 26, distance: 33, orbit: false, showTrees: false, showLabels: false, focusX: 74.4, focusZ: -8.5, targetHeight: 8.6 }}
-        />
-        <Composition
-          id="HalleSchoolSportsTable"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 110, altitude: 14, distance: 12, orbit: false, showTrees: false, showLabels: false, focusX: 70.7, focusZ: 2.8, targetHeight: 8.9 }}
-        />
-        <Composition
-          id="HalleSchoolYardPaint"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -90, altitude: 30, distance: 12, orbit: false, showTrees: false, showLabels: false, focusX: -27.4, focusZ: 20, targetHeight: 8.5 }}
-        />
-        <Composition
-          id="HalleSchoolAulaCellar"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 0, altitude: 20.5, distance: 12, orbit: false, showTrees: false, showLabels: false, focusX: -15.7, focusZ: 2.8, targetHeight: 8.8 }}
-        />
-        <Composition
-          id="HalleSchoolFanBench"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -45, altitude: 12.6, distance: 9, orbit: false, showTrees: false, showLabels: false, focusX: -12.9, focusZ: 3.1, targetHeight: 8.9 }}
-        />
-        <Composition
-          id="HalleSchoolBenchGrove"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -90, altitude: 10.5, distance: 14, fieldOfView: 55, orbit: false, showTrees: false, showLabels: false, focusX: 11.5, focusZ: 33.2, targetHeight: 9.6 }}
-        />
-        <Composition
-          id="HalleSchoolGroundBells"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -120, altitude: 16.5, distance: 14, orbit: false, showTrees: false, showLabels: false, focusX: -8.8, focusZ: 31.8, targetHeight: 8.8 }}
-        />
-        <Composition
-          id="HalleSchoolEast"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 88, altitude: 27, distance: 57, orbit: false, showTrees: false, showLabels: false, focusX: 40, focusZ: -1.5, targetHeight: 12.5 }}
-        />
-        <Composition
-          id="HalleSchoolEastEntrance"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 75, altitude: 11.7, distance: 15, orbit: false, showTrees: false, showLabels: false, focusX: 51, focusZ: -10.6, targetHeight: 9.5 }}
-        />
-        <Composition
-          id="HalleSchoolSouth"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -1.6, altitude: 58, distance: 65, orbit: false, showTrees: false, showLabels: false, focusX: 19.5, focusZ: 2, targetHeight: 12.3 }}
-        />
-        <Composition
-          id="HalleSchoolSouthEntrance"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -1.6, altitude: 10.6, distance: 14, orbit: false, showTrees: false, showLabels: false, focusX: 19.5, focusZ: 25.5, targetHeight: 10.4 }}
-        />
-        <Composition
-          id="HalleSchoolWest"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -88.4, altitude: 49, distance: 65, orbit: false, showTrees: false, showLabels: false, focusX: 0, focusZ: -1, targetHeight: 12.5 }}
-        />
-        <Composition
-          id="HalleSchoolWestGrounds"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -100, altitude: 43, distance: 74, orbit: false, showTrees: false, showLabels: false, focusX: -29, focusZ: 6.5, targetHeight: 8.5 }}
-        />
-        <Composition
-          id="HalleSchoolApronGarden"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -120, altitude: 13, distance: 14, orbit: false, showTrees: false, showLabels: false, focusX: -10.85, focusZ: 22.9, targetHeight: 10.5 }}
-        />
-        <Composition
-          id="HalleSchoolWestVan"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -130, altitude: 12.5, distance: 11, orbit: false, showTrees: false, showLabels: false, focusX: -4.4, focusZ: 17.5, targetHeight: 9.6 }}
-        />
-        <Composition
-          id="HalleSchoolZebraCrossing"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -88, altitude: 11.6, distance: 19, fieldOfView: 52, orbit: false, showTrees: false, showLabels: false, focusX: -22.1, focusZ: 53.9, targetHeight: 10.6 }}
-        />
-        <Composition
-          id="HalleSchoolWestYardDetail"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 90, altitude: 12.0, distance: 16, fieldOfView: 67, orbit: false, showTrees: true, showLabels: false, focusX: -18, focusZ: 13.5, targetHeight: 8.9 }}
-        />
-        <Composition
-          id="HalleSchoolSunPosition"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -140, altitude: 66, distance: 82, orbit: false, showTrees: true, showLabels: false, focusX: 18, focusZ: -2, targetHeight: 12,
-            movieClock: { start: "2026-05-13T11:20:00+02:00", timeScale: 1 }, showMovieClock: true, schoolBells: true }}
-        />
-        <Composition
-          id="HalleSchoolBell"
-          component={HalleNeighborhoodScene}
-          durationInFrames={600}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -140, altitude: 66, distance: 82, orbit: false, showTrees: true, showLabels: false, focusX: 18, focusZ: -2, targetHeight: 12,
-            movieClock: { start: "2026-05-13T11:19:55+02:00", timeScale: 1 }, showMovieClock: true, schoolBells: true }}
-        />
-        {(["Day", "Night"] as const).map(period => <Composition
-          key={period}
-          id={`HalleSchoolGlass${period}`}
-          component={HalleNeighborhoodScene}
-          durationInFrames={300}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 179.5, altitude: 12.9, distance: 25.5, orbit: false, showTrees: true, showLabels: false, focusX: 9.03, focusZ: -27.5, targetHeight: 12.4,
-            movieClock: { start: period === "Day" ? "2026-05-13T11:20:00+02:00" : "2026-05-13T22:00:00+02:00", timeScale: 1 }, showMovieClock: true }}
-        />)}
-        <Composition
-          id="HalleSchoolSunrise"
-          component={HalleNeighborhoodScene}
-          durationInFrames={300}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 35, altitude: 40, distance: 100, fieldOfView: 55, orbit: false, showTrees: true, showLabels: false, focusX: 4, focusZ: 1, targetHeight: 12,
-            movieClock: { start: "2026-05-13T05:45:00+02:00", timeScale: 0 }, showMovieClock: true }}
-        />
-        <Composition
-          id="HalleSchoolNoon"
-          component={HalleNeighborhoodScene}
-          durationInFrames={300}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 35, altitude: 40, distance: 100, fieldOfView: 55, orbit: false, showTrees: true, showLabels: false, focusX: 4, focusZ: 1, targetHeight: 12,
-            movieClock: { start: "2026-05-13T13:08:42+02:00", timeScale: 0 }, showMovieClock: true }}
-        />
-        <Composition
-          id="HalleSchoolSunset"
-          component={HalleNeighborhoodScene}
-          durationInFrames={300}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 35, altitude: 40, distance: 100, fieldOfView: 55, orbit: false, showTrees: true, showLabels: false, focusX: 4, focusZ: 1, targetHeight: 12,
-            movieClock: { start: "2026-05-13T20:35:00+02:00", timeScale: 0 }, showMovieClock: true }}
-        />
-        <Composition
-          id="HalleSchoolSunDay"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -140, altitude: 66, distance: 82, orbit: false, showTrees: true, showLabels: false, focusX: 18, focusZ: -2, targetHeight: 12,
-            movieClock: { start: "2026-05-13T00:00:00+02:00", timeScale: 3600 }, showMovieClock: true }}
-        />
-        <Composition
-          id="HalleSchoolPerimeter"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -8, altitude: 160, distance: 20, fieldOfView: 58, orbit: false, showTrees: false, showLabels: false, focusX: 64, focusZ: 2, targetHeight: 8.5 }}
-        />
-        <Composition
-          id="HalleSchoolFenceDetail"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -125, altitude: 9.9, distance: 7, fieldOfView: 52, orbit: false, showTrees: false, showLabels: false, focusX: -42, focusZ: -35.1, targetHeight: 9.0 }}
-        />
-        <Composition
-          id="HalleSchoolSouthGate"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 0, altitude: 10.4, distance: 12, fieldOfView: 62, orbit: false, showTrees: true, showLabels: false, focusX: -22.2, focusZ: 45.1, targetHeight: 9.7 }}
-        />
-        <Composition
-          id="HalleSchoolNestSwing"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -140, altitude: 13.5, distance: 10, orbit: false, showTrees: false, showLabels: false, focusX: -25.7, focusZ: 41.4, targetHeight: 9.7 }}
-        />
-        <Composition
-          id="HalleSchoolPlayground"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -155, altitude: 13.4, distance: 14, orbit: false, showTrees: false, showLabels: false, focusX: -44, focusZ: 16.9, targetHeight: 10.1 }}
-        />
-        <Composition
-          id="HalleSchoolWestEntrance"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -88.55, altitude: 10.2, distance: 9, orbit: false, showTrees: false, showLabels: false, focusX: -0.63, focusZ: 13.06, targetHeight: 10.8 }}
-        />
-        <Composition
-          id="HalleSchoolAula"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: -88.4, altitude: 22, distance: 28, orbit: false, showTrees: false, showLabels: false, focusX: -15, focusZ: -9, targetHeight: 12.8 }}
-        />
+        <Folder name="Exterior">
+          <Folder name="Overview">
+            <Composition
+              id="HalleSchoolRoofs"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: -140, altitude: 66, distance: 82, orbit: true, showTrees: true, showLabels: false, focusX: 18, focusZ: -2, targetHeight: 12 }}
+            />
+            <Composition
+              id="HalleSchoolCourtyards"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: 35, altitude: 45, distance: 60, orbit: true, showTrees: true, showLabels: false, focusX: 18, focusZ: -2, targetHeight: 12 }}
+            />
+          </Folder>
+          <Folder name="North-facade">
+            <Composition
+              id="HalleSchoolNorth"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: 179, altitude: 14.2, distance: 45, orbit: false, showTrees: true, showLabels: false, focusX: 9.03, focusZ: -27, targetHeight: 12.1 }}
+            />
+            <Composition
+              id="HalleSchoolEntrance"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: 179.5, altitude: 12.9, distance: 25.5, orbit: false, showTrees: true, showLabels: false, focusX: 9.03, focusZ: -27.5, targetHeight: 12.4 }}
+            />
+            <Composition
+              id="HalleSchoolNorthAlternativeEntrance"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: 178, altitude: 10.4, distance: 12, orbit: false, showTrees: false, showLabels: false, focusX: 36, focusZ: -29.94, targetHeight: 10.3 }}
+            />
+            <Composition
+              id="HalleSchoolForecourt"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: 150, altitude: 25, distance: 24, orbit: false, showTrees: true, showLabels: false, focusX: 9.03, focusZ: -34, targetHeight: 8.35 }}
+            />
+            <Composition
+              id="HalleSchoolNorthPlanting"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: 178, altitude: 17, distance: 40, fieldOfView: 54, orbit: false, showTrees: true, showLabels: false, focusX: 14, focusZ: -30, targetHeight: 11 }}
+            />
+            <Composition
+              id="HalleSchoolNorthSideAccess"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: -165, altitude: 20, distance: 19, orbit: false, showTrees: false, showLabels: false, focusX: -11.2, focusZ: -23.8, targetHeight: 8.6 }}
+            />
+            <Composition
+              id="HalleSchoolNorthUtilities"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: 145, altitude: 11.5, distance: 12, orbit: false, showTrees: true, showLabels: false, focusX: -20.1, focusZ: -34.9, targetHeight: 9.5 }}
+            />
+          </Folder>
+          <Folder name="East-facade">
+            <Composition
+              id="HalleSchoolEast"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: 88, altitude: 27, distance: 57, orbit: false, showTrees: false, showLabels: false, focusX: 40, focusZ: -1.5, targetHeight: 12.5 }}
+            />
+            <Composition
+              id="HalleSchoolEastEntrance"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: 75, altitude: 11.7, distance: 15, orbit: false, showTrees: false, showLabels: false, focusX: 51, focusZ: -10.6, targetHeight: 9.5 }}
+            />
+          </Folder>
+          <Folder name="South-facade">
+            <Composition
+              id="HalleSchoolSouth"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: -1.6, altitude: 58, distance: 65, orbit: false, showTrees: false, showLabels: false, focusX: 19.5, focusZ: 2, targetHeight: 12.3 }}
+            />
+            <Composition
+              id="HalleSchoolSouthEntrance"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: -1.6, altitude: 10.6, distance: 14, orbit: false, showTrees: false, showLabels: false, focusX: 19.5, focusZ: 25.5, targetHeight: 10.4 }}
+            />
+            <Composition id="HalleClassroomExterior" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+              defaultProps={{azimuth:1.6054,altitude:16.05,distance:7,orbit:false,showTrees:false,showLabels:false,focusX:13.6,focusZ:6.96,targetHeight:15.939,fieldOfView:48}} />
+          </Folder>
+          <Folder name="West-facade">
+            <Composition
+              id="HalleSchoolWest"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: -88.4, altitude: 49, distance: 65, orbit: false, showTrees: false, showLabels: false, focusX: 0, focusZ: -1, targetHeight: 12.5 }}
+            />
+            <Composition
+              id="HalleSchoolWestEntrance"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: -88.55, altitude: 10.2, distance: 9, orbit: false, showTrees: false, showLabels: false, focusX: -0.63, focusZ: 13.06, targetHeight: 10.8 }}
+            />
+            <Composition
+              id="HalleSchoolAula"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: -88.4, altitude: 22, distance: 28, orbit: false, showTrees: false, showLabels: false, focusX: -15, focusZ: -9, targetHeight: 12.8 }}
+            />
+            <Composition
+              id="HalleSchoolAulaCellar"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: 0, altitude: 20.5, distance: 12, orbit: false, showTrees: false, showLabels: false, focusX: -15.7, focusZ: 2.8, targetHeight: 8.8 }}
+            />
+            <Composition
+              id="HalleSchoolWestVan"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: -130, altitude: 12.5, distance: 11, orbit: false, showTrees: false, showLabels: false, focusX: -4.4, focusZ: 17.5, targetHeight: 9.6 }}
+            />
+            <Composition
+              id="HalleSchoolWestGrounds"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: -100, altitude: 43, distance: 74, orbit: false, showTrees: false, showLabels: false, focusX: -29, focusZ: 6.5, targetHeight: 8.5 }}
+            />
+            <Composition
+              id="HalleSchoolWestYardDetail"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: 90, altitude: 12.0, distance: 16, fieldOfView: 67, orbit: false, showTrees: true, showLabels: false, focusX: -18, focusZ: 13.5, targetHeight: 8.9 }}
+            />
+          </Folder>
+          <Folder name="Courtyards">
+            <Composition
+              id="HalleSchoolCourtyardEntrance"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: 90, altitude: 10.4, distance: 8.2, orbit: false, showTrees: false, showLabels: false, focusX: 2.34, focusZ: -10.9, targetHeight: 9.7 }}
+            />
+          </Folder>
+          <Folder name="Grounds">
+            <Folder name="Sports-field">
+              <Composition
+                id="HalleSchoolSports"
+                component={HalleNeighborhoodScene}
+                durationInFrames={720}
+                fps={30}
+                width={1920}
+                height={1080}
+                defaultProps={{ azimuth: 125, altitude: 26, distance: 33, orbit: false, showTrees: false, showLabels: false, focusX: 74.4, focusZ: -8.5, targetHeight: 8.6 }}
+              />
+              <Composition id="HalleSchoolRunningTrack" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1080} height={1440}
+                defaultProps={{azimuth:0,altitude:120,distance:1,fieldOfView:44,orbit:false,showTrees:false,showLabels:false,focusX:84.1,focusZ:1.65,targetHeight:8.5}} />
+              <Composition
+                id="HalleSchoolSportsTable"
+                component={HalleNeighborhoodScene}
+                durationInFrames={720}
+                fps={30}
+                width={1920}
+                height={1080}
+                defaultProps={{ azimuth: 110, altitude: 14, distance: 12, orbit: false, showTrees: false, showLabels: false, focusX: 70.7, focusZ: 2.8, targetHeight: 8.9 }}
+              />
+              <Composition id="HalleSchoolTrampoline" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{azimuth:-25,altitude:12,distance:11,fieldOfView:48,orbit:false,showTrees:false,showTrampolineTrees:true,showLabels:false,focusX:99.2,focusZ:-2.1,targetHeight:8.5}} />
+              <Composition
+                id="HalleSchoolSportsCorner"
+                component={HalleNeighborhoodScene}
+                durationInFrames={720}
+                fps={30}
+                width={1920}
+                height={1080}
+                defaultProps={{ azimuth: 105, altitude: 12.4, distance: 11.5, orbit: false, showTrees: false, showLabels: false, focusX: 50, focusZ: -26.1, targetHeight: 9.1 }}
+              />
+              <Composition id="HalleSchoolSportsTrees" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{azimuth:35,altitude:27,distance:37,fieldOfView:48,orbit:false,showTrees:true,showLabels:false,focusX:94,focusZ:2,targetHeight:11}} />
+            </Folder>
+            <Folder name="Gardens-and-playgrounds">
+              <Composition
+                id="HalleSchoolApronGarden"
+                component={HalleNeighborhoodScene}
+                durationInFrames={720}
+                fps={30}
+                width={1920}
+                height={1080}
+                defaultProps={{ azimuth: -120, altitude: 13, distance: 14, orbit: false, showTrees: false, showLabels: false, focusX: -10.85, focusZ: 22.9, targetHeight: 10.5 }}
+              />
+              <Composition
+                id="HalleSchoolBalancePlayground"
+                component={HalleNeighborhoodScene}
+                durationInFrames={720}
+                fps={30}
+                width={1920}
+                height={1080}
+                defaultProps={{ azimuth: -55, altitude: 15, distance: 16, orbit: false, showTrees: true, showLabels: false, focusX: 28.2, focusZ: 31.8, targetHeight: 9.3 }}
+              />
+              <Composition
+                id="HalleSchoolPlayHills"
+                component={HalleNeighborhoodScene}
+                durationInFrames={720}
+                fps={30}
+                width={1920}
+                height={1080}
+                defaultProps={{ azimuth: -18, altitude: 13.9, distance: 22, orbit: false, showTrees: false, showLabels: false, focusX: 46, focusZ: 32, targetHeight: 9.0 }}
+              />
+              <Composition
+                id="HalleSchoolYardPaint"
+                component={HalleNeighborhoodScene}
+                durationInFrames={720}
+                fps={30}
+                width={1920}
+                height={1080}
+                defaultProps={{ azimuth: -90, altitude: 30, distance: 12, orbit: false, showTrees: false, showLabels: false, focusX: -27.4, focusZ: 20, targetHeight: 8.5 }}
+              />
+              <Composition
+                id="HalleSchoolFanBench"
+                component={HalleNeighborhoodScene}
+                durationInFrames={720}
+                fps={30}
+                width={1920}
+                height={1080}
+                defaultProps={{ azimuth: -45, altitude: 12.6, distance: 9, orbit: false, showTrees: false, showLabels: false, focusX: -12.9, focusZ: 3.1, targetHeight: 8.9 }}
+              />
+              <Composition
+                id="HalleSchoolBenchGrove"
+                component={HalleNeighborhoodScene}
+                durationInFrames={720}
+                fps={30}
+                width={1920}
+                height={1080}
+                defaultProps={{ azimuth: -90, altitude: 10.5, distance: 14, fieldOfView: 55, orbit: false, showTrees: false, showLabels: false, focusX: 11.5, focusZ: 33.2, targetHeight: 9.6 }}
+              />
+              <Composition
+                id="HalleSchoolGroundBells"
+                component={HalleNeighborhoodScene}
+                durationInFrames={720}
+                fps={30}
+                width={1920}
+                height={1080}
+                defaultProps={{ azimuth: -120, altitude: 16.5, distance: 14, orbit: false, showTrees: false, showLabels: false, focusX: -8.8, focusZ: 31.8, targetHeight: 8.8 }}
+              />
+              <Composition
+                id="HalleSchoolNestSwing"
+                component={HalleNeighborhoodScene}
+                durationInFrames={720}
+                fps={30}
+                width={1920}
+                height={1080}
+                defaultProps={{ azimuth: -140, altitude: 13.5, distance: 10, orbit: false, showTrees: false, showLabels: false, focusX: -25.7, focusZ: 41.4, targetHeight: 9.7 }}
+              />
+              <Composition
+                id="HalleSchoolPlayground"
+                component={HalleNeighborhoodScene}
+                durationInFrames={720}
+                fps={30}
+                width={1920}
+                height={1080}
+                defaultProps={{ azimuth: -155, altitude: 13.4, distance: 14, orbit: false, showTrees: false, showLabels: false, focusX: -44, focusZ: 16.9, targetHeight: 10.1 }}
+              />
+            </Folder>
+            <Folder name="Perimeter">
+              <Composition
+                id="HalleSchoolPerimeter"
+                component={HalleNeighborhoodScene}
+                durationInFrames={720}
+                fps={30}
+                width={1920}
+                height={1080}
+                defaultProps={{ azimuth: -8, altitude: 160, distance: 20, fieldOfView: 58, orbit: false, showTrees: false, showLabels: false, focusX: 64, focusZ: 2, targetHeight: 8.5 }}
+              />
+              <Composition
+                id="HalleSchoolFenceDetail"
+                component={HalleNeighborhoodScene}
+                durationInFrames={720}
+                fps={30}
+                width={1920}
+                height={1080}
+                defaultProps={{ azimuth: -125, altitude: 9.9, distance: 7, fieldOfView: 52, orbit: false, showTrees: false, showLabels: false, focusX: -42, focusZ: -35.1, targetHeight: 9.0 }}
+              />
+              <Composition
+                id="HalleSchoolSouthGate"
+                component={HalleNeighborhoodScene}
+                durationInFrames={720}
+                fps={30}
+                width={1920}
+                height={1080}
+                defaultProps={{ azimuth: 0, altitude: 10.4, distance: 12, fieldOfView: 62, orbit: false, showTrees: true, showLabels: false, focusX: -22.2, focusZ: 45.1, targetHeight: 9.7 }}
+              />
+              <Composition
+                id="HalleSchoolZebraCrossing"
+                component={HalleNeighborhoodScene}
+                durationInFrames={720}
+                fps={30}
+                width={1920}
+                height={1080}
+                defaultProps={{ azimuth: -88, altitude: 11.6, distance: 19, fieldOfView: 52, orbit: false, showTrees: false, showLabels: false, focusX: -22.1, focusZ: 53.9, targetHeight: 10.6 }}
+              />
+            </Folder>
+          </Folder>
+          <Folder name="Lighting-and-sound">
+            <Composition
+              id="HalleSchoolSunPosition"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: -140, altitude: 66, distance: 82, orbit: false, showTrees: true, showLabels: false, focusX: 18, focusZ: -2, targetHeight: 12,
+                movieClock: { start: "2026-05-13T11:20:00+02:00", timeScale: 1 }, showMovieClock: true, schoolBells: true }}
+            />
+            <Composition
+              id="HalleSchoolBell"
+              component={HalleNeighborhoodScene}
+              durationInFrames={600}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: -140, altitude: 66, distance: 82, orbit: false, showTrees: true, showLabels: false, focusX: 18, focusZ: -2, targetHeight: 12,
+                movieClock: { start: "2026-05-13T11:19:55+02:00", timeScale: 1 }, showMovieClock: true, schoolBells: true }}
+            />
+            {(["Day", "Night"] as const).map(period => <Composition
+              key={period}
+              id={`HalleSchoolGlass${period}`}
+              component={HalleNeighborhoodScene}
+              durationInFrames={300}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: 179.5, altitude: 12.9, distance: 25.5, orbit: false, showTrees: true, showLabels: false, focusX: 9.03, focusZ: -27.5, targetHeight: 12.4,
+                movieClock: { start: period === "Day" ? "2026-05-13T11:20:00+02:00" : "2026-05-13T22:00:00+02:00", timeScale: 1 }, showMovieClock: true }}
+            />)}
+            <Composition
+              id="HalleSchoolSunrise"
+              component={HalleNeighborhoodScene}
+              durationInFrames={300}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: 35, altitude: 40, distance: 100, fieldOfView: 55, orbit: false, showTrees: true, showLabels: false, focusX: 4, focusZ: 1, targetHeight: 12,
+                movieClock: { start: "2026-05-13T05:45:00+02:00", timeScale: 0 }, showMovieClock: true }}
+            />
+            <Composition
+              id="HalleSchoolNoon"
+              component={HalleNeighborhoodScene}
+              durationInFrames={300}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: 35, altitude: 40, distance: 100, fieldOfView: 55, orbit: false, showTrees: true, showLabels: false, focusX: 4, focusZ: 1, targetHeight: 12,
+                movieClock: { start: "2026-05-13T13:08:42+02:00", timeScale: 0 }, showMovieClock: true }}
+            />
+            <Composition
+              id="HalleSchoolSunset"
+              component={HalleNeighborhoodScene}
+              durationInFrames={300}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: 35, altitude: 40, distance: 100, fieldOfView: 55, orbit: false, showTrees: true, showLabels: false, focusX: 4, focusZ: 1, targetHeight: 12,
+                movieClock: { start: "2026-05-13T20:35:00+02:00", timeScale: 0 }, showMovieClock: true }}
+            />
+            <Composition
+              id="HalleSchoolSunDay"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ azimuth: -140, altitude: 66, distance: 82, orbit: false, showTrees: true, showLabels: false, focusX: 18, focusZ: -2, targetHeight: 12,
+                movieClock: { start: "2026-05-13T00:00:00+02:00", timeScale: 3600 }, showMovieClock: true }}
+            />
+          </Folder>
+        </Folder>
       </Folder>
-      <Folder name="AWO">
+      <Folder name="Interiors">
+        <Folder name="Keller">
+          <Folder name="Whole-school">
+            <Folder name="Plan">
+              <Composition id="HalleSchoolCellar" component={SchoolFloorScene} durationInFrames={720} fps={30} width={1920} height={1600}
+                defaultProps={{level:-1,title:"Keller / cellar",note:"Existing external cellar stair access only. Cellar rooms and connecting corridors are not yet modeled.",showLabels:true}} />
+            </Folder>
+          </Folder>
+        </Folder>
+        <Folder name="Erdgeschoss">
+          <Folder name="Whole-school">
+            <Folder name="Plan">
+              <Composition id="HalleSchoolErdgeschoss" component={SchoolFloorScene} durationInFrames={720} fps={30} width={1920} height={1600}
+                defaultProps={{level:0,title:"Erdgeschoss",note:"Westflur with opposing entrances, south exit, wardrobe benches, Lehrerzimmer and open Mittelflur/Hort connections.",showLabels:true}} />
+            </Folder>
+          </Folder>
+          <Folder name="West-hallway">
+            <Folder name="South">
+              <Composition id="HalleWestGroundHallway" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:1,focusZ:13,targetHeight:10,fieldOfView:72,westGroundView:"hall"}} />
+              <Composition id="HalleWestGroundHallwaySouth" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:1,focusZ:13,targetHeight:10,fieldOfView:72,westGroundView:"south"}} />
+            </Folder>
+            <Folder name="West">
+              <Composition id="HalleWestGroundHallwayEntrances" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:1,focusZ:13,targetHeight:10,fieldOfView:72,westGroundView:"entrances"}} />
+            </Folder>
+          </Folder>
+        </Folder>
+        <Folder name="1-OG">
+          <Folder name="Whole-school">
+            <Folder name="Plan">
+              <Composition id="HalleSchoolFloor1" component={SchoolFloorScene} durationInFrames={720} fps={30} width={1920} height={1600}
+                defaultProps={{level:1,title:"1. OG",note:"Aula · Turnhalle · service kitchen · north hallway · west hallway — shared elevated entrance level.",showLabels:true}} />
+            </Folder>
+          </Folder>
+          <Folder name="Aula">
+            <Folder name="North">
+              <Composition id="HalleAulaNorth" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{view:"north",lightsOn:true,showLegend:false}} />
+              <Composition id="HalleAulaService" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{view:"service",lightsOn:true,showLegend:false}} />
+              <Composition id="HalleAulaServiceInSchool" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:-6,focusZ:-19,targetHeight:12.5,fieldOfView:69,aulaView:"service"}} />
+              <Composition id="HalleAulaTrayRack" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{view:"rack",lightsOn:true,showLegend:false}} />
+            </Folder>
+            <Folder name="East">
+              <Composition id="HalleAulaEntrances" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{view:"entrances",lightsOn:true,showLegend:false}} />
+              <Composition id="HalleAulaTrolley" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{view:"trolley",lightsOn:true,showLegend:false}} />
+            </Folder>
+            <Folder name="South">
+              <Composition id="HalleAulaStage" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{view:"stage",lightsOn:true,showLegend:false}} />
+              <Composition id="HalleAulaStageSteps" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{view:"steps",lightsOn:true,showLegend:false}} />
+              <Composition id="HalleAulaInSchool" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:-6,focusZ:-9,targetHeight:13,fieldOfView:67,aulaView:"stage"}} />
+            </Folder>
+            <Folder name="Plan">
+              <Composition id="HalleAulaMap" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{view:"map",lightsOn:false,showLegend:true}} />
+            </Folder>
+          </Folder>
+          <Folder name="Service-kitchen">
+            <Folder name="North">
+              <Composition id="HalleAulaKitchen" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{view:"kitchen",lightsOn:true,showLegend:false}} />
+              <Composition id="HalleAulaKitchenInSchool" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:-6,focusZ:-19,targetHeight:12.5,fieldOfView:84,aulaView:"kitchen"}} />
+            </Folder>
+            <Folder name="Plan">
+              <Composition id="HalleAulaKitchenMap" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{view:"kitchen-map",lightsOn:true,showLegend:false}} />
+              <Composition id="HalleServiceConnectionMap" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{view:"service-link-map",lightsOn:true,showLegend:false,serviceDoorOpen:1}} />
+            </Folder>
+          </Folder>
+          <Folder name="North-hallway">
+            <Folder name="West">
+              <Composition
+                id="HalleNorthHallwayReference"
+                component={HalleNeighborhoodScene}
+                durationInFrames={720}
+                fps={30}
+                width={1080}
+                height={1440}
+                defaultProps={{ azimuth: 0, altitude: 0, distance: 0, orbit: false, showTrees: true, showLabels: false, focusX: 0, focusZ: 0, targetHeight: 0, hallway: true, hallwayWalk: false }}
+              />
+              <Composition id="HalleServiceHallDoor" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:-6,focusZ:-19,targetHeight:12.5,fieldOfView:78,aulaView:"service-hall-door",serviceDoorOpen:1}} />
+            </Folder>
+          </Folder>
+          <Folder name="West-hallway">
+            <Folder name="South">
+              <Composition id="HalleWestHallway" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:0,focusZ:0,targetHeight:12,fieldOfView:74,aulaView:"west-hall"}} />
+              <Composition id="HalleWestHallwayStairs" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:0,focusZ:0,targetHeight:12,fieldOfView:68,aulaView:"west-stairs"}} />
+            </Folder>
+            <Folder name="West">
+              <Composition id="HalleWestHallwayAquarium" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:0,focusZ:0,targetHeight:12,fieldOfView:66,aulaView:"west-aquarium"}} />
+            </Folder>
+            <Folder name="Plan">
+              <Composition id="HalleWestHallwayMap" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{view:"west-map",lightsOn:true,showLegend:false}} />
+            </Folder>
+          </Folder>
+          <Folder name="Turnhalle">
+            <Folder name="North">
+              <Composition id="HalleTurnhalleInterior" component={SchoolGymScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{view:"north",lightsOn:true,showLegend:false}} />
+            </Folder>
+            <Folder name="South">
+              <Composition id="HalleTurnhalleSouth" component={SchoolGymScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{view:"south",lightsOn:true,showLegend:false}} />
+            </Folder>
+            <Folder name="West">
+              <Composition id="HalleTurnhalleInnerWall" component={SchoolGymScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{view:"wall",lightsOn:true,showLegend:false}} />
+            </Folder>
+            <Folder name="Plan">
+              <Composition id="HalleTurnhalleMap" component={SchoolGymScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{view:"map",lightsOn:false,showLegend:true}} />
+            </Folder>
+          </Folder>
+        </Folder>
+        <Folder name="2-OG">
+          <Folder name="Whole-school">
+            <Folder name="Plan">
+              <Composition id="HalleSchoolFloor2" component={SchoolFloorScene} durationInFrames={720} fps={30} width={1920} height={1600}
+                defaultProps={{level:2,title:"2. OG",note:"Existing Aula balcony and upper west stair landing. Further upper corridors are still to be built.",showLabels:true}} />
+            </Folder>
+          </Folder>
+          <Folder name="Aula">
+            <Folder name="South">
+              <Composition id="HalleAulaBalcony" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{view:"balcony",lightsOn:true,showLegend:false}} />
+            </Folder>
+          </Folder>
+        </Folder>
+        <Folder name="3-OG">
+          <Folder name="Whole-school">
+            <Folder name="Plan">
+              <Composition id="HalleSchoolFloor3" component={SchoolFloorScene} durationInFrames={720} fps={30} width={1920} height={1600}
+                defaultProps={{level:3,title:"3. OG",note:"No interior is currently registered on this level. The school footprint is shown for orientation.",showLabels:true}} />
+            </Folder>
+          </Folder>
+        </Folder>
+        <Folder name="4-OG">
+          <Folder name="Whole-school">
+            <Folder name="Plan">
+              <Composition id="HalleSchoolFloor4" component={SchoolFloorScene} durationInFrames={720} fps={30} width={1920} height={1600}
+                defaultProps={{level:4,title:"4. OG · rooftop",note:"Video-reconstructed classroom — floor label corrected to the rooftop level; existing registered geometry retained.",showLabels:true}} />
+            </Folder>
+          </Folder>
+          <Folder name="Classroom">
+            <Folder name="East">
+              <Composition id="HalleClassroomEast" component={ClassroomScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{view:"east",lightsOn:true,showLegend:false}} />
+              <Composition id="HalleClassroomInSchool" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{azimuth:0,altitude:16,distance:7,orbit:false,showTrees:false,showLabels:false,focusX:13.6,focusZ:6.96,targetHeight:15.939,fieldOfView:48,classroomView:"east"}} />
+            </Folder>
+            <Folder name="West">
+              <Composition id="HalleClassroomWest" component={ClassroomScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{view:"west",lightsOn:true,showLegend:false}} />
+              <Composition id="HalleClassroomWashbasin" component={ClassroomScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{view:"washbasin",lightsOn:true,showLegend:false}} />
+            </Folder>
+            <Folder name="South">
+              <Composition id="HalleClassroomWindows" component={ClassroomScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{view:"windows",lightsOn:true,showLegend:false}} />
+            </Folder>
+            <Folder name="Plan">
+              <Composition id="HalleClassroomMap" component={ClassroomScene} durationInFrames={720} fps={30} width={1920} height={1080}
+                defaultProps={{view:"map",lightsOn:false,showLegend:true}} />
+            </Folder>
+          </Folder>
+        </Folder>
+      </Folder>
+      <Folder name="Walkthroughs">
+        <Folder name="Between-floors">
+          <Folder name="1-OG-to-Erdgeschoss">
+            <Composition id="HalleAulaToWestGroundHallway" component={HalleNeighborhoodScene} durationInFrames={1140} fps={30} width={1920} height={1080}
+              defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:1,focusZ:13,targetHeight:10,fieldOfView:72,westGroundView:"walk"}} />
+          </Folder>
+          <Folder name="Erdgeschoss-to-1-OG">
+            <Composition id="HalleWestGroundHallwayToAula" component={HalleNeighborhoodScene} durationInFrames={1140} fps={30} width={1920} height={1080}
+              defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:1,focusZ:13,targetHeight:10,fieldOfView:72,westGroundView:"return"}} />
+          </Folder>
+        </Folder>
+        <Folder name="1-OG">
+          <Folder name="North-hallway">
+            <Folder name="West">
+              <Composition
+                id="HalleNorthHallway"
+                component={HalleNeighborhoodScene}
+                durationInFrames={720}
+                fps={30}
+                width={1920}
+                height={1080}
+                defaultProps={{ azimuth: 0, altitude: 0, distance: 0, orbit: false, showTrees: true, showLabels: false, focusX: 0, focusZ: 0, targetHeight: 0, hallway: true, hallwayWalk: true }}
+              />
+            </Folder>
+          </Folder>
+          <Folder name="North-and-West-hallways">
+            <Folder name="North-to-West">
+              <Composition id="HalleNorthToWestHallway" component={HalleNeighborhoodScene} durationInFrames={1080} fps={30} width={1920} height={1080}
+                defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:0,focusZ:0,targetHeight:12,fieldOfView:74,aulaView:"west-walk"}} />
+            </Folder>
+            <Folder name="West-to-North">
+              <Composition id="HalleWestToNorthHallway" component={HalleNeighborhoodScene} durationInFrames={1080} fps={30} width={1920} height={1080}
+                defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:0,focusZ:0,targetHeight:12,fieldOfView:74,aulaView:"west-return"}} />
+            </Folder>
+          </Folder>
+          <Folder name="Service-and-North-hallway">
+            <Folder name="Hall-to-service">
+              <Composition id="HalleServiceFromHallway" component={HalleNeighborhoodScene} durationInFrames={1080} fps={30} width={1920} height={1080}
+                defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:-6,focusZ:-19,targetHeight:12.5,fieldOfView:76,aulaView:"service-walk"}} />
+            </Folder>
+            <Folder name="Service-to-hall">
+              <Composition id="HalleServiceToHallway" component={HalleNeighborhoodScene} durationInFrames={1080} fps={30} width={1920} height={1080}
+                defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:-6,focusZ:-19,targetHeight:12.5,fieldOfView:76,aulaView:"service-return"}} />
+            </Folder>
+          </Folder>
+        </Folder>
+      </Folder>
+      <Folder name="AWO-Zscherbener-Strasse">
         <Composition
           id="HalleAwoBuilding"
           component={HalleNeighborhoodScene}
@@ -487,7 +746,7 @@ export const RemotionRoot = () => (
           fps={30}
           width={1920}
           height={1080}
-          defaultProps={{ azimuth: -88, altitude: 34, distance: 94, orbit: false, showTrees: false, showLabels: false, focusX: -11, focusZ: 101, targetHeight: 12.5 }}
+          defaultProps={{ inspection: inspectionMetadata.HalleAwoBuilding, azimuth: -88, altitude: 34, distance: 94, orbit: false, showTrees: false, showLabels: false, focusX: -11, focusZ: 101, targetHeight: 12.5 }}
         />
         <Composition
           id="HalleAwoFacade"
@@ -496,7 +755,7 @@ export const RemotionRoot = () => (
           fps={30}
           width={1920}
           height={1080}
-          defaultProps={{ azimuth: -84, altitude: 13.2, distance: 45, fieldOfView: 46, orbit: false, showTrees: false, showLabels: false, focusX: -14, focusZ: 88.5, targetHeight: 14.3 }}
+          defaultProps={{ inspection: inspectionMetadata.HalleAwoFacade, azimuth: -84, altitude: 13.2, distance: 45, fieldOfView: 46, orbit: false, showTrees: false, showLabels: false, focusX: -14, focusZ: 88.5, targetHeight: 14.3 }}
         />
         <Composition
           id="HalleAwoEntrance"
@@ -505,146 +764,96 @@ export const RemotionRoot = () => (
           fps={30}
           width={1920}
           height={1080}
-          defaultProps={{ azimuth: -102, altitude: 13.5, distance: 43, orbit: false, showTrees: false, showLabels: false, focusX: -24, focusZ: 116.5, targetHeight: 11.6 }}
+          defaultProps={{ inspection: inspectionMetadata.HalleAwoEntrance, azimuth: -102, altitude: 13.5, distance: 43, orbit: false, showTrees: false, showLabels: false, focusX: -24, focusZ: 116.5, targetHeight: 11.6 }}
         />
       </Folder>
       <Folder name="Residential">
-        <Composition id="HalleZerbsterSouth" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{azimuth:14,altitude:21,distance:46,fieldOfView:44,orbit:false,showTrees:false,showLabels:false,focusX:-47.92,focusZ:-44.28,targetHeight:23.6}} />
-        <Composition id="HalleZerbsterScreenDetail" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{azimuth:22,altitude:13.0,distance:8,fieldOfView:50,orbit:false,showTrees:false,showLabels:false,focusX:-51.0,focusZ:-44.20,targetHeight:13.8}} />
-        <Composition
-          id="HalleResidentialBlock"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 179, altitude: 27, distance: 108, orbit: false, showTrees: false, showLabels: false, focusX: 112, focusZ: 77, targetHeight: 15.5 }}
-        />
-        <Composition
-          id="HalleResidentialEntrance"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 175, altitude: 11.2, distance: 24.5, fieldOfView: 50, orbit: false, showTrees: false, showLabels: false, focusX: 163.5, focusZ: 72.8, targetHeight: 16.5 }}
-        />
-      </Folder>
-      <Folder name="Floor-inspections">
-        <Composition id="HalleSchoolErdgeschoss" component={SchoolFloorScene} durationInFrames={720} fps={30} width={1920} height={1600}
-          defaultProps={{level:0,title:"Erdgeschoss",note:"Westflur with opposing entrances, south exit, wardrobe benches, Lehrerzimmer and open Mittelflur/Hort connections.",showLabels:true}} />
-        <Composition id="HalleSchoolFloor1" component={SchoolFloorScene} durationInFrames={720} fps={30} width={1920} height={1600}
-          defaultProps={{level:1,title:"1. OG",note:"Aula · Turnhalle · service kitchen · north hallway · west hallway — shared elevated entrance level.",showLabels:true}} />
-        <Composition id="HalleSchoolFloor2" component={SchoolFloorScene} durationInFrames={720} fps={30} width={1920} height={1600}
-          defaultProps={{level:2,title:"2. OG",note:"Existing Aula balcony and upper west stair landing. Further upper corridors are still to be built.",showLabels:true}} />
-        <Composition id="HalleSchoolFloor3" component={SchoolFloorScene} durationInFrames={720} fps={30} width={1920} height={1600}
-          defaultProps={{level:3,title:"3. OG",note:"No interior is currently registered on this level. The school footprint is shown for orientation.",showLabels:true}} />
-        <Composition id="HalleSchoolFloor4" component={SchoolFloorScene} durationInFrames={720} fps={30} width={1920} height={1600}
-          defaultProps={{level:4,title:"4. OG · rooftop",note:"Video-reconstructed classroom — floor label corrected to the rooftop level; existing registered geometry retained.",showLabels:true}} />
-        <Composition id="HalleSchoolCellar" component={SchoolFloorScene} durationInFrames={720} fps={30} width={1920} height={1600}
-          defaultProps={{level:-1,title:"Keller / cellar",note:"Existing external cellar stair access only. Cellar rooms and connecting corridors are not yet modeled.",showLabels:true}} />
-      </Folder>
-      <Folder name="Interiors">
-        <Composition id="HalleWestGroundHallway" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:1,focusZ:13,targetHeight:10,fieldOfView:72,westGroundView:"hall"}} />
-        <Composition id="HalleWestGroundHallwayEntrances" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:1,focusZ:13,targetHeight:10,fieldOfView:72,westGroundView:"entrances"}} />
-        <Composition id="HalleWestGroundHallwaySouth" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:1,focusZ:13,targetHeight:10,fieldOfView:72,westGroundView:"south"}} />
-        <Composition id="HalleAulaToWestGroundHallway" component={HalleNeighborhoodScene} durationInFrames={1140} fps={30} width={1920} height={1080}
-          defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:1,focusZ:13,targetHeight:10,fieldOfView:72,westGroundView:"walk"}} />
-        <Composition id="HalleWestGroundHallwayToAula" component={HalleNeighborhoodScene} durationInFrames={1140} fps={30} width={1920} height={1080}
-          defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:1,focusZ:13,targetHeight:10,fieldOfView:72,westGroundView:"return"}} />
-        <Composition id="HalleWestHallway" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:0,focusZ:0,targetHeight:12,fieldOfView:74,aulaView:"west-hall"}} />
-        <Composition id="HalleNorthToWestHallway" component={HalleNeighborhoodScene} durationInFrames={1080} fps={30} width={1920} height={1080}
-          defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:0,focusZ:0,targetHeight:12,fieldOfView:74,aulaView:"west-walk"}} />
-        <Composition id="HalleWestToNorthHallway" component={HalleNeighborhoodScene} durationInFrames={1080} fps={30} width={1920} height={1080}
-          defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:0,focusZ:0,targetHeight:12,fieldOfView:74,aulaView:"west-return"}} />
-        <Composition id="HalleWestHallwayMap" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{view:"west-map",lightsOn:true,showLegend:false}} />
-        <Composition id="HalleWestHallwayStairs" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:0,focusZ:0,targetHeight:12,fieldOfView:68,aulaView:"west-stairs"}} />
-        <Composition id="HalleWestHallwayAquarium" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:0,focusZ:0,targetHeight:12,fieldOfView:66,aulaView:"west-aquarium"}} />
-        <Composition id="HalleServiceFromHallway" component={HalleNeighborhoodScene} durationInFrames={1080} fps={30} width={1920} height={1080}
-          defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:-6,focusZ:-19,targetHeight:12.5,fieldOfView:76,aulaView:"service-walk"}} />
-        <Composition id="HalleServiceToHallway" component={HalleNeighborhoodScene} durationInFrames={1080} fps={30} width={1920} height={1080}
-          defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:-6,focusZ:-19,targetHeight:12.5,fieldOfView:76,aulaView:"service-return"}} />
-        <Composition id="HalleServiceConnectionMap" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{view:"service-link-map",lightsOn:true,showLegend:false,serviceDoorOpen:1}} />
-        <Composition id="HalleServiceHallDoor" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:-6,focusZ:-19,targetHeight:12.5,fieldOfView:78,aulaView:"service-hall-door",serviceDoorOpen:1}} />
-        <Composition id="HalleAulaKitchen" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{view:"kitchen",lightsOn:true,showLegend:false}} />
-        <Composition id="HalleAulaKitchenMap" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{view:"kitchen-map",lightsOn:true,showLegend:false}} />
-        <Composition id="HalleAulaKitchenInSchool" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:-6,focusZ:-19,targetHeight:12.5,fieldOfView:84,aulaView:"kitchen"}} />
-        <Composition id="HalleAulaTrayRack" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{view:"rack",lightsOn:true,showLegend:false}} />
-        <Composition id="HalleAulaStageSteps" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{view:"steps",lightsOn:true,showLegend:false}} />
-        <Composition id="HalleAulaTrolley" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{view:"trolley",lightsOn:true,showLegend:false}} />
-        <Composition id="HalleAulaService" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{view:"service",lightsOn:true,showLegend:false}} />
-        <Composition id="HalleAulaServiceInSchool" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:-6,focusZ:-19,targetHeight:12.5,fieldOfView:69,aulaView:"service"}} />
-        <Composition id="HalleAulaStage" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{view:"stage",lightsOn:true,showLegend:false}} />
-        <Composition id="HalleAulaEntrances" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{view:"entrances",lightsOn:true,showLegend:false}} />
-        <Composition id="HalleAulaNorth" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{view:"north",lightsOn:true,showLegend:false}} />
-        <Composition id="HalleAulaBalcony" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{view:"balcony",lightsOn:true,showLegend:false}} />
-        <Composition id="HalleAulaMap" component={AulaScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{view:"map",lightsOn:false,showLegend:true}} />
-        <Composition id="HalleAulaInSchool" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{azimuth:0,altitude:0,distance:20,orbit:false,showTrees:false,showLabels:false,focusX:-6,focusZ:-9,targetHeight:13,fieldOfView:67,aulaView:"stage"}} />
-        <Composition id="HalleClassroomInSchool" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{azimuth:0,altitude:16,distance:7,orbit:false,showTrees:false,showLabels:false,focusX:13.6,focusZ:6.96,targetHeight:15.939,fieldOfView:48,classroomView:"east"}} />
-        <Composition id="HalleClassroomWashbasin" component={ClassroomScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{view:"washbasin",lightsOn:true,showLegend:false}} />
-        <Composition id="HalleClassroomExterior" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{azimuth:1.6054,altitude:16.05,distance:7,orbit:false,showTrees:false,showLabels:false,focusX:13.6,focusZ:6.96,targetHeight:15.939,fieldOfView:48}} />
-        <Composition id="HalleClassroomEast" component={ClassroomScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{view:"east",lightsOn:true,showLegend:false}} />
-        <Composition id="HalleClassroomWest" component={ClassroomScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{view:"west",lightsOn:true,showLegend:false}} />
-        <Composition id="HalleClassroomWindows" component={ClassroomScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{view:"windows",lightsOn:true,showLegend:false}} />
-        <Composition id="HalleClassroomMap" component={ClassroomScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{view:"map",lightsOn:false,showLegend:true}} />
-        <Composition id="HalleTurnhalleInterior" component={SchoolGymScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{view:"north",lightsOn:true,showLegend:false}} />
-        <Composition id="HalleTurnhalleSouth" component={SchoolGymScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{view:"south",lightsOn:true,showLegend:false}} />
-        <Composition id="HalleTurnhalleInnerWall" component={SchoolGymScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{view:"wall",lightsOn:true,showLegend:false}} />
-        <Composition id="HalleTurnhalleMap" component={SchoolGymScene} durationInFrames={720} fps={30} width={1920} height={1080}
-          defaultProps={{view:"map",lightsOn:false,showLegend:true}} />
-        <Composition
-          id="HalleNorthHallway"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{ azimuth: 0, altitude: 0, distance: 0, orbit: false, showTrees: true, showLabels: false, focusX: 0, focusZ: 0, targetHeight: 0, hallway: true, hallwayWalk: true }}
-        />
-        <Composition
-          id="HalleNorthHallwayReference"
-          component={HalleNeighborhoodScene}
-          durationInFrames={720}
-          fps={30}
-          width={1080}
-          height={1440}
-          defaultProps={{ azimuth: 0, altitude: 0, distance: 0, orbit: false, showTrees: true, showLabels: false, focusX: 0, focusZ: 0, targetHeight: 0, hallway: true, hallwayWalk: false }}
-        />
+        <Folder name="Zerbster-Strasse-1-23">
+          <Folder name="North-entrance-facade">
+            <Composition id="HalleZerbsterRowNorth" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+            defaultProps={{ inspection: inspectionMetadata.HalleZerbsterRowNorth,azimuth:180,altitude:21,distance:48,fieldOfView:100,orbit:false,showTrees:false,showLabels:false,focusX:89,focusZ:-89,targetHeight:16}} />
+            <Composition id="HalleZerbsterRowEntrance" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+            defaultProps={{ inspection: inspectionMetadata.HalleZerbsterRowEntrance,azimuth:178,altitude:10.2,distance:25,fieldOfView:50,orbit:false,showTrees:false,showLabels:false,focusX:161,focusZ:-91,targetHeight:15.4}} />
+          </Folder>
+          <Folder name="South-balcony-facade">
+            <Composition id="HalleZerbsterRowSouth" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+            defaultProps={{ inspection: inspectionMetadata.HalleZerbsterRowSouth,azimuth:0,altitude:22,distance:135,fieldOfView:44,orbit:false,showTrees:true,showLabels:false,focusX:89,focusZ:-79,targetHeight:16}} />
+            <Composition id="HalleZerbsterRowBalconies" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+            defaultProps={{ inspection: inspectionMetadata.HalleZerbsterRowBalconies,azimuth:8,altitude:11,distance:27,fieldOfView:50,orbit:false,showTrees:false,showLabels:false,focusX:86,focusZ:-79,targetHeight:15.5}} />
+          </Folder>
+          <Folder name="End-gables">
+            <Composition id="HalleZerbsterRowWestEnd" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+            defaultProps={{ inspection: inspectionMetadata.HalleZerbsterRowWestEnd,azimuth:-70,altitude:14,distance:32,fieldOfView:48,orbit:false,showTrees:false,showLabels:false,focusX:10,focusZ:-82,targetHeight:16}} />
+            <Composition id="HalleZerbsterRowEastEnd" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+            defaultProps={{ inspection: inspectionMetadata.HalleZerbsterRowEastEnd,azimuth:70,altitude:14,distance:32,fieldOfView:48,orbit:false,showTrees:false,showLabels:false,focusX:168,focusZ:-86,targetHeight:16}} />
+          </Folder>
+        </Folder>
+        <Folder name="Katharinen-Wohnanlage-Zerbster-Strasse">
+          <Folder name="East-facade-First-16-pairs">
+            <Composition id="HalleKatharinenFacade" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+              defaultProps={{inspection:inspectionMetadata.HalleKatharinenFacade,azimuth:90,altitude:24.6,distance:32,fieldOfView:68,orbit:false,showTrees:false,showLabels:false,focusX:-40.35,focusZ:-75.35,targetHeight:23.6,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}} />
+            <Composition id="HalleKatharinenStreetView" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+              defaultProps={{inspection:inspectionMetadata.HalleKatharinenStreetView,azimuth:24,altitude:10.4,distance:42,fieldOfView:64,orbit:false,showTrees:false,showLabels:false,focusX:-40.35,focusZ:-75.35,targetHeight:23,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}} />
+            <Composition id="HalleKatharinenFlowers" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+              defaultProps={{inspection:inspectionMetadata.HalleKatharinenFlowers,azimuth:90,altitude:16.7,distance:12,fieldOfView:48,orbit:false,showTrees:false,showLabels:false,focusX:-40.2,focusZ:-69,targetHeight:16.7,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}} />
+            <Composition id="HalleKatharinenService" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+              defaultProps={{inspection:inspectionMetadata.HalleKatharinenService,azimuth:65,altitude:10.5,distance:15,fieldOfView:62,orbit:false,showTrees:false,showLabels:false,focusX:-37.7,focusZ:-54.5,targetHeight:10.4,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}} />
+          </Folder>
+          <Folder name="East-facade-Attached-sections">
+            <Composition id="HalleKatharinenAttachedFacade" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={2880} height={1080}
+              defaultProps={{inspection:inspectionMetadata.HalleKatharinenAttachedFacade,azimuth:90,altitude:24.2,distance:40,fieldOfView:76,orbit:false,showTrees:false,showLabels:false,focusX:-45.8,focusZ:-185.3,targetHeight:23.6,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}}/>
+            <Composition id="HalleKatharinenAttachedEntrance" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+              defaultProps={{inspection:inspectionMetadata.HalleKatharinenAttachedEntrance,azimuth:90,altitude:11.2,distance:20,fieldOfView:58,orbit:false,showTrees:false,showLabels:false,focusX:-45.3,focusZ:-112.6,targetHeight:15,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}}/>
+            <Composition id="HalleKatharinenAttachedScreens" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+              defaultProps={{inspection:inspectionMetadata.HalleKatharinenAttachedScreens,azimuth:90,altitude:18,distance:29,fieldOfView:64,orbit:false,showTrees:false,showLabels:false,focusX:-45.0,focusZ:-159.3,targetHeight:20.5,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}}/>
+            <Composition id="HalleKatharinenAttachedNorth" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+              defaultProps={{inspection:inspectionMetadata.HalleKatharinenAttachedNorth,azimuth:90,altitude:18,distance:32,fieldOfView:58,orbit:false,showTrees:false,showLabels:false,focusX:-48.5,focusZ:-237.0,targetHeight:23,movieClock:{start:"2022-07-15T10:00:00+02:00",timeScale:0}}}/>
+          </Folder>
+          <Folder name="West-rear-facade">
+            <Composition id="HalleKatharinenRear" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={3840} height={1080}
+              defaultProps={{inspection:inspectionMetadata.HalleKatharinenRear,azimuth:-90,altitude:24.2,distance:40,fieldOfView:84,orbit:false,showTrees:false,showLabels:false,focusX:-57.4,focusZ:-154.2,targetHeight:23.6,movieClock:{start:"2022-07-15T16:00:00+02:00",timeScale:0}}}/>
+            <Composition id="HalleKatharinenRearFirstSection" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+              defaultProps={{inspection:inspectionMetadata.HalleKatharinenRearFirstSection,azimuth:-90,altitude:24.6,distance:34,fieldOfView:68,orbit:false,showTrees:false,showLabels:false,focusX:-57.1,focusZ:-75.0,targetHeight:23.6,movieClock:{start:"2022-07-15T16:00:00+02:00",timeScale:0}}}/>
+            <Composition id="HalleKatharinenRearBalconies" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+              defaultProps={{inspection:inspectionMetadata.HalleKatharinenRearBalconies,azimuth:-90,altitude:20,distance:22,fieldOfView:64,orbit:false,showTrees:false,showLabels:false,focusX:-58.0,focusZ:-172.0,targetHeight:22,movieClock:{start:"2022-07-15T16:00:00+02:00",timeScale:0}}}/>
+            <Composition id="HalleKatharinenRearEntrance" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+              defaultProps={{inspection:inspectionMetadata.HalleKatharinenRearEntrance,azimuth:-90,altitude:23,distance:28,fieldOfView:64,orbit:false,showTrees:false,showLabels:false,focusX:-54.1,focusZ:-112.57,targetHeight:23.5,movieClock:{start:"2022-07-15T16:00:00+02:00",timeScale:0}}}/>
+          </Folder>
+          <Folder name="South-screen-gable">
+            <Composition id="HalleZerbsterSouth" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+            defaultProps={{ inspection: inspectionMetadata.HalleZerbsterSouth,azimuth:14,altitude:21,distance:46,fieldOfView:44,orbit:false,showTrees:false,showLabels:false,focusX:-47.92,focusZ:-44.28,targetHeight:23.6}} />
+            <Composition id="HalleZerbsterScreenDetail" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080}
+            defaultProps={{ inspection: inspectionMetadata.HalleZerbsterScreenDetail,azimuth:22,altitude:13.0,distance:8,fieldOfView:50,orbit:false,showTrees:false,showLabels:false,focusX:-51.0,focusZ:-44.20,targetHeight:13.8}} />
+          </Folder>
+        </Folder>
+        <Folder name="Zscherbener-Strasse">
+          <Folder name="Row-east-of-AWO">
+            <Folder name="North-facade">
+              <Composition
+              id="HalleResidentialBlock"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ inspection: inspectionMetadata.HalleResidentialBlock, azimuth: 179, altitude: 27, distance: 108, orbit: false, showTrees: false, showLabels: false, focusX: 112, focusZ: 77, targetHeight: 15.5 }}
+              />
+            </Folder>
+          </Folder>
+          <Folder name="No-3">
+            <Folder name="Glazed-stair-entrance">
+              <Composition
+              id="HalleResidentialEntrance"
+              component={HalleNeighborhoodScene}
+              durationInFrames={720}
+              fps={30}
+              width={1920}
+              height={1080}
+              defaultProps={{ inspection: inspectionMetadata.HalleResidentialEntrance, azimuth: 175, altitude: 11.2, distance: 24.5, fieldOfView: 50, orbit: false, showTrees: false, showLabels: false, focusX: 163.5, focusZ: 72.8, targetHeight: 16.5 }}
+              />
+            </Folder>
+          </Folder>
+        </Folder>
       </Folder>
     </Folder>
     {(["quiet-void", "remote-galaxy", "stellar-drift"] as const).map((design) => <Composition

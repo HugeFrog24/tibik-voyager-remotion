@@ -37,6 +37,7 @@ import { SchoolBalancePlayground } from "./SchoolBalancePlayground";
 import { SchoolGroundBells } from "./SchoolGroundBells";
 import { SchoolPlayHills } from "./SchoolPlayHills";
 import { SchoolSports } from "./SchoolSports";
+import { SportsTrees } from "./SportsTrees";
 import { SchoolLitterBins } from "./SchoolLitterBins";
 import { SchoolApronGarden } from "./SchoolApronGarden";
 import { SchoolBenchGrove } from "./SchoolBenchGrove";
@@ -112,7 +113,13 @@ import {
   type ClassroomView,
 } from "./classroomLayout";
 import { ZerbsterSouthFacade } from "./ZerbsterSouthFacade";
+import { KatharinenFacade } from "./KatharinenFacade";
+import { KatharinenAttachedFacade } from "./KatharinenAttachedFacade";
+import { KatharinenRearFacade } from "./KatharinenRearFacade";
+import { katharinenAllContextWalls, katharinenRearOwnedFaces, KATHARINEN_REAR_BUILDINGS } from "./katharinenRearLayout";
 import { zerbsterContextWallPositions } from "./zerbsterLayout";
+import { ZerbsterRow } from "./ZerbsterRow";
+import { zerbsterRowContextWalls } from "./zerbsterRowLayout";
 import { northHallwayCamera } from "./northHallwayLayout";
 import { serviceWalkDoorOpen } from "./aulaConnectionLayout";
 import { AwoBuilding } from "./AwoBuilding";
@@ -125,11 +132,13 @@ import { UtilityShed } from "./UtilityShed";
 const ASSETS = "neighborhood/halle-oebisfelder/";
 
 export type HalleNeighborhoodProps = {
+  inspection?: import("./inspectionMetadata").InspectionMetadata;
   azimuth: number;
   altitude: number;
   distance: number;
   orbit: boolean;
   showTrees: boolean;
+  showTrampolineTrees?: boolean;
   showLabels: boolean;
   focusX: number;
   focusZ: number;
@@ -251,7 +260,7 @@ const SurveyGeometry = ({
               !RESIDENTIAL_IDS.includes(b.id) &&
               b.id !== UTILITY_SHED_ID,
           )
-          .flatMap((b) => zerbsterContextWallPositions(b, data)),
+          .flatMap((b) => KATHARINEN_REAR_BUILDINGS.includes(b.id) ? katharinenAllContextWalls(b,data) : zerbsterContextWallPositions({...b,walls:zerbsterRowContextWalls(b)},data)),
         data.sizeMeters,
         false,
       ),
@@ -599,6 +608,10 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
             <AwoBuilding data={assets.data} />
             <ResidentialBlock data={assets.data} />
             <ZerbsterSouthFacade data={assets.data} />
+            <KatharinenFacade data={assets.data} />
+            <KatharinenAttachedFacade data={assets.data} excludeSourceFaces={katharinenRearOwnedFaces} />
+            <KatharinenRearFacade data={assets.data} />
+            <ZerbsterRow data={assets.data} />
             <UtilityShed data={assets.data} />
             <SchoolRoofs data={assets.data} />
             <SchoolCourtyardFacades data={assets.data} />
@@ -667,6 +680,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
             <SchoolGroundBells data={assets.data} />
             <SchoolPlayHills data={assets.data} />
             <SchoolSports data={assets.data} />
+            {props.showTrees || props.showTrampolineTrees ? <SportsTrees data={assets.data} /> : null}
             <SchoolLitterBins data={assets.data} />
             <SchoolApronGarden data={assets.data} />
             <SchoolBenchGrove data={assets.data} />

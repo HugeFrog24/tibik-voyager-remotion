@@ -258,6 +258,9 @@ export const SchoolWestHallway = ({
         <FacadeBatch boxes={h.boxes} />
         <FacadeBatch boxes={h.tiles} />
         <FacadeBatch boxes={h.trim} />
+        <group name="First-floor central ribbed Leitstreifen — stops before stairs">
+          <FacadeBatch boxes={h.guidance} roughness={0.85} />
+        </group>
         <FacadeBatch boxes={h.steps} />
         {rails.map((p, i) => (
           <Rail key={i} {...p} />

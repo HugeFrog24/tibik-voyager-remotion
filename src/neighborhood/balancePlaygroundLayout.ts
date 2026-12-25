@@ -10,9 +10,14 @@ export const BALANCE_PLAYGROUND = {
   yaw: 0,
   centralHeight: 0.8,
   railHeight: 0.73,
-  surface: [12, 8] as const,
+  // User's aerial review extends the woodchips east without shifting the timber S.
+  surfaceBounds: [22.2, 27.8, 37.5, 35.8] as const,
   wood: "#977650",
   rubber: "#668e75",
+};
+export const balanceSurfacePolygon = (): [number, number][] => {
+  const [west, north, east, south] = BALANCE_PLAYGROUND.surfaceBounds;
+  return [[west, north], [east, north], [east, south], [west, south]];
 };
 export const balancePlaygroundPoint = (
   x: number,

@@ -1,7 +1,6 @@
-import { groundRectangle } from "./sceneGeometry";
 import { useEffect, useMemo } from "react";
 import { FoliagePlants, type FoliagePlant } from "./SchoolFoliage";
-import { BENCH_GROVE, benchGroveLayout } from "./benchGroveLayout";
+import { benchGroveGroundPolygons, benchGroveLayout } from "./benchGroveLayout";
 import { groundSurfaceGeometry } from "./groundSurfaceGeometry";
 import type { NeighborhoodData } from "./neighborhoodData";
 import { FacadeBatch } from "./SchoolCourtyardFacades";
@@ -29,15 +28,9 @@ export const SchoolBenchGrove = ({ data }: { data: NeighborhoodData }) => {
     [model],
   );
   const dirt = useMemo(() => {
-    const [, z] = BENCH_GROVE.center;
-    const rect = groundRectangle;
     return groundSurfaceGeometry(
       data,
-      [
-        BENCH_GROVE.bushOutline,
-        rect(-2.7, 3, z - 0.65, z + 0.65),
-        rect(19.5, 22.2, z - 0.65, z + 0.65),
-      ].map((polygon) => ({
+      benchGroveGroundPolygons().map((polygon) => ({
         polygon,
         color: "#807458",
         pitch: [0.18, 0.18] as const,

@@ -30,6 +30,39 @@ export const WEST_HEDGE = {
   width: 0.72,
 };
 
+/** User-marked four-sided pocket beside the existing north-west brick beds.
+ * Registered from the north-up aerial annotation; edges and 0.6 m height are estimates.
+ */
+const MARKED_FLOWER_BED = {
+  polygon: [[-25.05, -2.95], [-22.35, -5.0], [-22.15, .7], [-25.05, .7]] as GroundPoint[],
+  height: .6,
+};
+
+export const markedFlowerBedLayout = (data: NeighborhoodData) => {
+  const polygon = MARKED_FLOWER_BED.polygon,
+    center = polygon.reduce<GroundPoint>((a, p) => [a[0] + p[0] / polygon.length, a[1] + p[1] / polygon.length], [0, 0]),
+    base = Math.min(...polygon.map(p => terrainSurfaceHeight(data, ...p))) - .02,
+    top = terrainSurfaceHeight(data, ...center) + MARKED_FLOWER_BED.height,
+    soil = polygon.map<GroundPoint>(p => [center[0] + (p[0] - center[0]) * .89, center[1] + (p[1] - center[1]) * .89]),
+    boxes: (FacadeBox & {rotationY:number})[] = [];
+  const courses = Math.max(1, Math.round((top - base) / .085));
+  for (let edge = 0; edge < polygon.length; edge++) {
+    const a=polygon[edge],b=polygon[(edge+1)%polygon.length],dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz),nx=-dz/length,nz=dx/length,yaw=Math.atan2(-dz,dx);
+    const add=(start:number,end:number,y:number,h:number,depth:number,offset:number,color:string)=>{
+      const t=(start+end)/2/length;
+      boxes.push({position:[a[0]+dx*t+nx*offset,y,a[1]+dz*t+nz*offset],scale:[end-start,h,depth],rotationY:yaw,color});
+    };
+    add(0,length,(base+top)/2,top-base,.17,.085,"#aaa58e");
+    add(0,length,top+.025,.05,.21,.085,"#b4ab96");
+    for(let row=0;row<courses;row++)for(let start=-(row%2)*.125;start<length;start+=.25){
+      const lo=Math.max(0,start),hi=Math.min(length,start+.25);
+      if(hi-lo<.035)continue;
+      for(const offset of [.025,.145])add(lo+.004,hi-.004,base+(row+.5)*(top-base)/courses,(top-base)/courses-.01,.06,offset,(row+edge+Math.round(start*8))%3===0?"#a5684d":"#93553d");
+    }
+  }
+  return {polygon,soil,center,base,top,boxes};
+};
+
 export const planterPoint = (
   planter: (typeof WEST_PLANTERS)[number],
   x: number,

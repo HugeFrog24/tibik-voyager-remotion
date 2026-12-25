@@ -9,20 +9,26 @@ export const eastFacingOutdoorBench = (
   data: NeighborhoodData,
   center: readonly [number, number],
   length = 1.8,
+  yaw = 0,
 ) => {
   const [x, z] = center,
     y = terrainSurfaceHeight(data, x, z),
     wood = "#8e7351",
     metal = "#46524c",
     boxes: PlayBox[] = [];
+  const world = (px: number, pz: number): [number, number] => [
+    x + (px - x) * Math.cos(yaw) + (pz - z) * Math.sin(yaw),
+    z - (px - x) * Math.sin(yaw) + (pz - z) * Math.cos(yaw),
+  ];
   const box = (
     position: [number, number, number],
     scale: [number, number, number],
     color: string,
   ) =>
     boxes.push({
-      position,
+      position: [world(position[0], position[2])[0], position[1], world(position[0], position[2])[1]],
       scale,
+      rotationY: yaw,
       color,
       material: color === wood ? "wood" : "paint",
     });
@@ -32,7 +38,7 @@ export const eastFacingOutdoorBench = (
     box([x - 0.27, y + 0.64 + i * 0.115, z], [0.055, 0.098, length], wood);
   for (const dz of [-0.65, 0.65]) {
     for (const dx of [-0.17, 0.17]) {
-      const floor = terrainSurfaceHeight(data, x + dx, z + dz),
+      const floor = terrainSurfaceHeight(data, ...world(x + dx, z + dz)),
         height = y + 0.425 - floor;
       box([x + dx, floor + height / 2, z + dz], [0.055, height, 0.055], metal);
     }

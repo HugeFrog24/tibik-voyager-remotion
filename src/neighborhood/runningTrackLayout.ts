@@ -164,6 +164,14 @@ const linePatch = (
   ];
 };
 
+/** Fit a frontage connector to the same outer edge as the west straight. */
+export const westTrackEdgeAtZ = (z: number): GroundPoint => {
+  const part = trackParts().find(p => p.id === "west straight")!;
+  const a = trackSample(part, 0, RUNNING_TRACK.width / 2);
+  const b = trackSample(part, 1, RUNNING_TRACK.width / 2);
+  return [a[0] + (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]), z];
+};
+
 export const runningTrackLayout = () => {
   const c = RUNNING_TRACK,
     parts = trackParts();

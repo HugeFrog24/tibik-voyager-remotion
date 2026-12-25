@@ -8,6 +8,8 @@ import {
 } from "three";
 import type { NeighborhoodData } from "./neighborhoodData";
 import { FacadeBatch } from "./SchoolCourtyardFacades";
+import { AulaChairs } from "./AulaInterior";
+import { FacadeRail } from "./FacadeRail";
 import {
   westGroundHallLayout,
   WEST_GROUND_HALL as G,
@@ -108,8 +110,51 @@ export const SchoolWestGroundHallway = ({
       ) : null}
       <FacadeBatch boxes={m.boxes} />
       <FacadeBatch boxes={m.furniture} />
+      <group name="Erdgeschoss central ribbed Leitstreifen — corridor floor only">
+        <FacadeBatch boxes={m.guidance} roughness={0.85} />
+      </group>
+      <group name="Red single-leaf doors to the two Hort rooms">
+        <FacadeBatch boxes={m.hortDoors} roughness={0.55} />
+        <FacadeBatch
+          boxes={m.hortDoorHardware}
+          metalness={0.75}
+          roughness={0.3}
+        />
+      </group>
       <group name="B1 and B2 black steel bench legs and stretchers">
         <FacadeBatch boxes={m.benchMetal} metalness={0.72} roughness={0.38} />
+      </group>
+      <group name="Wall-mounted guestbook desk without floor legs">
+        <FacadeBatch boxes={m.guestbookDesk} roughness={0.62} />
+        <FacadeBatch
+          boxes={m.guestbookHardware}
+          metalness={0.65}
+          roughness={0.4}
+        />
+        {m.guestbookBraces.map((brace, i) => (
+          <FacadeRail key={i} {...brace} radius={0.012} color="#252b2c" />
+        ))}
+      </group>
+      <group
+        name="Guestbook chair facing north toward the walkthrough camera"
+        position={[
+          G.guestbookStation.chairX,
+          r.floorAt(G.guestbookStation.chairX, G.guestbookStation.chairZ) +
+            G.finish -
+            0.006,
+          G.guestbookStation.chairZ,
+        ]}
+      >
+        <AulaChairs
+          placements={[
+            {
+              id: "west-ground-guestbook",
+              x: 0,
+              z: 0,
+              yaw: G.guestbookStation.chairYaw,
+            },
+          ]}
+        />
       </group>
       <group
         name="Lehrerzimmer door"

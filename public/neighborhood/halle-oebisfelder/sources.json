@@ -1,5 +1,22 @@
 {
   "retrievedAt": "2026-12-23T18:28:53.756817+00:00",
+  "sportsLandscapeRefinements": {
+    "reference": "User-marked HalleZerbsterRowSouth sports-field regions",
+    "paving": "1.5 m-wide gray center with brick borders, from the table-tennis/gravel island east edge to the rotated long-jump runway west edge at its southern end; dimensions interpreted; original DGM triangle surface plus 3 mm.",
+    "treeCrownCandidates": ["C015", "C024", "C030", "C033"],
+    "treeHeightsMeters": [10.32, 9.52, 5.33, 5.68],
+    "heightSource": "Direct original 1 m sources/dom1.tif minus sources/dgm1.tif samples at the retained aerial crown candidates. Source rasters and previous registrations unchanged.",
+    "limitations": "Crown centers, radii and species interpreted; not surveyed trunks or structural tree physics. Shared deterministic frame-driven branch sway and leaf flutter with matching surface/depth/distance shader deformation. Crown plus 0.35 m buffers kept off sports surfaces and the paved link."
+  },
+  "zerbsterRowFacade": {
+    "reference": "https://maps.app.goo.gl/4ZkZzyrwSMPJ3qiSA?g_st=ac",
+    "imageryDate": "July 2022",
+    "method": "Navigated Street View along the north entrance elevation, rotated around both ends and walked the southern Oebisfelder Weg frontage; visual observation only, no Google imagery embedded.",
+    "registration": "Twelve original LoD2 parts DEST_DESTLIKA0000SG4m through SG4k, explicitly enumerated in zerbsterRowLayout.ts. Exact triangle-pair masks; original ground, roofs and party walls retained.",
+    "observed": "12 single-leaf entrances numbered 1 to 23 odd; 36 ordinary north window columns over five rows; 9 patterned half-level stair-screen panels per entrance; 11 apertures per screen; off-white plaster, lime/cream surrounds, white frames, dark plinth, thin dark-blue entrance canopies; both ends largely blank; five occupied blue-violet balcony levels on the south side.",
+    "estimated": "120 south balcony compartments and 120 intervening south windows in the reconstructed repeat schedule; trees prevent an independent complete south census. Opening and balcony dimensions, floor pitch, per-window reveal colors, awning/blind selections and obscured lower end details are visual estimates, not measured construction data.",
+    "inspectionCompositions": ["HalleZerbsterRowNorth", "HalleZerbsterRowSouth", "HalleZerbsterRowEntrance", "HalleZerbsterRowBalconies", "HalleZerbsterRowWestEnd", "HalleZerbsterRowEastEnd"]
+  },
   "boundsUTM32": [
     702344.1464445918, 5706337.107194726, 702844.1464445918, 5706837.107194726
   ],
@@ -118,6 +135,68 @@
     "accuracy": "marking center and rotation aerial-registered; nominal sign/stripe dimensions researched; mast curve, roadside post heights, plate details and placement offsets are image estimates; original terrain retained",
     "inspectionComposition": "HalleSchoolZebraCrossing",
     "googleGeometryOrImageryEmbedded": false
+  },
+  "schoolEastYardRefinement": {
+    "reference": "Retained official DOP20 orthophoto.jpg; user-marked HalleSchoolSports recess",
+    "coordinateSystem": "Existing scene X east, Z south; orthophoto pixels (X+250)*5, (Z+250)*5",
+    "layout": "schoolEastYardLayout.ts: source-wall-fitted concave hardstanding, recessed door threshold, 2.2 m connection to east frontage path",
+    "palette": "Shared school gray slabs and muted brick edging on exposed lawn boundaries",
+    "retained": "Southern lawn bay, outer grass verge, original DGM/LoD2 arrays and all registered tree assets",
+    "accuracy": "Aerial-interpreted paving edges and nominal 0.45 m slabs / 0.20 m border; shadowed southwest pocket inferred to the source walls; not surveyed dimensions",
+    "aerialCaptureDate": "unconfirmed",
+    "inspectionComposition": "HalleSchoolSports"
+  },
+  "trampolinePlanting": {
+    "reference": "Three user-marked HalleSchoolTrampoline regions",
+    "newTreeCounts": { "northOfTrampoline": 4, "southOfTrampoline": 4, "easternFieldAcrossFence": 9 },
+    "heightEvidence": "North/south: 5 x 5 m neighborhood peaks from retained DOM1 minus DGM1. Eastern field: new planting uses nearby 8.69 m canopy at scene (122,-12) and 13.03 m canopy at (129,-11.5) as height references; those values are not measured at each proposed root.",
+    "placementAccuracy": "User-requested interpreted roots, crown spreads and species; not a historical tree census or planting survey",
+    "clearance": "Every new tree uses its full crown radius plus 0.65 m wind/clearance envelope against running loop, long-jump runway/pit, trampoline, soccer goals and all fence segments. Original tree arrays and registrations retained.",
+    "rendering": "Shared seeded EZ-Tree assets and frame/FPS-driven foliage deformation in surface, depth, distance and reflection passes. Trampoline detail enables sports planting separately from the distant context-tree layer.",
+    "inspectionComposition": "HalleSchoolTrampoline"
+  },
+  "katharinenEastFacade": {
+    "reference": "User-identified Katharinen-Wohnanlage northwest of the school; navigated Google Maps Street View, July 2022 imagery",
+    "referenceUrl": "https://www.google.com/maps/@51.4745547,11.9170271,3a,75y,313.24h,122.33t/data=!3m7!1e1!3m5!1ssdPE944K-ANuWSOXvlcQ8Q!2e0!7i16384!8i8192",
+    "visitedPanoramas": ["sdPE944K-ANuWSOXvlcQ8Q", "jXPCLn28d_LsasLPjbpOxQ", "wp9Ehy7renmFBPSUdbcvTQ", "CkhA2gk3q2f9uIU-3LEtdw"],
+    "scope": "Only first 16 paired bays of source DEST_DESTLIKA0000SG2W east wall, original triangle offsets 0 and 9. Attached houses are refined in a separate pass documented below. Earlier south screen gable at original offsets 72 and 81 retained.",
+    "layout": "Ten rows, 314 individual windows, 157 shallow alternating right/left flower-box cages; three single gray electrical service doors at the southern end and 29 ventilation openings",
+    "palette": "Pale off-white plaster, cream-white frames and shutters, galvanized gray cages, blue-gray glass and gray plinth; uneven red/magenta/pale flowers with green foliage",
+    "ground": "Gray small-paver service apron and parallel east walk fitted to retained official orthophoto; two circular covers and a tapered covered green construction skip registered approximately from Street View",
+    "flowerEvidence": "Visible lower cage occupancy transcribed; upper/distant Google-blurred and hedge-hidden occupancy uses conservative sparse estimates. Not an exact flower census.",
+    "accuracy": "Source wall outline and roof retained; window/door dimensions, fixture offsets, individual shutters, colors and paving bond are image interpretations, not surveyed measurements. The Street View road label is not assigned as a verified house number.",
+    "inspectionLighting": "Chosen frozen morning daylight at 2022-07-15 10:00 CEST; day/time are not asserted as Street View capture metadata",
+    "retained": "Original scene, terrain, orthophoto, roofs, other context walls and registered trees; no Google image pixels or resident data embedded",
+    "inspectionCompositions": ["HalleKatharinenFacade", "HalleKatharinenStreetView", "HalleKatharinenFlowers", "HalleKatharinenService"]
+  },
+  "katharinenAttachedFacade": {
+    "reference": "Live navigated July 2022 Google Street View, east side of the Katharinen-Wohnanlage compound, followed north from the first sixteen paired bays; expanded map checked",
+    "referenceUrl": "https://www.google.com/maps/@51.4751984,11.9170004,3a,75y,295.93h,116.61t/data=!3m7!1e1!3m5!1s2124Tgk8nfTjZnZ-P3xieQ!2e0!7i16384!8i8192",
+    "visitedPanoramas": ["QU8nbL5z6a3cD9Gj_1Q6sw", "I9MoKteOV0WaDlyVVI3G1A", "0rstauCC_tXm2swPjRoKuw", "2124Tgk8nfTjZnZ-P3xieQ", "uGMBlrvF5J9MiuFIuvoAyQ", "7qKC0PEvgAquovEyySswJA", "yrPTI-WDXRUKSLFGQin5PQ", "_SolRNGJ_LY65y0Phf1UOw", "wBRyvo8pCEPaw6M7ogHFgw", "yOnpHR-PyzdlG5nvNrl1bw", "Dpz5IlxRWND1E208jatFRw", "ELciduP3bXk97CJUDcugNQ", "xglwr1f0JNTrwiOBbi8JoA", "IZKkY1QlxofXBkBeQEvCzw", "eb-y1lkjSVNWcO8V_-tSnQ", "QsFjGzwRXh_J7FOCEvkj6g", "RSl9N3tWxswKutjHM-PEug"],
+    "scope": "User confirmed existing modeled sections only: DEST_DESTLIKA0000SG2R, SG2S, SG2T, SG2U and SG2V. No terrain extension or invented north end wall. The compound continues beyond this scene.",
+    "retainedFirstPass": "SG2W facade/layout files, all original first-section camera props, three service doors, skip, two covers, flower cages and south screen retained unchanged",
+    "observedRhythm": "White plaster wing: ten rows of two-pane units, with five-cell decorative screen groups at rows 2, 5 and 8 (counted upward from ground row 0), separated by four plain columns. Two taller blue-gray tiled connectors have four three-pane groups across nine window rows and upper slit vents. Two small projecting tiled porches occur between them.",
+    "modeledCoverage": "Within source extent: 43 white-wing column positions, 351 ordinary windows and 75 screened bays, plus 72 three-pane connector groups. Four ground windows are replaced by two porch entrances. Counts include continuation of tree-hidden repeats, not a fully unobscured independent window census.",
+    "palette": "Pale off-white plaster; white frames and roller shutters; blue-gray square ceramic connector tiles; gray-blue tiled base; pale yellow-green and darker blue-gray porch cladding; warm cream entrance recesses; silver metal rails",
+    "geometry": "Exact selected original source facade rectangles and original roofs retained. Door/screen apertures are real mesh openings, including guarded openings through duplicate connector part boundaries. Separate elongated slit profile leaves the first south-gable screen unchanged.",
+    "accuracy": "Dimensions, tile pitch, screen-hole proportions, staircase rises/run, lights, hidden window repeats and individual curtain/shutter settings are interpretations. The northernmost seven white columns are the retained scene portion, not a surveyed building end. Street View road labels do not establish individual entrance addresses.",
+    "imageryHandling": "Visual survey only; no Google pixels, residents, notices, branding or private room contents embedded",
+    "inspectionCompositions": ["HalleKatharinenAttachedFacade", "HalleKatharinenAttachedEntrance", "HalleKatharinenAttachedScreens", "HalleKatharinenAttachedNorth"]
+  },
+  "katharinenRearFacade": {
+    "reference": "Live navigated Google Maps park-side contribution panoramas; image footer June 2020, contribution header March 2021",
+    "visitedRearPanoramas": ["CIHM0ogKEICAgIDqha2vjAE", "CIHM0ogKEICAgIDqhZ3ZhQE"],
+    "referenceLocations": [[51.4757193, 11.9160076], [51.4747444, 11.9163948]],
+    "referenceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgIDqha2vjAE&heading=56.56&pitch=19.95",
+    "scope": "West/park-facing sides of existing SG2W and SG2R–SG2V only. No scene extension; northern source cutoff is not a real end gable.",
+    "observedProfiles": "First sixteen-pair section has paired windows and alternating shallow flower cages on its rear. Attached white wing has deep recessed loggias, pale cream opaque fronts, slim silver upper rails, full-height divider walls, mixed rear glazing and occasional striped awnings. Two blue-gray tiled connector strips have triple-pane groups and through-passages.",
+    "modeledCoverage": "320 first-section windows and 160 shallow cages; 72 connector window groups; 220 loggia fronts (210 full and ten partial) with 430 rear windows and 210 balcony doors. Main attached run interpreted as 18 broad bays over ten levels; retained northern portion as three-and-a-half bays. Tree-hidden repeats and individual occupancy are estimates, not an independent full photographic count.",
+    "geometry": "Registered original west outer, inner and duplicate source faces replaced with genuine aperture meshes. Loggia depth comes from the existing outer/back source planes. Combined east/rear masks operate in original source index space. Existing east schedules, eight camera registrations, source footprints, roofs and asset bytes retained.",
+    "palette": "Pale cream/off-white plaster and balcony panels, white frames and dividers, silver rails, blue-gray tiled connectors, muted cream/red/green striped awnings and sparse flower troughs",
+    "accuracy": "Contribution coordinates are map labels, not measured camera stations. Tree-hidden bay repeats, glazing subdivisions, shutters, flower occupancy, awning selection and stair geometry are interpretations. The original source geometry fixes placement and extent.",
+    "inspectionLighting": "Chosen frozen afternoon daylight, 2022-07-15 16:00 CEST; not asserted as capture metadata",
+    "imageryHandling": "Visual survey only; no Google pixels, residents, notices, branding or private room contents embedded",
+    "inspectionCompositions": ["HalleKatharinenRear", "HalleKatharinenRearFirstSection", "HalleKatharinenRearBalconies", "HalleKatharinenRearEntrance"]
   },
   "files": {
     "mural-stitched.png": {

@@ -156,7 +156,11 @@ const Parquet = ({
   );
 };
 
-const Chairs = ({ placements }: { placements: AulaChairPlacement[] }) => {
+export const AulaChairs = ({
+  placements,
+}: {
+  placements: AulaChairPlacement[];
+}) => {
   const ref = useRef<InstancedMesh>(null);
   const model = useMemo(() => {
     const boxes: Box[] = [];
@@ -1051,10 +1055,10 @@ export const AulaInterior = ({
       <Parquet room={r} />
       <WallsAndDoors room={r} cutaway={cutaway} wood={wood} />
       <Stage room={r} wood={wood} lightsOn={lightsOn} cutaway={cutaway} />
-      <Chairs placements={audience} />
+      <AulaChairs placements={audience} />
       <group name="Six dining tables, six chairs each">
         <FacadeBatch boxes={tables} surfaceMap={wood} />
-        <Chairs placements={dining.chairs} />
+        <AulaChairs placements={dining.chairs} />
       </group>
       <NorthArea
         room={r}

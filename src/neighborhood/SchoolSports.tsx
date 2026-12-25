@@ -14,6 +14,7 @@ import { SchoolSportsDetails } from "./SchoolSportsDetails";
 import { sportsGoalsLayout } from "./sportsGoalsLayout";
 import { SportsSideFixtures } from "./SportsSideFixtures";
 import { SportsCornerGarden } from "./SportsCornerGarden";
+import { themePathStrip } from "./schoolPathTheme";
 
 export const SchoolSports = ({ data }: { data: NeighborhoodData }) => {
   const model = useMemo(() => sportsLayout(data), [data]);
@@ -70,6 +71,7 @@ export const SchoolSports = ({ data }: { data: NeighborhoodData }) => {
         ],
         0.003,
       ),
+      runwayPath: groundSurfaceGeometry(data, themePathStrip(model.runwayPath), 0.003),
       gravel: groundSurfaceGeometry(
         data,
         [
@@ -162,6 +164,9 @@ export const SchoolSports = ({ data }: { data: NeighborhoodData }) => {
         <meshStandardMaterial vertexColors roughness={0.95} />
       </mesh>
       <mesh geometry={surfaces.pad} receiveShadow>
+        <meshStandardMaterial vertexColors roughness={0.96} />
+      </mesh>
+      <mesh name="Paved link from table-tennis island to runway" geometry={surfaces.runwayPath} receiveShadow>
         <meshStandardMaterial vertexColors roughness={0.96} />
       </mesh>
       <mesh geometry={surfaces.court} receiveShadow>

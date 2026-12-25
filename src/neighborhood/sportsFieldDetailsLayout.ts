@@ -51,7 +51,6 @@ const rectangle = (
   [x1, z1],
   [x0, z1],
 ];
-/** @internal Test/build inspection API; retained outside the render graph. */
 export const jumpWorld = (p: GroundPoint) =>
   world(LONG_JUMP.pitCenter, LONG_JUMP.angle, p);
 /** @internal Test/build inspection API; retained outside the render graph. */

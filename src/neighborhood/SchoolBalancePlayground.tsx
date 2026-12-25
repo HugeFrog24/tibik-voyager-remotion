@@ -5,6 +5,7 @@ import {
   BALANCE_PLAYGROUND,
   balancePlaygroundLayout,
   balancePlaygroundPoint,
+  balanceSurfacePolygon,
   type BalanceBeam,
 } from "./balancePlaygroundLayout";
 import { FacadeBatch } from "./SchoolCourtyardFacades";
@@ -37,8 +38,7 @@ export const SchoolBalancePlayground = ({
 }) => {
   const model = useMemo(() => balancePlaygroundLayout(data), [data]);
   const surfaces = useMemo(() => {
-    const c = BALANCE_PLAYGROUND,
-      [x, z] = c.center;
+    const c = BALANCE_PLAYGROUND;
     const rect = (
       cx: number,
       cz: number,
@@ -55,7 +55,7 @@ export const SchoolBalancePlayground = ({
         data,
         [
           {
-            polygon: rect(x, z, ...c.surface),
+            polygon: balanceSurfacePolygon(),
             color: "#9b8b6a",
             pitch: [0.24, 0.24],
             gap: 0,

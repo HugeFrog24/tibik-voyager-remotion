@@ -1,6 +1,6 @@
 import { populateInstances } from "./sceneGeometry";
-import { useLayoutEffect, useMemo, useRef } from "react";
-import { Color, InstancedMesh } from "three";
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { Color, InstancedMesh, Shape, ShapeGeometry } from "three";
 import { FacadeBatch } from "./SchoolCourtyardFacades";
 import { groundNoise } from "./groundSurfaceGeometry";
 import {
@@ -11,7 +11,9 @@ import {
   planterPoint,
   WEST_HEDGE,
   westGardenPlanters,
+  markedFlowerBedLayout,
 } from "./schoolWestGardenLayout";
+import { pointInGroundPolygon } from "./schoolWestGroundsLayout";
 
 type Leaf = {
   position: [number, number, number];
@@ -44,6 +46,17 @@ const Foliage = ({ leaves, name }: { leaves: Leaf[]; name: string }) => {
 
 export const SchoolWestGarden = ({ data }: { data: NeighborhoodData }) => {
   const planters = useMemo(() => westGardenPlanters(data), [data]);
+  const marked = useMemo(() => markedFlowerBedLayout(data), [data]);
+  const markedSoil = useMemo(() => {
+    const shape = new Shape();
+    marked.soil.forEach(([x,z],i)=>i?shape.lineTo(x,-z):shape.moveTo(x,-z));
+    shape.closePath();
+    const geometry = new ShapeGeometry(shape);
+    geometry.rotateX(-Math.PI/2);
+    geometry.translate(0,marked.top-.055,0);
+    return geometry;
+  }, [marked]);
+  useEffect(()=>()=>markedSoil.dispose(),[markedSoil]);
   const model = useMemo(() => {
     const leaves: Leaf[] = [],
       flowers: Leaf[] = [],
@@ -72,6 +85,13 @@ export const SchoolWestGarden = ({ data }: { data: NeighborhoodData }) => {
             color: i % 3 === 0 ? "#b698ab" : "#d5c6a0",
           });
       }
+    }
+    const soilXs=marked.soil.map(p=>p[0]),soilZs=marked.soil.map(p=>p[1]);
+    for(let x=Math.min(...soilXs)+.12;x<Math.max(...soilXs)-.12;x+=.48)for(let z=Math.min(...soilZs)+.12;z<Math.max(...soilZs)-.12;z+=.48){
+      if(!pointInGroundPolygon(x,z,marked.soil))continue;
+      const n=groundNoise(x,z),height=.12+n*.14;
+      leaves.push({position:[x,marked.top+.025,z],scale:[.19,height,.17],color:n>.5?"#687344":"#4b6039"});
+      if(n>.38)flowers.push({position:[x,marked.top+.14+height*.35,z],scale:[.055,.035,.055],color:n>.73?"#c89bad":"#decda4"});
     }
     const h = WEST_HEDGE,
       dx = h.end[0] - h.start[0],
@@ -109,12 +129,16 @@ export const SchoolWestGarden = ({ data }: { data: NeighborhoodData }) => {
         });
     }
     return { leaves, flowers, hedge, cores };
-  }, [data, planters]);
+  }, [data, planters, marked]);
   return (
     <group name="Annotated west garden brick planters and one-metre hedge">
       <FacadeBatch boxes={planters.flatMap((p) => p.backing)} />
       <FacadeBatch boxes={planters.flatMap((p) => p.bricks)} />
       <FacadeBatch boxes={planters.flatMap((p) => p.caps)} />
+      <FacadeBatch boxes={marked.boxes} />
+      <mesh geometry={markedSoil} receiveShadow name="User-marked raised brick flower bed soil">
+        <meshStandardMaterial color="#4c4533" roughness={1}/>
+      </mesh>
       {planters.map((bed) => (
         <mesh
           key={bed.id}

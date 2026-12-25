@@ -8,7 +8,9 @@ import { groundNoise } from "./groundSurfaceGeometry.ts";
 /** Aerial footprint; elevations and tunnel dimensions are interpreted from the user sketch. */
 export const PLAY_HILLS = {
   center: [46, 32] as const,
-  size: [18.4, 6.6] as const,
+  size: [16, 6.6] as const,
+  // Trim only the western apron; keep crest and tunnel world anchors.
+  boundsX: [39.2, 55.2] as const,
   peaks: [-5.7, 0, 5.7] as const,
   tunnelRadius: 0.55,
   tunnelInnerRadius: 0.5,
@@ -17,7 +19,9 @@ export const PLAY_HILLS = {
 /** @internal Test/build inspection API; retained outside the render graph. */
 export const playHillRise = (x: number, z: number) => {
   const c = PLAY_HILLS,
-    edge = Math.max(0, Math.min(1, (c.size[0] / 2 - Math.abs(x)) / 1.8));
+    edge = Math.max(0, Math.min(1,
+      (c.center[0] + x - c.boundsX[0]) / 1.0,
+      (c.boundsX[1] - c.center[0] - x) / 1.8));
   const along =
     0.38 +
     c.peaks.reduce<number>(
@@ -58,7 +62,7 @@ export const playHillsGeometry = (data: NeighborhoodData) => {
     nz = 60;
   for (let ix = 0; ix <= nx; ix++)
     for (let iz = 0; iz <= nz; iz++) {
-      const x = -c.size[0] / 2 + (ix / nx) * c.size[0],
+      const x = c.boundsX[0] - cx + (ix / nx) * (c.boundsX[1] - c.boundsX[0]),
         z = -c.size[1] / 2 + (iz / nz) * c.size[1];
       const y =
         terrainSurfaceHeight(data, cx + x, cz + z) + 0.004 + playHillRise(x, z);

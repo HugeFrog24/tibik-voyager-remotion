@@ -1,4 +1,5 @@
-import { ExtrudeGeometry, Path, Shape, Vector3 } from "three";
+import { ExtrudeGeometry, Shape, Vector3 } from "three";
+import { facadeOutlineShape, rectangularOpeningPath } from "./facadeGeometry.ts";
 import type {
   NeighborhoodData,
   ResidentialFacadeSource,
@@ -48,12 +49,8 @@ export const residentialPoint = (
 
 /** Use the source outline with actual holes, including in the low foundation band. */
 export const residentialWallGeometry = (panel: ResidentialPanel) => {
-  const shape = new Shape(),
+  const shape = facadeOutlineShape(panel.polygon),
     foundation = new Shape();
-  panel.polygon.forEach(([x, y], i) =>
-    i ? shape.lineTo(x, y) : shape.moveTo(x, y),
-  );
-  shape.closePath();
   const { left, right, bottom } = panel.bounds;
   foundation.moveTo(left, bottom);
   foundation.lineTo(right, bottom);
@@ -61,16 +58,7 @@ export const residentialWallGeometry = (panel: ResidentialPanel) => {
   foundation.lineTo(left, bottom + 0.76);
   foundation.closePath();
   for (const o of panel.openings) {
-    const hole = new Path(),
-      l = o.x - o.width / 2,
-      r = o.x + o.width / 2,
-      b = o.y - o.height / 2,
-      t = o.y + o.height / 2;
-    hole.moveTo(l, b);
-    hole.lineTo(l, t);
-    hole.lineTo(r, t);
-    hole.lineTo(r, b);
-    hole.closePath();
+    const hole = rectangularOpeningPath(o);
     shape.holes.push(hole);
     if (o.kind === "vent") foundation.holes.push(hole.clone());
   }

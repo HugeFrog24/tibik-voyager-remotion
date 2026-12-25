@@ -4,6 +4,7 @@ import {
 } from "./neighborhoodData.ts";
 import type { FacadeBox } from "./sceneTypes.ts";
 import { groundNoise } from "./groundSurfaceGeometry.ts";
+import { groundRectangle } from "./sceneGeometry.ts";
 
 export const BENCH_GROVE = {
   center: [11.5, 33.2] as const,
@@ -21,6 +22,16 @@ export const BENCH_GROVE = {
   benchRowsZ: [31.3, 35.1] as const,
   passageHalfWidth: 0.65,
   benchAngle: Math.PI / 6,
+  westPath: {centerX:1.5,width:1.4},
+};
+/** Preserve dirt access on both sides of the later paved western garden link. */
+export const benchGroveGroundPolygons = () => {
+  const c=BENCH_GROVE,z=c.center[1],x=c.westPath.centerX,half=c.westPath.width/2;
+  return [c.bushOutline,
+    groundRectangle(-2.7,x-half,z-.65,z+.65),
+    groundRectangle(x+half,3,z-.65,z+.65),
+    groundRectangle(19.5,22.2,z-.65,z+.65),
+  ];
 };
 export const benchGroveLayout = (data: NeighborhoodData) => {
   const c = BENCH_GROVE,

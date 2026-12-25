@@ -9,6 +9,7 @@ import {
   type PlayPoint,
 } from "./schoolPlaygroundLayout.ts";
 import type { GroundPoint } from "./sceneTypes.ts";
+import { jumpWorld, LONG_JUMP } from "./sportsFieldDetailsLayout.ts";
 
 /** @internal Test/build inspection API; retained outside the render graph. */
 export const SPORTS_TABLE = {
@@ -52,6 +53,17 @@ export const RED_GRAVEL_COURT = {
   ] as GroundPoint[],
 };
 export const sportsLayout = (data: NeighborhoodData) => {
+  // User-marked paved link: table-tennis/gravel island's east edge to the
+  // west side of the runway's southern end. Reuse its rotated edge exactly.
+  const runwaySouth = LONG_JUMP.pitLength / 2 + LONG_JUMP.runwayLength;
+  const runwayWest = LONG_JUMP.runwayOffset - LONG_JUMP.runwayWidth / 2;
+  const pathEndNorth = jumpWorld([runwayWest, runwaySouth - 1.5]);
+  const pathEndSouth = jumpWorld([runwayWest, runwaySouth]);
+  const islandEast = Math.max(...RED_GRAVEL_COURT.field.map(([x]) => x));
+  const runwayPath: GroundPoint[] = [
+    [islandEast, pathEndNorth[1]], pathEndNorth,
+    pathEndSouth, [islandEast, pathEndSouth[1]],
+  ];
   const table = tableTennisLayout(data, SPORTS_TABLE, Math.PI / 2),
     benches: PlayBox[] = [],
     bars: PlayBar[] = [],
@@ -181,5 +193,6 @@ export const sportsLayout = (data: NeighborhoodData) => {
     gravelMarkings,
     baskets,
     court: corners,
+    runwayPath,
   };
 };

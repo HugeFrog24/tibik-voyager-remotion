@@ -1,4 +1,5 @@
 import { ExtrudeGeometry, Path, Shape } from "three";
+import { facadeOutlineShape, rectangularOpeningPath } from "./facadeGeometry.ts";
 import type {
   NeighborhoodBuilding,
   NeighborhoodData,
@@ -111,19 +112,9 @@ export const zerbsterScreenGeometry = (width: number, height: number) => {
 
 export const zerbsterSurroundGeometry = (layout: ZerbsterLayout) => {
   const { panel, cells, width, height } = layout,
-    shape = new Shape();
-  panel.polygon.forEach(([x, y], i) =>
-    i ? shape.lineTo(x, y) : shape.moveTo(x, y),
-  );
-  shape.closePath();
+    shape = facadeOutlineShape(panel.polygon);
   for (const cell of cells) {
-    const hole = new Path();
-    hole.moveTo(cell.x - width / 2, cell.y - height / 2);
-    hole.lineTo(cell.x - width / 2, cell.y + height / 2);
-    hole.lineTo(cell.x + width / 2, cell.y + height / 2);
-    hole.lineTo(cell.x + width / 2, cell.y - height / 2);
-    hole.closePath();
-    shape.holes.push(hole);
+    shape.holes.push(rectangularOpeningPath({...cell,width,height}));
   }
   const geometry = new ExtrudeGeometry(shape, {
     depth: 0.3,

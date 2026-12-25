@@ -11,6 +11,7 @@ import { NORTH_HALLWAY, NORTH_SERVICE_PORTAL } from "./northHallwayLayout.ts";
 import { northReferenceX } from "./schoolInteriorDatum.ts";
 import type { NeighborhoodData } from "./neighborhoodData.ts";
 import type { HallwayBox } from "./northHallwayLayout.ts";
+import { guidanceStripLayout } from "./guidanceStripLayout.ts";
 import {
   westGroundHallRegistration,
   WEST_GROUND_HALL,
@@ -56,6 +57,22 @@ export const westHallLayout = (data: NeighborhoodData, cutaway = false) => {
     ]).z,
     stairFront = Math.min(...stairEdge.map((p) => p.z)),
     back = Math.max(...stairEdge.map((p) => p.z)) - 0.1;
+  // Continue across the open T junction to the existing north-hall guide edge.
+  // Solve in the shared registration because the two block axes differ slightly.
+  const guideEdge = aulaHallPoint(r, [
+      NORTH_SERVICE_PORTAL.x,
+      0,
+      NORTH_HALLWAY.guideZ + NORTH_HALLWAY.guideWidth / 2,
+    ]),
+    guideDirection = aulaHallPoint(r, [
+      NORTH_SERVICE_PORTAL.x + 1,
+      0,
+      NORTH_HALLWAY.guideZ + NORTH_HALLWAY.guideWidth / 2,
+    ]).sub(guideEdge),
+    guideStart =
+      guideEdge.z +
+      ((center - guideEdge.x) * guideDirection.z) / guideDirection.x -
+      0.008;
   const boxes: HallwayBox[] = [],
     trim: HallwayBox[] = [],
     tiles: HallwayBox[] = [];
@@ -287,6 +304,12 @@ export const westHallLayout = (data: NeighborhoodData, cutaway = false) => {
     right,
     lane,
     flights,
+    guidance: guidanceStripLayout({
+      centerX: center,
+      startZ: guideStart,
+      endZ: stairFront - 0.15,
+      floorAt: () => 0.006,
+    }),
   };
 };
 export const westHallWalkCamera = (

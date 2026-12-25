@@ -1,0 +1,134 @@
+<div id="terrain-coverage-current">
+  <style>
+    #terrain-coverage-current{display:grid;gap:12px;color:var(--foreground);min-width:0;width:100%;max-width:100%;overflow-wrap:anywhere}
+    #terrain-coverage-current>*{min-width:0}
+    #terrain-coverage-current .terrain-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;min-width:0}
+    #terrain-coverage-current .terrain-map svg{display:block;width:100%;height:auto;overflow:hidden}
+    #terrain-coverage-current .terrain-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px}
+    #terrain-coverage-current .terrain-legend span{display:inline-flex;align-items:center;gap:5px}
+    #terrain-coverage-current .terrain-legend i{display:inline-block;width:12px;height:12px;background:var(--mark)}
+    #terrain-coverage-current .terrain-detail{line-height:1.45;min-height:3em}
+  </style>
+  <h2>Terrain coverage and refinement review</h2>
+  <div class="terrain-controls">
+    <div><label class="form-label" for="terrain-area">Area</label><select class="form-select" id="terrain-area">
+      <option value="campus">School enclosure</option><option value="full">Entire 500 m scene</option>
+      <option value="north">North frontage</option><option value="west">West grounds</option>
+      <option value="courts">Four courtyards</option><option value="sports">Sports field</option>
+      <option value="play">South play area</option><option value="tennis">Northwest table tennis</option>
+      <option value="zerbster">Zerbster row context</option><option value="residential">East residential context</option>
+      <option value="awo">AWO context</option>
+    </select></div>
+    <div><label class="form-label" for="terrain-layer">Layer</label><select class="form-select" id="terrain-layer">
+      <option value="coverage">Aerial material remaining</option><option value="types">Custom ground types</option>
+      <option value="findings">Refinement priorities</option><option value="missing">Unmatched canopy peaks</option>
+      <option value="trees">Rendered trees and support</option><option value="roofs">Aerial roof materials</option>
+      <option value="revised">Revisions and resolved peaks</option><option value="source">Unmarked aerial</option>
+    </select></div>
+    <div id="terrain-inspect-field"><label class="form-label" for="terrain-inspect">Inspect</label><select class="form-select" id="terrain-inspect"><option value="">Overview</option></select></div>
+  </div>
+  <div id="terrain-summary" class="text-small tabular-nums" aria-live="polite"></div>
+  <div id="terrain-legend" class="terrain-legend"></div>
+  <div id="terrain-map" class="terrain-map" aria-label="North-up audit map in local metric coordinates"></div>
+  <div id="terrain-detail" class="terrain-detail text-small" aria-live="polite"></div>
+  <details><summary>Sources and interpretation</summary>
+    <div class="text-small">All base ground already has DGM terrain geometry. Coverage measures custom material/structure footprints, including broad stair projections; it does not certify registration, visibility or physical accuracy. DOM canopy peaks are not surveyed trunks. Soil, grass, hills and paving have separate colors in “Custom ground types.”</div>
+    <div class="text-small">Coverage grid: 0.2 m; DOM/DGM: 1 m. Context is intentionally less detailed. Source capture dates are unconfirmed. Current metric inventory replaces the historical baseline; changes in audit method prevent a direct percentage comparison.</div>
+  </details>
+  <div class="text-small">North ↑ · local metres · yellow: school enclosure · © GeoBasis-DE / LVermGeo ST, dl-de/by-2-0 · © OpenStreetMap contributors, ODbL</div>
+</div>
+<script>
+(() => {
+const root=document.getElementById('terrain-coverage-current');
+const D=__TERRAIN_DATA__,images=__TERRAIN_IMAGES__;
+const host=root.querySelector('#terrain-map'),area=root.querySelector('#terrain-area'),layer=root.querySelector('#terrain-layer'),inspect=root.querySelector('#terrain-inspect');
+const views={campus:[-72,-48,122,53],full:D.extent,north:[-29,-50,115,8],west:[-70,-38,-9,49],courts:[-3,-25,43,24],sports:[55,-40,122,48],play:[18,22,61,44],tennis:[-64,-16,-45,3],zerbster:[0,-112,178,-57],residential:[48,53,180,90],awo:[-46,57,48,128]};
+let selected='',items=[];
+const valid=(control,value)=>[...control.options].some(o=>o.value===value);
+function restore(s){const v=s?.modelContent;if(valid(area,v?.area))area.value=v.area;if(valid(layer,v?.layer))layer.value=v.layer;selected=typeof v?.selected==='string'?v.selected:'';}
+restore(window.openai?.widgetState);
+function save(){try{Promise.resolve(window.openai?.setWidgetState?.({modelContent:{area:area.value,layer:layer.value,selected},privateContent:null})).catch(()=>{});}catch{}}
+const treeText=t=>`${t.reviewId} · ${t.id} · ${t.status} · ${t.group} · model ${t.height.toFixed(2)} m, local DOM−DGM p95 ${t.localHeight95} m${t.offsetMeters!==undefined?'; apex offset '+t.offsetMeters+' m':''}. Crown support does not verify the trunk position.`;
+const crownText=c=>`${c.id} · ${c.status} · ${c.scope} · DOM−DGM apex ${c.height} m · X ${c.x}, Z ${c.z}. Apex is not a verified trunk.`;
+function draw(){
+  const b=views[area.value],w=Math.max(280,Math.round(host.clientWidth)),h=Math.round(w*(b[3]-b[1])/(b[2]-b[0])),scale=w/(b[2]-b[0]);
+  const ns='http://www.w3.org/2000/svg',style=getComputedStyle(root),color=n=>style.getPropertyValue(n).trim();
+  const col={coverage:color('--purple'),paving:color('--blue'),sport:color('--orange'),lawn:color('--green'),soil:color('--yellow'),sand:color('--orange'),structure:color('--purple'),good:color('--green'),warn:color('--orange'),bad:color('--red'),ink:color('--foreground'),bg:color('--background')};
+  const el=(name,attrs,parent)=>{const n=document.createElementNS(ns,name);for(const[k,v]of Object.entries(attrs))n.setAttribute(k,String(v));if(parent)parent.append(n);return n;};
+  const chart=el('svg',{viewBox:`0 0 ${w} ${h}`,width:w,height:h,role:'img','aria-label':`${area.options[area.selectedIndex].text}: ${layer.options[layer.selectedIndex].text}`});
+  const px=x=>(x-b[0])*scale,pz=z=>(z-b[1])*scale,inside=(x,z)=>x>=b[0]&&x<=b[2]&&z>=b[1]&&z<=b[3];
+  const cb=views.campus,useCampus=b[0]>=cb[0]&&b[1]>=cb[1]&&b[2]<=cb[2]&&b[3]<=cb[3],ib=useCampus?cb:D.extent;
+  el('image',{href:useCampus?images.campus:images.full,x:px(ib[0]),y:pz(ib[1]),width:(ib[2]-ib[0])*scale,height:(ib[3]-ib[1])*scale},chart);
+  function path(g){if(!g?.coordinates)return'';const polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];return polys.map(p=>p.map(r=>'M'+r.map(([x,z])=>px(x)+','+pz(z)).join('L')+'Z').join('')).join('');}
+  function geo(g,c,opacity=.35,stroke=false){return el('path',{d:path(g),fill:stroke?'none':c,'fill-opacity':opacity,'fill-rule':'evenodd',stroke:stroke?c:'none','stroke-width':1.4},chart);}
+  function rect(bounds,c,dashed=false){return el('rect',{x:px(bounds[0]),y:pz(bounds[1]),width:(bounds[2]-bounds[0])*scale,height:(bounds[3]-bounds[1])*scale,fill:'none',stroke:c,'stroke-width':2,'stroke-dasharray':dashed?'5 4':'none'},chart);}
+  function label(x,z,text,c){if(!inside(x,z))return;const xx=Math.min(w-text.length*7-12,Math.max(3,px(x)+5)),yy=Math.min(h-6,Math.max(17,pz(z)-5));el('rect',{x:xx-3,y:yy-13,width:text.length*7+6,height:17,fill:col.bg,'fill-opacity':.92},chart);const t=el('text',{x:xx,y:yy,fill:c,'font-size':12},chart);t.textContent=text;}
+  items=[];
+  function item(id,x,z,text,c,symbol='circle',radius=5,labels=false){if(!inside(x,z))return;items.push({id,text,x,z});const a={fill:col.bg,stroke:c,'stroke-width':2,class:'cursor-interaction','data-tooltip':text,'aria-label':text};let n;
+    if(symbol==='cross')n=el('path',{...a,d:`M${px(x)-6},${pz(z)-6}L${px(x)+6},${pz(z)+6}M${px(x)-6},${pz(z)+6}L${px(x)+6},${pz(z)-6}`,fill:'none'},chart);
+    else if(symbol==='diamond')n=el('polygon',{...a,points:`${px(x)},${pz(z)-6} ${px(x)+6},${pz(z)} ${px(x)},${pz(z)+6} ${px(x)-6},${pz(z)}`},chart);
+    else n=el('circle',{...a,cx:px(x),cy:pz(z),r:radius},chart);
+    n.addEventListener('click',()=>{selected=id;draw();save();});if(labels)label(x,z,id,c);
+  }
+  let legend=[],summary='',overview='';
+  if(layer.value==='coverage'){
+    D.uncovered.forEach(g=>geo(g,col.coverage,.4));
+    const r=area.value==='full'?D.stats.scene:D.stats.campus;
+    summary=`${area.value==='full'?'Full scene':'Whole school enclosure'}: ${r.aerialPercent}% of open ground remains aerial-backed (${Math.round(r.aerialM2).toLocaleString()} m²).`;
+    overview='G markers inspect ground regions. Purple means photographic ground material, including intentional lawns; it is not proof of missing terrain or correct alignment.';
+    legend=[[col.coverage,'Aerial-backed DGM ground'],[col.bad,'× root / hard-surface overlap']];
+    for(const r of D.regions){if(area.value==='full'&&r.id<'G12')continue;item(r.id,...r.anchor,`${r.id} · ${r.name} · ${r.aerialM2.toLocaleString()} m² aerial-backed (${r.aerialPercent}% of open ground). Regions overlap.`,col.ink,'circle',3,true);}
+    D.rootFlags.forEach(f=>item(f.id,f.x,f.z,f.note,col.bad,'cross'));
+  }else if(layer.value==='types'){
+    for(const[k,c]of [['surface',col.paving],['sports',col.sport],['lawn',col.lawn],['soil',col.soil],['sand',col.sand],['structure',col.structure]])geo(D.materialFootprints[k],c,.5);
+    legend=[[col.paving,'Paving'],[col.sport,'Sports / sand'],[col.lawn,'Lawn'],[col.soil,'Soil / woodchips'],[col.structure,'Landform / structure footprint']];
+    overview='Ground types distinguish woodchips and hills from pavement. Uncolored ground uses the aerial material. Conservative volume projections are not exact surface boundaries.';
+    summary='South play area: latest requested 1.4 m paved link fits inside the 1.7 m separation.';
+  }else if(layer.value==='findings'){
+    D.findings.forEach(f=>item(f.id,f.x,f.z,`${f.id} · ${f.title} · ${f.priority}. ${f.note}`,f.priority.startsWith('Revised')?col.good:col.warn,'diamond',5,true));
+    D.rootFlags.forEach(f=>item(f.id,f.x,f.z,f.note,col.bad,'cross'));
+    D.closePairs.forEach((f,i)=>item('PAIR'+(i+1),f.x,f.z,`${f.a}/${f.b}: ${f.distanceM} m apart; review crown/trunk grouping.`,col.warn));
+    legend=[[col.warn,'◇ refinement / evidence review'],[col.bad,'× root overlap'],[col.good,'◇ revised; review fit']];
+    overview='Inspect a finding for its evidence and suggested next step. Flags do not authorize automatic tree relocation or removal.';
+  }else if(layer.value==='missing'){
+    const candidates=D.crowns.filter(c=>c.status==='unmatched crown'||c.status==='low-color-confidence peak');
+    candidates.forEach(c=>item(c.id,c.x,c.z,crownText(c),c.status==='unmatched crown'?col.paving:col.warn,'circle',Math.max(4,c.radius*scale),area.value!=='full'&&area.value!=='campus'));
+    legend=[[col.paving,'○ unmatched height-surface peak'],[col.warn,'○ low color confidence']];
+    overview='C identifiers preserve historical peaks; N identifies expanded-scope peaks. Six unmatched candidates remain inside the campus. Deliberate-removal vicinities are omitted.';
+  }else if(layer.value==='trees'){
+    D.trees.forEach(t=>item(t.reviewId,t.x,t.z,treeText(t),['registered crown','crown supported'].includes(t.status)?col.good:t.status==='weak height support'?col.bad:t.status==='offset review'?col.warn:col.coverage,t.status==='weak height support'?'cross':t.status==='offset review'?'diamond':'circle',4,false));
+    legend=[[col.good,'● crown supported'],[col.warn,'◇ apex offset'],[col.coverage,'● dense belt review'],[col.bad,'× weak height support']];
+    overview='Frame-filtered model inventory: 137 trees. Six grove trees and two context OSM trees have weak local height support; source dates and merged crowns limit this test.';
+  }else if(layer.value==='roofs'){
+    D.roofs.filter(r=>r.aerialMaterial).forEach(r=>{const n=geo(r.geometry,col.warn,.32);n.setAttribute('data-tooltip',r.id+' · source roof geometry, aerial material');n.addEventListener('click',()=>{root.querySelector('#terrain-detail').textContent=r.id+' · '+r.areaM2+' m² source roof projection; aerial material remains. Geometry already exists.';});});
+    legend=[[col.warn,'Aerial material on existing roof geometry']];overview=`${D.stats.texturedRoofParts} source building parts retain aerial roof material. Most are contextual buildings; facade detail and roof finish are independent.`;
+  }else if(layer.value==='revised'){
+    D.crowns.filter(c=>D.stats.resolvedOldCandidates.includes(c.id)).forEach(c=>item(c.id,c.x,c.z,`${c.id} · formerly unmatched; now represented by ${c.projectId}.`,col.good,'circle',Math.max(4,c.radius*scale),area.value!=='campus'&&area.value!=='full'));
+    geo({type:'Polygon',coordinates:[[...D.newPath,D.newPath[0]]]},col.good,.8);
+    D.markedPlayPaths.forEach(p=>geo({type:'Polygon',coordinates:[[...p.polygon,p.polygon[0]]]},col.good,.55));
+    geo({type:'Polygon',coordinates:[[...D.markedFlowerBed,D.markedFlowerBed[0]]]},col.soil,.65);
+    D.tennisBenches.forEach(([x,y,z],i)=>item('BENCH'+(i+1),x,z,'Added northwest tennis-platform bench '+(i+1)+'; photo-confirmed count, interpreted pose.',col.good,'diamond',5,true));
+    legend=[[col.good,'Resolved peaks / new path / revised play boundaries / benches']];overview='16 added trees represent 17 formerly unmatched peaks, including one broad multi-apex crown. Source capture dates and exact trunks remain uncertain.';
+  }else{overview='Unmarked source orthophoto. Source capture date is unconfirmed; its features can differ in season or age from other evidence.';}
+  if(['types','revised'].includes(layer.value)){
+    rect(D.playRegistration.woodchipBounds,col.soil);rect(D.playRegistration.hillBounds,col.lawn);rect(D.playRegistration.gapBounds,col.warn,true);
+    item('PLAY',38.3,32,D.playRegistration.note,col.warn,'diamond',5,true);
+  }
+  el('polyline',{points:D.scope.map(([x,z])=>`${px(x)},${pz(z)}`).join(' '),fill:'none',stroke:color('--yellow'),'stroke-width':1.2},chart);
+  const active=items.find(i=>i.id===selected);if(active)el('circle',{cx:px(active.x),cy:pz(active.z),r:15,fill:'none',stroke:col.ink,'stroke-width':2,'stroke-dasharray':'3 3'},chart);
+  const metres=(b[2]-b[0])>250?50:(b[2]-b[0])>90?20:5,barW=metres*scale;
+  el('rect',{x:10,y:h-34,width:barW+20,height:30,fill:col.bg,'fill-opacity':.92},chart);
+  el('line',{x1:20,y1:h-12,x2:20+barW,y2:h-12,stroke:col.ink,'stroke-width':3},chart);
+  const st=el('text',{x:20,y:h-19,fill:col.ink,'font-size':12},chart);st.textContent=metres+' m';
+  host.replaceChildren(chart);
+  root.querySelector('#terrain-summary').textContent=summary||`${area.options[area.selectedIndex].text} · ${items.length} inspectable markers`;
+  root.querySelector('#terrain-detail').textContent=active?.text||overview;
+  root.querySelector('#terrain-legend').replaceChildren(...legend.map(([c,t])=>{const s=document.createElement('span'),i=document.createElement('i');i.style.setProperty('--mark',c);s.append(i,document.createTextNode(t));return s;}));
+  const previous=selected;inspect.replaceChildren(new Option('Overview',''),...items.map(i=>new Option(i.id+' · '+(i.text.split(' · ')[1]||i.text),i.id)));inspect.value=items.some(i=>i.id===previous)?previous:'';
+  root.querySelector('#terrain-inspect-field').hidden=!items.length;
+}
+area.addEventListener('change',()=>{selected='';draw();save();});layer.addEventListener('change',()=>{selected='';draw();save();});inspect.addEventListener('change',()=>{selected=inspect.value;draw();save();});
+draw();let lastWidth=host.clientWidth;if(typeof ResizeObserver==='function')new ResizeObserver(()=>{if(host.clientWidth!==lastWidth){lastWidth=host.clientWidth;draw();}}).observe(host);
+window.addEventListener('openai:set_globals',e=>{restore(e.detail?.globals?.widgetState);draw();});
+})();
+</script>

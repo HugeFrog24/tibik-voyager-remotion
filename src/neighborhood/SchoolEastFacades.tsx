@@ -1,6 +1,6 @@
 import { horizontalBasisRotation } from "./sceneGeometry";
 import { boxAdder } from "./boxLayout";
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import {} from "three";
 import type { NeighborhoodData } from "./neighborhoodData";
 import { FacadeBatch, SchoolFacadePanel } from "./SchoolCourtyardFacades";
@@ -11,8 +11,6 @@ import {
   eastPanels,
   type EastPanel,
 } from "./schoolEastLayout";
-import { groundSurfaceGeometry } from "./groundSurfaceGeometry";
-import { themePathStrip } from "./schoolPathTheme";
 import type { FacadeBox } from "./sceneTypes.ts";
 import { FacadeRail } from "./FacadeRail";
 import { SCHOOL_GLASS_DOOR_HANDLE_COLOR } from "./schoolDoorHardware";
@@ -129,38 +127,14 @@ const ConnectorEntrance = ({
         color: "#d6ddd4",
       });
     }
-    const point = (u: number, out: number) => {
-      const p = panel.origin
-        .clone()
-        .addScaledVector(panel.tangent, u)
-        .addScaledVector(panel.normal, out);
-      return [p.x, p.z] as [number, number];
-    };
-    const path = groundSurfaceGeometry(
-      data,
-      themePathStrip(
-        [
-          point(entry.center - 1.42, -0.12),
-          point(entry.center + 1.42, -0.12),
-          point(entry.center + 1.42, 3.8),
-          point(entry.center - 1.42, 3.8),
-        ],
-        0,
-      ),
-      0.003,
-    );
-    return { boxes, path };
+    return { boxes };
   }, [panel, data]);
   const quaternion = useMemo(
     () => horizontalBasisRotation(panel.tangent, panel.normal),
     [panel],
   );
-  useEffect(() => () => model.path.dispose(), [model]);
   return (
     <group name="Marked eastern connector double-leaf entrance">
-      <mesh geometry={model.path} receiveShadow>
-        <meshStandardMaterial vertexColors roughness={0.96} />
-      </mesh>
       <group position={panel.origin} quaternion={quaternion}>
         <FacadeBatch boxes={model.boxes} />
       </group>

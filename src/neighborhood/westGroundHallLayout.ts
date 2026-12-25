@@ -6,6 +6,7 @@ import { courtyardPanels, courtyardEntrance } from "./schoolCourtyardLayout.ts";
 import type { FacadePanel } from "./facadeTypes.ts";
 import { southPanels, southEntrances } from "./schoolSouthLayout.ts";
 import { aulaRegistration } from "./aulaLayout.ts";
+import { guidanceStripLayout } from "./guidanceStripLayout.ts";
 
 export const WEST_GROUND_HALL = {
   height: 2.67,
@@ -14,12 +15,23 @@ export const WEST_GROUND_HALL = {
   teacherDoorWidth: 1.04,
   doorHeight: 2.1,
   branchWidth: 2.7,
+  hortDoorWidth: 1.36,
+  hortOpeningHeight: 2.5,
   benchLength: 1.8,
   benchDepth: 0.45,
   sideBenches: [
     { id: "B1", side: "east", z: 17.05, length: 2.1 },
     { id: "B2", side: "west", z: 17.9, length: 2.1 },
   ],
+  guestbookStation: {
+    tableZ: 15.45,
+    tableLength: 0.92,
+    tableDepth: 0.56,
+    tableTop: 0.715,
+    chairX: 0.35,
+    chairZ: 16.3,
+    chairYaw: Math.PI,
+  },
   walkDuration: 38,
 } as const;
 export type GroundHallView = "hall" | "entrances" | "south" | "walk" | "return";
@@ -169,14 +181,24 @@ export const westGroundHallRegistration = (data: NeighborhoodData) => {
         bottom: 0,
         height: WEST_GROUND_HALL.doorHeight,
       },
-      { u: hortZ, width: 2.7, bottom: -0.1, height: 2.5 },
+      {
+        u: hortZ,
+        width: WEST_GROUND_HALL.hortDoorWidth,
+        bottom: -0.1,
+        height: WEST_GROUND_HALL.hortOpeningHeight,
+      },
     ],
     eastHoles: [
       ...court
         .filter((p) => [0, 3].includes(p.source.sourceWallIndex))
         .flatMap(holes),
       { u: teacherZ, width: 2.7, bottom: -0.1, height: 2.5 },
-      { u: hortZ, width: 2.7, bottom: -0.1, height: 2.5 },
+      {
+        u: hortZ,
+        width: WEST_GROUND_HALL.hortDoorWidth,
+        bottom: -0.1,
+        height: WEST_GROUND_HALL.hortOpeningHeight,
+      },
     ],
     southHole: {
       u: exit.x,
@@ -198,7 +220,11 @@ export const westGroundHallLayout = (
     boxes: FacadeBox[] = [],
     trim: FacadeBox[] = [],
     furniture: FacadeBox[] = [],
-    benchMetal: FacadeBox[] = [];
+    benchMetal: FacadeBox[] = [],
+    guestbookDesk: FacadeBox[] = [],
+    guestbookHardware: FacadeBox[] = [],
+    hortDoors: FacadeBox[] = [],
+    hortDoorHardware: FacadeBox[] = [];
   const add = (
     list: FacadeBox[],
     x: number,
@@ -270,6 +296,88 @@ export const westGroundHallLayout = (
   wall("x", -0.06, 0, r.length, r.westHoles);
   wall("x", r.width + 0.06, 0, r.length, r.eastHoles);
   wall("z", r.length + 0.02, 0, r.width, [r.southHole]);
+  // Both Hort rooms share the existing opposite branch openings.
+  // The door leaves lie in those wall planes, outside the central walking route.
+  const doorHeight = Math.min(WEST_GROUND_HALL.doorHeight, height - 0.035),
+    openingWidth = WEST_GROUND_HALL.hortDoorWidth;
+  for (const x of [0, r.width]) {
+    add(
+      hortDoors,
+      x,
+      doorHeight / 2 + WEST_GROUND_HALL.finish,
+      r.hortZ,
+      0.045,
+      doorHeight - 0.025,
+      openingWidth - 0.12,
+      "#842d37",
+    );
+    for (const side of [-1, 1]) {
+      add(
+        hortDoors,
+        x,
+        doorHeight / 2,
+        r.hortZ + side * (openingWidth / 2 - 0.028),
+        0.13,
+        doorHeight,
+        0.056,
+        "#692631",
+      );
+    }
+    for (const face of [-1, 1]) {
+      const handleZ = r.hortZ + openingWidth / 2 - 0.16;
+      add(
+        hortDoorHardware,
+        x + face * 0.032,
+        1.0,
+        handleZ,
+        0.018,
+        0.19,
+        0.045,
+        "#bdc9c7",
+      );
+      add(
+        hortDoorHardware,
+        x + face * 0.071,
+        1.04,
+        handleZ,
+        0.065,
+        0.025,
+        0.025,
+        "#bdc9c7",
+      );
+      add(
+        hortDoorHardware,
+        x + face * 0.106,
+        1.04,
+        handleZ - 0.052,
+        0.025,
+        0.025,
+        0.13,
+        "#bdc9c7",
+      );
+    }
+    add(
+      hortDoors,
+      x,
+      doorHeight + 0.0175,
+      r.hortZ,
+      0.13,
+      0.035,
+      openingWidth,
+      "#692631",
+    );
+    const headerTop = Math.min(height, WEST_GROUND_HALL.hortOpeningHeight);
+    add(
+      boxes,
+      x,
+      (doorHeight + 0.035 + headerTop) / 2,
+      r.hortZ,
+      0.12,
+      headerTop - doorHeight - 0.035,
+      openingWidth,
+      "#e7e7d9",
+    );
+  }
   // Teacher-room exterior walls/windows remain owned by the existing shell.
   for (const z of [r.teacherZ - 1.4, r.teacherZ + 1.4])
     wall("z", z, r.width, r.width + 3, []);
@@ -332,7 +440,72 @@ export const westGroundHallLayout = (
     }
     add(benchMetal, b.x, 0.24, b.z, 0.028, 0.035, 1.71, "#171a1c");
   }
-  return { r, boxes, trim, furniture, benchMetal, sideBenches, height };
+  const station = WEST_GROUND_HALL.guestbookStation,
+    deskX = station.tableDepth / 2 + 0.015;
+  // Cantilevered below the window sill, clear of the adjacent entrance.
+  add(
+    guestbookDesk,
+    deskX,
+    station.tableTop - 0.015,
+    station.tableZ,
+    station.tableDepth,
+    0.03,
+    station.tableLength,
+    "#bc945f",
+  );
+  const guestbookBraces = [-0.31, 0.31].map((dz) => {
+    const z = station.tableZ + dz,
+      floor = r.floorAt(deskX, z);
+    add(guestbookHardware, 0.025, 0.535, z, 0.035, 0.29, 0.065, "#252b2c");
+    add(guestbookHardware, 0.255, 0.677, z, 0.49, 0.026, 0.035, "#252b2c");
+    return {
+      a: [0.045, floor + 0.405, z] as [number, number, number],
+      b: [0.485, floor + 0.664, z] as [number, number, number],
+    };
+  });
+  // An open, entirely blank paper guestbook; no names or handwriting.
+  add(guestbookDesk, deskX, 0.72, station.tableZ, 0.3, 0.009, 0.43, "#31504c");
+  for (const dz of [-0.103, 0.103])
+    add(
+      guestbookDesk,
+      deskX,
+      0.73,
+      station.tableZ + dz,
+      0.275,
+      0.011,
+      0.198,
+      "#fbfaf1",
+    );
+  add(
+    guestbookDesk,
+    deskX,
+    0.729,
+    station.tableZ,
+    0.275,
+    0.006,
+    0.006,
+    "#d2ccbb",
+  );
+  return {
+    r,
+    boxes,
+    trim,
+    furniture,
+    benchMetal,
+    sideBenches,
+    height,
+    guestbookDesk,
+    guestbookHardware,
+    guestbookBraces,
+    hortDoors,
+    hortDoorHardware,
+    guidance: guidanceStripLayout({
+      centerX: r.width / 2,
+      startZ: 0.12,
+      endZ: r.length - 0.08,
+      floorAt: (x, z) => r.floorAt(x, z) + WEST_GROUND_HALL.finish,
+    }),
+  };
 };
 
 // Exact duplicated internal LoD part boundaries crossed by this corridor.

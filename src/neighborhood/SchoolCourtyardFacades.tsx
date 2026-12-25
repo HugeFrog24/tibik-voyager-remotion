@@ -26,6 +26,7 @@ import {
   schoolEntranceJoinery,
 } from "./schoolEntranceLayout";
 import { SchoolDoorPulls } from "./SchoolDoorPulls";
+import { facadeOutlineShape } from "./facadeGeometry";
 import { groundSurfaceGeometry } from "./groundSurfaceGeometry";
 import type { FacadeBox } from "./sceneTypes.ts";
 import { GLASS_MATERIAL, glassTint } from "./glassMaterials";
@@ -92,11 +93,7 @@ export const SchoolFacadePanel = ({
   twoSided?: boolean;
 }) => {
   const model = useMemo(() => {
-    const shape = new Shape();
-    panel.polygon.forEach(([x, y], i) =>
-      i ? shape.lineTo(x, y) : shape.moveTo(x, y),
-    );
-    shape.closePath();
+    const shape = facadeOutlineShape(panel.polygon);
     const frames: PanelBox[] = [],
       glass: PanelBox[] = [],
       details: PanelBox[] = [];
