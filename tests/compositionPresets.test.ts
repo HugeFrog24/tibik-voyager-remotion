@@ -12,7 +12,7 @@ const source = readFileSync("src/Root.tsx", "utf8");
 const baseline: { presets: { id: string; defaultPropsSha256: string }[] } =
   JSON.parse(readFileSync("tests/fixtures/composition-presets.json", "utf8"));
 
-test("all 133 composition IDs and default values survive the Studio-saving refactor", () => {
+test("all composition IDs remain unique and retain their captured default values", () => {
   const ids = CodemodsInternals.getCompositionsInSource(source).map(
     (c) => c.id,
   );
@@ -20,7 +20,7 @@ test("all 133 composition IDs and default values survive the Studio-saving refac
     ids,
     baseline.presets.map((p) => p.id),
   );
-  assert.equal(new Set(ids).size, 133);
+  assert.equal(new Set(ids).size, baseline.presets.length);
   for (const p of baseline.presets)
     assert.equal(
       presetHash(readPresetProps(source, p.id)),

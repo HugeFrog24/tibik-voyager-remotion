@@ -124,6 +124,9 @@ import { northHallwayCamera } from "./northHallwayLayout";
 import { serviceWalkDoorOpen } from "./aulaConnectionLayout";
 import { AwoBuilding } from "./AwoBuilding";
 import { ResidentialBlock } from "./ResidentialBlock";
+import { ZscherbenerSealedFacade } from "./ZscherbenerSealedFacade";
+import { sealedCellarWells, sealedRowContextWalls } from "./zscherbenerSealedLayout";
+import { terrainOpeningGeometry } from "./terrainOpeningGeometry";
 import { RESIDENTIAL_IDS } from "./residentialLayout";
 import { NEST_SWING } from "./nestSwingLayout";
 import { AWO_BUILDING_IDS, UTILITY_SHED_ID } from "./awoLayout";
@@ -249,8 +252,10 @@ const SurveyGeometry = ({
     terrain.setIndex(indices);
     terrain.setAttribute("uv", new Float32BufferAttribute(uv, 2));
     terrain.computeVertexNormals();
+    const openedTerrain = terrainOpeningGeometry(terrain, sealedCellarWells(data).map(w => w.polygon));
+    terrain.dispose();
     return {
-      terrain,
+      terrain: openedTerrain,
       walls: makeGeometry(
         data.buildings
           .filter(
@@ -260,7 +265,7 @@ const SurveyGeometry = ({
               !RESIDENTIAL_IDS.includes(b.id) &&
               b.id !== UTILITY_SHED_ID,
           )
-          .flatMap((b) => KATHARINEN_REAR_BUILDINGS.includes(b.id) ? katharinenAllContextWalls(b,data) : zerbsterContextWallPositions({...b,walls:zerbsterRowContextWalls(b)},data)),
+          .flatMap((b) => KATHARINEN_REAR_BUILDINGS.includes(b.id) ? katharinenAllContextWalls(b,data) : zerbsterContextWallPositions({...b,walls:zerbsterRowContextWalls({...b, walls: sealedRowContextWalls(b)})},data)),
         data.sizeMeters,
         false,
       ),
@@ -607,6 +612,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
             <SurveyGeometry {...assets} />
             <AwoBuilding data={assets.data} />
             <ResidentialBlock data={assets.data} />
+            <ZscherbenerSealedFacade data={assets.data} />
             <ZerbsterSouthFacade data={assets.data} />
             <KatharinenFacade data={assets.data} />
             <KatharinenAttachedFacade data={assets.data} excludeSourceFaces={katharinenRearOwnedFaces} />

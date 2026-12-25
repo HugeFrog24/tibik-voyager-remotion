@@ -145,6 +145,34 @@ ground already has DGM terrain geometry: this audit measures custom material and
 structure footprints, canopy support and possible root overlaps, rather than
 certifying visibility, registration, drainage or a complete building survey.
 
+The abandoned row at Zscherbener Str. 12–15 now has a separate north/east
+facade pass. Four retained LoD2 house parts provide the registration, including
+their projecting entrance boxes and the low annex beside no. 13. The north side
+has ten rows, seven structural bays per house, ribbed ivory infill, white frames,
+and three rows of genuinely perforated diamond screens. Cement patches, pale
+mortar margins and closed shutters distinguish the sealed lower openings. The
+east end has nine recessed loggias with cream fronts and narrow metal rails.
+
+The north cellar accesses are broad terrain openings with concrete retaining
+walls, continuous front guards and lower landings. Following the user's close
+reference, their stairs run parallel to the facade and occupy only the far half
+of both the length and width. The original DGM positions/heights remain intact;
+only the rendered mesh is cut and triangulated at these four local footprints.
+Approach slabs follow the original terrain and remain clear of the openings.
+
+The reference is navigated Google Street View, July 2022, along Zscherbener and
+Schönebecker streets, supplemented by the user's close cellar reference at
+no. 14. Tree-hidden sealing schedules and cellar repeats, opening dimensions,
+recess depths, paving and weathering are interpretations rather than measured
+construction data. No Google pixels are embedded. The south/west facade pass,
+street lanterns and street markings remain deferred. Original roofs, footprints,
+protected source assets and all earlier inspection presets are retained.
+
+Inspect `HalleZscherbener12To15North`, `HalleZscherbener12To15Screens`,
+`HalleZscherbener12To15SealedGround`, `HalleZscherbener12To15Cellar` and
+`HalleZscherbener12To15East` under `Residential/Zscherbener-Strasse-12-15`.
+The cellar close-up uses no. 14, matching the later detailed reference.
+
 ## Sources and credits
 
 - Official LoD2 buildings, DGM1/DOM1 height rasters and DOP20 imagery:

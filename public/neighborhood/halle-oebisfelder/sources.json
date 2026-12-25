@@ -1,5 +1,29 @@
 {
   "retrievedAt": "2026-12-23T18:28:53.756817+00:00",
+  "zscherbener12To15Facade": {
+    "reference": "https://www.google.com/maps/@51.4736806,11.9154609,85a,20y,176.33h,77.9t/data=!3m7!1e1!3m5!1spAZ-_5jAjx9Rh9LP2xOlqw!2e0!7i16384!8i8192",
+    "imageryDate": "July 2022",
+    "method": "Navigated north frontage at house labels 13, 14 and 15 and the eastern corner from two Schönebecker Strasse panoramas; second close review of the user-supplied cellar viewpoint. Visual observation only; no Google imagery embedded.",
+    "registration": "Original source parts DEST_DESTLIKA0000SG0A, SG0B, SG0F and SG0K plus low porch annex SG0E. Exact original triangle offsets in zscherbenerSealedLayout.ts. North split faces joined within the imported plane tolerance; original roofs, footprint edges, south and west faces retained.",
+    "observed": "Ten north window rows; wide/narrow seven-bay rhythm; white diamond-perforated screen groups on rows 2/5/8; ivory ribbed infill and white frames; projecting white ribbed entrance boxes; cemented lower openings with irregular pale mortar borders and some closed shutters. East end has nine recessed loggias with cream front panels. Broad north cellar lightwells have perimeter guards and a short flight parallel to the facade, leaving substantial open lower space.",
+    "modelSchedule": {
+      "ordinaryNorthWindows": 321,
+      "northDiamondScreens": 36,
+      "smallWindowsWithinScreens": 24,
+      "cementedNorthUnits": 44,
+      "shutteredNorthUnits": 15,
+      "eastLoggias": 9,
+      "cellarWells": 4
+    },
+    "limitations": "Tree-hidden repeats and sealing occupancy inferred from the visible rhythm. User correction confines each cellar stair flight to the far half of both length and width. Well dimensions, depth, landings, weathering, paving and stair details are visual estimates, not a measured survey. Terrain cuts affect rendered geometry only; preserved DGM/LoD2 assets are unchanged. South/west facades and street lanterns/markings deferred.",
+    "inspectionCompositions": [
+      "HalleZscherbener12To15North",
+      "HalleZscherbener12To15Screens",
+      "HalleZscherbener12To15SealedGround",
+      "HalleZscherbener12To15Cellar",
+      "HalleZscherbener12To15East"
+    ]
+  },
   "sportsLandscapeRefinements": {
     "reference": "User-marked HalleZerbsterRowSouth sports-field regions",
     "paving": "1.5 m-wide gray center with brick borders, from the table-tennis/gravel island east edge to the rotated long-jump runway west edge at its southern end; dimensions interpreted; original DGM triangle surface plus 3 mm.",
