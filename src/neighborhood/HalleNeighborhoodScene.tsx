@@ -125,7 +125,9 @@ import { serviceWalkDoorOpen } from "./aulaConnectionLayout";
 import { AwoBuilding } from "./AwoBuilding";
 import { ResidentialBlock } from "./ResidentialBlock";
 import { ZscherbenerSealedFacade } from "./ZscherbenerSealedFacade";
-import { sealedCellarWells, sealedRowContextWalls } from "./zscherbenerSealedLayout";
+import { sealedCellarWells } from "./zscherbenerSealedLayout";
+import { sealedRowAllContextWalls } from "./zscherbenerRearLayout";
+import { ZscherbenerRearFacade } from "./ZscherbenerRearFacade";
 import { terrainOpeningGeometry } from "./terrainOpeningGeometry";
 import { RESIDENTIAL_IDS } from "./residentialLayout";
 import { NEST_SWING } from "./nestSwingLayout";
@@ -265,7 +267,7 @@ const SurveyGeometry = ({
               !RESIDENTIAL_IDS.includes(b.id) &&
               b.id !== UTILITY_SHED_ID,
           )
-          .flatMap((b) => KATHARINEN_REAR_BUILDINGS.includes(b.id) ? katharinenAllContextWalls(b,data) : zerbsterContextWallPositions({...b,walls:zerbsterRowContextWalls({...b, walls: sealedRowContextWalls(b)})},data)),
+          .flatMap((b) => KATHARINEN_REAR_BUILDINGS.includes(b.id) ? katharinenAllContextWalls(b,data) : zerbsterContextWallPositions({...b,walls:zerbsterRowContextWalls({...b, walls: sealedRowAllContextWalls(b,data)})},data)),
         data.sizeMeters,
         false,
       ),
@@ -613,6 +615,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
             <AwoBuilding data={assets.data} />
             <ResidentialBlock data={assets.data} />
             <ZscherbenerSealedFacade data={assets.data} />
+            <ZscherbenerRearFacade data={assets.data} />
             <ZerbsterSouthFacade data={assets.data} />
             <KatharinenFacade data={assets.data} />
             <KatharinenAttachedFacade data={assets.data} excludeSourceFaces={katharinenRearOwnedFaces} />

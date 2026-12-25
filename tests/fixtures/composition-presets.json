@@ -842,6 +842,46 @@
       "defaultPropsSha256": "e3e1b38341e5a2b6ca5d3f0cd742c18d64d944dc2a8eebb2971b98474c34ddd8"
     },
     {
+      "id": "HalleZscherbener12To15West",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "a28cca1d073d48398ace7f5ebeb54c1e245a73975fb16966d70c705d8b81b8c7"
+    },
+    {
+      "id": "HalleZscherbener12To15Southwest",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "388e62f82c1b1da99db1d8cb9c11ca4b1af5b56a05155b4c9e3696034f3a47aa"
+    },
+    {
+      "id": "HalleZscherbener12To15South",
+      "width": 2880,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "be6f8dc47d39680c6604badd9fd89ac6b2e111bbe84ad23f82124d7383bc0e51"
+    },
+    {
+      "id": "HalleZscherbener12To15SouthWindows",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "b13cb50cff54d91ea56e5f00c5abf25bad9ae7a67e68fc95928855e18088fd30"
+    },
+    {
+      "id": "HalleZscherbener12To15SouthGround",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "aa733fa86e8ea9793bc8c189a247d1b5629c2bd99c5dbe4ff69224ba70ddcb7c"
+    },
+    {
       "id": "HalleZerbsterRowNorth",
       "width": 1920,
       "height": 1080,

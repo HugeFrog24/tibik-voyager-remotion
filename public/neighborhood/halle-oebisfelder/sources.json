@@ -24,6 +24,32 @@
       "HalleZscherbener12To15East"
     ]
   },
+  "zscherbener12To15RearFacade": {
+    "imageryDates": [
+      "July 2022 Google Street View",
+      "May 2023 ground-side contribution panorama"
+    ],
+    "references": [
+      "https://www.google.com/maps/@51.4735775,11.9144639,85a,90y,91.35h,113.39t/data=!3m7!1e1!3m5!1sZs545swyoWq4lbaK593kOA!2e0!7i16384!8i8192",
+      "https://www.google.com/maps/@51.4733128,11.9149147,85a,75y,8.44h,121.07t/data=!3m7!1e1!3m5!1s-gM2qDpzT0SSawQ1p1bLKA!2e0!7i16384!8i8192"
+    ],
+    "method": "Navigated west gable, southwest rear access, central southern contribution panorama and southeast corner; rotated/zoomed to distinguish large low-transom sashes, small windows, ribbed infill and the sealed lower storey. Visual study only; no panorama pixels embedded.",
+    "registration": "Original south faces SG0A/72, SG0B/72, SG0F/36, SG0K/54 and west face SG0A/0 (float offsets). All prior north/east/porch masks unioned in original triangle index space. Source roofs, footprints, cellar terrain cuts and first-pass component/layout files retained.",
+    "observed": "Nine west recessed loggias above a sealed lower panel and dark basement gap; asymmetric broad northern pier, pale/cream ribbed rail fronts, one muted brown band and patchy weathering. South has low transoms in broad three-pane groups, smaller two-pane sashes, pale ribbed infill, sealed/shuttered ground units and thin paired surface pipes at joins. No diamond screens on south.",
+    "modelSchedule": {
+      "southernUpperWindowGroups": 378,
+      "southernSealedGroundUnits": 42,
+      "westLoggias": 9
+    },
+    "limitations": "Reconstructed schedule, not an unobscured census. Vegetation hides lower bays and parts of the long frontage. Exact bay dimensions, shading, shutter choices, damage, service-pipe dimensions and recess depths are interpreted. Supersedes the earlier west/south deferral for the existing four source parts only. Real tags/private interiors are not reproduced. Street lanterns/markings remain a later pass.",
+    "inspectionCompositions": [
+      "HalleZscherbener12To15West",
+      "HalleZscherbener12To15Southwest",
+      "HalleZscherbener12To15South",
+      "HalleZscherbener12To15SouthWindows",
+      "HalleZscherbener12To15SouthGround"
+    ]
+  },
   "sportsLandscapeRefinements": {
     "reference": "User-marked HalleZerbsterRowSouth sports-field regions",
     "paving": "1.5 m-wide gray center with brick borders, from the table-tennis/gravel island east edge to the rotated long-jump runway west edge at its southern end; dimensions interpreted; original DGM triangle surface plus 3 mm.",

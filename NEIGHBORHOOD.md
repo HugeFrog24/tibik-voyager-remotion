@@ -164,14 +164,38 @@ The reference is navigated Google Street View, July 2022, along Zscherbener and
 Schönebecker streets, supplemented by the user's close cellar reference at
 no. 14. Tree-hidden sealing schedules and cellar repeats, opening dimensions,
 recess depths, paving and weathering are interpretations rather than measured
-construction data. No Google pixels are embedded. The south/west facade pass,
-street lanterns and street markings remain deferred. Original roofs, footprints,
-protected source assets and all earlier inspection presets are retained.
+construction data. No Google pixels are embedded. Street lanterns and street
+markings remain deferred. Original roofs, footprints, protected source assets
+and all earlier inspection presets are retained.
 
 Inspect `HalleZscherbener12To15North`, `HalleZscherbener12To15Screens`,
 `HalleZscherbener12To15SealedGround`, `HalleZscherbener12To15Cellar` and
 `HalleZscherbener12To15East` under `Residential/Zscherbener-Strasse-12-15`.
 The cellar close-up uses no. 14, matching the later detailed reference.
+
+The separate west/south pass retains those completed north/east profiles. The
+west end has nine recessed loggias, asymmetric concrete piers, pale ribbed fronts,
+a single muted brown balcony band, patchy upper weathering and a sealed lowest
+panel above a dark basement gap. The southern side uses broad three-pane windows
+with low transoms, smaller two-pane sashes, ivory ribbed infill and pale sealed
+or shuttered ground openings. Slim paired service pipes follow the house joins.
+The two rooms beside the end loggias omit the extra small outer window.
+
+This pass uses the navigated July 2022 Harzgeroder/Schönebecker Street View
+panoramas and a May 2023 ground-side contribution panorama. Its modeled schedule
+has 378 ordinary upper southern window groups and 42 sealed lower units, plus
+nine west loggias. These are reconstructed counts, not a fully unobscured photo
+census. Tree-hidden bays, shutter occupancy, finish wear, recess depths and sash
+dimensions remain estimates. No panorama pixels or real graffiti are embedded.
+All five added source face masks are combined with the prior masks in original
+triangle-index space. Roofs, footprints, terrain cuts and earlier presets remain
+unchanged; regressions freeze the completed front implementation and camera values.
+
+Inspect `HalleZscherbener12To15West`, `HalleZscherbener12To15Southwest`,
+`HalleZscherbener12To15South`, `HalleZscherbener12To15SouthWindows` and
+`HalleZscherbener12To15SouthGround` in the same residential bin, under `West-end`
+and `South-rear-facade`. Generated facade meshes follow the source geometry;
+the individual camera presets remain editable in Studio.
 
 ## Sources and credits
 
