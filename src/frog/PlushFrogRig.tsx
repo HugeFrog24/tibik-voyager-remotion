@@ -39,7 +39,9 @@ export type PlushFrogRigProps = {
   timeSeconds?: number;
   targets?: FrogTargets;
   /** Optional local foot orientations for grounded locomotion; Voyager defaults stay intact. */
-  footRotations?: Partial<Record<"left" | "right", readonly [number, number, number, number]>>;
+  footRotations?: Partial<
+    Record<"left" | "right", readonly [number, number, number, number]>
+  >;
   settling?: boolean;
   showRibbon?: boolean;
   scale?: number;
@@ -407,7 +409,15 @@ const FanFin = ({ sole = false }: { sole?: boolean }) => {
   );
 };
 
-const Hand = ({ position, elbow }: { position: Point3; elbow: Point3 }) => {
+const Hand = ({
+  position,
+  elbow,
+  orientation,
+}: {
+  position: Point3;
+  elbow: Point3;
+  orientation?: readonly [number, number, number, number];
+}) => {
   // The fin grows along local -Y. Point that axis down the forearm so the
   // three joined tips continue the arm instead of cupping toward the torso.
   const forearm = new Vector3(
@@ -420,13 +430,24 @@ const Hand = ({ position, elbow }: { position: Point3; elbow: Point3 }) => {
     forearm,
   );
   return (
-    <group position={position} quaternion={rotation}>
+    <group
+      position={position}
+      quaternion={orientation ? new Quaternion(...orientation) : rotation}
+    >
       <FanFin />
     </group>
   );
 };
 
-const Foot = ({ position, side, rotation }: { position: Point3; side: -1 | 1; rotation?: readonly [number, number, number, number] }) => (
+const Foot = ({
+  position,
+  side,
+  rotation,
+}: {
+  position: Point3;
+  side: -1 | 1;
+  rotation?: readonly [number, number, number, number];
+}) => (
   <group
     position={position}
     rotation={rotation ? undefined : [-1.9, side * 0.15, side * 0.06]}
@@ -791,6 +812,47 @@ const Ribbon = () => {
   );
 };
 
+/** Shared limb-only facet for first-person shots; no head/torso meshes are mounted. */
+export const PlushFrogArms = ({
+  arms,
+  handRotations,
+}: {
+  arms: Record<"left" | "right", { root: Point3; joint: Point3; end: Point3 }>;
+  handRotations?: Partial<
+    Record<"left" | "right", readonly [number, number, number, number]>
+  >;
+}) => (
+  <>
+    {([-1, 1] as const).map((side) => {
+      const key = side === -1 ? "left" : "right";
+      const arm = arms[key];
+      return (
+        <group key={`arm-${side}`}>
+          <Fleece
+            color={FROG_COLORS.olive}
+            seed={17}
+            position={arm.root}
+            scale={[0.32, 0.35, 0.3]}
+            softShape
+          />
+          <CurvedLimb
+            root={arm.root}
+            joint={arm.joint}
+            end={arm.end}
+            radius={0.255}
+            seed={17}
+          />
+          <Hand
+            position={arm.end}
+            elbow={arm.joint}
+            orientation={handRotations?.[key]}
+          />
+        </group>
+      );
+    })}
+  </>
+);
+
 export const PlushFrogRig = ({
   pose = "rest",
   timeSeconds = 0,
@@ -801,7 +863,9 @@ export const PlushFrogRig = ({
   scale = 1,
 }: PlushFrogRigProps) => {
   const joints = computeFrogJoints(pose, timeSeconds, targets);
-  const squash = settling ? springOffset(Math.max(0, timeSeconds), 0.025, 210, 1.7, 0.42) : 0;
+  const squash = settling
+    ? springOffset(Math.max(0, timeSeconds), 0.025, 210, 1.7, 0.42)
+    : 0;
   return (
     <group scale={scale} position={[0, -squash, 0]}>
       <Torso />
@@ -831,32 +895,15 @@ export const PlushFrogRig = ({
               scale={[0.27, footRotations ? 0.28 : 0.32, 0.28]}
               softShape
             />
-            <Foot position={leg.end} side={side} rotation={footRotations?.[side === -1 ? "left" : "right"]} />
+            <Foot
+              position={leg.end}
+              side={side}
+              rotation={footRotations?.[side === -1 ? "left" : "right"]}
+            />
           </group>
         );
       })}
-      {([-1, 1] as const).map((side) => {
-        const arm = side === -1 ? joints.leftArm : joints.rightArm;
-        return (
-          <group key={`arm-${side}`}>
-            <Fleece
-              color={FROG_COLORS.olive}
-              seed={17}
-              position={arm.root}
-              scale={[0.32, 0.35, 0.3]}
-              softShape
-            />
-            <CurvedLimb
-              root={arm.root}
-              joint={arm.joint}
-              end={arm.end}
-              radius={0.255}
-              seed={17}
-            />
-            <Hand position={arm.end} elbow={arm.joint} />
-          </group>
-        );
-      })}
+      <PlushFrogArms arms={{ left: joints.leftArm, right: joints.rightArm }} />
       <Head timeSeconds={timeSeconds} />
       {showRibbon ? <Ribbon /> : null}
     </group>

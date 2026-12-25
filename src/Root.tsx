@@ -1,3 +1,4 @@
+import { SchoolClassroomPOVShot } from "./neighborhood/SchoolClassroomPOVShot";
 import { SchoolClassroomDoorShot } from "./neighborhood/SchoolClassroomDoorShot";
 import { Composition, Folder, type CalculateMetadataFunction } from "remotion";
 import { Movie, type MovieProps } from "./Movie";
@@ -64,12 +65,13 @@ export const RemotionRoot = () => (
   <>
     <Folder name="Halle">
       <Folder name="Movie">
-        <Composition id="HalleSchoolMovie" component={SchoolMovieTimeline} durationInFrames={570} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: false }} />
-        <Composition id="HalleSchoolMovieSafeArea" component={SchoolMovieTimeline} durationInFrames={570} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: true }} />
+        <Composition id="HalleSchoolMovie" component={SchoolMovieTimeline} durationInFrames={840} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: false }} />
+        <Composition id="HalleSchoolMovieSafeArea" component={SchoolMovieTimeline} durationInFrames={840} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: true }} />
         <Folder name="Shots">
           <Composition id="HalleSchoolEstablishShot" component={SchoolEstablishShot} durationInFrames={180} fps={30} width={1080} height={1920} defaultProps={{ showAttribution: true }} />
           <Composition id="HalleSchoolArrivalShot" component={SchoolArrivalShot} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ frogScale: 0.27, craneHeight: 4.8, orbitDegrees: 60, showAttribution: true }} />
           <Composition id="HalleSchoolClassroomEastDoorShot" component={SchoolClassroomDoorShot} durationInFrames={90} fps={30} width={1080} height={1920} defaultProps={{ inspection: false, showAttribution: true }} />
+          <Composition id="HalleSchoolClassroomPOVShot" component={SchoolClassroomPOVShot} durationInFrames={270} fps={30} width={1080} height={1920} defaultProps={{ showArms: true, playBell: true, showAttribution: true }} />
         </Folder>
       </Folder>
       <Composition

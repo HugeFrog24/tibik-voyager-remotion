@@ -2,8 +2,8 @@
 
 The initial target was approximately 60 seconds at 1080 × 1920, 30 fps. All
 shot ideas are retained; duration can grow or the film can become two logical,
-self-contained parts. The current `HalleSchoolMovie` is the **19-second opening
-assembly**, containing the three
+self-contained parts. The current `HalleSchoolMovie` is the **28-second opening
+assembly**, containing the four
 completed shots below. Unfinished shots have not been filled with black frames
 or repeated footage. `HalleSchoolMovieSafeArea` shows the editing guides.
 
@@ -12,7 +12,7 @@ or repeated footage. `HalleSchoolMovieSafeArea` shows the editing guides.
 | North Haupteingang establishment         |                6 | Built: pedestrian eye height on the school-side sidewalk northwest of the entrance, looking southeast with a 0.9m move |
 | Plush frog approaching the west entrance |               10 | Built: high roof overview with continuous descent and a gentle rear-following arc throughout the walk                  |
 | Classroom 306 stair landing / door plate |                3 | Built: leftward camera turn with a centered plate close-up                                                             |
-| Classroom desk POV / chalkboard          |                8 | Planned; restrained handheld pan                                                                                       |
+| Classroom desk POV / chalkboard          |                9 | Built: seated P5 desk, restrained handheld pan, shared plush arms and the 07:30 bell                                    |
 | Aquarium and braille board               |                5 | Planned; moving fish, bubbles, surface ripples and slow zoom/pan                                                       |
 | Aula dining / performer panorama         |                8 | Planned                                                                                                                |
 | Aula balcony facing performer            |                4 | Planned; retained as its own idea                                                                                      |
@@ -21,15 +21,15 @@ or repeated footage. `HalleSchoolMovieSafeArea` shows the editing guides.
 | South courtyard crane                    |                5 | Planned                                                                                                                |
 | Sportplatz pan                           |                5 | Planned                                                                                                                |
 
-These editorial allocations now sum to 68 seconds and remain a proposal,
+These editorial allocations now sum to 69 seconds and remain a proposal,
 before any second establishment shot or transitions. Nothing is shortened or
 replaced to enforce the original target. A possible split is a morning part
 (arrival, classroom and aquarium), then an afternoon part with another school
 establishment, Aula, gym and outdoor activities. The split and extra establishment
 are editorial options, not authored footage. Scene timing and individual shot
 props live inline in `SchoolMovieTimeline.tsx`. The connected standalone shots
-are `HalleSchoolEstablishShot`, `HalleSchoolArrivalShot` and
-`HalleSchoolClassroomEastDoorShot`; double-click their
+are `HalleSchoolEstablishShot`, `HalleSchoolArrivalShot`,
+`HalleSchoolClassroomEastDoorShot` and `HalleSchoolClassroomPOVShot`; double-click their
 clips to open them. Generated terrain, vegetation and character joints are one
 procedural template per shot, rather than individually editable timeline clips.
 
@@ -103,8 +103,8 @@ clearance/contact, a separate sloped-ground fixture, reachable hanging arms,
 contact-boundary continuity, random-seek determinism, source wall and fixture
 clearance, camera sightlines, portrait reserves and sidewalk camera placement.
 The remaining tests protect the existing school/vehicle geometry and the
-composition registry. Six new movie/shot/guide/landing compositions bring the
-registry to 186 unique IDs. Existing IDs are preserved; the arrival shot's
+composition registry. The movie/shot/guide/landing compositions bring the
+registry to 187 unique IDs, including the seated POV. Existing IDs are preserved; the arrival shot's
 camera defaults were deliberately revised at the user's request.
 
 Local review renders and motion samples are under `outputs/school-movie-review/`
@@ -134,8 +134,9 @@ claim about a particular pupil's real timetable.
 `schoolFilmSchedule.ts` maps frames proportionally to these intervals. Missing
 hours are skipped at cuts. Sun/sky, analog hands, digital scene time and bell
 events consume that mapping. Wind, gait and camera motion retain physical movie
-seconds. The current opening ends before the 07:30 bell; the classroom shot is
-still planned. See [the clock inventory](CLOCK_INVENTORY.md).
+seconds. The current opening includes the classroom cut at second 19 / frame
+570: its clock and first-lesson bell start together at 07:30. See
+[the clock inventory](CLOCK_INVENTORY.md).
 
 Reminder for the next shot pass: keep the **aquarium and braille-board shot**
 alongside the balcony idea. Include moving fish, air bubbles, rippling water and
@@ -156,8 +157,26 @@ The portrait movie camera turns left while approaching around the plate,
 keeping it centered in the usable portrait area; the close-up card is over 500
 pixels high at native resolution. `HalleClassroomEastDoorPlate` is a separate wide inspection of that same
 geometry under 4-OG / Classroom / East. The main movie hides credits; standalone
-views retain them. The 19-second assembly stops at this lead-in: the seated
-classroom shot and its 07:30 bell have yet to be authored.
+views retain them. The seated classroom shot follows this lead-in immediately.
+
+## Seated classroom POV
+
+The camera sits at pupil desk P5, looking west toward the chalkboard. Its slow
+pan, millimetre-scale eye sway and slight roll are calculated from the clip
+frame, so seeking does not change the result. The actual shared room, clock,
+desk dressing and lighting are used. The existing North opening camera is
+turned farther toward the stair landing and widened to 62 degrees, preserving
+its sidewalk position while showing more of the stairs.
+
+`PlushFrogArms` extracts the existing Voyager limb meshes into a shared facet;
+the POV mounts no head or torso. Resting hands stay anchored to the tabletop,
+while slight shoulder motion is resolved through the existing limb solver.
+Clear hand footprints are reserved in P5's deterministic stationery packing.
+Regressions sample the padded fins and curved arms against the table, props
+and camera, check fixed wrists and safe chalkboard framing, and verify one
+07:30 bell at the cut. The nine-second shot lets the supplied 8.012-second bell
+finish naturally. Story time advances proportionally through the first lesson;
+the subtle camera motion and character motion use movie seconds.
 
 ## Incremental export and quality review
 
@@ -170,7 +189,7 @@ npm run render:chunks -- --composition HalleSchoolMovie --seconds 15 --capture-f
 This uses the Voyager workflow: muted H.264 video chunks followed by one
 continuous soundtrack mux, avoiding independently encoded audio joins. The
 chunks cover frames 0–179, 180–359 and 360–449. Omit `--seconds` for the whole
-current 19-second assembly (four chunks; the last ends at frame 569).
+current 28-second assembly (five chunks; the last ends at frame 839).
 
 ```sh
 # Rerender only the last three seconds, reusing chunks 0 and 1:
@@ -188,7 +207,7 @@ quality artifacts remain under ignored `renders/` and `outputs/` directories.
 
 The school placeholder is non-musical ventilation/courtyard hum generated with
 Sound. The original 16-second take is uniformly amplified (+40 dB, 24-bit PCM)
-and extended to 19 seconds with a 0.25-second equal-power crossfade into its own
+and extended to 28 seconds with 0.25-second equal-power crossfades into its own
 opening ambience; its first 15.75 seconds are unchanged. The timeline/exporter
 applies 0.32 gain and half-second outer fades. Original take and continuation
 stay private. The supplied school

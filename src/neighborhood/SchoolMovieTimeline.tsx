@@ -1,16 +1,15 @@
+import { SchoolClassroomPOVShot } from "./SchoolClassroomPOVShot";
+import { SchoolScheduledBells } from "./SchoolScheduledBells";
 import { SchoolClassroomDoorShot } from "./SchoolClassroomDoorShot";
 import {
   Html5Audio,
   Interactive,
-  Sequence,
   staticFile,
   Track,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
 import { SchoolStoryTime } from "./SchoolStoryTime";
-import { schoolFilmBellEvents } from "./schoolFilmSchedule";
-import { SCHOOL_BELL_DURATION_SECONDS } from "./schoolBellSchedule";
 import { schoolAudioGain, SCHOOL_PLACEHOLDER_AUDIO } from "../schoolFilmAudio";
 import { HalleNeighborhoodScene } from "./HalleNeighborhoodScene";
 import type { SchoolArrivalSettings } from "./schoolArrivalLayout";
@@ -98,7 +97,7 @@ const EstablishInner = ({
       focusX={9.03}
       focusZ={-26.5}
       targetHeight={12.35}
-      fieldOfView={54}
+      fieldOfView={62}
       showTrees={true}
       showLabels={false}
     />
@@ -126,19 +125,7 @@ const SchoolFilmAudio = () => {
         src={staticFile(SCHOOL_PLACEHOLDER_AUDIO.file)}
         volume={schoolAudioGain(frame / fps, durationInFrames / fps)}
       />
-      {schoolFilmBellEvents(fps, durationInFrames).map((event) => (
-        <Sequence
-          key={`${event.day}-${event.time}`}
-          from={event.frame}
-          durationInFrames={Math.ceil(SCHOOL_BELL_DURATION_SECONDS * fps)}
-          name={`School bell · ${event.time}`}
-        >
-          <Html5Audio
-            src={staticFile("neighborhood/halle-oebisfelder/school-bell.wav")}
-            volume={1}
-          />
-        </Sequence>
-      ))}
+      <SchoolScheduledBells />
     </Track>
   );
 };
@@ -174,6 +161,14 @@ export const SchoolMovieTimeline = ({
           from={16 * fps}
           durationInFrames={3 * fps}
           inspection={false}
+          showAttribution={false}
+        />
+        <SchoolClassroomPOVShot
+          name="04 · Classroom seated POV — first lesson at 07:30"
+          from={19 * fps}
+          durationInFrames={9 * fps}
+          showArms={true}
+          playBell={false}
           showAttribution={false}
         />
       </Track>

@@ -622,8 +622,18 @@ test("9:16 walk keeps the entire plush silhouette within the Voyager reaction-pa
 });
 
 test("north establishment stays at pedestrian eye height on the sidewalk and faces southeast", () => {
-  const camera = new PerspectiveCamera(54, 1080 / 1920, 0.025, 3000),
+  const camera = new PerspectiveCamera(62, 1080 / 1920, 0.025, 3000),
     safe = SOCIAL_SAFE_FRAME;
+  const world = (x: number, y: number, z: number) =>
+    new Vector3(
+      SCHOOL_NORTH.origin[0] +
+        Math.cos(SCHOOL_NORTH.yaw) * x +
+        Math.sin(SCHOOL_NORTH.yaw) * z,
+      y,
+      SCHOOL_NORTH.origin[2] -
+        Math.sin(SCHOOL_NORTH.yaw) * x +
+        Math.cos(SCHOOL_NORTH.yaw) * z,
+    );
   camera.setViewOffset(
     1080,
     1920,
@@ -660,17 +670,23 @@ test("north establishment stays at pedestrian eye height on the sidewalk and fac
     camera.position.copy(view.eye);
     camera.lookAt(view.target);
     camera.updateMatrixWorld();
+    for (const x of [-SCHOOL_NORTH.stairWidth / 2, SCHOOL_NORTH.stairWidth / 2])
+      for (const [z, height] of [
+        [ENTRANCE_PAVING.stairFoot, 0],
+        [SCHOOL_NORTH.stairTopZ, SCHOOL_NORTH.stairRise],
+      ]) {
+        const p = world(x, SCHOOL_NORTH.origin[1] + height, z).project(camera);
+        assert.ok(
+          (p.x + 1) / 2 > safe.left &&
+            (p.x + 1) / 2 < safe.right &&
+            (1 - p.y) / 2 > safe.top &&
+            (1 - p.y) / 2 < safe.bottom,
+          "full stair flight must stay inside the usable portrait frame",
+        );
+      }
     for (const x of [-3.25, 3.25])
       for (const y of [10.367, 12.897, 15.897]) {
-        const p = new Vector3(
-          SCHOOL_NORTH.origin[0] +
-            Math.cos(SCHOOL_NORTH.yaw) * x +
-            Math.sin(SCHOOL_NORTH.yaw) * 1.6,
-          y,
-          SCHOOL_NORTH.origin[2] -
-            Math.sin(SCHOOL_NORTH.yaw) * x +
-            Math.cos(SCHOOL_NORTH.yaw) * 1.6,
-        ).project(camera);
+        const p = world(x, y, 1.6).project(camera);
         const sx = (p.x + 1) / 2,
           sy = (1 - p.y) / 2;
         assert.ok(
@@ -688,7 +704,7 @@ test("north establishment stays at pedestrian eye height on the sidewalk and fac
   );
   assert.equal(
     (timeline.match(/showAttribution=\{false\}/g) ?? []).length,
-    3,
+    4,
     "all movie shots are free of attribution overlays",
   );
   assert.deepEqual(

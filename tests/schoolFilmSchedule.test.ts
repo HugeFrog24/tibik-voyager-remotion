@@ -24,7 +24,7 @@ test("the authored opening has no bell; classroom begins on the first-lesson bel
   assert.equal(first.time, "07:30");
   assert.equal(first.instant, schoolShotTime("classroom", 0, 30).getTime());
   assert.match(
-    formatMovieTime(schoolShotTime("classroom", 4 * 30, 30)),
+    formatMovieTime(schoolShotTime("classroom", 4.5 * 30, 30)),
     /07:52:30/,
   );
 });
@@ -59,7 +59,7 @@ test("story time progresses proportionally inside shots, jumps only at cuts and 
     end = finish;
     movieEnd += shot.seconds;
   }
-  assert.equal(movieEnd, 68);
+  assert.equal(movieEnd, 69);
   assert.equal(schoolFilmShot("aula").seconds, 8);
   assert.equal(schoolFilmShot("balcony").seconds, 4);
   assert.equal(schoolFilmShot("aquarium").seconds, 5);

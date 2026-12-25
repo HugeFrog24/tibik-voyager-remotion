@@ -136,5 +136,5 @@ export const schoolEstablishCamera = (
     ENTRANCE_PAVING.surfaceHeight +
     1.65;
   // Aim at the projecting entrance/stair landing, not the wall behind its side return.
-  return { eye, target: world(0, 12.9, SCHOOL_NORTH.stairTopZ) };
+  return { eye, target: world(0, 12.9, SCHOOL_NORTH.stairTopZ - 1.2) };
 };

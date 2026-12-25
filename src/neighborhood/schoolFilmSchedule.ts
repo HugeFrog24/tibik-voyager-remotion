@@ -32,14 +32,14 @@ const SCHOOL_FILM_SCHEDULE = [
   {
     id: "classroom",
     at: 19,
-    seconds: 8,
+    seconds: 9,
     begin: "07:30",
     end: "08:15",
     activity: "First lesson",
   },
   {
     id: "aquarium",
-    at: 27,
+    at: 28,
     seconds: 5,
     begin: "08:15",
     end: "08:20",
@@ -47,7 +47,7 @@ const SCHOOL_FILM_SCHEDULE = [
   },
   {
     id: "aula",
-    at: 32,
+    at: 33,
     seconds: 8,
     begin: "13:00",
     end: "13:20",
@@ -55,7 +55,7 @@ const SCHOOL_FILM_SCHEDULE = [
   },
   {
     id: "balcony",
-    at: 40,
+    at: 41,
     seconds: 4,
     begin: "13:20",
     end: "13:25",
@@ -63,7 +63,7 @@ const SCHOOL_FILM_SCHEDULE = [
   },
   {
     id: "gym",
-    at: 44,
+    at: 45,
     seconds: 6,
     begin: "13:30",
     end: "14:15",
@@ -71,7 +71,7 @@ const SCHOOL_FILM_SCHEDULE = [
   },
   {
     id: "swing",
-    at: 50,
+    at: 51,
     seconds: 8,
     begin: "15:10",
     end: "15:20",
@@ -79,7 +79,7 @@ const SCHOOL_FILM_SCHEDULE = [
   },
   {
     id: "courtyard",
-    at: 58,
+    at: 59,
     seconds: 5,
     begin: "15:20",
     end: "15:25",
@@ -87,7 +87,7 @@ const SCHOOL_FILM_SCHEDULE = [
   },
   {
     id: "sports",
-    at: 63,
+    at: 64,
     seconds: 5,
     begin: "15:25",
     end: "15:30",

@@ -30,10 +30,10 @@ system clock, accumulated delta or browser playback timer is used.
 `SchoolStoryTime` supplies one instant to daylight, sky, physical clock hands and
 any digital scene readout. The film bell planner uses the same shot mappings;
 it emits only bells whose instants are actually shown. The supplied bell
-recording retains its natural speed and full duration. At the planned classroom
+recording retains its natural speed and full duration. At the authored classroom
 cut (film second 19 / frame 570), the scene starts at 07:30 and the first-lesson
-bell starts at that same frame. The current 19-second opening therefore has no
-bell yet. The full proposed schedule retains every shot idea and runs 68
+bell starts at that same frame. The current 28-second opening includes the
+entire bell recording once. The full proposed schedule retains every shot idea and runs 69
 seconds before an optional second establishment for a two-part edit.
 
 Walking, camera motion and wind use movie seconds rather than the accelerated

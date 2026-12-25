@@ -1,4 +1,5 @@
 import type { classroomDesks } from "./classroomLayout";
+import { CLASSROOM_POV, CLASSROOM_HAND_RESTS } from "./classroomPovLayout.ts";
 type Desk = Pick<
   ReturnType<typeof classroomDesks>[number],
   "id" | "kind" | "depth" | "width" | "lamp"
@@ -84,6 +85,14 @@ export const classroomStationery = (desk: Desk): StationeryItem[] => {
     ];
   // Deterministic rejection packing: preserve each item's angle/colour while
   // resolving edge overhangs, lamp/brailler space and coplanar intersections.
+  if (desk.id === CLASSROOM_POV.deskId)
+    items = items.map((p) =>
+      p.kind === "folder"
+        ? { ...p, x: -0.16, z: -0.25 }
+        : p.kind === "pad"
+          ? { ...p, x: -0.15, z: 0.22 }
+          : p,
+    );
   type Footprint = Pick<StationeryItem, "x" | "z" | "yaw" | "length" | "width">;
   const corners = (p: Footprint) =>
     [-1, 1].flatMap((a) =>
@@ -110,6 +119,7 @@ export const classroomStationery = (desk: Desk): StationeryItem[] => {
       }),
     );
   const occupied: Footprint[] = [];
+  if (desk.id === CLASSROOM_POV.deskId) occupied.push(...CLASSROOM_HAND_RESTS);
   if (desk.lamp)
     occupied.push({ x: 0.1, z: -0.32, yaw: 0, length: 0.26, width: 0.23 });
   if (desk.kind === "braille")
