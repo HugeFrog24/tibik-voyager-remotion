@@ -132,6 +132,7 @@ import { ZscherbenerStreet } from "./ZscherbenerStreet";
 import { ZscherbenerCrossingSignals } from "./ZscherbenerCrossingSignals";
 import { ZscherbenerEastStreet } from "./ZscherbenerEastStreet";
 import { ZscherbenerStreetSigns } from "./ZscherbenerStreetSigns";
+import { NorthLandscape } from "./NorthLandscape";
 import { HundewiesePlanting } from "./HundewiesePlanting";
 import { terrainOpeningGeometry } from "./terrainOpeningGeometry";
 import { RESIDENTIAL_IDS } from "./residentialLayout";
@@ -711,6 +712,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
             />
             <PerimeterFence data={assets.data} />
             <HundewiesePlanting data={assets.data} />
+            <NorthLandscape data={assets.data} showTrees={props.showTrees} />
             <SchoolNorthHallway
               interiorView={
                 props.hallway || props.aulaView?.startsWith("service-")

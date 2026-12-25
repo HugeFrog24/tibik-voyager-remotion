@@ -262,6 +262,26 @@
       "defaultPropsSha256": "d7db165a452cf8acf74b98e934831f88a8890346e090f8e53c1ae41ba7f5f743"
     },
     {
+      "id": "HalleZerbsterLandscape",
+      "defaultPropsSha256": "cb167d3a06ffe43b016fa98253873cc255cb117d703a0a56c54dbae875c242f7"
+    },
+    {
+      "id": "HalleZerbsterLandscapeMap",
+      "defaultPropsSha256": "d5953c3f53ebe67bc021308822b5f3763afff22b17ead968573a1688311ff5e6"
+    },
+    {
+      "id": "HalleCampusLawnsMap",
+      "defaultPropsSha256": "c7991fa88c9f6c6c393cd537ef77c672b288252eac4c9e2d3523f4cf99ebed35"
+    },
+    {
+      "id": "HalleCampusTrackCovers",
+      "defaultPropsSha256": "253c64c96b83dffc5c2ee0701f32e1457b3ec9c374a319b3415e298f94668cf0"
+    },
+    {
+      "id": "HalleNorthApproachCover",
+      "defaultPropsSha256": "d540451b07e5fffe6bb53e362f5425e8c6ee6ca35ca29e17f97ca8a9f3ac7755"
+    },
+    {
       "id": "HalleHundewiese",
       "defaultPropsSha256": "84329f30ce85ba9d80e99fd6528c4babce86cd2ed3852a04214a4ef583684df5"
     },

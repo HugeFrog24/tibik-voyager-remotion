@@ -127,7 +127,8 @@ const Context = createContext<Resources | null>(null);
  * surface/depth/distance deformation as the pinned tree foliage. */
 export const useFoliageWindUniforms = () => {
   const resources = useContext(Context);
-  if (!resources) throw new Error("Wind-driven plants need SchoolFoliageProvider");
+  if (!resources)
+    throw new Error("Wind-driven plants need SchoolFoliageProvider");
   return resources.uniforms;
 };
 type WindClockProps = {
@@ -214,9 +215,12 @@ export const SchoolFoliageProvider = ({
 export const FoliagePlants = ({
   plants,
   name,
+  maxLod = 2,
 }: {
   plants: FoliagePlant[];
   name: string;
+  /** Optional inspection cap: retain enough leaf cards in distant canopy surveys. */
+  maxLod?: 0 | 1 | 2;
 }) => {
   const resources = useContext(Context),
     { camera } = useThree(),
@@ -293,9 +297,12 @@ export const FoliagePlants = ({
       const seed = foliageSeed(p.id),
         variant = seed % 4;
       const distance = camera.position.distanceTo(new Vector3(...p.position));
-      const level = p.shrub
-        ? Math.min(2, foliageDetailLevel(distance, p.height) + 1)
-        : foliageDetailLevel(distance, p.height);
+      const level = Math.min(
+        maxLod,
+        p.shrub
+          ? Math.min(2, foliageDetailLevel(distance, p.height) + 1)
+          : foliageDetailLevel(distance, p.height),
+      );
       const b = batches.entries[variant * 3 + level],
         yaw = (seed % 6283) / 1000;
       o.position.set(...p.position);
@@ -333,6 +340,6 @@ export const FoliagePlants = ({
         m.computeBoundingSphere();
         if (m.boundingSphere) m.boundingSphere.radius += 0.35;
       }
-  }, [batches, plants, camera, frame]);
+  }, [batches, plants, camera, frame, maxLod]);
   return batches ? <primitive object={batches.group} /> : null;
 };

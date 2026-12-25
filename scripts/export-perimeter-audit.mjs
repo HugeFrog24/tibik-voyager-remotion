@@ -1,5 +1,8 @@
 // Read-only snapshot of the same filtered layouts used by the scene.
 import fs from 'node:fs';
+import {northLandscapeLayout} from '../src/neighborhood/northLandscapeLayout.ts';
+import {hundewieseLayout} from '../src/neighborhood/hundewieseLayout.ts';
+import {campusCoverLayout} from '../src/neighborhood/campusCoverLayout.ts';
 import {approvedTreeAdditionsLayout} from '../src/neighborhood/approvedTreeAdditionsLayout.ts';
 import {sportsTreesLayout} from '../src/neighborhood/sportsTreesLayout.ts';
 import {trampolineTreesLayout} from '../src/neighborhood/trampolineTreesLayout.ts';
@@ -110,7 +113,11 @@ const trees=[...osm.map(t=>({...t,id:'osm-'+t.id,group:'OSM'})),...west.trees.ma
 trees.push(...approvedTreeAdditionsLayout(data).map(t=>({...t,group:'approved courtyard/north additions'})));
 trees.push(...sportsTreesLayout(data).map(t=>({...t,group:'approved sports-field crown additions'})));
 trees.push(...trampolineTreesLayout(data).map(t=>({...t,group:'marked trampoline planting '+t.group})));
-const report={createdAt:new Date().toISOString(),ring:perimeterFenceRoutes(data).schoolRing,surfaces,trees,
+const northLandscape=northLandscapeLayout(data),hundewiese=hundewieseLayout(data);
+northLandscape.lawns.forEach(p=>add('north landscape '+p.id,p.polygon,'lawn'));
+add('Hundewiese meadow floor',hundewiese.boundary,'lawn');
+trees.push(...northLandscape.trees.map(t=>({...t,group:'Zerbster DOP20/DOM canopy registrations'})),...hundewiese.trees.map(t=>({...t,group:'synthesized Hundewiese planting'})));
+const report={northLandscape,campusCovers:campusCoverLayout(data),createdAt:new Date().toISOString(),ring:perimeterFenceRoutes(data).schoolRing,surfaces,trees,
  customRoofBuildingIds:['DEST_DESTLIKA0000SG35',...AWO_BUILDING_IDS,UTILITY_SHED_ID],
  playRegistration:{woodchipBounds:BALANCE_PLAYGROUND.surfaceBounds,hillBounds:[PLAY_HILLS.boundsX[0],PLAY_HILLS.center[1]-PLAY_HILLS.size[1]/2,PLAY_HILLS.boundsX[1],PLAY_HILLS.center[1]+PLAY_HILLS.size[1]/2],walkwayCenter:BALANCE_PLAYGROUND.center},
  tennisBenches:northwestTennisBenchesLayout(data).map(b=>b.center),

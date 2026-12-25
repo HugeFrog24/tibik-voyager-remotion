@@ -1,5 +1,47 @@
 {
   "retrievedAt": "2026-12-23T18:28:53.756817+00:00",
+  "zerbsterNorthernLandscape": {
+    "reviewedAt": "2026-12-25T12:36:56.769633+00:00",
+    "scope": "Zerbster Strasse north of the school, plus missing lawn material and visible round covers across the school grounds",
+    "sources": [
+      "Retained licensed DOP20 orthophoto.jpg: 2500 x 2500 pixels, 0.20m/pixel",
+      "Retained DOM1 minus DGM1: 1m source canopy-height cells",
+      "https://www.google.com/maps/@51.4748,11.9177,18z/data=!3m1!1e3"
+    ],
+    "method": "Navigated north-up satellite overview and zoomed north entrance, west yard, south frontage and east/sports grounds. Eight DOP20 review sectors include all four courtyards. Lawn boundaries traced in the existing east/south metre grid; source-terrain triangles and original source arrays are unchanged. Dense shrub positions are synthesized within interpreted canopy belts. Broad central lawn remains open.",
+    "planting": {
+      "newTrees": 136,
+      "sourceApexRegistrations": 71,
+      "densifyingSourceCanopyCellRegistrations": 60,
+      "borrowedSmallTreeHeights": 5,
+      "borrowedHeightMeters": 3.2,
+      "newShrubs": 1481,
+      "crownRadii": "Interpreted envelopes, 0.36 x source canopy height capped at 6.8m; not measured individual crown outlines",
+      "campusNewLawnM2": 3987.2,
+      "northernContextNewLawnM2": 12382.88,
+      "wind": "Existing frame/FPS foliage wind, leaf surface/depth/distance shaders; maximum LOD1 for this northern belt to retain overhead leaf density"
+    },
+    "coverAdditions": {
+      "northEastApproach": [
+        23.8,
+        -39.25
+      ],
+      "southwestTrackPair": [
+        [
+          57.8,
+          29.3
+        ],
+        [
+          59.2,
+          28.3
+        ]
+      ],
+      "confidence": "Medium: visible round lids in the navigated satellite view, weak 2-4 pixel DOP20 contrast. Dimensions and types interpreted, positional allowance +/-1.2m. Original north-entry, west-yard and gravel-field covers retained.",
+      "unresolved": "Deep shade and canopy occlusion prevent a complete cover census or verified drainage connectivity."
+    },
+    "validation": "Reproducible scripts/audit-north-landscape.py: retained-surface overlap below 0.00001m2 numerical tolerance; 67.55% of source canopy mask cells fall within old+new envelope disks in the defined northern ROI. This is footprint support, not rendered leaf coverage or independent surveyed positional accuracy. Original west lawn triangles and all 165 earlier composition defaults retained.",
+    "publication": "No Google imagery, account information or advertising embedded."
+  },
   "hundewieseDensePlanting": {
     "scope": "User-requested NEW dense planting in the separate fenced Hundewiese east of the school sports field. This is a designed vegetation addition, not a reconstruction of a measured tree census.",
     "registration": "Unmodified fence way 203934727 / perimeterFenceRoutes.grassRing and original DGM triangles. Every root follows terrainSurfaceHeight. New full tree crowns plus 0.65m, shrubs plus 0.20m and flowers plus 0.19m clear the boundary. All existing source arrays, registered trees and fences remain unchanged.",
