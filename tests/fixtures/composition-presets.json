@@ -262,6 +262,18 @@
       "defaultPropsSha256": "d7db165a452cf8acf74b98e934831f88a8890346e090f8e53c1ae41ba7f5f743"
     },
     {
+      "id": "HalleHundewiese",
+      "defaultPropsSha256": "84329f30ce85ba9d80e99fd6528c4babce86cd2ed3852a04214a4ef583684df5"
+    },
+    {
+      "id": "HalleHundewieseMap",
+      "defaultPropsSha256": "c14e0ebfd5341051cba8bd080e76648e8a3abf25d87c869ea9389cfa33372f5f"
+    },
+    {
+      "id": "HalleHundewieseFlowers",
+      "defaultPropsSha256": "6ebc5d5a12cfe7e630d6a4f956e1dbfb8919933e543269eb215f94dac1a6a00d"
+    },
+    {
       "id": "HalleSchoolSports",
       "width": 1920,
       "height": 1080,

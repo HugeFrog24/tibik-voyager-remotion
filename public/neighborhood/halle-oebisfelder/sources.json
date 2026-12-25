@@ -1,5 +1,50 @@
 {
   "retrievedAt": "2026-12-23T18:28:53.756817+00:00",
+  "hundewieseDensePlanting": {
+    "scope": "User-requested NEW dense planting in the separate fenced Hundewiese east of the school sports field. This is a designed vegetation addition, not a reconstruction of a measured tree census.",
+    "registration": "Unmodified fence way 203934727 / perimeterFenceRoutes.grassRing and original DGM triangles. Every root follows terrainSurfaceHeight. New full tree crowns plus 0.65m, shrubs plus 0.20m and flowers plus 0.19m clear the boundary. All existing source arrays, registered trees and fences remain unchanged.",
+    "method": "Stateless counter hashes of stable row/column IDs place irregular staggered tree, shrub and flower layers. Existing roots are reserved. Tree heights interpolate the nearby 8.69–13.03m DOM1–DGM1 canopy references previously used for the approved eastern grove; these are not measurements at the new roots. Shrub/flower dimensions and density are original design choices.",
+    "schedule": {
+      "newTrees": 107,
+      "newShrubs": 1003,
+      "newFlowerPlants": 16948,
+      "flowerForms": [
+        "daisy",
+        "cup",
+        "spire",
+        "umbel"
+      ],
+      "flowerColors": 7,
+      "flowerHeightMetres": [
+        0.24,
+        1.25
+      ],
+      "treeHeightMetres": [
+        8.69,
+        13.03
+      ],
+      "treeGridMetres": 6.1,
+      "shrubGridMetres": 2.35,
+      "flowerGridMetres": 0.54
+    },
+    "coverage": "The tree/shrub crown envelopes cover over 95% of the sampled interior (excluding the outer 1.8m boundary band). Additional flowers densely fill understory gaps and fence-side margins. This is a geometric envelope metric, not leaf-density or ecological coverage measurement.",
+    "windAndShading": "Reuse the pinned EZ-Tree meshes and project leaf maps via SchoolFoliage. All tree/shrub leaves, flower leaves, petals and visible/shadow/depth passes use the same frame/FPS-derived wind uniforms. Root-anchored bending, leaf flutter, normal updates and sun backlighting are deterministic visual wind models, not structural/CFD simulation. Flower matrices remain static in sixteen instanced form/material batches.",
+    "flowerDesign": "Original curved daisy petals, open cups, tall flower spikes and compound umbels, with varying height/radius and seven muted hues in reproducible color drifts. No evolving RNG state, wall-clock shader animation or external flower assets.",
+    "ground": "A shallow mottled meadow-floor overlay follows source DGM triangles only inside the fence. Original elevation/orthophoto files remain byte-identical.",
+    "visibility": "Explicitly requested Hundewiese planting remains visible when generic distant context trees are hidden, including the existing perimeter/sports inspection views. Three new literal camera defaults remain independently editable; all 162 prior composition IDs/default values are preserved.",
+    "inspectionCompositions": [
+      "HalleHundewiese",
+      "HalleHundewieseMap",
+      "HalleHundewieseFlowers"
+    ],
+    "references": [
+      "Retained OSM fence way 203934727",
+      "Original official DGM1 and DOP20 registration",
+      "User planting request and deterministic-flower follow-up",
+      "Existing approved eastern-grove DOM1–DGM1 canopy-height references"
+    ],
+    "limitations": "Plant species, planting schedule, palette and density are synthetic/user-directed. No new measured trunks, botanical identification, access gate, survey height or street furniture are asserted. Actual street, track, trampoline and fence geometry is retained."
+  },
   "zscherbenerStreetSigns": {
     "imageryDate": "July 2022 live Google Street View, viewed without downloading source images",
     "references": [

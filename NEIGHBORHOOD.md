@@ -310,6 +310,34 @@ Local review stills and the registration audit are in the ignored
 `outputs/zscherbener-signs-review/`; regression coverage is in
 `tests/zscherbenerSigns.test.ts`.
 
+## Dense Hundewiese planting
+
+The separate eastern grass-field fence (retained way 203934727) contains a new
+user-designed layered grove: 107 trees, 1003 shrubs and 16948 deterministic
+flowers. Existing source trees, the earlier eastern grove, fence, street and
+sports geometry are retained. Roots use the original DGM triangles; full crown
+and wind envelopes stay inside the fence. An understated meadow-floor overlay
+replaces baked aerial shadows only within this planting footprint, without
+changing source rasters or elevation arrays. Crown-envelope sampling covers
+over 95% of the field interior, with flowers filling lower gaps and margins.
+
+The pinned shared SchoolFoliage system supplies root-anchored wind, leaf flutter,
+normal corrections and sun backlighting. Flowers use the same frame/FPS-derived
+uniforms in visible, depth and distance-shadow passes: four original 3D forms
+(daisy, cup, spike and umbel), seven color drifts and varied heights/radii.
+Sixteen instanced form/material batches avoid thousands of scene objects.
+Placement is stateless and repeatable; no wall-clock animation or runtime random
+state is introduced. This is visual wind animation, not structural physics.
+
+This explicitly requested local planting stays visible when generic context
+trees are hidden. Three literal source-saveable cameras under
+School/Exterior/Grounds/Hundewiese-east-of-sports preserve all 162 prior
+composition defaults. Planting density, species-like shapes and sizes are
+synthetic design choices, not a botanical/as-built survey. Nearby canopy-height
+references inform the new 8.69–13.03m trees. No new external assets are needed.
+See hundewieseLayout.ts, meadowFlowerGeometry.ts and tests/hundewiese.test.ts;
+local review outputs are under outputs/hundewiese-review/.
+
 ## Sources and credits
 
 - Official LoD2 buildings, DGM1/DOM1 height rasters and DOP20 imagery:

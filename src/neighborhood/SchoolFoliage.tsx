@@ -123,6 +123,13 @@ const loadResources = async () => {
 };
 type Resources = Awaited<ReturnType<typeof loadResources>>;
 const Context = createContext<Resources | null>(null);
+/** Additional instanced meadow plants share the same frame/solar uniforms and
+ * surface/depth/distance deformation as the pinned tree foliage. */
+export const useFoliageWindUniforms = () => {
+  const resources = useContext(Context);
+  if (!resources) throw new Error("Wind-driven plants need SchoolFoliageProvider");
+  return resources.uniforms;
+};
 type WindClockProps = {
   sunDirection?: readonly number[];
   sunPower?: number;
