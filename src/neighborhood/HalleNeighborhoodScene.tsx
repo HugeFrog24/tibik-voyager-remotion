@@ -129,6 +129,7 @@ import { sealedCellarWells } from "./zscherbenerSealedLayout";
 import { sealedRowAllContextWalls } from "./zscherbenerRearLayout";
 import { ZscherbenerRearFacade } from "./ZscherbenerRearFacade";
 import { ZscherbenerStreet } from "./ZscherbenerStreet";
+import { ZscherbenerCrossingSignals } from "./ZscherbenerCrossingSignals";
 import { terrainOpeningGeometry } from "./terrainOpeningGeometry";
 import { RESIDENTIAL_IDS } from "./residentialLayout";
 import { NEST_SWING } from "./nestSwingLayout";
@@ -618,6 +619,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
             <ZscherbenerSealedFacade data={assets.data} />
             <ZscherbenerRearFacade data={assets.data} />
             <ZscherbenerStreet data={assets.data} sunAltitude={sun?.altitude} />
+            <ZscherbenerCrossingSignals data={assets.data} />
             <ZerbsterSouthFacade data={assets.data} />
             <KatharinenFacade data={assets.data} />
             <KatharinenAttachedFacade data={assets.data} excludeSourceFaces={katharinenRearOwnedFaces} />

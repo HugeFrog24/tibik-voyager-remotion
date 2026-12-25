@@ -1,5 +1,30 @@
 {
   "retrievedAt": "2026-12-23T18:28:53.756817+00:00",
+  "zscherbener12To15CrossingSignals": {
+    "references": [
+      "https://www.google.com/maps/@?api=1&map_action=pano&pano=-qyub16feP-WajK34S8aug&heading=277&pitch=-2",
+      "https://www.google.com/maps/@?api=1&map_action=pano&pano=r-wnR0TXLtfmISagNAyNlg&heading=253&pitch=12",
+      "https://www.google.com/maps/@?api=1&map_action=pano&pano=rHTtP9lhSuvtJoDcBWUQ4g&heading=56&pitch=15",
+      "https://www.google.com/maps/@?api=1&map_action=pano&pano=Zs545swyoWq4lbaK593kOA&heading=33&pitch=0"
+    ],
+    "imageryDate": "July 2022",
+    "method": "Live Street View navigation, rotation and close zoom from both main-street approaches and the western Harzgeroder spur. Visual observations only; no source panorama pixels embedded.",
+    "observed": "Two opposing staggered curbside galvanized masts. Dark muted-green, deep-visored three-lens road heads in opposite directions; lower two-lens units, small yellow control boxes, short mounting brackets and small white top fixtures.",
+    "modelSchedule": {
+      "masts": 2,
+      "threeLensRoadHeads": 4,
+      "twoLensPedestrianHeads": 2,
+      "yellowRequestBoxes": 2,
+      "whiteTopFixtures": 2
+    },
+    "registration": "Roots fitted to opposing curbs at 4.45 m normal offsets from retained OSM way 159845921, at local longitudinal X -180.8 / -186.3. Actual DGM triangle heights used. Road heads follow the street tangent; pedestrian faces point toward the opposite waiting area. Previously completed road paint, street lamps, facade/cellar files and original source assets retained.",
+    "limitations": "Photo-based dimensions and offsets, not measured signal coordinates. Pedestrian orientation/pictograms are partly obscured: original generic figures interpret the two-lens units. Top white fixture function and manufacturer unverified. Frozen illustrative road-green / pedestrian-red phase; no inferred local cycle, timing or audio. These generated meshes are code-controlled; three literal inspection-camera presets are editable in Studio.",
+    "inspectionCompositions": [
+      "HalleZscherbener12To15CrossingSignals",
+      "HalleZscherbener12To15NorthSignal",
+      "HalleZscherbener12To15SouthSignal"
+    ]
+  },
   "zscherbener12To15Facade": {
     "reference": "https://www.google.com/maps/@51.4736806,11.9154609,85a,20y,176.33h,77.9t/data=!3m7!1e1!3m5!1spAZ-_5jAjx9Rh9LP2xOlqw!2e0!7i16384!8i8192",
     "imageryDate": "July 2022",

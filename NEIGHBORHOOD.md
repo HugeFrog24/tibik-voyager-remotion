@@ -223,6 +223,26 @@ simulate measured optics. No source panorama pixels are shipped.
 For cold CLI exports of the blue-hour view, allow `--timeout=90000` for the full
 neighborhood GPU warm-up; the bundled-browser QA still was verified with that budget.
 
+## Western Zscherbener crossing signals
+
+The July 2022 Street View pass traversed both main-street approaches and the
+western Harzgeroder spur, then rotated/zoomed both curb assemblies. Two staggered
+galvanized masts carry four opposing three-lens road heads, two lower pedestrian
+units, yellow request boxes, short brackets and small white top fixtures. Their
+muted-green housings have open deep visors, with clear lens apertures checked
+by ray tests. Roots follow retained OSM street geometry and actual DGM triangles;
+completed road paint, lanterns and building/cellar geometry remain unchanged.
+
+Positions, heights and obscured pedestrian details are visual estimates. The
+white top fixtures' function and make were not established. Original generic
+pedestrian figures interpret the partly hidden symbols. The displayed phase is
+frozen road-green / pedestrian-red; local cycle timings and sounds are not modeled.
+No panorama imagery is included. The generated signal meshes are code-controlled;
+three editable literal camera presets live in
+`Residential/Zscherbener-Strasse-12-15/Street-lanterns-and-markings/Western-crossing-signals`:
+`HalleZscherbener12To15CrossingSignals`, `HalleZscherbener12To15NorthSignal` and
+`HalleZscherbener12To15SouthSignal`. All earlier IDs and default values are preserved.
+
 ## Sources and credits
 
 - Official LoD2 buildings, DGM1/DOM1 height rasters and DOP20 imagery:

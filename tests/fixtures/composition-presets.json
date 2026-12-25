@@ -882,6 +882,30 @@
       "defaultPropsSha256": "aa733fa86e8ea9793bc8c189a247d1b5629c2bd99c5dbe4ff69224ba70ddcb7c"
     },
     {
+      "id": "HalleZscherbener12To15CrossingSignals",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "31e95e07e56026a4bb71c07a5b5b6f3be9782653759714ad5b5dbcc8d6f63e8f"
+    },
+    {
+      "id": "HalleZscherbener12To15NorthSignal",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "f0447c7ab83b65e3636e368359a445e0383d78ee19aec0334bc81a6308de045b"
+    },
+    {
+      "id": "HalleZscherbener12To15SouthSignal",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 720,
+      "defaultPropsSha256": "3f5da6e90353644a1fa309b0b14524977db4a7d34743d1bbb2ff9d01701d5374"
+    },
+    {
       "id": "HalleZscherbener12To15StreetOverview",
       "width": 2880,
       "height": 1080,
