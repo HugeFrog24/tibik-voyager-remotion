@@ -238,6 +238,14 @@
       "defaultPropsSha256": "f7b7bf7d1c8a12a95e73eba94bc15726d9be572c61c7e27e2bd26523c173ae87"
     },
     {
+      "id": "HalleSchoolWestVanFront",
+      "defaultPropsSha256": "66d427473716badfa7f68fc971f59124db3aa0f8e1c83dc61a256b7f299262b8"
+    },
+    {
+      "id": "HalleSchoolWestVanSide",
+      "defaultPropsSha256": "c87ac2c81f62d645ebfa660f4a67ad6851cc9a2e4017ef90e59eacd00f754ea1"
+    },
+    {
       "id": "HalleSchoolWestGrounds",
       "width": 1920,
       "height": 1080,

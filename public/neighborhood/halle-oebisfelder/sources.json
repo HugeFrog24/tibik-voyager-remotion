@@ -1,5 +1,48 @@
 {
   "retrievedAt": "2026-12-23T18:28:53.756817+00:00",
+  "vehicleCabAndSealsRevision": {
+    "reviewedAt": "2026-12-25T14:08:31.754Z",
+    "scope": "User-requested lower red courtyard Ford Transit cab and corrected Oebisfelder north fleet glazing seals",
+    "reference": {
+      "publication": "Ford 2007 panel vans specifications, printed pages 8-9 / PDF page5: manufacturer MWB low/medium/high roof side and rear dimension drawings; photos printed2-3 / PDF page2",
+      "url": "https://xr793.org/wp-content/uploads/2022/09/2007-Ford-Panel-Vans-Specs-UK.pdf#page=5",
+      "provenance": "Original Ford publication hosted by a brochure archive; visually inspected rendered complete drawing and photo pages.",
+      "selected": "MWB low roof FWD, drawing height range1987-2047mm. Use upper envelope2047mm for the user-requested lower silhouette. Exact photographed conversion/trim unconfirmed."
+    },
+    "redVan": {
+      "formerRoofHeightMeters": 2.363,
+      "roofHeightMeters": 2.047,
+      "reductionMeters": 0.316,
+      "wheelRadiusMeters": 0.335,
+      "wheelbaseMeters": 3.3,
+      "bodyLengthMeters": 5.23,
+      "bodyWidthMeters": 1.974,
+      "parking": "Retained centre(-4.4,17.5), yaw -PI/2 and previous source-terrain fitting. Wheel mesh definition/radius/axles unchanged.",
+      "arch": "Counter-scaled elliptical cuts in profile space become physical-radius wheel arches after body-height conversion; actual tyre-clearance rays pass.",
+      "fixes": [
+        "Raised previously buried rear stop/tail, amber and white reverse lenses onto the exterior rear face; add high centre stop strip and lower reflectors.",
+        "Conform front headlamp/indicator and grille skins to the actual rounded metal using surface rays.",
+        "Exterior mirror glass faces rearward instead of outward; add an interior rear-view mirror.",
+        "Add readable fictional front/rear DEMO FT plates and keep their holders behind the printed faces.",
+        "Replace horizontal placeholder wipers with arms/blades following the windshield; rear wash/wipe is an interpreted option.",
+        "Add roof aerial, side repeaters, fuel-flap seam, plate light and exhaust; retain sliding door, track, other door handles and genuine pane apertures.",
+        "Steering wheel is on the left for the interpreted local vehicle."
+      ]
+    },
+    "northFleet": {
+      "cause": "Catmull-Rom corner overshoot and28/50mm-diameter tube gaskets; rounded A/C and B-pillar tubes amplified the goggles appearance.",
+      "correction": "8mm side/10mm windshield/rear planar bands,1.5mm outside the pane, mitre limit2xwidth with bevels at acute corners. Flat metal pillars and real roof-header infill replace the tubes. Glass apertures/materials, model dimensions and all20 placements stay unchanged."
+    },
+    "inspection": [
+      "HalleSchoolWestVan",
+      "HalleSchoolWestVanFront",
+      "HalleSchoolWestVanSide",
+      "HalleNorthParkingAudi",
+      "HalleNorthParkingNissanRear",
+      "HalleNorthParkingShuttle"
+    ],
+    "limitations": "Dimensions/profile are guided by the period manufacturer drawing. Door/window conversion and hidden trim are interpreted. No source blueprint/photo pixels or real vehicle registrations are published. Parked lamps remain unlit."
+  },
   "schoolNorthParking": {
     "reviewedAt": "2026-12-25T13:37:21.759Z",
     "scope": "School north approach parking on Oebisfelder Weg; western perpendicular slab pocket and eastern parallel curb row",

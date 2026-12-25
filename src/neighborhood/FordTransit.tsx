@@ -1,3 +1,5 @@
+import { transitFittingsLayout } from "./fordTransitFittings";
+import { vehiclePlateTexture } from "./vehiclePlateTexture";
 import { useEffect, useMemo } from "react";
 import {
   BackSide,
@@ -17,6 +19,8 @@ import {
   TRANSIT_DIMENSIONS as D,
   TRANSIT_PARKING,
   transitPlacement,
+  transitBodyPoint,
+  TRANSIT_BODY_SCALE,
 } from "./fordTransitLayout";
 import {
   TRANSIT_WINDSHIELD,
@@ -35,16 +39,29 @@ const Box = ({
   color,
   rotation = [0, 0, 0],
   mirror = false,
+  profile = true,
 }: {
   position: [number, number, number];
   size: [number, number, number];
   color: string;
   rotation?: [number, number, number];
   mirror?: boolean;
+  profile?: boolean;
 }) => (
-  <mesh position={position} rotation={rotation} castShadow receiveShadow>
-    <boxGeometry args={size} />
-    {mirror ? <meshPhysicalMaterial {...MIRROR_MATERIAL} /> : <meshStandardMaterial color={color} roughness={0.5} />}
+  <mesh
+    position={profile ? transitBodyPoint(position) : position}
+    rotation={rotation}
+    castShadow
+    receiveShadow
+  >
+    <boxGeometry
+      args={[size[0], size[1] * (profile ? TRANSIT_BODY_SCALE : 1), size[2]]}
+    />
+    {mirror ? (
+      <meshPhysicalMaterial {...MIRROR_MATERIAL} />
+    ) : (
+      <meshStandardMaterial color={color} roughness={0.5} />
+    )}
   </mesh>
 );
 const panel = (points: [number, number, number][]) => {
@@ -67,35 +84,38 @@ const Seam = ({
   color = "#812027",
   radius = 0.005,
   linear = false,
+  profile = true,
 }: {
   points: [number, number, number][];
   color?: string;
   radius?: number;
   linear?: boolean;
+  profile?: boolean;
 }) => {
   const g = useMemo(() => {
+    const vertices = profile ? points.map(transitBodyPoint) : points;
     const path = new CurvePath<Vector3>();
-    for (let i = 1; i < points.length; i++)
+    for (let i = 1; i < vertices.length; i++)
       path.add(
         new LineCurve3(
-          new Vector3(...points[i - 1]),
-          new Vector3(...points[i]),
+          new Vector3(...vertices[i - 1]),
+          new Vector3(...vertices[i]),
         ),
       );
     return new TubeGeometry(
       linear
         ? path
         : new CatmullRomCurve3(
-            points.map((p) => new Vector3(...p)),
+            vertices.map((p) => new Vector3(...p)),
             false,
             "centripetal",
           ),
-      points.length * 5,
+      vertices.length * 5,
       radius,
       5,
       false,
     );
-  }, [points, radius, linear]);
+  }, [points, radius, linear, profile]);
   useEffect(() => () => g.dispose(), [g]);
   return (
     <mesh geometry={g}>
@@ -172,24 +192,45 @@ export const FordTransit = ({ data }: { data: NeighborhoodData }) => {
     ctx.fillText("Ford", 128, 49);
     const badge = new CanvasTexture(badgeCanvas);
     badge.colorSpace = SRGBColorSpace;
-    const rear = [-1, 1].map(side => glazingPanelGeometry(transitRearWindow(side)));
-    const rearTrim = [-1, 1].map(side => glazingPanelGeometry(transitRearWindow(side, .025), [transitRearWindow(side)]));
-    return { geometry, wind, sides, badge, door, passenger, rear, rearTrim };
+    const rear = [-1, 1].map((side) =>
+      glazingPanelGeometry(transitRearWindow(side)),
+    );
+    const rearTrim = [-1, 1].map((side) =>
+      glazingPanelGeometry(transitRearWindow(side, 0.025), [
+        transitRearWindow(side),
+      ]),
+    );
+    const fittings = transitFittingsLayout(geometry),
+      plate = vehiclePlateTexture("DEMO FT");
+    return {
+      geometry,
+      wind,
+      sides,
+      badge,
+      door,
+      passenger,
+      rear,
+      rearTrim,
+      fittings,
+      plate,
+    };
   }, [placement]);
   useEffect(
     () => () => {
       model.geometry.dispose();
       model.wind.dispose();
       model.sides.forEach((g) => g.dispose());
-      [...model.rear, ...model.rearTrim].forEach(g => g.dispose());
+      [...model.rear, ...model.rearTrim].forEach((g) => g.dispose());
       Object.values(model.passenger).forEach((g) => g.dispose());
       model.badge.dispose();
+      model.plate.dispose();
+      model.fittings.front.forEach((p) => p.geometry.dispose());
     },
     [model],
   );
   return (
     <group
-      name="Red Ford Transit, period MWB medium-roof proportions"
+      name="Red Ford Transit, period MWB low-roof proportions"
       position={[
         TRANSIT_PARKING.center[0],
         placement.base,
@@ -209,18 +250,44 @@ export const FordTransit = ({ data }: { data: NeighborhoodData }) => {
         </mesh>
         {/* Interpreted cabin lining and two front seats give real depth behind glass. */}
         <mesh geometry={model.geometry}>
-          <meshStandardMaterial color="#42484b" roughness={0.92} side={BackSide} />
+          <meshStandardMaterial
+            color="#42484b"
+            roughness={0.92}
+            side={BackSide}
+          />
         </mesh>
         <Box position={[0, 0.53, 0]} size={[1.72, 0.24, 4.9]} color="#343b3c" />
-        <Box position={[0, 1.22, -1.43]} size={[1.65, 0.18, 0.44]} color="#353d40" />
-        {[-.43, .43].map(x => <group key={x} name="Interpreted front seat">
-          <Box position={[x, .94, -.65]} size={[.53, .16, .56]} color="#3d4447" />
-          <Box position={[x, 1.28, -.36]} size={[.53, .64, .16]} color="#3d4447" rotation={[-.1, 0, 0]} />
-          <Box position={[x, 1.70, -.34]} size={[.31, .23, .12]} color="#343c40" />
-        </group>)}
-        <mesh position={[.43, 1.33, -1.13]} rotation={[-.45, 0, 0]}>
-          <torusGeometry args={[.18, .018, 8, 24]} />
-          <meshStandardMaterial color="#252d30" roughness={.8} />
+        <Box
+          position={[0, 1.22, -1.43]}
+          size={[1.65, 0.18, 0.44]}
+          color="#353d40"
+        />
+        {[-0.43, 0.43].map((x) => (
+          <group key={x} name="Interpreted front seat">
+            <Box
+              position={[x, 0.94, -0.65]}
+              size={[0.53, 0.16, 0.56]}
+              color="#3d4447"
+            />
+            <Box
+              position={[x, 1.28, -0.36]}
+              size={[0.53, 0.64, 0.16]}
+              color="#3d4447"
+              rotation={[-0.1, 0, 0]}
+            />
+            <Box
+              position={[x, 1.7, -0.34]}
+              size={[0.31, 0.23, 0.12]}
+              color="#343c40"
+            />
+          </group>
+        ))}
+        <mesh
+          position={transitBodyPoint([-0.43, 1.33, -1.13])}
+          rotation={[-0.45, 0, 0]}
+        >
+          <torusGeometry args={[0.18, 0.018, 8, 24]} />
+          <meshStandardMaterial color="#252d30" roughness={0.8} />
         </mesh>
         {[-1, 1].flatMap((side) =>
           [placement.frontAxle, placement.rearAxle].map((z) => (
@@ -246,6 +313,7 @@ export const FordTransit = ({ data }: { data: NeighborhoodData }) => {
             />
           </mesh>
           <Seam
+            profile={false}
             points={model.door.seam}
             color="#6e1822"
             radius={0.009}
@@ -272,17 +340,20 @@ export const FordTransit = ({ data }: { data: NeighborhoodData }) => {
             <meshPhysicalMaterial {...VEHICLE_GLASS_MATERIAL} />
           </mesh>
           <Box
+            profile={false}
             position={model.door.track.position}
             size={model.door.track.size}
             color="#50575a"
           />
           <Box
+            profile={false}
             position={model.door.handle.position}
             size={model.door.handle.size}
             color="#303a3e"
           />
         </group>
         <Seam
+          profile={false}
           points={[...TRANSIT_WINDSHIELD, TRANSIT_WINDSHIELD[0]]}
           color="#343c3e"
           radius={0.018}
@@ -291,6 +362,7 @@ export const FordTransit = ({ data }: { data: NeighborhoodData }) => {
         {[-1, 1].map((side) => (
           <group key={side}>
             <Seam
+              profile={false}
               points={[...transitCabSide(side), transitCabSide(side)[0]]}
               color="#343c3e"
               radius={0.018}
@@ -324,50 +396,16 @@ export const FordTransit = ({ data }: { data: NeighborhoodData }) => {
                 color="#3f4648"
               />
             ) : null}
-            <Box
-              position={[side * 1.05, 1.39, -1.26]}
-              size={[0.15, 0.035, 0.075]}
-              color="#383e40"
-            />
-            <Box
-              position={[side * 1.11, 1.48, -1.24]}
-              size={[0.14, 0.28, 0.14]}
-              color="#343b3d"
-            />
-            <Box
-              position={[side * 1.184, 1.48, -1.24]}
-              size={[0.008, 0.22, 0.11]}
-              color="#81959d"
-              mirror
-            />
-            <Box
-              position={[side * 0.84, 1.05, -2.48]}
-              size={[0.2, 0.35, 0.08]}
-              color="#dde0ca"
-              rotation={[-0.2, 0, 0]}
-            />
-            <Box
-              position={[side * 0.85, 0.91, -2.52]}
-              size={[0.16, 0.06, 0.085]}
-              color="#cfa75c"
-            />
-            <Box
-              position={[side * 0.91, 1.02, 2.517]}
-              size={[0.13, 0.45, 0.04]}
-              color="#9f2029"
-            />
-            <Box
-              position={[side * 0.91, 1.12, 2.54]}
-              size={[0.12, 0.1, 0.018]}
-              color="#cdb9a0"
-            />
-            <Box
-              position={[side * 0.91, 0.91, 2.54]}
-              size={[0.12, 0.13, 0.018]}
-              color="#e13d36"
-            />
-            <mesh geometry={model.rear[side === -1 ? 0 : 1]}><meshPhysicalMaterial {...VEHICLE_GLASS_MATERIAL} /></mesh>
-            <mesh geometry={model.rearTrim[side === -1 ? 0 : 1]}><meshStandardMaterial color="#283438" roughness={.8} side={DoubleSide} /></mesh>
+            <mesh geometry={model.rear[side === -1 ? 0 : 1]}>
+              <meshPhysicalMaterial {...VEHICLE_GLASS_MATERIAL} />
+            </mesh>
+            <mesh geometry={model.rearTrim[side === -1 ? 0 : 1]}>
+              <meshStandardMaterial
+                color="#283438"
+                roughness={0.8}
+                side={DoubleSide}
+              />
+            </mesh>
             <Seam
               points={[
                 [side * 0.86, 0.64, 2.577],
@@ -408,29 +446,6 @@ export const FordTransit = ({ data }: { data: NeighborhoodData }) => {
           size={[1.96, 0.21, 0.13]}
           color="#42494b"
         />
-        <Box
-          position={[0, 0.91, -2.57]}
-          size={[1.26, 0.24, 0.036]}
-          color="#343c3e"
-        />
-        {[0.84, 0.91, 0.98].map((y) => (
-          <Box
-            key={y}
-            position={[0, y, -2.59]}
-            size={[1.18, 0.018, 0.024]}
-            color="#777f7e"
-          />
-        ))}
-        <Box
-          position={[0, 0.65, -2.608]}
-          size={[0.46, 0.11, 0.015]}
-          color="#d9dccf"
-        />
-        <Box
-          position={[-0.3, 0.87, 2.563]}
-          size={[0.46, 0.11, 0.015]}
-          color="#d9dccf"
-        />
         <Seam
           points={[
             [0, 0.61, 2.58],
@@ -450,7 +465,7 @@ export const FordTransit = ({ data }: { data: NeighborhoodData }) => {
             color="#aa2732"
           />
         ))}
-        <mesh position={[0, 1.12, -2.582]} rotation={[0, Math.PI, 0]}>
+        <mesh position={model.fittings.frontBadge} rotation={[0, Math.PI, 0]}>
           <planeGeometry args={[0.18, 0.072]} />
           <meshStandardMaterial
             map={model.badge}
@@ -458,7 +473,7 @@ export const FordTransit = ({ data }: { data: NeighborhoodData }) => {
             roughness={0.45}
           />
         </mesh>
-        <mesh position={[0.36, 1.15, 2.564]}>
+        <mesh position={transitBodyPoint([0.36, 1.15, 2.564])}>
           <planeGeometry args={[0.14, 0.057]} />
           <meshStandardMaterial
             map={model.badge}
@@ -466,17 +481,100 @@ export const FordTransit = ({ data }: { data: NeighborhoodData }) => {
             roughness={0.45}
           />
         </mesh>
-        {[-0.4, 0.4].map((x) => (
-          <Seam
-            key={x}
-            points={[
-              [x - 0.18, 1.4, -1.71],
-              [x + 0.19, 1.41, -1.7],
-            ]}
-            color="#343b3d"
-            radius={0.008}
-          />
-        ))}
+        <group name="Inspected low-roof fittings: exterior-facing lamps and mirrors">
+          {model.fittings.front.map((f) => (
+            <mesh
+              key={f.name}
+              name={f.name}
+              geometry={f.geometry}
+              receiveShadow
+            >
+              {f.kind === "lens" ? (
+                <meshPhysicalMaterial
+                  {...VEHICLE_GLASS_MATERIAL}
+                  color="#eef2ee"
+                  attenuationDistance={1}
+                  roughness={0.12}
+                />
+              ) : (
+                <meshPhysicalMaterial
+                  color={
+                    f.kind === "dark"
+                      ? "#283033"
+                      : f.kind === "amber"
+                        ? "#c96b1b"
+                        : "#bbc5c7"
+                  }
+                  roughness={0.26}
+                  metalness={f.kind === "silver" ? 0.72 : 0.12}
+                  clearcoat={1}
+                  side={DoubleSide}
+                />
+              )}
+            </mesh>
+          ))}
+          {model.fittings.blocks.map((f) => (
+            <group key={f.name} name={f.name}>
+              <Box
+                profile={false}
+                position={f.position}
+                size={f.size}
+                color={f.color}
+                mirror={f.mirror}
+              />
+            </group>
+          ))}
+          {model.fittings.strokes.map((f, i) => (
+            <group key={f.name + i} name={f.name}>
+              <Seam
+                profile={false}
+                points={f.points}
+                color="#293235"
+                radius={f.radius}
+                linear
+              />
+            </group>
+          ))}
+          {model.fittings.plates.map((f) => (
+            <group
+              key={f.name}
+              name={f.name}
+              position={f.position}
+              rotation={[0, f.rotation, 0]}
+            >
+              <mesh position={[0, 0, -0.008]}>
+                <boxGeometry args={[0.536, 0.125, 0.009]} />
+                <meshStandardMaterial color="#242b2d" roughness={0.6} />
+              </mesh>
+              <mesh>
+                <planeGeometry args={[0.52, 0.11]} />
+                <meshStandardMaterial map={model.plate} roughness={0.5} />
+              </mesh>
+            </group>
+          ))}
+          <mesh
+            name="exhaust tailpipe"
+            position={model.fittings.exhaust.position}
+            rotation={[Math.PI / 2, 0, 0]}
+          >
+            <cylinderGeometry
+              args={[
+                model.fittings.exhaust.radius,
+                model.fittings.exhaust.radius,
+                model.fittings.exhaust.length,
+                12,
+                1,
+                true,
+              ]}
+            />
+            <meshStandardMaterial
+              color="#6e7777"
+              metalness={0.75}
+              roughness={0.55}
+              side={DoubleSide}
+            />
+          </mesh>
+        </group>
       </group>
     </group>
   );

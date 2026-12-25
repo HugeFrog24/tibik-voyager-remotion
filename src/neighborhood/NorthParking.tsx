@@ -1,6 +1,6 @@
+import { vehiclePlateTexture } from "./vehiclePlateTexture";
 import { useEffect, useMemo } from "react";
 import {
-  CanvasTexture,
   Color,
   DataTexture,
   DoubleSide,
@@ -8,7 +8,6 @@ import {
   RepeatWrapping,
   RGBAFormat,
   MeshPhysicalMaterial,
-  SRGBColorSpace,
 } from "three";
 import { parkingVehicleMaterials } from "./parkingVehicleMaterials";
 import { parkingVehicleGeometry } from "./parkingVehicleGeometry";
@@ -19,37 +18,6 @@ import {
 } from "./northParkingLayout";
 import { groundNoise, groundSurfaceGeometry } from "./groundSurfaceGeometry";
 import type { NeighborhoodData } from "./neighborhoodData";
-
-const plateTexture = (text: string) => {
-  const c = document.createElement("canvas");
-  c.width = 520;
-  c.height = 110;
-  const ctx = c.getContext("2d")!;
-  ctx.fillStyle = "#e4e6d9";
-  ctx.fillRect(0, 0, 520, 110);
-  ctx.strokeStyle = "#222b2c";
-  ctx.lineWidth = 7;
-  ctx.strokeRect(4, 4, 512, 102);
-  ctx.fillStyle = "#204e83";
-  ctx.fillRect(8, 8, 42, 94);
-  ctx.fillStyle = "#f2d85b";
-  for (let i = 0; i < 12; i++) {
-    const a = (i * Math.PI) / 6;
-    ctx.beginPath();
-    ctx.arc(29 + Math.sin(a) * 11, 31 + Math.cos(a) * 11, 2, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.fillStyle = "white";
-  ctx.font = "bold 26px sans-serif";
-  ctx.fillText("D", 20, 86);
-  ctx.fillStyle = "#172022";
-  ctx.font = "bold 66px monospace";
-  ctx.textAlign = "center";
-  ctx.fillText(text, 286, 80);
-  const texture = new CanvasTexture(c);
-  texture.colorSpace = SRGBColorSpace;
-  return texture;
-};
 
 /** Parked fleet is part of the continuous source-coordinate scene. Shared
  * prototypes/material batches keep fittings economical in the full campus. */
@@ -79,7 +47,7 @@ export const NorthParking = ({ data }: { data: NeighborhoodData }) => {
     [layout],
   );
   const plates = useMemo(
-    () => layout.map((c) => plateTexture(c.plate)),
+    () => layout.map((c) => vehiclePlateTexture(c.plate)),
     [layout],
   );
   const grain = useMemo(() => {

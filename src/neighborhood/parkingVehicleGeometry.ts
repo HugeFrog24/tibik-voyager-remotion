@@ -18,6 +18,7 @@ import {
   mergeVertices,
 } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { glazingPanelGeometry } from "./glazingGeometry.ts";
+import { vehicleWindowGasket } from "./vehicleWindowGasket.ts";
 import type { ParkingVehicleSpec } from "./parkingVehicleSpecs.ts";
 
 type Point = [number, number, number];
@@ -293,7 +294,7 @@ export const parkingVehicleGeometry = (s: ParkingVehicleSpec) => {
     for (const win of windows) {
       quad(p, "glass", win);
       panes.push(win);
-      line(p, "rubber", [...win, win[0]], 0.014);
+      add(p, "rubber", vehicleWindowGasket(win, 0.008));
     }
     // Belt ledge and B pillar read through transparent glass.
     line(
@@ -306,12 +307,12 @@ export const parkingVehicleGeometry = (s: ParkingVehicleSpec) => {
       ],
       0.007,
     );
-    line(
-      p,
-      "trim",
-      [q(pillar, belt + 0.045, 0.004), q(pillar, roofY - 0.04, 0.004)],
-      0.037,
-    );
+    quad(p, "trim", [
+      q(pillar - 0.035, belt + 0.045, 0.0015),
+      q(pillar - 0.035, roofY - 0.04, 0.0015),
+      q(pillar + 0.035, roofY - 0.04, 0.0015),
+      q(pillar + 0.035, belt + 0.045, 0.0015),
+    ]);
     // Two door outlines and recessed, body-colour pull handles on each side.
     for (const [a, b] of [
       [cowl + 0.03, pillar],
@@ -398,7 +399,7 @@ export const parkingVehicleGeometry = (s: ParkingVehicleSpec) => {
   for (const win of [windshield, rearGlass]) {
     quad(p, "glass", win);
     panes.push(win);
-    line(p, "rubber", [...win, win[0]], 0.025);
+    add(p, "rubber", vehicleWindowGasket(win, 0.01));
   }
   for (let i = 0; i < 10; i++) {
     const z0 = rf + ((rr - rf) * i) / 10,
@@ -416,26 +417,33 @@ export const parkingVehicleGeometry = (s: ParkingVehicleSpec) => {
       ]);
     }
   }
+  // Close the metal header between the curved roof and straight glass edge.
+  // The former fat trim tubes concealed this otherwise open 25-70mm band.
+  for (const z of [rf, rr])
+    for (let i = 0; i < 8; i++) {
+      const a = -1 + i / 4,
+        b = -1 + (i + 1) / 4;
+      quad(p, "paint", [
+        [a * roofW, roofY - 0.025, z],
+        [b * roofW, roofY - 0.025, z],
+        [b * roofW, roofY + 0.045 * (1 - b * b), z],
+        [a * roofW, roofY + 0.045 * (1 - a * a), z],
+      ]);
+    }
   // A/C pillars and bonnet seams follow the sloping glass edges.
   for (const side of [-1, 1]) {
-    line(
-      p,
-      "paint",
-      [
-        [side * (W / 2 - 0.025), belt, cowl],
-        [side * roofW, roofY, rf],
-      ],
-      0.035,
-    );
-    line(
-      p,
-      "paint",
-      [
-        [side * roofW, roofY, rr],
-        [side * (W / 2 - 0.025), belt, tail],
-      ],
-      0.043,
-    );
+    quad(p, "paint", [
+      [side * (W / 2 - 0.025), belt, cowl],
+      [side * roofW, roofY, rf],
+      [side * (roofW - 0.05), roofY - 0.025, rf],
+      [side * sideX(belt + 0.02), belt + 0.02, cowl],
+    ]);
+    quad(p, "paint", [
+      [side * roofW, roofY, rr],
+      [side * (W / 2 - 0.025), belt, tail],
+      [side * sideX(belt + 0.02), belt + 0.02, tail],
+      [side * (roofW - 0.05), roofY - 0.025, rr],
+    ]);
     line(
       p,
       "trim",
