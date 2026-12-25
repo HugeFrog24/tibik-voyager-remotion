@@ -9,6 +9,7 @@ import {
   aquariumBubbles,
   aquariumWaterHeight,
   aquariumShotCamera,
+  aquariumShotFocus,
 } from "../src/neighborhood/aquariumLayout.ts";
 import {
   westHallLayout,
@@ -24,6 +25,10 @@ import {
 } from "../src/neighborhood/schoolFilmSchedule.ts";
 import { formatMovieTime } from "../src/neighborhood/movieClock.ts";
 import { SCHOOL_BELL_DURATION_SECONDS } from "../src/neighborhood/schoolBellSchedule.ts";
+import {
+  brailleBoardCell,
+  brailleBoardDots,
+} from "../src/neighborhood/brailleAlphabet.ts";
 const data = JSON.parse(
   readFileSync("public/neighborhood/halle-oebisfelder/scene.json", "utf8"),
 );
@@ -104,7 +109,7 @@ test("rooted decorations fit the tank and bubbles stay submerged, clear of plant
     assert.deepEqual(aquariumFishPose(3, t), aquariumFishPose(3, t));
 });
 
-test("portrait camera stays inside the actual hall and presents the tank first and complete Braille board last", () => {
+test("fixed-position handheld macro zoom frames the opening pair, tracked fish and final R/S/T letter detail", () => {
   const h = westHallLayout(data),
     camera = new PerspectiveCamera(80, 1080 / 1920, 0.025, 200);
   camera.setViewOffset(
@@ -115,10 +120,15 @@ test("portrait camera stays inside the actual hall and presents the tank first a
     1080,
     1920,
   );
-  let previous: Vector3 | undefined;
+  const firstEye = aquariumShotCamera(data, 0).eye;
+  const poses: ReturnType<typeof aquariumShotCamera>[] = [];
   for (let f = 0; f <= 270; f++) {
     const p = aquariumShotCamera(data, f / 30),
       eye = new Vector3(...p.eye);
+    poses.push(p);
+    assert.deepEqual(p.eye, firstEye, "optical zoom must not move the camera");
+    assert.ok(p.fov >= 14 - 1e-10 && p.fov <= 116 + 1e-10);
+    if (f && f <= 114) assert.ok(p.fov <= poses[f - 1].fov + 1e-10);
     assert.ok(
       eye.x > h.west + 0.15 &&
         eye.x < h.east - 0.15 &&
@@ -126,30 +136,72 @@ test("portrait camera stays inside the actual hall and presents the tank first a
         eye.y < WEST_HALL.height - 0.2,
     );
     assert.ok(hallwayCameraClearance(p.eye, h.boxes, 0.15));
-    if (previous) assert.ok(eye.distanceTo(previous) < 0.004);
-    previous = eye;
     camera.position.copy(aulaWorldPoint(h.r, p.eye));
     camera.lookAt(aulaWorldPoint(h.r, p.target));
+    camera.rotateY(p.yaw);
+    camera.rotateX(p.pitch);
+    camera.rotateZ(p.roll);
     camera.fov = p.fov;
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
+    const tankPoints = [
+      ...[0.78, 1.31].flatMap((y) =>
+        [-0.8, 0.8].map((z) => [h.west + 0.62, y, WEST_HALL.aquariumZ + z]),
+      ),
+    ];
+    const boardPoints = [
+      ...[
+        WEST_HALL.boardY - WEST_HALL.boardHeight / 2,
+        WEST_HALL.boardY + WEST_HALL.boardHeight / 2,
+      ].flatMap((y) =>
+        [-1, 1].map((s) => [
+          h.west + 0.065,
+          y,
+          WEST_HALL.boardZ + (s * WEST_HALL.boardWidth) / 2,
+        ]),
+      ),
+    ];
+    const hero = aquariumFishPose(0, f / 30 + schoolFilmShot("aquarium").at);
+    const fishPoints = [hero.a, hero.b].flatMap((point) =>
+      [-1, 1].flatMap((x) =>
+        [-1, 1].flatMap((y) =>
+          [-1, 1].map((z) => [
+            h.west + 0.32 + point.x + x * hero.radius,
+            point.y + y * hero.radius,
+            WEST_HALL.aquariumZ + point.z + z * hero.radius,
+          ]),
+        ),
+      ),
+    );
+    const detailPoints = [17, 18, 19].flatMap((i) => {
+      const cell = brailleBoardCell(i);
+      return [
+        ...brailleBoardDots(i).flatMap((dot) =>
+          [-1, 1].flatMap((y) =>
+            [-1, 1].map((z) => [
+              h.west + 0.11,
+              WEST_HALL.boardY + dot.position[1] + y * WEST_HALL.brailleRadius,
+              WEST_HALL.boardZ - dot.position[0] + z * WEST_HALL.brailleRadius,
+            ]),
+          ),
+        ),
+        ...[-0.045, 0.045].flatMap((y) =>
+          [-0.04, 0.04].map((z) => [
+            h.west + 0.095,
+            WEST_HALL.boardY + cell.labelY + y,
+            WEST_HALL.boardZ - cell.labelX + z,
+          ]),
+        ),
+      ];
+    });
     const points =
-      f < 30
-        ? [0.78, 1.31].flatMap((y) =>
-            [-0.8, 0.8].map((z) => [h.west + 0.62, y, WEST_HALL.aquariumZ + z]),
-          )
-        : f > 240
-          ? [
-              WEST_HALL.boardY - WEST_HALL.boardHeight / 2,
-              WEST_HALL.boardY + WEST_HALL.boardHeight / 2,
-            ].flatMap((y) =>
-              [-1, 1].map((s) => [
-                h.west + 0.065,
-                y,
-                WEST_HALL.boardZ + (s * WEST_HALL.boardWidth) / 2,
-              ]),
-            )
-          : [];
+      f < 15
+        ? [...tankPoints, ...boardPoints]
+        : f >= 60 && f <= 114
+          ? fishPoints
+          : f >= 204
+            ? detailPoints
+            : [];
     for (const v of points) {
       const p = aulaWorldPoint(h.r, v).project(camera),
         x = (p.x + 1) / 2,
@@ -160,6 +212,63 @@ test("portrait camera stays inside the actual hall and presents the tank first a
       );
     }
   }
+  for (const axis of ["yaw", "pitch", "roll"] as const) {
+    const angles = poses.map((p) => p[axis]);
+    assert.ok(
+      Math.max(...angles) - Math.min(...angles) >
+        (axis === "roll" ? 0.008 : 0.002),
+    );
+    assert.ok(angles.every((a) => Math.abs(a) < 0.015));
+    assert.ok(angles.slice(1).every((a, i) => Math.abs(a - angles[i]) < 0.002));
+  }
+  for (const f of [269, 0, 163, 40])
+    assert.deepEqual(aquariumShotCamera(data, f / 30), poses[f]);
+  assert.ok(Math.abs(poses[75].fov - 14) < 1e-10);
+  assert.ok(Math.abs(poses[240].fov - 18) < 1e-10);
+});
+
+test("lens focus holds the near fish, pulls smoothly in scene metres, then holds the farther board", () => {
+  const h = westHallLayout(data),
+    distance = (t: number, x: number, y: number, z: number) =>
+      new Vector3(...aquariumShotCamera(data, t).eye).distanceTo(
+        new Vector3(x, y, z),
+      ),
+    near = (t: number) => {
+      const p = aquariumFishPose(0, t + schoolFilmShot("aquarium").at).position;
+      return distance(
+        t,
+        h.west + 0.32 + p[0],
+        p[1],
+        WEST_HALL.aquariumZ + p[2],
+      );
+    },
+    far = (t: number) =>
+      distance(
+        t,
+        h.west + 0.11,
+        WEST_HALL.boardY + brailleBoardCell(18).y - 0.078,
+        WEST_HALL.boardZ - brailleBoardCell(18).x - 0.039,
+      );
+  assert.ok(far(0) - near(0) > 0.8);
+  for (const t of [0, 1, 2, 3.8])
+    assert.equal(aquariumShotFocus(data, t).distance, near(t));
+  for (const t of [6.8, 7, 8, 9])
+    assert.equal(aquariumShotFocus(data, t).distance, far(t));
+  let previous = near(0);
+  for (let f = 0; f <= 270; f++) {
+    const focus = aquariumShotFocus(data, f / 30);
+    assert.ok(Math.abs(focus.distance - previous) < 0.04);
+    assert.ok(focus.distance >= near(f / 30) && focus.distance <= far(f / 30));
+    assert.ok(focus.range >= 0.18 && focus.range <= 0.8);
+    previous = focus.distance;
+  }
+  assert.ok(
+    aquariumShotFocus(data, 3.8 + 1 / 30).distance - near(3.8 + 1 / 30) <
+      0.0001,
+  );
+  assert.ok(
+    far(6.8 - 1 / 30) - aquariumShotFocus(data, 6.8 - 1 / 30).distance < 0.0001,
+  );
 });
 
 test("three-second hook leads to aquarium at 08:15 with a full, single scheduled break bell", () => {

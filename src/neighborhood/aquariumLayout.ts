@@ -1,6 +1,8 @@
 import { Vector3 } from "three";
 import { westHallLayout, WEST_HALL } from "./westHallLayout.ts";
 import type { NeighborhoodData } from "./neighborhoodData.ts";
+import { schoolFilmShot } from "./schoolFilmSchedule.ts";
+import { brailleBoardCell } from "./brailleAlphabet.ts";
 
 /** Existing cabinet/tank dimensions; contents use tank-local metres. */
 export const AQUARIUM = {
@@ -73,17 +75,82 @@ export const aquariumBubbles = (seconds: number) =>
     };
   });
 
+const lensEase = (value: number) => {
+  const u = Math.max(0, Math.min(1, value));
+  return u * u * u * (u * (u * 6 - 15) + 10);
+};
+const boardPull = (seconds: number) => lensEase((seconds - 3.8) / 3);
+const shotSubjects = (data: NeighborhoodData, seconds: number) => {
+  const h = westHallLayout(data),
+    fish = aquariumFishPose(0, seconds + schoolFilmShot("aquarium").at),
+    cell = brailleBoardCell(18);
+  return {
+    fish: new Vector3(
+      h.west + 0.32 + fish.position[0],
+      fish.position[1],
+      WEST_HALL.aquariumZ + fish.position[2],
+    ),
+    // S, with R/T and their print labels alongside it, using the real mounted cells.
+    board: new Vector3(
+      h.west + 0.11,
+      WEST_HALL.boardY + cell.y - 0.078,
+      WEST_HALL.boardZ - cell.x - 0.039,
+    ),
+  };
+};
+
+/** Fixed operator position: optical zoom, tank hold, then pan/zoom to the board.
+ * Incommensurate angular frequencies combine framing drift and hand tremor. */
 export const aquariumShotCamera = (data: NeighborhoodData, seconds: number) => {
   const h = westHallLayout(data),
-    u = Math.max(0, Math.min(1, seconds / 9)),
-    s = u * u * (3 - 2 * u);
+    t = Math.max(0, Math.min(9, seconds)),
+    zoom = lensEase((t - 0.6) / 1.4),
+    pan = boardPull(t),
+    subjects = shotSubjects(data, t),
+    target = new Vector3(h.west + 0.1, 1.4, 8.45)
+      .lerp(subjects.fish, zoom)
+      .lerp(subjects.board, pan),
+    // Interpolate lens magnification geometrically rather than cropping the image.
+    lens =
+      Math.tan((116 * Math.PI) / 360) *
+      (Math.tan((14 * Math.PI) / 360) / Math.tan((116 * Math.PI) / 360)) **
+        zoom *
+      (Math.tan((18 * Math.PI) / 360) / Math.tan((14 * Math.PI) / 360)) ** pan,
+    fov = (Math.atan(lens) * 360) / Math.PI,
+    steadiness = 0.2 + (0.8 * lens) / Math.tan((116 * Math.PI) / 360);
+  target.y += 0.06 * pan; // Include the print labels above the raised-dot cells.
   return {
-    eye: [h.east - 0.22, 1.8 - 0.3 * s, 8.2 + 0.45 * s],
-    target: [
-      h.west + 0.32 - 0.27 * s,
-      1.08 + 0.5 * s,
-      WEST_HALL.aquariumZ + 0.05 + 2.35 * s,
-    ],
-    fov: 80 - 4 * s,
+    eye: [h.east - 0.3, 1.9, 7.4],
+    target: target.toArray(),
+    yaw:
+      steadiness *
+      (0.008 * Math.sin(t * 0.79 + 0.2) +
+        0.003 * Math.sin(t * 2.13 + 1.4) +
+        0.0015 * Math.sin(t * 5.4 + 2.1)),
+    pitch:
+      steadiness *
+      (0.005 * Math.sin(t * 1.17 + 0.8) +
+        0.0023 * Math.sin(t * 3.43 + 0.2) +
+        0.0009 * Math.sin(t * 7.1 + 0.6)),
+    roll:
+      0.008 * Math.sin(t * 1.05 + 0.4) +
+      0.0035 * Math.sin(t * 2.9 + 1.6) +
+      0.0017 * Math.sin(t * 6.7 + 0.2),
+    fov,
+  };
+};
+
+/** Postprocessing 6.39 measures radial camera distance in scene metres.
+ * Hold fish focus through the first zoom and hold; pull with the pan, then hold.
+ * No damped autofocus or dependence on previously rendered frames. */
+export const aquariumShotFocus = (data: NeighborhoodData, seconds: number) => {
+  const eye = new Vector3(...aquariumShotCamera(data, seconds).eye),
+    { fish, board } = shotSubjects(data, seconds),
+    progress = boardPull(seconds);
+  return {
+    distance:
+      eye.distanceTo(fish) * (1 - progress) + eye.distanceTo(board) * progress,
+    range: 0.18 + 0.62 * progress,
+    bokehScale: 5,
   };
 };

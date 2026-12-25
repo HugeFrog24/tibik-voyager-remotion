@@ -178,10 +178,30 @@ the subtle camera motion and character motion use movie seconds.
 
 The nine-second shot follows the classroom at film second 25 / frame 750 and
 starts at story time 08:15. It lets the supplied bell finish naturally. The
-camera begins over the tank rim to show the water, then pans toward the full
-Braille board with a mild lens zoom. It stays in the existing first-floor
+camera begins diagonally with both subjects visible, then uses a substantial
+lens zoom to track a fish, before panning/refocusing to a few Braille letters.
+It stays in the existing first-floor
 Westflur; the cabinet, board and intervening ficus retain their registration.
 The North establishment now lasts three seconds and keeps its complete move.
+
+The operator stays at one position throughout. The first 0.6 seconds establish
+both objects; the lens zooms to a 14-degree vertical field of view by second 2,
+holds the tracked fish until second 3.8, then pans and pulls focus through second
+6.8. The final 18-degree view holds the R/S/T group and their printed labels.
+This is about thirteen times the opening magnification at the fish hold, using
+the perspective lens rather than cropping a raster image. Small, uneven yaw,
+pitch and roll combine separate frequencies. Yaw/pitch tremor is reduced at high
+magnification, while the viewpoint remains fixed. All motion is frame-addressed.
+
+`AquariumFocus` uses the existing postprocessing stack's documented
+[depth-of-field effect](https://react-postprocessing.docs.pmnd.rs/effects/depth-of-field)
+with focus distances in scene metres. It follows the tracked fish, then the
+actual S cell. The depth buffer separates foreground and background; it is a
+raster lens approximation, with limitations around transparent edges, not a
+physical lens ray tracer. A fixed ACES filmic pass preserves the scene's tone
+mapping without history-dependent exposure. The standalone shot has a
+`depthOfField` toggle for comparison. Camera and focus are computed from the
+frame, following [Remotion's ThreeCanvas guidance](https://www.remotion.dev/docs/three-canvas).
 
 `SchoolAquarium` is shared with the existing hallway inspections. Eight fish
 follow deterministic elliptical circuits with articulated tails and fins.
@@ -285,8 +305,8 @@ actual bell and ambience samples and reproduces the original peak overrun when
 the ambience dip is removed. All 264 code tests and eight Python QA controls
 passed in that review. Local reports are under `outputs/classroom-pov-review/`.
 
-Current aquarium and hook previews are reviewed under `outputs/aquarium-review/`.
-The new nine-second aquarium export has 270 native frames and the three-second
+The earlier aquarium pan and hook previews are reviewed under `outputs/aquarium-review/`.
+That nine-second aquarium export has 270 native frames and the three-second
 North preview has 90. Both pass the existing screen with no flash candidates,
 duplicate frames or motion spikes. Aquarium bell audio correlates 0.999990 with
 the supplied recording. The 34-second AAC soundtrack with bells at seconds 16
@@ -302,6 +322,18 @@ conservative fish capsules against other fish, the tank, substrate, waterline
 and the rear planting zone; bubbles and rooted decorations have separate bounds.
 Camera checks cover the actual hallway and portrait framing. Audio regressions
 check both complete bell/ambience overlaps. These checks complement visual review.
+
+The later handheld/macro revision is reviewed under `outputs/aquarium-focus/`:
+native stills cover the diagonal overview, tracked fish, focus pull and letter
+detail, with an all-sharp comparison. Fresh-page replay checks compare the
+standalone shot with its main-timeline entry. Regression checks keep the camera
+position fixed, constrain angular motion, protect subject/label framing, and
+match focus to the actual animated fish and mounted letters. This revision has
+not overwritten the earlier aquarium MP4; that file shows the prior camera move.
+All 271 code tests, lint, strict Knip and dependency checks pass. The fish-hold
+and letter-detail PNGs match their main-timeline frames 825 and 990 byte for
+byte on fresh pages. The close-up also exposed a tail/body seam; a small caudal
+joint now closes it within the existing conservative fish collision envelope.
 
 ## Classroom dressing
 

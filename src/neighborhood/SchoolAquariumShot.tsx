@@ -7,9 +7,11 @@ import { schoolFilmShot } from "./schoolFilmSchedule";
 const Inner = ({
   playBell = true,
   showAttribution = true,
+  depthOfField = true,
 }: {
   playBell?: boolean;
   showAttribution?: boolean;
+  depthOfField?: boolean;
 }) => (
   <SchoolStoryTime shot="aquarium">
     <AbsoluteFill>
@@ -21,6 +23,7 @@ const Inner = ({
         lightsOn
         showLegend={false}
         aquariumShot
+        depthOfField={depthOfField}
       />
       {showAttribution ? (
         <div
@@ -47,6 +50,12 @@ export const SchoolAquariumShot = Interactive.create({
   Component: Inner,
   layout: "absolute-fill",
   schema: {
+    depthOfField: {
+      type: "boolean",
+      default: true,
+      hiddenFromList: false,
+      description: "Lens focus pull from the fish tank to the Braille board",
+    },
     playBell: {
       type: "boolean",
       default: true,

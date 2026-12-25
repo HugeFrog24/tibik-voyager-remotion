@@ -84,6 +84,10 @@ const Fish = ({ id, seconds }: { id: number; seconds: number }) => {
         <sphereGeometry args={[1, 20, 12]} />
         <meshStandardMaterial color={color} roughness={0.38} />
       </mesh>
+      <mesh position={[0, 0, -0.059]} scale={[0.008, 0.01, 0.014]}>
+        <sphereGeometry args={[1, 12, 8]} />
+        <meshStandardMaterial color={color} roughness={0.38} />
+      </mesh>
       <group position={[0, 0, -0.062]} rotation={[0, p.tail, 0]}>
         <mesh
           position={[0, 0, -0.025]}

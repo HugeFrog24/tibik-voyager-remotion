@@ -11,6 +11,7 @@ import {
 } from "remotion";
 import { PCFShadowMap, PerspectiveCamera, Object3D } from "three";
 import { aquariumShotCamera } from "./aquariumLayout";
+import { AquariumFocus } from "./AquariumFocus";
 import { SOCIAL_SAFE_FRAME } from "../socialSafeFrame";
 import { useSchoolStoryTime } from "./SchoolStoryTime";
 import { solarLighting } from "./solarLighting";
@@ -46,6 +47,12 @@ const AulaCamera = ({
     camera.position.copy(aulaWorldPoint(r, c.eye));
     camera.up.set(0, 1, 0);
     camera.lookAt(aulaWorldPoint(r, c.target));
+    if (aquariumShot) {
+      const handheld = aquariumShotCamera(data, frame / fps);
+      camera.rotateY(handheld.yaw);
+      camera.rotateX(handheld.pitch);
+      camera.rotateZ(handheld.roll);
+    }
     if (camera instanceof PerspectiveCamera) {
       camera.fov = c.fov;
       if (aquariumShot)
@@ -71,12 +78,14 @@ export const AulaScene = ({
   showLegend,
   serviceDoorOpen = 1,
   aquariumShot = false,
+  depthOfField = true,
 }: {
   view: AulaView;
   lightsOn: boolean;
   showLegend: boolean;
   serviceDoorOpen?: number;
   aquariumShot?: boolean;
+  depthOfField?: boolean;
 }) => {
   const { width, height } = useVideoConfig();
   const data = useSchoolData("Loading the registered west Aula", "Aula data");
@@ -217,6 +226,7 @@ export const AulaScene = ({
                   : undefined
               }
             />
+            {aquariumShot && depthOfField ? <AquariumFocus data={data} /> : null}
           </SchoolFoliageProvider>
         </ThreeCanvas>
       ) : null}
