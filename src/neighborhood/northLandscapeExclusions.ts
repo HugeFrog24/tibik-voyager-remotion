@@ -32,6 +32,7 @@ import { courtyardPanels, courtyardEntrance } from "./schoolCourtyardLayout.ts";
 import { northAlternativeEntranceLayout } from "./northAlternativeEntranceLayout.ts";
 import { northSideAccessLayout } from "./northSideAccessLayout.ts";
 import { eastPanels, gymEntranceStairsLayout } from "./schoolEastLayout.ts";
+import { northBackgroundPaths } from "./northBackgroundLayout.ts";
 import { sportsCornerGardenLayout } from "./sportsCornerGardenLayout.ts";
 import { perimeterFenceRoutes } from "./perimeterFenceLayout.ts";
 
@@ -146,7 +147,7 @@ export const northLandscapeExclusions = (
       [-30, -87],
     ],
     rectangle(78.8, -150, 82.8, -102),
-    rectangle(158.5, -150, 162.6, -105),
+    ...northBackgroundPaths().filter((p) => p.kind === "paved").map((p) => p.polygon),
     [
       [115, -147],
       [119, -147],

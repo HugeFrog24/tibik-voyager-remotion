@@ -1,5 +1,9 @@
 # School movie verification — 26 December 2026
 
+This is the historical87-second export record for the source commit below.
+The later85.5-second timeline and northern-strip completion are described in
+[the newer pass](NORTHERN_BACKGROUND.md); its full MP4 has not yet been re-exported.
+
 The consolidated export is **87 seconds, 1080 × 1920, 30 fps, 2610 frames**.
 Part 1 remains 34 seconds and Part 2 is 53 seconds. The final file is
 `renders/school-movie-full.mp4`, rendered with Remotion's bundled browser,

@@ -17,6 +17,7 @@ import { perimeterPlantingLayout } from "./perimeterPlantingLayout.ts";
 import type { GroundPoint } from "./sceneTypes.ts";
 import { northParkingGroundLayout } from "./northParkingLayout.ts";
 import { SCHOOL_NORTH, ENTRANCE_PAVING } from "./schoolNorthLayout.ts";
+import { NORTH_BACKGROUND_REGION, northBackgroundLayout } from "./northBackgroundLayout.ts";
 
 /** Close the user-identified bare verge against the modeled sidewalk. Retain the
  * aerial estimates for tree/shrub registration; only the turf edge is refined. */
@@ -158,12 +159,15 @@ export const northLandscapeLayout = (data: NeighborhoodData) => {
   const lawns = NORTH_LAWN_REGIONS.flatMap((region) =>
     groundPolygonRemainder(
       [lawnBoundary(region)],
-      [...obstacles, ...parking],
+      [...obstacles, ...parking, NORTH_BACKGROUND_REGION],
     ).map((polygon) => ({
       id: region.id,
       scope: region.scope,
       polygon,
     })),
   );
+  lawns.push(...northBackgroundLayout(data).lawns.map((polygon) => ({
+    id: "northern-background-lawn", scope: "context", polygon,
+  })));
   return { trees, shrubs, lawns };
 };

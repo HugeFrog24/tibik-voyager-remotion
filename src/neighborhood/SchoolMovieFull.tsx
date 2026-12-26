@@ -13,7 +13,7 @@ import {
   SCHOOL_FULL_THEME_AUDIO as music,
 } from "../schoolThemeAudio";
 import { SocialSafeArea } from "../SocialSafeArea";
-/** One 87s film. Sequence-local clocks/cameras retain their existing schedules;
+/** One 85.5s film. Sequence-local clocks/cameras retain their existing schedules;
  * one continuous source runs through the morning-to-afternoon edit. */
 export const SchoolMovieFull = ({
   showSafeArea = false,
@@ -41,13 +41,13 @@ export const SchoolMovieFull = ({
         )}
       />
       <Sequence
-        durationInFrames={34 * fps}
+        durationInFrames={32.5 * fps}
         name="Morning — arrival, classroom and aquarium"
       >
         <SchoolMovieTimeline includeAudio={!SCHOOL_THEME_AUDIO.enabled} />
       </Sequence>
       <Sequence
-        from={34 * fps}
+        from={32.5 * fps}
         durationInFrames={53 * fps}
         name="Afternoon — Aula, courtyard and departure"
       >

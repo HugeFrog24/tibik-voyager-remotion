@@ -12,7 +12,7 @@ import { unexpectedSilences } from "../scripts/lib/silence-intervals.mjs";
 test("the supplied theme keeps headroom, ends with a release and restarts on a separate section pickup", () => {
   assert.ok(existsSync(`public/${SCHOOL_THEME_AUDIO.file}`));
   assert.ok(SCHOOL_THEME_AUDIO.gain <= 0.5 && SCHOOL_THEME_AUDIO.gain > 0);
-  assert.equal(schoolThemeMix(1).cue.sourceIn, 0);
+  assert.equal(schoolThemeMix(1).cue.sourceIn, 1.5);
   assert.ok(schoolThemeMix(2).cue.sourceIn > 34);
   for (const part of [1, 2] as const) {
     const cue = schoolThemeMix(part).cue,
@@ -46,12 +46,12 @@ test("the supplied theme keeps headroom, ends with a release and restarts on a s
   }
 });
 
-test("the 87-second full composition keeps one music source across the act boundary with only the final fade", () => {
+test("the 85.5-second full composition keeps one music source across the act boundary with only the final fade", () => {
   const root = readFileSync("src/Root.tsx", "utf8"),
     full = readFileSync("src/neighborhood/SchoolMovieFull.tsx", "utf8");
   assert.match(
     root,
-    /id="HalleSchoolMovieFull"[^>]*durationInFrames=\{2610\}[^>]*fps=\{30\}[^>]*width=\{1080\}[^>]*height=\{1920\}/,
+    /id="HalleSchoolMovieFull"[^>]*durationInFrames=\{2565\}[^>]*fps=\{30\}[^>]*width=\{1080\}[^>]*height=\{1920\}/,
   );
   assert.equal((full.match(/<Html5Audio/g) || []).length, 1);
   assert.equal(
@@ -62,7 +62,7 @@ test("the 87-second full composition keeps one music source across the act bound
   assert.equal(SCHOOL_FULL_THEME_AUDIO.file, SCHOOL_THEME_AUDIO.file);
   assert.ok(SCHOOL_FULL_THEME_AUDIO.fadeOut >= 1);
   assert.equal(SCHOOL_FULL_THEME_AUDIO.fadeOut, 2);
-  assert.match(full, /from=\{34 \* fps\}/);
+  assert.match(full, /from=\{32\.5 \* fps\}/);
 });
 
 test("prepared theme files have exact sample lengths, real decaying release audio and matching provenance", () => {

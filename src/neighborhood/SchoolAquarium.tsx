@@ -6,6 +6,7 @@ import { useSchoolStoryTime } from "./SchoolStoryTime";
 import {
   AQUARIUM,
   AQUARIUM_PLANTS,
+  AQUARIUM_FISH_COLORS,
   aquariumFishPose,
   aquariumBubbles,
   aquariumWaterHeight,
@@ -73,7 +74,7 @@ const WaterSurface = ({ seconds }: { seconds: number }) => {
 
 const Fish = ({ id, seconds }: { id: number; seconds: number }) => {
   const p = aquariumFishPose(id, seconds),
-    color = ["#e9ad43", "#e87448", "#93bdc1", "#d8c86d"][id % 4];
+    color = AQUARIUM_FISH_COLORS[id % AQUARIUM_FISH_COLORS.length];
   return (
     <group
       name={`Swimming fish ${id + 1}`}
@@ -82,11 +83,11 @@ const Fish = ({ id, seconds }: { id: number; seconds: number }) => {
     >
       <mesh scale={[0.024, 0.027, 0.059]} castShadow>
         <sphereGeometry args={[1, 20, 12]} />
-        <meshStandardMaterial color={color} roughness={0.38} />
+        <meshStandardMaterial color={color} roughness={0.38} envMapIntensity={0.35} />
       </mesh>
       <mesh position={[0, 0, -0.059]} scale={[0.008, 0.01, 0.014]}>
         <sphereGeometry args={[1, 12, 8]} />
-        <meshStandardMaterial color={color} roughness={0.38} />
+        <meshStandardMaterial color={color} roughness={0.38} envMapIntensity={0.35} />
       </mesh>
       <group position={[0, 0, -0.062]} rotation={[0, p.tail, 0]}>
         <mesh
@@ -98,6 +99,7 @@ const Fish = ({ id, seconds }: { id: number; seconds: number }) => {
           <meshStandardMaterial
             color={color}
             side={DoubleSide}
+            envMapIntensity={0.35}
             roughness={0.43}
           />
         </mesh>
@@ -120,6 +122,7 @@ const Fish = ({ id, seconds }: { id: number; seconds: number }) => {
             <sphereGeometry args={[1, 10, 6]} />
             <meshStandardMaterial
               color={color}
+              envMapIntensity={0.35}
               transparent
               opacity={0.7}
               depthWrite={false}
@@ -129,7 +132,7 @@ const Fish = ({ id, seconds }: { id: number; seconds: number }) => {
       ))}
       <mesh position={[0, 0.023, -0.009]} scale={[0.004, 0.011, 0.027]}>
         <sphereGeometry args={[1, 10, 6]} />
-        <meshStandardMaterial color={color} />
+        <meshStandardMaterial color={color} envMapIntensity={0.35} />
       </mesh>
     </group>
   );

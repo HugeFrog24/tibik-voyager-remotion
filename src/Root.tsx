@@ -79,12 +79,12 @@ export const RemotionRoot = () => (
     <Folder name="Halle">
       <Folder name="Movie">
         <Folder name="Part-1-Morning">
-        <Composition id="HalleSchoolMovie" component={SchoolMovieTimeline} durationInFrames={1020} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: false }} />
-        <Composition id="HalleSchoolMovieFull" component={SchoolMovieFull} durationInFrames={2610} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: false }} />
-        <Composition id="HalleSchoolMovieFullSafeArea" component={SchoolMovieFull} durationInFrames={2610} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: true }} />
-        <Composition id="HalleSchoolMovieSafeArea" component={SchoolMovieTimeline} durationInFrames={1020} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: true }} />
+        <Composition id="HalleSchoolMovie" component={SchoolMovieTimeline} durationInFrames={975} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: false }} />
+        <Composition id="HalleSchoolMovieFull" component={SchoolMovieFull} durationInFrames={2565} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: false }} />
+        <Composition id="HalleSchoolMovieFullSafeArea" component={SchoolMovieFull} durationInFrames={2565} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: true }} />
+        <Composition id="HalleSchoolMovieSafeArea" component={SchoolMovieTimeline} durationInFrames={975} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: true }} />
         <Folder name="Shots">
-          <Composition id="HalleSchoolEstablishShot" component={SchoolEstablishShot} durationInFrames={90} fps={30} width={1080} height={1920} defaultProps={{ showAttribution: true }} />
+          <Composition id="HalleSchoolEstablishShot" component={SchoolEstablishShot} durationInFrames={45} fps={30} width={1080} height={1920} defaultProps={{ showAttribution: true }} />
           <Composition id="HalleSchoolArrivalShot" component={SchoolArrivalShot} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ frogScale: 0.27, craneHeight: 4.8, orbitDegrees: 60, showAttribution: true }} />
           <Composition id="HalleSchoolClassroomEastDoorShot" component={SchoolClassroomDoorShot} durationInFrames={90} fps={30} width={1080} height={1920} defaultProps={{ inspection: false, showAttribution: true }} />
           <Composition id="HalleSchoolClassroomPOVShot" component={SchoolClassroomPOVShot} durationInFrames={270} fps={30} width={1080} height={1920} defaultProps={{ showArms: true, playBell: true, showAttribution: true }} />
@@ -120,6 +120,10 @@ export const RemotionRoot = () => (
       <Folder name="School">
         <Folder name="Exterior">
           <Folder name="Surrounding-streets">
+            <Folder name="Northern-background">
+              <Composition id="HalleNorthBackgroundMap" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080} defaultProps={{inspection:{location:"Zerbster Straße, northern background strip",subject:"Formal footpath, worn diagonal shortcut and lawn infill",addressCertainty:"Registered DOP20 and retained OSM axes; July2022 Street View approaches. Tree-hidden edges are interpreted.",title:"Northern background · path and lawn alignment",view:"North-up inspection, original source buildings retained"},azimuth:0,altitude:115,distance:0.1,fieldOfView:32,orbit:false,showTrees:false,showLabels:false,focusX:151,focusZ:-128,targetHeight:8,movieClock:{start:"2022-07-15T13:00:00+02:00",timeScale:0}}} />
+              <Composition id="HalleNorthBackgroundPath" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080} defaultProps={{inspection:{location:"Zerbster Straße, northern background strip",subject:"Formal footpath, worn diagonal shortcut and lawn infill",addressCertainty:"Registered DOP20 and retained OSM axes; July2022 Street View approaches. Tree-hidden edges are interpreted.",title:"Northern background · oblique path review",view:"Shared source terrain, buildings and planting"},azimuth:-128,altitude:32,distance:42,fieldOfView:54,orbit:false,showTrees:true,showLabels:false,focusX:151,focusZ:-128,targetHeight:9,movieClock:{start:"2022-07-15T13:00:00+02:00",timeScale:0}}} />
+            </Folder>
             <Folder name="Zscherbener-east-to-Tangermuender">
               <Folder name="Signs-and-fixtures">
                 <Composition id="HalleZscherbenerSchoenebeckerSigns" component={HalleNeighborhoodScene} durationInFrames={720} fps={30} width={1920} height={1080} defaultProps={{

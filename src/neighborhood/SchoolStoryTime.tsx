@@ -1,7 +1,7 @@
 import { createContext, useContext, type ReactNode } from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import {
-  schoolFilmShot,
+  schoolShotAnimationOffset,
   schoolShotTime,
   type SchoolFilmShot,
 } from "./schoolFilmSchedule";
@@ -41,7 +41,7 @@ export const SchoolStoryTime = ({
     <Context.Provider
       value={{
         instant: schoolShotTime(shot, frame, fps),
-        animationOffset: schoolFilmShot(shot).at,
+        animationOffset: schoolShotAnimationOffset(shot),
       }}
     >
       {children}

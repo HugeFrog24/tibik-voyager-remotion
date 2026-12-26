@@ -28,18 +28,17 @@ export const classroomClawdTeaching = (
       seat.seatOffset - deskTip.x,
     );
   };
+  // Four visible explanation points, with three deliberate relocations.
   // Point, hold, then explain the next location. C2 moves have no oscillation
   // during holds. The rigid rod retains its length as the arm follows the grip.
   const keys = [
     [0, 0, 0],
-    [1.7, 0, 0],
-    [2.65, 0.28, 0.43],
-    [3.25, 0.28, 0.43],
-    [4.35, -0.4, -0.35],
-    [5.05, -0.4, -0.35],
-    [6.3, 0.28, 0.43],
-    [6.95, 0.28, 0.43],
-    [8, -0.25, 0.1],
+    [1.9, 0, 0],
+    [2.9, 0.28, 0.43],
+    [4.15, 0.28, 0.43],
+    [5.2, -0.4, -0.35],
+    [6.8, -0.4, -0.35],
+    [7.8, -0.25, 0.1],
     [30, -0.25, 0.1],
   ];
   let height = 0,

@@ -117,7 +117,7 @@ export const schoolEstablishCamera = (
   seconds: number,
   afternoon = false,
 ) => {
-  const u = Math.max(0, Math.min(1, seconds / 3));
+  const u = Math.max(0, Math.min(1, seconds / (afternoon ? 3 : 1.5)));
   const s = u * u * (3 - 2 * u);
   const world = (x: number, y: number, z: number) =>
     new Vector3(
@@ -130,7 +130,9 @@ export const schoolEstablishCamera = (
         Math.cos(SCHOOL_NORTH.yaw) * z,
     );
   const eye = world(
-    afternoon ? 16.5 - 0.9 * s : -16.5 + 0.9 * s,
+    // Morning: a short 1.2m/s sidewalk walk, already moving at the cut-in.
+    // Afternoon keeps its existing camera; the entrance/stair aim is unchanged.
+    afternoon ? 16.5 - 0.9 * s : -17.4 + 1.8 * u,
     0,
     (ENTRANCE_PAVING.sidewalkFront + ENTRANCE_PAVING.sidewalkBack) / 2,
   );

@@ -162,19 +162,25 @@ test("teacher pointer makes coordinated rigid-length moves and holds each explan
       );
   }
   assert.ok(maxY - minY > 0.67);
+  const heldTips = [];
   for (const [a, b] of [
-    [0, 1.7],
-    [2.65, 3.25],
-    [4.35, 5.05],
-    [6.3, 6.95],
-    [8, 9],
-  ])
+    [0, 1.9],
+    [2.9, 4.15],
+    [5.2, 6.8],
+    [7.8, 9],
+  ]) {
     assert.ok(
       classroomClawdTeaching(room, a).tip.distanceTo(
         classroomClawdTeaching(room, b).tip,
       ) < 1e-10,
       "pointer drifts during hold",
     );
+    heldTips.push(classroomClawdTeaching(room, (a + b) / 2).tip);
+  }
+  assert.equal(heldTips.length, 4, "four visible explanation points");
+  for (let i = 0; i < heldTips.length; i++)
+    for (const other of heldTips.slice(i + 1))
+      assert.ok(heldTips[i].distanceTo(other) > 0.1, "duplicate explanation pose");
 });
 
 test("the pointer itself sweeps visibly at mobile size with the camera held fixed", () => {
@@ -198,7 +204,7 @@ test("the pointer itself sweeps visibly at mobile size with the camera held fixe
       p = classroomWorldPoint(room, inRoom.toArray()).project(camera);
     return new Vector3(p.x * 180, p.y * 320, 0);
   };
-  const high = project(2.65), low = project(4.35);
+  const high = project(2.9), low = project(5.2);
   assert.ok(high.distanceTo(low) > 58, "gesture too small on a 360px-wide screen");
   assert.ok(Math.abs(high.y - low.y) > 38, "vertical sweep barely moves");
   assert.ok(Math.abs(high.x - low.x) > 43, "horizontal sweep barely moves");

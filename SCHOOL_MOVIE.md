@@ -1083,3 +1083,10 @@ actual native PNGs, rather than mocking the renderer.
 The final 87-second export, rectangular western sandboxes, independent native
 replay, all-frame/audio screening, cloud transport controls and isolated-clone
 results are documented in [the December26 verification record](SCHOOL_MOVIE_REVIEW_2026-12-26.md).
+
+The later northern-background pass shortens the morning hook to1.5seconds with
+a sidewalk walk and unchanged entrance/stair aim. Part1 is32.5s; the prepared
+full timeline is85.5s. It also completes the northern footpath/lawn strip,
+retimes Clawd to four held explanation points and intensifies fish colors.
+See [the latest alignment and preview record](NORTHERN_BACKGROUND.md). The87s
+MP4/QA record above remains the preceding export, not a render of these changes.

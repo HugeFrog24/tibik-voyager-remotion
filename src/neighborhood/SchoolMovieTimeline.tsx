@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import {
   schoolFilmBellEvents,
+  schoolFilmShot,
   type SchoolFilmPart,
 } from "./schoolFilmSchedule";
 import { SchoolClassroomPOVShot } from "./SchoolClassroomPOVShot";
@@ -185,7 +186,7 @@ export const SchoolFilmAudio = ({ part = 1 }: { part?: SchoolFilmPart }) => {
   );
 };
 
-/** Part 1: the original 34-second morning assembly, with one classroom bell. */
+/** Part 1: 32.5 seconds after the shorter walking opening hook. */
 export const SchoolMovieTimeline = ({
   showSafeArea = false,
   includeAudio = true,
@@ -202,12 +203,12 @@ export const SchoolMovieTimeline = ({
           name="01 · North school facade — establishment"
           showAttribution={false}
           from={0}
-          durationInFrames={3 * fps}
+          durationInFrames={schoolFilmShot("establish").seconds * fps}
         />
         <SchoolArrivalShot
           name="02 · West courtyard arrival — continuous aerial descent and rear follow"
           showAttribution={false}
-          from={3 * fps}
+          from={schoolFilmShot("arrival").at * fps}
           durationInFrames={10 * fps}
           frogScale={0.27}
           craneHeight={4.8}
@@ -215,14 +216,14 @@ export const SchoolMovieTimeline = ({
         />
         <SchoolClassroomDoorShot
           name="03 · Classroom east stair landing — room 306"
-          from={13 * fps}
+          from={schoolFilmShot("door").at * fps}
           durationInFrames={3 * fps}
           inspection={false}
           showAttribution={false}
         />
         <SchoolClassroomPOVShot
           name="04 · Classroom seated POV — first lesson at 07:30"
-          from={16 * fps}
+          from={schoolFilmShot("classroom").at * fps}
           durationInFrames={9 * fps}
           showArms={true}
           playBell={false}
@@ -230,7 +231,7 @@ export const SchoolMovieTimeline = ({
         />
         <SchoolAquariumShot
           name="05 · Aquarium and Braille alphabet — 08:15 break"
-          from={25 * fps}
+          from={schoolFilmShot("aquarium").at * fps}
           durationInFrames={9 * fps}
           showAttribution={false}
         />

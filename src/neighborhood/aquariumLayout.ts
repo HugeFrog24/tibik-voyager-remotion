@@ -1,7 +1,7 @@
 import { Vector3 } from "three";
 import { westHallLayout, WEST_HALL } from "./westHallLayout.ts";
 import type { NeighborhoodData } from "./neighborhoodData.ts";
-import { schoolFilmShot } from "./schoolFilmSchedule.ts";
+import { schoolShotAnimationOffset } from "./schoolFilmSchedule.ts";
 import { brailleBoardCell } from "./brailleAlphabet.ts";
 
 /** Existing cabinet/tank dimensions; contents use tank-local metres. */
@@ -14,6 +14,8 @@ export const AQUARIUM = {
   fishBack: -0.105,
   fishFront: 0.06,
 } as const;
+/** More saturated scale colors remain lit surfaces, not emissive fish. */
+export const AQUARIUM_FISH_COLORS = ["#ff9b00", "#fa3d00", "#0074e8", "#eebe00"] as const;
 export const aquariumWaterHeight = (x: number, z: number, seconds: number) =>
   AQUARIUM.waterY +
   0.0015 * Math.sin(22 * x + 17 * z - 2.2 * seconds) +
@@ -84,7 +86,7 @@ const aquariumBoardRise = (seconds: number) =>
 const boardPull = (seconds: number) => lensEase((seconds - 3.8) / 3);
 const shotSubjects = (data: NeighborhoodData, seconds: number) => {
   const h = westHallLayout(data),
-    fish = aquariumFishPose(0, seconds + schoolFilmShot("aquarium").at),
+    fish = aquariumFishPose(0, seconds + schoolShotAnimationOffset("aquarium")),
     cell = brailleBoardCell(18);
   return {
     fish: new Vector3(

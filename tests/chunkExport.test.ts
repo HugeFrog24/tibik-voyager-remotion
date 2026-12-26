@@ -80,19 +80,19 @@ test("six-second chunks isolate every school shot while preserving all frames an
   assert.deepEqual(
     cuts,
     [
-      0, 90, 390, 480, 750, 1020, 1080, 1320, 1440, 1620, 1860, 1980, 2130,
-      2280, 2460,
+      0, 45, 345, 435, 705, 975, 1035, 1275, 1395, 1575, 1815, 1935, 2085,
+      2235, 2415,
     ],
   );
   assert.deepEqual(splitChunkAtCuts({ first: 2160, last: 2339 }, cuts), [
-    { first: 2160, last: 2279, frames: 120 },
-    { first: 2280, last: 2339, frames: 60 },
+    { first: 2160, last: 2234, frames: 75 },
+    { first: 2235, last: 2339, frames: 105 },
   ]);
-  const plan = planChunks({ durationInFrames: 2610, fps: 30 }),
+  const plan = planChunks({ durationInFrames: 2565, fps: 30 }),
     captured = plan.flatMap((p) => splitChunkAtCuts(p, cuts));
   assert.equal(
     captured.reduce((s, p) => s + p.frames, 0),
-    2610,
+    2565,
   );
   captured.forEach((p, i) => {
     if (i) assert.equal(p.first, captured[i - 1].last + 1);

@@ -18,8 +18,8 @@ export const SCHOOL_FULL_THEME_AUDIO = {
 const SCHOOL_THEME_CUES = {
   1: {
     file: "audio/school-theme-part1.wav",
-    seconds: 34,
-    sourceIn: 0,
+    seconds: 32.5,
+    sourceIn: 1.5,
     sourceOut: 33.2,
     sendSeconds: 0.38,
     rt60: 0.85,

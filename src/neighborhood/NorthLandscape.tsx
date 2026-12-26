@@ -6,6 +6,7 @@ import { northLandscapeLayout } from "./northLandscapeLayout";
 import { FoliagePlants } from "./SchoolFoliage";
 import { ManholeCover } from "./SchoolNorthFacade";
 import { campusCoverLayout } from "./campusCoverLayout";
+import { northBackgroundLayout } from "./northBackgroundLayout";
 
 /** One scene layer: source-terrain lawns, registered canopy centres and new understorey. */
 export const NorthLandscape = ({
@@ -41,6 +42,15 @@ export const NorthLandscape = ({
     return g;
   }, [data, layout]);
   const plants = useMemo(() => [...layout.trees, ...layout.shrubs], [layout]);
+  const paths = useMemo(() => groundSurfaceGeometry(data,
+    northBackgroundLayout(data).surfaces.map((p) => ({
+      polygon: p.polygon,
+      color: p.kind === "paved" ? "#9c9b8c" : "#97886a",
+      pitch: p.kind === "paved" ? [0.4, 0.4] as const : [1000, 1000] as const,
+      gap: p.kind === "paved" ? 0.006 : 0,
+      gridYaw: -0.046,
+    })), 0.003), [data]);
+  useEffect(() => () => paths.dispose(), [paths]);
   useEffect(() => () => floor.dispose(), [floor]);
   return (
     <group name="Zerbster green belts, campus lawn infill and satellite cover additions">
@@ -53,6 +63,10 @@ export const NorthLandscape = ({
           polygonOffsetFactor={0}
           polygonOffsetUnits={-1}
         />
+      </mesh>
+      <mesh geometry={paths} receiveShadow name="Northern formal footpaths and diagonal worn-soil shortcut">
+        <meshStandardMaterial vertexColors roughness={1} polygonOffset
+          polygonOffsetFactor={0} polygonOffsetUnits={-2} />
       </mesh>
       {showTrees ? (
         <FoliagePlants

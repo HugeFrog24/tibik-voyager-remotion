@@ -10,6 +10,7 @@ import {
 } from "../src/neighborhood/neighborhoodData.ts";
 import { pointInGroundPolygon } from "../src/neighborhood/schoolWestGroundsLayout.ts";
 import { westLandscapeLayout } from "../src/neighborhood/westLandscapeLayout.ts";
+import { northBackgroundPaths } from "../src/neighborhood/northBackgroundLayout.ts";
 import { groundSurfaceGeometry } from "../src/neighborhood/groundSurfaceGeometry.ts";
 import {
   SCHOOL_NORTH,
@@ -97,7 +98,8 @@ test("new canopy roots use registered source pixels and source terrain, remain d
     assert.equal(y, terrainSurfaceHeight(data, x, z));
     assert.ok(Math.abs((x + 250) * 5 - t.registration.pixel[0]) < 1e-8);
     assert.ok(Math.abs((z + 250) * 5 - t.registration.pixel[1]) < 1e-8);
-    assert.ok(grassAt(x, z), t.id);
+    assert.ok(grassAt(x, z) || northBackgroundPaths().some((p) =>
+      p.kind === "soil" && pointInGroundPolygon(x, z, p.polygon)), t.id);
     assert.ok(
       !data.trees.some(
         (p) => Math.hypot(p.position[0] - x, p.position[2] - z) < 3,

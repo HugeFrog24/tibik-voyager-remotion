@@ -9,6 +9,7 @@ import {
   schoolFilmShot,
   schoolFilmBellEvents,
   schoolShotTime,
+  schoolShotAnimationOffset,
 } from "../src/neighborhood/schoolFilmSchedule.ts";
 import {
   classroomSink,
@@ -16,11 +17,13 @@ import {
 } from "../src/neighborhood/classroomLayout.ts";
 
 test("the authored opening has no bell; classroom begins on the first-lesson bell at 07:30", () => {
+  assert.equal(schoolFilmShot("establish").seconds, 1.5);
+  assert.equal(schoolShotAnimationOffset("aquarium"), 25, "shortening the hook changes approved fish phase");
   assert.match(formatMovieTime(schoolShotTime("establish", 0, 30)), /07:20:00/);
   assert.match(formatMovieTime(schoolShotTime("arrival", 0, 30)), /07:21:00/);
-  assert.deepEqual(schoolFilmBellEvents(30, 480), []);
+  assert.deepEqual(schoolFilmBellEvents(30, 435), []);
   const first = schoolFilmBellEvents(30, 1800)[0];
-  assert.equal(first.frame, 16 * 30);
+  assert.equal(first.frame, 14.5 * 30);
   assert.equal(first.time, "07:30");
   assert.equal(first.instant, schoolShotTime("classroom", 0, 30).getTime());
   assert.match(
@@ -52,7 +55,7 @@ test("story time progresses proportionally inside shots, jumps only at cuts and 
   ] as const) {
     const shot = schoolFilmShot(id);
     if (shot.part !== part) {
-      assert.equal(movieEnd, 34);
+      assert.equal(movieEnd, 32.5);
       part = shot.part;
       movieEnd = 0;
     }
@@ -88,7 +91,7 @@ test("each part has its own bell coordinates; the aquarium and lunch do not ring
   );
   assert.deepEqual(
     schoolFilmBellEvents(30, 1020).map((e) => [e.frame, e.time]),
-    [[480, "07:30"]],
+    [[435, "07:30"]],
   );
   assert.deepEqual(schoolFilmBellEvents(30, 420, 2), []);
   assert.deepEqual(

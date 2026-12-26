@@ -1161,5 +1161,65 @@
       "Vehicle identities and colors representative, fitted through shared parametric models.",
       "No Google panorama pixels embedded; physical white X distinguished from map overlays."
     ]
+  },
+  "northernBackgroundCompletion": {
+    "reviewedAt": "2026-12-26",
+    "scope": "Opening drone background around localX158/Z-120; bounded lawn/footpath completion, not the entire northern neighborhood",
+    "registration": {
+      "crs": "EPSG:25832",
+      "image": "orthophoto.jpg",
+      "metresPerPixel": 0.2,
+      "transform": "X=E-centerE; Z=centerN-N; u=(X+250)*5; v=(Z+250)*5",
+      "region": [
+        [
+          136,
+          -153
+        ],
+        [
+          166,
+          -153
+        ],
+        [
+          166,
+          -119.2
+        ],
+        [
+          165.2,
+          -118.5
+        ],
+        [
+          165.2,
+          -109.4
+        ],
+        [
+          136,
+          -109.4
+        ]
+      ]
+    },
+    "streetView": [
+      {
+        "panorama": "awEDZlK8_ZkxG7RiZDUIRA",
+        "date": "July2022",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=awEDZlK8_ZkxG7RiZDUIRA&heading=0"
+      },
+      {
+        "panorama": "CaBijsUINDmDcBHf5QI2oQ",
+        "date": "July2022",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CaBijsUINDmDcBHf5QI2oQ&heading=56"
+      }
+    ],
+    "observations": "Gray block-paved parking edge, grass/bushes beside the slab and dense intervening planting. Interior path partly hidden; no unreadable sign text or speculative utilities added. Initial May2023 contribution used as context only.",
+    "model": "Formal north-south footpath with west branch (retained OSM30736845/1092891007), variable-width worn-soil diagonal shortcut, narrow parking-edge throat, lawn infill on original DGM triangles. Existing trees retained.",
+    "proof": {
+      "command": "node scripts/audit-north-background.mjs",
+      "overlay": "outputs/northern-strip-audit/alignment.svg",
+      "independentCrossSections": 4,
+      "independentEdges": 8,
+      "maximumClearEdgeDiscrepancyMetres": 0.0821116311269634,
+      "imageInterpretationToleranceMetres": 0.45,
+      "positiveControl": "Shift model east1m; detector rejects it"
+    },
+    "limitations": "Sub-pixel residual is coordinate agreement, not survey accuracy. Tree-hidden southern boundaries and slab dimensions are interpreted. No Google pixels embedded."
   }
 }

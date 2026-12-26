@@ -21,6 +21,7 @@ import { aulaTerraceLayout, westPanels } from "./schoolWestLayout.ts";
 import { treeRootRadius } from "./foliageGeometry.ts";
 import { residentialMedianSoil } from "./residentialForecourtLayout.ts";
 import { MEDI_MOBIL_SOIL, mediMobilGround } from "./mediMobilLayout.ts";
+import { NORTH_BACKGROUND_REGION } from "./northBackgroundLayout.ts";
 
 type Plant = {
   id: string;
@@ -64,6 +65,7 @@ const makeCatalogue = (data: NeighborhoodData) => {
   const rings = perimeterFenceRoutes(data),
     street = easternStreetPlan(data);
   const soft: Surface[] = [
+    { id: "northern background grass and worn soil", polygon: NORTH_BACKGROUND_REGION },
     { id: "Medi mobil garden soil", polygon: MEDI_MOBIL_SOIL },
     { id: "residential median soil", polygon: residentialMedianSoil(data) },
     { id: "west lawn", polygon: data.westGrassBoundary },

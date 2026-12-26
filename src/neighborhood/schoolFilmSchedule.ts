@@ -8,19 +8,21 @@ export type SchoolFilmPart = 1 | 2;
 const SCHOOL_FILM_SCHEDULE = [
   {
     id: "establish",
+    animationAt: 0,
     part: 1,
     bells: false,
     at: 0,
-    seconds: 3,
+    seconds: 1.5,
     begin: "07:20",
     end: "07:21",
     activity: "School opens / north entrance",
   },
   {
     id: "arrival",
+    animationAt: 3,
     part: 1,
     bells: false,
-    at: 3,
+    at: 1.5,
     seconds: 10,
     begin: "07:21",
     end: "07:28",
@@ -28,9 +30,10 @@ const SCHOOL_FILM_SCHEDULE = [
   },
   {
     id: "door",
+    animationAt: 13,
     part: 1,
     bells: false,
-    at: 13,
+    at: 11.5,
     seconds: 3,
     begin: "07:28",
     end: "07:30",
@@ -38,9 +41,10 @@ const SCHOOL_FILM_SCHEDULE = [
   },
   {
     id: "classroom",
+    animationAt: 16,
     part: 1,
     bells: true,
-    at: 16,
+    at: 14.5,
     seconds: 9,
     begin: "07:30",
     end: "08:15",
@@ -48,9 +52,10 @@ const SCHOOL_FILM_SCHEDULE = [
   },
   {
     id: "aquarium",
+    animationAt: 25,
     part: 1,
     bells: false,
-    at: 25,
+    at: 23.5,
     seconds: 9,
     begin: "08:15",
     end: "08:20",
@@ -160,6 +165,12 @@ const SCHOOL_FILM_SCHEDULE = [
 export type SchoolFilmShot = (typeof SCHOOL_FILM_SCHEDULE)[number]["id"];
 export const schoolFilmShot = (id: SchoolFilmShot) =>
   SCHOOL_FILM_SCHEDULE.find((shot) => shot.id === id)!;
+/** Editing a hook changes cut positions, not approved fish/wind animation phase.
+ * Story clocks still derive from each shot's scheduled begin/end. */
+export const schoolShotAnimationOffset = (id: SchoolFilmShot) => {
+  const shot = schoolFilmShot(id);
+  return "animationAt" in shot ? shot.animationAt : shot.at;
+};
 /** @internal Build/test inspection API: editorial browser cuts; export chunks stay6s. */
 export const schoolFilmRenderCuts = (
   fps: number,

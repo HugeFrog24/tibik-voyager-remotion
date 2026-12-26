@@ -16,6 +16,8 @@ import { northLandscapeLayout } from "../src/neighborhood/northLandscapeLayout.t
 import { sealedRowPanels } from "../src/neighborhood/zscherbenerSealedLayout.ts";
 import { pointInGroundPolygon } from "../src/neighborhood/schoolWestGroundsLayout.ts";
 import { SOCIAL_SAFE_FRAME as safe } from "../src/socialSafeFrame.ts";
+import { schoolFilmShot } from "../src/neighborhood/schoolFilmSchedule.ts";
+import { northBackgroundLayout } from "../src/neighborhood/northBackgroundLayout.ts";
 const root = resolve(import.meta.dirname, ".."),
   out = join(root, "outputs/aerial-surface-audit"),
   data = JSON.parse(
@@ -44,6 +46,7 @@ const candidates = [
   { id: "pavilion-southern-verge", point: [-87, 41] },
 ];
 const lawns = northLandscapeLayout(data).lawns,
+  background = northBackgroundLayout(data),
   rows = [];
 for (const seconds of [0, 2]) {
   const p = schoolArrivalCamera(data, seconds, {
@@ -76,7 +79,7 @@ for (const seconds of [0, 2]) {
       ),
       hit = ray.intersectObjects(meshes)[0];
     rows.push({
-      frame: 90 + seconds * 30,
+      frame: Math.round((schoolFilmShot("arrival").at + seconds) * 30),
       ...candidate,
       pixel: [(projected.x + 1) * 540, (1 - projected.y) * 960],
       insideFrustum: Math.abs(projected.x) <= 1 && Math.abs(projected.y) <= 1,
@@ -84,6 +87,8 @@ for (const seconds of [0, 2]) {
       northAuthoredLawn: lawns.some((p) =>
         pointInGroundPolygon(x, z, p.polygon),
       ),
+      authoredNorthernPath: background.surfaces.find((p) =>
+        pointInGroundPolygon(x, z, p.polygon))?.kind ?? null,
     });
   }
 }
@@ -107,16 +112,16 @@ const point = new Vector3(-92, 0, 63),
     .filter((p) => p.inside);
 const report = {
   snapshots: {
-    arrival: [90, 150, 240, 330, 389],
-    courtyardFlyby: [1980, 2055, 2129],
-    departureCrane: [2280, 2370, 2459],
+    arrival: [45, 105, 195, 285, 344],
+    courtyardFlyby: [1935, 2010, 2084],
+    departureCrane: [2235, 2325, 2414],
   },
   candidateChecks: rows,
   westernForecourtAuthoredPaving: forecourt,
   manualFindings: [
     "Pavilion and adjoining diagonal public path/southern lawn now modeled; checked against DOP20.",
     "Northern service-aisle candidates project onto retained roofs, not visible roads. Do not count these as exposed road gaps.",
-    "A narrow northern ground/footway strip near X158/Z-120 has no authored lawn patch and remains a follow-up candidate near the initial left edge, partly obscured by trees.",
+    "The northern strip near X158/Z-120 now has authored lawn/worn-soil cover, registered formal footpaths and a parking-edge throat. Separate DOP20 edge/coverage proof is in outputs/northern-strip-audit. Canopy-hidden edges remain interpreted.",
     "Western residential forecourt candidate is inside existing authored paving, despite its grey appearance.",
     "Reviewed flyby and departure snapshots show modeled campus ground/paths and completed residential frontage; no additional major road gap identified in those snapshots.",
   ],

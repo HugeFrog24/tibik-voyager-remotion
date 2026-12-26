@@ -673,9 +673,13 @@ test("north establishment stays at pedestrian eye height on the sidewalk and fac
     1080,
     1920,
   );
-  for (let frame = 0; frame < 90; frame++) {
+  assert.ok(schoolEstablishCamera(data, 0).eye.distanceTo(
+    schoolEstablishCamera(data, 44 / 30).eye) > 1.7, "walking perspective shift too small");
+  for (let frame = 0; frame < 45; frame++) {
     const view = schoolEstablishCamera(data, frame / 30),
       local = toSchoolNorthLocal(...view.eye.toArray());
+    assert.ok(view.target.distanceTo(world(0, 12.9, SCHOOL_NORTH.stairTopZ - 1.2)) < 1e-10,
+      "walking hook changed the pointed-at entrance/stair location");
     assert.ok(
       local[0] < -15 &&
         local[2] > ENTRANCE_PAVING.sidewalkFront &&

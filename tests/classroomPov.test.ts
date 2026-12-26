@@ -41,7 +41,7 @@ test("POV has exactly one first-lesson bell at the classroom cut and enough room
   const events = schoolFilmBellEvents(30, 750);
   assert.deepEqual(
     events.map((e) => [e.frame, e.time]),
-    [[480, "07:30"]],
+    [[435, "07:30"]],
   );
   assert.ok(schoolFilmShot("classroom").seconds > SCHOOL_BELL_DURATION_SECONDS);
   const time = schoolShotTime("classroom", 0, 30);
