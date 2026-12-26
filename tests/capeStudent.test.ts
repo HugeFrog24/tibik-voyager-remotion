@@ -229,7 +229,7 @@ test("both main part timelines disable every shot's attribution while standalone
     [
       "src/neighborhood/SchoolAfternoonTimeline.tsx",
       "SchoolAfternoonTimeline",
-      7,
+      8,
     ],
   ] as const) {
     const source = ts.createSourceFile(

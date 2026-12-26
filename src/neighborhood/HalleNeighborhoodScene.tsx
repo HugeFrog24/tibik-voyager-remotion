@@ -150,6 +150,7 @@ import { UtilityShed } from "./UtilityShed";
 
 import { SchoolArrivalFrog } from "./SchoolArrivalFrog";
 import { schoolSwingCamera } from "./schoolSwingMotion";
+import { schoolSportsShotCamera } from "./schoolSportsShotLayout";
 import { schoolCourtyardShotCamera } from "./schoolCourtyardShotLayout";
 import { schoolDrumLayout } from "./schoolDrumLayout";
 import { SchoolCourtyardDrummer } from "./SchoolCourtyardDrummer";
@@ -167,6 +168,7 @@ export type HalleNeighborhoodProps = {
   swingShot?: boolean;
   drumShot?: boolean;
   courtyardShot?: boolean;
+  sportsShot?: boolean;
   establishShot?: boolean | "afternoon";
   socialSafeFrame?: boolean;
   showAttribution?: boolean;
@@ -524,8 +526,10 @@ const Camera = (props: HalleNeighborhoodProps & { data: NeighborhoodData }) => {
         );
       else if (camera.view?.enabled) camera.clearViewOffset();
     }
-    if (props.courtyardShot) {
-      const view = schoolCourtyardShotCamera(props.data, frame / fps);
+    if (props.courtyardShot || props.sportsShot) {
+      const view = props.sportsShot
+        ? schoolSportsShotCamera(props.data, frame / fps)
+        : schoolCourtyardShotCamera(props.data, frame / fps);
       if (camera instanceof PerspectiveCamera) {
         camera.fov = view.fov;
         camera.updateProjectionMatrix();
@@ -631,6 +635,7 @@ const Camera = (props: HalleNeighborhoodProps & { data: NeighborhoodData }) => {
     props.swingShot,
     props.drumShot,
     props.courtyardShot,
+    props.sportsShot,
     props.establishShot,
     props.socialSafeFrame,
     width,

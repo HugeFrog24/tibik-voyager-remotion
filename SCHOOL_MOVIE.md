@@ -15,7 +15,7 @@ The film now has two separate timelines at 1080 × 1920, 30 fps, with a budget
 of up to 60 seconds per part. Exactly 60 seconds remains an optional editorial
 target once more shots are authored. Part 1 keeps the original 34-second morning
 edit as `HalleSchoolMovie`; Part 2 is `HalleSchoolMoviePart2`, currently a
-38-second afternoon assembly. Composition durations follow the completed shots.
+43-second afternoon assembly. Composition durations follow the completed shots.
 Each timeline has its own safe-area companion and six-second export chunk cache.
 
 | Shot                                     | Proposed seconds | State                                                                                                                  |
@@ -32,12 +32,11 @@ Each timeline has its own safe-area companion and six-second export chunk cache.
 | Frog riding the courtyard swing          |                8 | Built: closer frontal nest-swing shot at 15:10, with checked seat, feet, palm and suspension contacts                                                           |
 | Courtyard hand drum / Clawd dance         |                4 | Built: north-facing sandbox camera, caped student playing an hourglass hand drum, with the fan bench and Aula terrace visible |
 | South courtyard crane                    |                5 | Built: straight eastbound flight, facing east at an oblique ground angle, 15:25–15:30                                                                                                                |
-| Sportplatz pan                           |                5 | Planned                                                                                                                |
+| Sportplatz pan                           |                5 | Built: elevated southeast operator pans from the goals/table tennis to the courts and northern track, 15:30–15:35 |
 
 Part 1 ends on the aquarium's Braille detail at story time 08:20. Part 2 restarts
 at 13:00, includes the swing at 15:10, hand drum at 15:20 and five-second south
-courtyard flyby at 15:25. The Sportplatz pan remains planned; its allocation
-brings Part 2 to 43 seconds,
+courtyard flyby at 15:25, followed by the Sportplatz at 15:30. Part 2 runs 43 seconds,
 leaving 17 seconds within its budget. Part 1 has 26 seconds of available capacity
 while its duration remains 34 seconds. Every earlier shot idea is retained.
 The two parts live under `Halle/Movie/Part-1-Morning` and `Part-2-Afternoon`;
@@ -49,7 +48,8 @@ are `HalleSchoolEstablishShot`, `HalleSchoolArrivalShot`,
 `HalleSchoolAquariumShot`; double-click their
 clips to open them. The afternoon shots are `HalleSchoolAfternoonEstablishShot`
 and `HalleSchoolAulaShot`, followed by `HalleSchoolAulaBalconyShot`,
-`HalleSchoolGymShot`, `HalleSchoolSwingShot` and `HalleSchoolDrumShot`; their distinct connections open the correct clock and
+`HalleSchoolGymShot`, `HalleSchoolSwingShot`, `HalleSchoolDrumShot`,
+`HalleSchoolCourtyardFlybyShot` and `HalleSchoolSportsShot`; their distinct connections open the correct clock and
 camera in Studio. Generated terrain, vegetation and character joints are one
 procedural template per shot, rather than individually editable timeline clips.
 
@@ -293,9 +293,9 @@ uses a 0.25-second fade to avoid cutting off its local recording. Studio and
 the chunk export share the envelope; the source WAV is unchanged. This follows
 Remotion's [frame-derived numeric volume guidance](https://www.remotion.dev/docs/html5-audio#volume).
 
-The earlier drum-pass Part 2 was 990 frames / 33 seconds; the current courtyard
-pass extends it to 1,140 frames / 38 seconds.
-The south courtyard flyby and Sportplatz pan remain planned. `HalleSchoolMoviePart2SafeArea` shows the editing margins.
+The earlier drum-pass Part 2 was 990 frames / 33 seconds; the courtyard and
+Sportplatz passes extend it to 1,290 frames / 43 seconds.
+`HalleSchoolMoviePart2SafeArea` shows the editing margins.
 Each new shot also has its own connected standalone inspection. Camera tests
 check operator/furniture clearance, stair/stage portrait framing and smooth
 angular motion. Native main/standalone and discontinuous-seek PNG comparisons
@@ -402,7 +402,7 @@ continuous soundtrack mux, avoiding independently encoded audio joins. The
 chunks cover frames 0–179, 180–359 and 360–449. Omit `--seconds` for the whole
 current 34-second assembly (six chunks; the last ends at frame 1019).
 Use `--composition HalleSchoolMoviePart2` for the separate afternoon timeline;
-its current 1,140 frames use seven chunks and a separate cache. Its independent
+its current 1,290 frames use eight chunks and a separate cache. Its independent
 event planner starts at 13:00 and does not inherit the morning bell.
 
 ```sh
@@ -678,6 +678,30 @@ oblique pitch, terrain clearance, framing and scheduled lighting.
 
 The existing complete MP4s and their full-cloud QA report predate these authoring
 changes; this pass updates Studio and native PNG reviews. For the next incremental
-export, rebuild Part 1 chunks 4/5 and Part 2 chunks 0/1/2/5/6 (Aula occupant,
-extended last chunk and new courtyard), retaining the Vulkan/capture settings.
+export, rebuild Part 1 chunks 4/5 and Part 2 chunks 0/1/2/5/6/7 (Aula occupant,
+extended courtyard/sports chunk and new final chunk), retaining the Vulkan/capture settings.
 The earlier full-export report remains historical evidence for those exact files.
+
+## Sportplatz pan — 38–43 seconds / 15:30–15:35
+
+The final five-second shot follows the courtyard flyby. A fixed operator 32m
+above the southeast ground pans from the two goals and table-tennis island toward
+the gravel playing court, basketball court and northern track. Quintic easing
+starts and stops the yaw/pitch sweep smoothly; the 64-degree lens stays fixed.
+The surveyed equipment, trees and terrain retain their existing positions.
+The shared story-time provider advances clocks and sunlight from 15:30 to 15:35,
+joining the preceding shot's endpoint exactly. This cut adds no bell.
+
+`HalleSchoolSportsShot` is the connected 150-frame inspection, with its source
+credits enabled; Part 2 hides those credits. All original shot ideas are now
+authored, with 17 seconds available in Part 2's 60-second budget.
+Native 1080 × 1920 start/middle/end previews are under
+`outputs/school-sports-shot-review/`; the midpoint matches Part 2 frame 1215
+byte for byte. Across all 150 frames, complete goal frames stay inside the
+reaction-safe rectangle for 55/86 frames, the table for all 150, the basketball
+court for 69 and the gravel playing court for 90. Source-wall/roof raycasts
+check the exposed objects; native images additionally confirm foliage does not
+hide the requested subjects. These are authoring/frame checks, not a fresh
+full-movie temporal or audio QA run. Existing MP4s have not been replaced.
+All 329 Node tests pass, together with lint/TypeScript, strict production Knip,
+dependency boundaries, publication checks and `git diff --check`.

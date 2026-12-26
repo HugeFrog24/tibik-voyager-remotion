@@ -16,6 +16,7 @@ import { HalleNeighborhoodScene } from "./neighborhood/HalleNeighborhoodScene";
 import { SchoolGymScene } from "./neighborhood/SchoolGymScene";
 import { SchoolGymShot } from "./neighborhood/SchoolGymShot";
 import { SchoolSwingShot } from "./neighborhood/SchoolSwingShot";
+import { SchoolSportsShot } from "./neighborhood/SchoolSportsShot";
 import { SchoolCourtyardFlybyShot } from "./neighborhood/SchoolCourtyardFlybyShot";
 import { SchoolDrumShot } from "./neighborhood/SchoolDrumShot";
 import { ClassroomScene } from "./neighborhood/ClassroomScene";
@@ -86,8 +87,8 @@ export const RemotionRoot = () => (
         </Folder>
         </Folder>
         <Folder name="Part-2-Afternoon">
-          <Composition id="HalleSchoolMoviePart2" component={SchoolAfternoonTimeline} durationInFrames={1140} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: false }} />
-          <Composition id="HalleSchoolMoviePart2SafeArea" component={SchoolAfternoonTimeline} durationInFrames={1140} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: true }} />
+          <Composition id="HalleSchoolMoviePart2" component={SchoolAfternoonTimeline} durationInFrames={1290} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: false }} />
+          <Composition id="HalleSchoolMoviePart2SafeArea" component={SchoolAfternoonTimeline} durationInFrames={1290} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: true }} />
           <Folder name="Shots">
             <Composition id="HalleSchoolAfternoonEstablishShot" component={SchoolAfternoonEstablishShot} durationInFrames={90} fps={30} width={1080} height={1920} defaultProps={{ showAttribution: true }} />
             <Composition id="HalleSchoolAulaShot" component={SchoolAulaShot} durationInFrames={240} fps={30} width={1080} height={1920} defaultProps={{ showAttribution: true }} />
@@ -96,6 +97,7 @@ export const RemotionRoot = () => (
             <Composition id="HalleSchoolSwingShot" component={SchoolSwingShot} durationInFrames={240} fps={30} width={1080} height={1920} defaultProps={{ showAttribution: true }} />
             <Composition id="HalleSchoolDrumShot" component={SchoolDrumShot} durationInFrames={120} fps={30} width={1080} height={1920} defaultProps={{ showAttribution: true, playDrum: true }} />
             <Composition id="HalleSchoolCourtyardFlybyShot" component={SchoolCourtyardFlybyShot} durationInFrames={150} fps={30} width={1080} height={1920} defaultProps={{ showAttribution: true }} />
+            <Composition id="HalleSchoolSportsShot" component={SchoolSportsShot} durationInFrames={150} fps={30} width={1080} height={1920} defaultProps={{ showAttribution: true }} />
           </Folder>
         </Folder>
       </Folder>

@@ -8,9 +8,10 @@ import { SocialSafeArea } from "../SocialSafeArea";
 import { SchoolGymShot } from "./SchoolGymShot";
 import { SchoolSwingShot } from "./SchoolSwingShot";
 import { SchoolCourtyardFlybyShot } from "./SchoolCourtyardFlybyShot";
+import { SchoolSportsShot } from "./SchoolSportsShot";
 import { SchoolDrumShot } from "./SchoolDrumShot";
 
-/** Part 2 opening. Extend with the retained outdoor shots as authored. */
+/** Part 2: the authored afternoon school, courtyard and sports-field scenes. */
 export const SchoolAfternoonTimeline = ({
   showSafeArea = false,
 }: {
@@ -63,6 +64,12 @@ export const SchoolAfternoonTimeline = ({
           name="07 · South courtyard crane flyby — 15:25"
           showAttribution={false}
           from={33 * fps}
+          durationInFrames={5 * fps}
+        />
+        <SchoolSportsShot
+          name="08 · Sportplatz pan — 15:30"
+          showAttribution={false}
+          from={38 * fps}
           durationInFrames={5 * fps}
         />
       </Track>
