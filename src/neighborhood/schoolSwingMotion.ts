@@ -4,14 +4,16 @@ import { plushSeatedSupportPoints } from "../frog/plushSeated.ts";
 import type { Point3 } from "../frog/rigMath.ts";
 import { NEST_SWING as C, nestSwingLayout } from "./nestSwingLayout.ts";
 import type { NeighborhoodData } from "./neighborhoodData.ts";
+import { earthGravity } from "../earthPhysics.ts";
 
 const SCHOOL_SWING = { seconds: 8, scale: 0.27, step: 1 / 240 };
 const length = C.beamHeight - 0.1 - C.seatHeight;
+const naturalFrequency = Math.sqrt(earthGravity(C.seatHeight) / length);
 // Small, damped nonlinear pendulum with a weak twice-per-cycle body pump.
 // RK4 is sampled on a fixed clock, never advanced by playback/render order.
 const acceleration = (t: number, angle: number, speed: number) =>
-  -(9.81 / length) *
-    (1 + 0.035 * Math.cos(2 * Math.sqrt(9.81 / length) * t + 0.7)) *
+  -(earthGravity(C.beamHeight - 0.1 - length * Math.cos(angle)) / length) *
+    (1 + 0.035 * Math.cos(2 * naturalFrequency * t + 0.7)) *
     Math.sin(angle) -
   0.035 * speed;
 const motion = (() => {

@@ -1,5 +1,6 @@
 import { Vector3 } from "three";
 import { SCHOOL_DRUM_HITS } from "../schoolDrumBeats.ts";
+import { ballisticJumpHeight } from "../earthPhysics.ts";
 import {
   terrainSurfaceHeight,
   type NeighborhoodData,
@@ -17,16 +18,26 @@ export const schoolDrumLayout = (data: NeighborhoodData, seconds: number) => {
   const u = hit === undefined ? 0 : Math.min(1, (t - hit) / 0.46);
   const ease = u ** 3 * (10 - 15 * u + 6 * u * u);
   const clawdYaw = hit === undefined ? 0 : ((index - 1 + ease) * Math.PI) / 2;
-  const clawdHop = 0.5 * 9.81 * 0.46 ** 2 * u * (1 - u);
+  const clawdHop = ballisticJumpHeight(u * 0.46, 0.46);
   const clawdPosition = new Vector3(-20, 0, 24.5);
-  let base = -Infinity;
-  for (const x of [-0.28, 0.28])
-    for (const z of [-0.11, 0.11]) {
-      const p = new Vector3(x * 1.35, 0, z * 1.35)
-        .applyAxisAngle(new Vector3(0, 1, 0), clawdYaw)
-        .add(clawdPosition);
-      base = Math.max(base, terrainSurfaceHeight(data, p.x, p.z) + 0.004);
-    }
+  const groundAtYaw = (yaw: number) => {
+    let ground = -Infinity;
+    for (const x of [-0.28, 0.28])
+      for (const z of [-0.11, 0.11]) {
+        const p = new Vector3(x * 1.35, 0, z * 1.35)
+          .applyAxisAngle(new Vector3(0, 1, 0), yaw)
+          .add(clawdPosition);
+        ground = Math.max(ground, terrainSurfaceHeight(data, p.x, p.z) + 0.004);
+      }
+    return ground;
+  };
+  // Solve launch/landing heights once per quarter-turn, rather than following
+  // the uneven terrain as the airborne footprint rotates. y'' remains -g.
+  const start = groundAtYaw(
+    hit === undefined ? 0 : ((index - 1) * Math.PI) / 2,
+  );
+  const finish = groundAtYaw(hit === undefined ? 0 : (index * Math.PI) / 2);
+  const base = start + (finish - start) * u;
   clawdPosition.y = base + clawdHop;
   return {
     position,

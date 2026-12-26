@@ -133,7 +133,10 @@ export const AulaScene = ({
           camera={{ near: 0.025, far: 200, fov: aulaCameras(r, view).fov }}
           shadows={{ type: PCFShadowMap }}
         >
-          <SchoolFoliageProvider timeOffset={story?.animationOffset ?? 0}>
+          <SchoolFoliageProvider
+            data={data}
+            timeOffset={story?.animationOffset ?? 0}
+          >
             <color
               attach="background"
               args={[view === "map" ? "#e8e5db" : "#dce5e4"]}

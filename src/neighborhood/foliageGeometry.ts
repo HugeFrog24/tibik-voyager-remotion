@@ -64,3 +64,8 @@ export const foliageSeed = (id: string) => {
     seed = Math.imul(seed ^ id.charCodeAt(i), 16777619);
   return seed >>> 0;
 };
+
+// Measured from all four pinned bark variants and all three LODs, within 8mm
+// of the normalized root. Canopies may overhang; the root flare must fit soil.
+export const treeRootRadius = (crownRadius: number) =>
+  0.128 * crownRadius + 0.08;

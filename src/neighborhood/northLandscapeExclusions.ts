@@ -58,6 +58,7 @@ const northWorld = ([x, z]: GroundPoint): GroundPoint => [
  * These cut the NEW lawn layer only; original geometry is never removed. */
 export const northLandscapeExclusions = (
   data: NeighborhoodData,
+  includePlantingSurfaces = true,
 ): GroundPoint[][] => {
   const c = schoolCirculationLayout(data),
     s = sportsLayout(data),
@@ -82,11 +83,15 @@ export const northLandscapeExclusions = (
     ...WEST_SAND_AREAS.map((p) => p.polygon),
     ...NEST_SANDBOXES,
     balanceSurfacePolygon(),
-    ...benchGroveGroundPolygons(),
-    APRON_SHRUB_POLYGON,
-    sportsCornerGardenLayout(data).soil,
-    reservedFanBedPolygon(),
-    markedFlowerBedLayout(data).polygon,
+    ...(includePlantingSurfaces
+      ? [
+          ...benchGroveGroundPolygons(),
+          APRON_SHRUB_POLYGON,
+          sportsCornerGardenLayout(data).soil,
+          reservedFanBedPolygon(),
+          markedFlowerBedLayout(data).polygon,
+        ]
+      : []),
     ...WEST_PLANTERS.map((p) =>
       [
         [-1, -1],
@@ -106,7 +111,7 @@ export const northLandscapeExclusions = (
     rectangle(-16.2, 0.45, -8.45, 5.99),
     rectangle(-12.3, 12.6, -11.3, 13.6),
     rectangle(-22.7, -37.8, -17.5, -33.35),
-    perimeterFenceRoutes(data).grassRing,
+    ...(includePlantingSurfaces ? [perimeterFenceRoutes(data).grassRing] : []),
     rectangle(-14.35, 31.25, -10.65, 35.05),
     rectangle(-6.95, 31.25, -3.25, 35.05),
     rectangle(-26, e.sidewalkFront - 0.15, 30, e.sidewalkBack).map(northWorld),

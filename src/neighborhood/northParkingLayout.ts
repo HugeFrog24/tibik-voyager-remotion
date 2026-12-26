@@ -178,6 +178,16 @@ const treeIslands: GroundPoint[] = [
   [35.5, -50.5],
   [91.5, -49.5],
 ];
+export const northParkingSoilIslands = () =>
+  treeIslands.map(([x, z]) =>
+    Array.from(
+      { length: 20 },
+      (_, i): GroundPoint => [
+        x + Math.cos((i * Math.PI) / 10) * 0.9,
+        z + Math.sin((i * Math.PI) / 10) * 0.9,
+      ],
+    ),
+  );
 export const northParkingGroundLayout = () => {
   const sidewalk: GroundPoint[] = [
     [-26, ENTRANCE_PAVING.sidewalkFront - 0.15],
@@ -192,15 +202,7 @@ export const northParkingGroundLayout = () => {
       z,
     ),
   );
-  const holes = treeIslands.map(([x, z]) =>
-    Array.from(
-      { length: 20 },
-      (_, i): GroundPoint => [
-        x + Math.cos((i * Math.PI) / 10) * 0.9,
-        z + Math.sin((i * Math.PI) / 10) * 0.9,
-      ],
-    ),
-  );
+  const holes = northParkingSoilIslands();
   return NORTH_PARKING_SURFACES.flatMap((p, i) =>
     groundPolygonRemainder(
       [p.polygon],

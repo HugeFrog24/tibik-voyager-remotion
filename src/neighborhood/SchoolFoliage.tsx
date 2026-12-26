@@ -39,6 +39,10 @@ import {
   type FoliageManifest,
 } from "./foliageGeometry.ts";
 import { applyFoliageWind, type WindUniforms } from "./foliageWind.ts";
+import type { NeighborhoodData } from "./neighborhoodData.ts";
+import { checkedPlanting } from "./treePlanting.ts";
+
+const PlantingData = createContext<NeighborhoodData | null>(null);
 
 export type FoliagePlant = {
   id: string;
@@ -162,12 +166,14 @@ const WindClock = ({
 
 /** Assets and instances are code-generated from the source placement data. */
 export const SchoolFoliageProvider = ({
+  data,
   children,
   sunDirection,
   sunPower = 2.2,
   timeOffset = 0,
   timeScale = 1,
 }: {
+  data: NeighborhoodData;
   children: ReactNode;
   sunDirection?: readonly number[];
   sunPower?: number;
@@ -200,20 +206,22 @@ export const SchoolFoliageProvider = ({
     if (resources) continueRender(handle);
   }, [resources, handle]);
   return resources ? (
-    <Context.Provider value={resources}>
-      <WindClock
-        sunDirection={sunDirection}
-        sunPower={sunPower}
-        timeOffset={timeOffset}
-        timeScale={timeScale}
-      />
-      {children}
-    </Context.Provider>
+    <PlantingData.Provider value={data}>
+      <Context.Provider value={resources}>
+        <WindClock
+          sunDirection={sunDirection}
+          sunPower={sunPower}
+          timeOffset={timeOffset}
+          timeScale={timeScale}
+        />
+        {children}
+      </Context.Provider>
+    </PlantingData.Provider>
   ) : null;
 };
 
 export const FoliagePlants = ({
-  plants,
+  plants: candidates,
   name,
   maxLod = 2,
 }: {
@@ -223,8 +231,14 @@ export const FoliagePlants = ({
   maxLod?: 0 | 1 | 2;
 }) => {
   const resources = useContext(Context),
+    data = useContext(PlantingData),
     { camera } = useThree(),
     frame = useCurrentFrame();
+  const plants = useMemo(() => {
+    if (!data)
+      throw Error("FoliagePlants requires a planting surface catalogue");
+    return checkedPlanting(data, candidates);
+  }, [data, candidates]);
   const batches = useMemo(() => {
     if (!resources) return null;
     const group = new Group();

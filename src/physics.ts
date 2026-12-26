@@ -1,3 +1,5 @@
+import { earthGravity } from "./earthPhysics.ts";
+
 type Vec3 = [number, number, number];
 type Body = {
   id: string;
@@ -76,7 +78,7 @@ export const simulate = (
   for (let step = 0; step < totalSteps; step++) {
     for (const body of bodies) {
       const [p, v] = [body.position, body.velocity];
-      v[1] -= settings.gravity * dt;
+      v[1] -= earthGravity(Math.max(0, p[1]), settings.gravity) * dt;
       p[0] += v[0] * dt;
       p[1] += v[1] * dt;
       p[2] += v[2] * dt;

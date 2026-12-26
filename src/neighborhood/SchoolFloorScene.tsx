@@ -228,7 +228,7 @@ const SchoolFloorInner = ({ level, title, note, showLabels }: Props) => {
             color="#fff6e8"
           />
           <ShellSection plan={plan} />
-          <SchoolFoliageProvider>
+          <SchoolFoliageProvider data={data}>
             {plan.layers.main ? (
               <>
                 <AulaInterior

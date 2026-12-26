@@ -687,6 +687,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
         >
           <Camera {...props} data={assets.data} />
           <SchoolFoliageProvider
+            data={assets.data}
             sunDirection={sun?.direction}
             sunPower={sun?.directIntensity ?? 2.2}
             timeOffset={
