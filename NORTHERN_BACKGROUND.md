@@ -77,5 +77,5 @@ types/lint, strict unused-code and dependency-boundary checks pass. Both new
 inspection compositions use literal, source-saveable defaults; all 210 earlier
 default-prop hashes are retained. The new opening has a rendered 1.5-second preview
 at `outputs/northern-strip-audit/north-hook-1.5s.mp4`. The existing 87-second full
-MP4 and its earlier QA record are historical; the 85.5-second assembly is prepared
-for the next full chunked export, rather than relabeling the old file.
+MP4 and its earlier QA record are historical. The 85.5-second assembly has now
+been rendered and checked; see [the current verification](SCHOOL_MOVIE_REVIEW_85P5_2026-12-26.md).

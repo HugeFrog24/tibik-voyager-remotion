@@ -1,8 +1,9 @@
 # School movie verification — 26 December 2026
 
 This is the historical87-second export record for the source commit below.
-The later85.5-second timeline and northern-strip completion are described in
-[the newer pass](NORTHERN_BACKGROUND.md); its full MP4 has not yet been re-exported.
+The current85.5-second export is documented in
+[the newer verification](SCHOOL_MOVIE_REVIEW_85P5_2026-12-26.md).
+The older MP4 is retained locally as `renders/school-movie-full-87s-20261226.mp4`.
 
 The consolidated export is **87 seconds, 1080 × 1920, 30 fps, 2610 frames**.
 Part 1 remains 34 seconds and Part 2 is 53 seconds. The final file is
