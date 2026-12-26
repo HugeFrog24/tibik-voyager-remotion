@@ -43,7 +43,9 @@ export const transitGlassPanes = (data: NeighborhoodData) => {
 /** Analytic light-ray/pane intersections on the actual pavement receiver.
  * Modulates ONLY directional direct light; opaque PCF shadows and sky fill
  * retain their existing contribution. Seven exact transformed panes, no decals,
- * stochastic holes, per-frame RNG, artificial floor lift or opaque glass. */
+ * stochastic holes, per-frame RNG, artificial floor lift or opaque glass.
+ * Opaque aperture returns and two-sided BODY shadows close real leaks; this
+ * receiver only approximates transmitted direct energy where light is unblocked. */
 export const applyTransitGlassShadow = (
   shader: Pick<
     Parameters<MeshStandardMaterial["onBeforeCompile"]>[0],
@@ -95,7 +97,7 @@ export const applyTransitGlassShadow = (
           vec3 from=transitPaneVertices[j*8+k], to=transitPaneVertices[j*8+((k+1)%transitPaneCounts[j])];
           edge=min(edge,paneEdge(from,to,hit,n));
         }
-        float softness=max(.005,t*.00465); softness=max(softness,fwidth(edge));
+        float softness=max(.005,t*.00465);
         float coverage=smoothstep(-softness,softness,edge);
         float cosI=clamp(abs(denominator),.001,1.0);
         float ior=transitGlassOptics.x;

@@ -1,4 +1,9 @@
-import { Vector2, Vector3 } from "three";
+import {
+  BufferGeometry,
+  Float32BufferAttribute,
+  Vector2,
+  Vector3,
+} from "three";
 import { glazingPanelGeometry } from "./glazingGeometry.ts";
 type Point = [number, number, number];
 
@@ -67,5 +72,52 @@ export const vehicleWindowGasket = (
     if (grip.length() > 0.0006) grip.setLength(0.0006);
     return p.clone().add(grip);
   });
-  return glazingPanelGeometry(outer.map(world), [inner.map(world)]);
+  const top = glazingPanelGeometry(outer.map(world), [inner.map(world)]);
+  // A planar band alone floats 1.5 mm above the pane/metal join. Close its
+  // underside and both rims, preserving the original flat top and outer width.
+  // The 0.3 mm embed overlaps the pane/metal rather than relying on edge ties.
+  const source = top.index ? top.toNonIndexed() : top;
+  const position = source.getAttribute("position");
+  const boundaryEdges = new Map<
+    string,
+    { a: Vector3; b: Vector3; count: number }
+  >();
+  const output: number[] = [];
+  const key = (p: Vector3) =>
+    p
+      .toArray()
+      .map((n) => Math.round(n / 1e-7))
+      .join(",");
+  const lower = (p: Vector3) =>
+    p.clone().addScaledVector(normal, -(lift + 0.0003));
+  for (let i = 0; i < position.count; i += 3) {
+    const points = [0, 1, 2].map((j) =>
+      new Vector3().fromBufferAttribute(position, i + j),
+    );
+    for (const p of points) output.push(...p.toArray());
+    for (const p of [...points].reverse()) output.push(...lower(p).toArray());
+    for (let j = 0; j < 3; j++) {
+      const a = points[j],
+        b = points[(j + 1) % 3],
+        k = [key(a), key(b)].sort().join("|");
+      const prior = boundaryEdges.get(k);
+      if (prior) prior.count++;
+      else boundaryEdges.set(k, { a, b, count: 1 });
+    }
+  }
+  for (const { a, b, count } of boundaryEdges.values())
+    if (count === 1) {
+      for (const p of [a, lower(a), b, b, lower(a), lower(b)])
+        output.push(...p.toArray());
+    }
+  const closed = new BufferGeometry();
+  closed.setAttribute("position", new Float32BufferAttribute(output, 3));
+  closed.setAttribute(
+    "uv",
+    new Float32BufferAttribute(new Float32Array((output.length / 3) * 2), 2),
+  );
+  closed.computeVertexNormals();
+  if (source !== top) source.dispose();
+  top.dispose();
+  return closed;
 };

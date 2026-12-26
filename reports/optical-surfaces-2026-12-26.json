@@ -1,0 +1,1300 @@
+{
+  "date": "2026-12-26",
+  "sourceFilesScanned": 349,
+  "sourceSites": 184,
+  "sourceFilesWithSites": 55,
+  "sourceIndex": {
+    "src/neighborhood/AulaInterior.tsx": [
+      {
+        "line": 154,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 600,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 696,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 705,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/AulaDiningDressing.tsx": [
+      {
+        "line": 19,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 22,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 129,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 294,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      }
+    ],
+    "src/neighborhood/AulaCartLoad.tsx": [
+      {
+        "line": 20,
+        "kind": "material-constructor",
+        "symbol": "MeshStandardMaterial"
+      }
+    ],
+    "src/Movie.tsx": [
+      {
+        "line": 47,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 63,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 85,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/BrailleTypewriter.tsx": [
+      {
+        "line": 79,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 115,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/AwoBuilding.tsx": [
+      {
+        "line": 259,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/AulaStagePerformer.tsx": [
+      {
+        "line": 42,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 50,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 76,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/AulaStageBeam.tsx": [
+      {
+        "line": 51,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/AulaServiceConnection.tsx": [
+      {
+        "line": 85,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 93,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 101,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/AulaServiceArea.tsx": [
+      {
+        "line": 193,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 205,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      }
+    ],
+    "src/neighborhood/AulaParasols.tsx": [
+      {
+        "line": 61,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/AulaKitchen.tsx": [
+      {
+        "line": 27,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 108,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 284,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/ClassroomTeachingTools.tsx": [
+      {
+        "line": 184,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 195,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 223,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/ClassroomOfficeChair.tsx": [
+      {
+        "line": 69,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/ClassroomInterior.tsx": [
+      {
+        "line": 366,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 376,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 388,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 396,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 406,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 423,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      }
+    ],
+    "src/neighborhood/FacadeRail.tsx": [
+      {
+        "line": 10,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/GardenLantern.tsx": [
+      {
+        "line": 18,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 22,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 39,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 48,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 52,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/FordTransit.tsx": [
+      {
+        "line": 63,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 140,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 157,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 266,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 322,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 326,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 331,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 354,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 364,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 424,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 517,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 524,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 594,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/glassMaterials.ts": [
+      {
+        "line": 4,
+        "kind": "shared-optical-definition",
+        "symbol": "GLASS_MATERIAL"
+      },
+      {
+        "line": 10,
+        "kind": "shared-optical-definition",
+        "symbol": "VEHICLE_GLASS_MATERIAL"
+      },
+      {
+        "line": 14,
+        "kind": "shared-optical-definition",
+        "symbol": "MIRROR_MATERIAL"
+      }
+    ],
+    "src/neighborhood/KatharinenAttachedFacade.tsx": [
+      {
+        "line": 56,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/KatharinenFacade.tsx": [
+      {
+        "line": 126,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 129,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/LitterBin.tsx": [
+      {
+        "line": 19,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 32,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 40,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/MediMobilPavilion.tsx": [
+      {
+        "line": 277,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 290,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 303,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 503,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/characters/Crow.tsx": [
+      {
+        "line": 60,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/ResidentialForecourt.tsx": [
+      {
+        "line": 126,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 135,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/PerimeterFence.tsx": [
+      {
+        "line": 42,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 102,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 110,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 118,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 127,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/parkingVehicleMaterials.ts": [
+      {
+        "line": 8,
+        "kind": "material-constructor",
+        "symbol": "MeshPhysicalMaterial"
+      },
+      {
+        "line": 29,
+        "kind": "material-constructor",
+        "symbol": "MeshStandardMaterial"
+      },
+      {
+        "line": 35,
+        "kind": "material-constructor",
+        "symbol": "MeshPhysicalMaterial"
+      },
+      {
+        "line": 36,
+        "kind": "material-constructor",
+        "symbol": "MeshPhysicalMaterial"
+      },
+      {
+        "line": 43,
+        "kind": "material-constructor",
+        "symbol": "MeshPhysicalMaterial"
+      },
+      {
+        "line": 44,
+        "kind": "material-constructor",
+        "symbol": "MeshPhysicalMaterial"
+      },
+      {
+        "line": 51,
+        "kind": "material-constructor",
+        "symbol": "MeshPhysicalMaterial"
+      },
+      {
+        "line": 57,
+        "kind": "material-constructor",
+        "symbol": "MeshPhysicalMaterial"
+      },
+      {
+        "line": 64,
+        "kind": "material-constructor",
+        "symbol": "MeshStandardMaterial"
+      },
+      {
+        "line": 80,
+        "kind": "material-constructor",
+        "symbol": "MeshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/NestSwing.tsx": [
+      {
+        "line": 214,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/SchoolAquarium.tsx": [
+      {
+        "line": 18,
+        "kind": "material-constructor",
+        "symbol": "MeshPhysicalMaterial"
+      },
+      {
+        "line": 257,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 265,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 279,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 346,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      }
+    ],
+    "src/neighborhood/SchoolCourtyardFacades.tsx": [
+      {
+        "line": 67,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 69,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 238,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      }
+    ],
+    "src/neighborhood/SchoolChairs.tsx": [
+      {
+        "line": 126,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/SchoolDoorPulls.tsx": [
+      {
+        "line": 28,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/frog/FrogVoyagerScene.tsx": [
+      {
+        "line": 107,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 126,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 130,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 183,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 230,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 234,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 264,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 273,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 293,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 351,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 383,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 403,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/SchoolEntrancePaving.tsx": [
+      {
+        "line": 136,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 140,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/frog/StudioCameraRig.tsx": [
+      {
+        "line": 37,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 50,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 71,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 105,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 109,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 113,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 117,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 148,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 175,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 184,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 198,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/SchoolGymInterior.tsx": [
+      {
+        "line": 495,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 617,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 623,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 634,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 745,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 783,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 797,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 820,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/SchoolGroundBells.tsx": [
+      {
+        "line": 197,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      },
+      {
+        "line": 206,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/SchoolLantern.tsx": [
+      {
+        "line": 4,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 11,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 15,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/SchoolWasteEnclosure.tsx": [
+      {
+        "line": 206,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 215,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/SchoolWallClock.tsx": [
+      {
+        "line": 11,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/SchoolRoofs.tsx": [
+      {
+        "line": 29,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 154,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      }
+    ],
+    "src/neighborhood/SchoolPlayground.tsx": [
+      {
+        "line": 89,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 199,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/SchoolNorthHallway.tsx": [
+      {
+        "line": 159,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/SchoolNorthFacade.tsx": [
+      {
+        "line": 61,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 92,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 133,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 267,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 275,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/transitGlassShadow.ts": [
+      {
+        "line": 57,
+        "kind": "material-constructor",
+        "symbol": "MeshPhysicalMaterial"
+      }
+    ],
+    "src/neighborhood/ServiceTrolley.tsx": [
+      {
+        "line": 38,
+        "kind": "material-constructor",
+        "symbol": "MeshPhysicalMaterial"
+      }
+    ],
+    "src/neighborhood/SchoolWestHallway.tsx": [
+      {
+        "line": 88,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 166,
+        "kind": "JSX-material-site",
+        "symbol": "meshPhysicalMaterial"
+      }
+    ],
+    "src/neighborhood/SchoolWestGrounds.tsx": [
+      {
+        "line": 206,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 272,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 274,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 278,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 295,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/SchoolWestGroundHallway.tsx": [
+      {
+        "line": 173,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 181,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 204,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/ZebraCrossing.tsx": [
+      {
+        "line": 93,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 167,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 196,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/ZscherbenerEastStreet.tsx": [
+      {
+        "line": 98,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 106,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 133,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 142,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/ZscherbenerCrossingSignals.tsx": [
+      {
+        "line": 98,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 130,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 163,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 171,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/ZscherbenerSealedFacade.tsx": [
+      {
+        "line": 532,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/ZscherbenerStreet.tsx": [
+      {
+        "line": 63,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 66,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 70,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 82,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ],
+    "src/neighborhood/ZscherbenerStreetSigns.tsx": [
+      {
+        "line": 376,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 397,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 407,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 473,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 489,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      },
+      {
+        "line": 498,
+        "kind": "JSX-material-site",
+        "symbol": "meshStandardMaterial"
+      }
+    ]
+  },
+  "runtimeContexts": {
+    "0": {
+      "groups": {
+        "mirror": {
+          "draws": 402,
+          "instances": 402,
+          "castsShadow": 202,
+          "directEnvironmentMaps": 402
+        },
+        "opacity-only/effect-review": {
+          "draws": 23,
+          "instances": 23,
+          "castsShadow": 0,
+          "directEnvironmentMaps": 0
+        },
+        "physical-glass/transmission": {
+          "draws": 352,
+          "instances": 7761,
+          "castsShadow": 74,
+          "directEnvironmentMaps": 352
+        },
+        "reflective-metal/panel": {
+          "draws": 586,
+          "instances": 1382,
+          "castsShadow": 475,
+          "directEnvironmentMaps": 0
+        }
+      },
+      "rows": 1363
+    },
+    "435": {
+      "groups": {
+        "mirror": {
+          "draws": 1,
+          "instances": 1,
+          "castsShadow": 0,
+          "directEnvironmentMaps": 1
+        },
+        "physical-glass/transmission": {
+          "draws": 3,
+          "instances": 11,
+          "castsShadow": 0,
+          "directEnvironmentMaps": 3
+        },
+        "reflective-metal/panel": {
+          "draws": 28,
+          "instances": 36,
+          "castsShadow": 10,
+          "directEnvironmentMaps": 0
+        }
+      },
+      "rows": 32
+    },
+    "705": {
+      "groups": {
+        "mirror": {
+          "draws": 360,
+          "instances": 360,
+          "castsShadow": 162,
+          "directEnvironmentMaps": 360
+        },
+        "opacity-only/effect-review": {
+          "draws": 23,
+          "instances": 23,
+          "castsShadow": 0,
+          "directEnvironmentMaps": 0
+        },
+        "physical-glass/transmission": {
+          "draws": 8,
+          "instances": 143,
+          "castsShadow": 0,
+          "directEnvironmentMaps": 8
+        },
+        "reflective-metal/panel": {
+          "draws": 94,
+          "instances": 484,
+          "castsShadow": 78,
+          "directEnvironmentMaps": 0
+        }
+      },
+      "rows": 485
+    },
+    "1395": {
+      "groups": {
+        "mirror": {
+          "draws": 1,
+          "instances": 1,
+          "castsShadow": 0,
+          "directEnvironmentMaps": 1
+        },
+        "physical-glass/transmission": {
+          "draws": 10,
+          "instances": 10,
+          "castsShadow": 0,
+          "directEnvironmentMaps": 10
+        }
+      },
+      "rows": 11
+    }
+  },
+  "exteriorGlassOwners": {
+    "AWO measured leaf-shaped wing and photo-guided facades": {
+      "draws": 49,
+      "instances": 454,
+      "omitted": 49,
+      "opaqueDefault": 0
+    },
+    "Zscherbener Strasse residential row, surveyed shells and photo-guided north facade": {
+      "draws": 31,
+      "instances": 330,
+      "omitted": 31,
+      "opaqueDefault": 0
+    },
+    "DOP20-registered southern residential service frontage": {
+      "draws": 22,
+      "instances": 22,
+      "omitted": 0,
+      "opaqueDefault": 22
+    },
+    "Medi mobil Am Gastronom \u2014 July 2022 and May 2023 survey": {
+      "draws": 16,
+      "instances": 105,
+      "omitted": 4,
+      "opaqueDefault": 12
+    },
+    "Zscherbener Strasse 12\u201315 \u2014 sealed north facade and east loggias": {
+      "draws": 20,
+      "instances": 363,
+      "omitted": 20,
+      "opaqueDefault": 0
+    },
+    "Zscherbener Strasse 12\u201315 \u2014 southern glazing and western loggias": {
+      "draws": 5,
+      "instances": 396,
+      "omitted": 5,
+      "opaqueDefault": 0
+    },
+    "Zerbster Stra\u00dfe south gable, 10 levels by 5 perforated panels": {
+      "draws": 1,
+      "instances": 200,
+      "omitted": 1,
+      "opaqueDefault": 0
+    },
+    "Katharinen-Wohnanlage: first 16 paired bays only": {
+      "draws": 1,
+      "instances": 314,
+      "omitted": 1,
+      "opaqueDefault": 0
+    },
+    "Katharinen attached sections R\u2013V, retained scene extent": {
+      "draws": 54,
+      "instances": 1072,
+      "omitted": 54,
+      "opaqueDefault": 0
+    },
+    "Katharinen west rear facade, existing source sections only": {
+      "draws": 19,
+      "instances": 1816,
+      "omitted": 19,
+      "opaqueDefault": 0
+    },
+    "Zerbster 1\u201323: surveyed five-storey row, Street View facade reconstruction": {
+      "draws": 26,
+      "instances": 1476,
+      "omitted": 26,
+      "opaqueDefault": 0
+    },
+    "Halle Atrium roof reconstruction": {
+      "draws": 2,
+      "instances": 2,
+      "omitted": 2,
+      "opaqueDefault": 0
+    },
+    "Halle Atrium courtyard-facing facade reconstruction": {
+      "draws": 26,
+      "instances": 580,
+      "omitted": 26,
+      "opaqueDefault": 0
+    },
+    "Halle Atrium east-facing facades; east hall is the Turnhalle": {
+      "draws": 6,
+      "instances": 55,
+      "omitted": 6,
+      "opaqueDefault": 0
+    },
+    "4th/rooftop-level video-reconstructed classroom": {
+      "draws": 1,
+      "instances": 2,
+      "omitted": 1,
+      "opaqueDefault": 0
+    },
+    "Aula permanent interior \u2014 west hall, 2025 first prototype": {
+      "draws": 1,
+      "instances": 1,
+      "omitted": 1,
+      "opaqueDefault": 0
+    },
+    "Halle Atrium south-facing facade reconstruction": {
+      "draws": 8,
+      "instances": 279,
+      "omitted": 8,
+      "opaqueDefault": 0
+    },
+    "Halle Atrium west-facing facades; west hall is the Aula": {
+      "draws": 9,
+      "instances": 63,
+      "omitted": 9,
+      "opaqueDefault": 0
+    },
+    "Registered west forecourt paving and two sand areas": {
+      "draws": 9,
+      "instances": 9,
+      "omitted": 9,
+      "opaqueDefault": 0
+    },
+    "Photo-guided school north facade": {
+      "draws": 1,
+      "instances": 171,
+      "omitted": 1,
+      "opaqueDefault": 0
+    },
+    "Alternative north vestibule with paired doors and red handles": {
+      "draws": 1,
+      "instances": 6,
+      "omitted": 1,
+      "opaqueDefault": 0
+    },
+    "Two western north access ramps and raised brick borders": {
+      "draws": 3,
+      "instances": 3,
+      "omitted": 3,
+      "opaqueDefault": 0
+    },
+    "Oebisfelder Weg north parking: source-registered representative fleet": {
+      "draws": 40,
+      "instances": 40,
+      "omitted": 0,
+      "opaqueDefault": 40
+    },
+    "North hallway, main entrance level, photo-guided interior": {
+      "draws": 1,
+      "instances": 2,
+      "omitted": 1,
+      "opaqueDefault": 0
+    }
+  },
+  "units": "Material draw/instance units, NOT physical window aperture counts. Instanced batches and separate lens meshes are retained. The legacy category mirror denotes reflectionSurface-marked materials; it includes stainless steel and aquarium glass/water.",
+  "updated": "2026-12-27",
+  "fleetSeamAudit": {
+    "placedVehicles": 38,
+    "sharedVehicles": 37,
+    "prototypes": 8,
+    "sunDirections": 3,
+    "opaqueRimProbes": 33524,
+    "uncovered": 0,
+    "glassEdgePathsSeparatelyClassified": 1516,
+    "removedRimPositiveControls": 33524,
+    "bespokeTransitOldBackFacePolicyMisses": 9,
+    "bespokeTransitFixedMisses": 0,
+    "sharedDisplacedPanePositiveControls": 8,
+    "scope": "Opaque body/rim continuity; broader opaque/omitted glass attenuation policies remain inventoried."
+  }
+}

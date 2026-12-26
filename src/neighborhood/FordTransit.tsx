@@ -1,3 +1,4 @@
+import { VEHICLE_PANEL_SHADOW_SIDE } from "./parkingVehicleMaterials";
 import { transitFittingsLayout } from "./fordTransitFittings";
 import { vehiclePlateTexture } from "./vehiclePlateTexture";
 import { useEffect, useMemo } from "react";
@@ -31,6 +32,7 @@ import {
   transitRearWindow,
 } from "./fordTransitGeometry";
 import { glazingPanelGeometry } from "./glazingGeometry";
+import { glazingApertureReturns } from "./glazingReturns";
 import { MIRROR_MATERIAL, VEHICLE_GLASS_MATERIAL } from "./glassMaterials";
 
 const Box = ({
@@ -118,7 +120,7 @@ const Seam = ({
   }, [points, radius, linear, profile]);
   useEffect(() => () => g.dispose(), [g]);
   return (
-    <mesh geometry={g}>
+    <mesh geometry={g} castShadow>
       <meshStandardMaterial color={color} roughness={0.8} />
     </mesh>
   );
@@ -202,8 +204,16 @@ export const FordTransit = ({ data }: { data: NeighborhoodData }) => {
     );
     const fittings = transitFittingsLayout(geometry),
       plate = vehiclePlateTexture("DEMO FT");
+    const returns = glazingApertureReturns(geometry, [
+      TRANSIT_WINDSHIELD,
+      ...[-1, 1].map(transitCabSide),
+      door.glass,
+      door.rearGlass,
+      ...[-1, 1].map((s) => transitRearWindow(s)),
+    ]);
     return {
       geometry,
+      returns,
       wind,
       sides,
       badge,
@@ -218,6 +228,7 @@ export const FordTransit = ({ data }: { data: NeighborhoodData }) => {
   useEffect(
     () => () => {
       model.geometry.dispose();
+      model.returns.dispose();
       model.wind.dispose();
       model.sides.forEach((g) => g.dispose());
       [...model.rear, ...model.rearTrim].forEach((g) => g.dispose());
@@ -239,9 +250,22 @@ export const FordTransit = ({ data }: { data: NeighborhoodData }) => {
       rotation={[0, TRANSIT_PARKING.yaw, 0]}
     >
       <group rotation={[placement.pitch, 0, placement.roll]}>
+        <mesh
+          geometry={model.returns}
+          castShadow
+          receiveShadow
+          name="Opaque aperture returns joining actual metal rim to glass"
+        >
+          <meshStandardMaterial
+            color="#283438"
+            roughness={0.8}
+            side={DoubleSide}
+          />
+        </mesh>
         <mesh geometry={model.geometry} castShadow receiveShadow>
           <meshPhysicalMaterial
             color="#bf2432"
+            shadowSide={VEHICLE_PANEL_SHADOW_SIDE}
             metalness={0.28}
             roughness={0.34}
             clearcoat={0.6}
@@ -303,7 +327,7 @@ export const FordTransit = ({ data }: { data: NeighborhoodData }) => {
           </mesh>
         ))}
         <group name="Wide windowed sliding passenger door on the marked side">
-          <mesh geometry={model.passenger.skin} receiveShadow>
+          <mesh geometry={model.passenger.skin} castShadow receiveShadow>
             <meshPhysicalMaterial
               color="#b92331"
               metalness={0.28}
@@ -319,7 +343,7 @@ export const FordTransit = ({ data }: { data: NeighborhoodData }) => {
             radius={0.009}
             linear
           />
-          <mesh geometry={model.passenger.gasket}>
+          <mesh geometry={model.passenger.gasket} castShadow>
             <meshStandardMaterial
               color="#283438"
               roughness={0.8}
@@ -329,7 +353,7 @@ export const FordTransit = ({ data }: { data: NeighborhoodData }) => {
           <mesh geometry={model.passenger.glass}>
             <meshPhysicalMaterial {...VEHICLE_GLASS_MATERIAL} />
           </mesh>
-          <mesh geometry={model.passenger.rearGasket}>
+          <mesh geometry={model.passenger.rearGasket} castShadow>
             <meshStandardMaterial
               color="#283438"
               roughness={0.8}
@@ -399,7 +423,7 @@ export const FordTransit = ({ data }: { data: NeighborhoodData }) => {
             <mesh geometry={model.rear[side === -1 ? 0 : 1]}>
               <meshPhysicalMaterial {...VEHICLE_GLASS_MATERIAL} />
             </mesh>
-            <mesh geometry={model.rearTrim[side === -1 ? 0 : 1]}>
+            <mesh geometry={model.rearTrim[side === -1 ? 0 : 1]} castShadow>
               <meshStandardMaterial
                 color="#283438"
                 roughness={0.8}

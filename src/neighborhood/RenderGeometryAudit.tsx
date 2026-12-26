@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { getInputProps, useCurrentFrame, useVideoConfig } from "remotion";
-import { InstancedMesh, Mesh, Vector2 } from "three";
+import { DirectionalLight, InstancedMesh, Mesh, Vector2, Vector3 } from "three";
 
 /** Opt-in render diagnostics; observes production buffers without changing materials. */
 export const RenderGeometryAudit = () => {
@@ -58,6 +58,21 @@ export const RenderGeometryAudit = () => {
         errors.push(`${object.name}: incomplete nonindexed triangle`);
     });
     const buffer = gl.getDrawingBufferSize(new Vector2());
+    const directionalLights: Record<string, unknown>[] = [];
+    scene.traverse((object) => {
+      if (object instanceof DirectionalLight)
+        directionalLights.push({
+          direction: object
+            .getWorldPosition(new Vector3())
+            .sub(object.target.getWorldPosition(new Vector3()))
+            .normalize()
+            .toArray(),
+          intensity: object.intensity,
+          normalBias: object.shadow.normalBias,
+          bias: object.shadow.bias,
+          matrix: object.shadow.matrix.elements,
+        });
+    });
     console.log(
       "RENDER_GEOMETRY_AUDIT:" +
         JSON.stringify({
@@ -65,6 +80,7 @@ export const RenderGeometryAudit = () => {
           width,
           height,
           drawingBuffer: buffer.toArray(),
+          directionalLights,
           cameraMatrix: camera.matrixWorld.elements,
           projectionMatrix: camera.projectionMatrix.elements,
           meshes,

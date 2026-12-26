@@ -147,10 +147,12 @@ test("all fleet window seals are flush planar bands without bowed spline corners
       for (let i = 0; i < a.count; i++) {
         const q = new Vector3().fromBufferAttribute(a, i),
           d = Math.abs(q.clone().sub(points[0]).dot(normal));
-        assert.ok(Math.abs(d - 0.0015) < 1e-6, spec.id + " raised seal");
+        assert.ok(d <= 0.001501, spec.id + " slim closed seal");
+        const normalAlignment = Math.abs(
+          new Vector3().fromBufferAttribute(n, i).dot(normal),
+        );
         assert.ok(
-          Math.abs(new Vector3().fromBufferAttribute(n, i).dot(normal)) >
-            0.9999,
+          normalAlignment > 0.9999 || normalAlignment < 0.0001,
           spec.id + " round bead normal",
         );
         const distance = Math.min(

@@ -69,7 +69,10 @@ test("receiver uses all seven transformed glass polygons including BOTH eight-co
     shader.fragmentShader,
     /directLight.color \*= transitSunTransmission/,
   );
-  assert.match(shader.fragmentShader, /fwidth\(edge\)/);
+  assert.doesNotMatch(
+    shader.fragmentShader,
+    /fwidth\(edge\)|transitFilteredShadow/,
+  );
   assert.doesNotMatch(shader.fragmentShader, /Math.random|uniform float time/);
   assert.equal(
     (shader.fragmentShader.match(/alphahash_fragment/g) ?? []).length,

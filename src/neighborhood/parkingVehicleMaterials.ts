@@ -1,6 +1,20 @@
 import { DoubleSide, MeshPhysicalMaterial, MeshStandardMaterial } from "three";
 import { VEHICLE_GLASS_MATERIAL, MIRROR_MATERIAL } from "./glassMaterials.ts";
 
+// Thin cut-out body panels must occlude sunlight from either side. Three's
+// default inverted shadow side can otherwise skip the solid opposite wall.
+export const VEHICLE_PANEL_SHADOW_SIDE = DoubleSide;
+export const parkingVehiclePaint = (color: string) =>
+  new MeshPhysicalMaterial({
+    color,
+    roughness: 0.27,
+    metalness: 0.32,
+    clearcoat: 1,
+    clearcoatRoughness: 0.16,
+    side: DoubleSide,
+    shadowSide: VEHICLE_PANEL_SHADOW_SIDE,
+  });
+
 export const parkingVehicleMaterials = () => ({
   rubber: new MeshStandardMaterial({
     color: "#15191a",

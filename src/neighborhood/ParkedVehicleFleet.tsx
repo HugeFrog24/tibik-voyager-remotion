@@ -1,7 +1,9 @@
 import { useEffect, useMemo } from "react";
-import { DoubleSide, MeshPhysicalMaterial } from "three";
 import { vehiclePlateTexture } from "./vehiclePlateTexture";
-import { parkingVehicleMaterials } from "./parkingVehicleMaterials";
+import {
+  parkingVehicleMaterials,
+  parkingVehiclePaint,
+} from "./parkingVehicleMaterials";
 import { parkingVehicleGeometry } from "./parkingVehicleGeometry";
 import { PARKING_VEHICLE_SPECS } from "./parkingVehicleSpecs";
 import type { parkedVehicleLayout } from "./parkingVehiclePlacement";
@@ -22,18 +24,7 @@ export const ParkedVehicleFleet = ({
   );
   const materials = useMemo(parkingVehicleMaterials, []);
   const paint = useMemo(
-    () =>
-      layout.map(
-        (c) =>
-          new MeshPhysicalMaterial({
-            color: c.color,
-            roughness: 0.27,
-            metalness: 0.32,
-            clearcoat: 1,
-            clearcoatRoughness: 0.16,
-            side: DoubleSide,
-          }),
-      ),
+    () => layout.map((c) => parkingVehiclePaint(c.color)),
     [layout],
   );
   const plates = useMemo(
