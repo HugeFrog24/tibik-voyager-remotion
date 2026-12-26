@@ -12,10 +12,10 @@ export const schoolDrumDance = (seconds: number) => {
     sway += (i % 2 ? -1 : 1) * accent;
   });
   return {
-    hipOffset: [0.03 * sway, -0.024 - 0.008 * pulse, 0] as const,
-    hipRoll: 0.045 * sway,
-    headNod: 0.095 * pulse,
-    headTilt: -0.04 * sway,
+    hipOffset: [0.075 * sway, -0.024 - 0.028 * pulse, 0] as const,
+    hipRoll: 0.1 * sway,
+    headNod: 0.23 * pulse,
+    headTilt: -0.09 * sway,
   };
 };
 export const SCHOOL_DRUM_SOUND = {

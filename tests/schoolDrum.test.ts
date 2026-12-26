@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { PerspectiveCamera, Vector3 } from "three";
+import { PerspectiveCamera, Quaternion, Vector3 } from "three";
 import {
   createCapeStudentRig,
   poseCapeStudent,
@@ -180,7 +180,11 @@ test("hip sway and head accents peak at the same six impacts, and posing can see
     const p = courtyardDrumPose(t),
       d = schoolDrumDance(t);
     assert.ok(p.lift < 1e-10);
-    assert.ok(d.headNod > 0.094 && d.hipOffset[1] < -0.031);
+    assert.ok(d.headNod > 0.229 && d.headNod < 0.231);
+    assert.ok(d.hipOffset[1] < -0.051 && d.hipOffset[1] > -0.053);
+    assert.ok(Math.abs(d.hipOffset[0]) > 0.074);
+    assert.ok(Math.abs(d.hipRoll) > 0.099);
+    assert.ok(Math.abs(d.headTilt) > 0.089);
     assert.equal(Math.sign(d.hipOffset[0]), i % 2 ? -1 : 1);
     assert.ok(d.headNod > schoolDrumDance(t + 0.22).headNod);
   }
@@ -191,6 +195,24 @@ test("hip sway and head accents peak at the same six impacts, and posing can see
     return r.skeleton.bones.flatMap((b) => b.matrixWorld.elements);
   };
   try {
+    snapshot(SCHOOL_DRUM_HITS[0]);
+    const firstHip = r.bones.pelvis.getWorldPosition(new Vector3());
+    const accentedHead = r.bones.head.getWorldQuaternion(new Quaternion());
+    snapshot(SCHOOL_DRUM_HITS[1]);
+    const secondHip = r.bones.pelvis.getWorldPosition(new Vector3());
+    assert.ok(
+      Math.abs(firstHip.x - secondHip.x) > 0.149,
+      "visible 15cm hip sway",
+    );
+    snapshot((SCHOOL_DRUM_HITS[0] + SCHOOL_DRUM_HITS[1]) / 2);
+    assert.ok(
+      firstHip.y < r.bones.pelvis.getWorldPosition(new Vector3()).y - 0.027,
+    );
+    assert.ok(
+      accentedHead.angleTo(r.bones.head.getWorldQuaternion(new Quaternion())) >
+        0.2,
+      "the rendered head must visibly nod, including the neck contribution",
+    );
     const before = snapshot(0.9333333333333);
     snapshot(3.9);
     snapshot(0);

@@ -545,10 +545,18 @@ export const poseCapeStudent = (
       hand.quaternion.copy(qb.clone().invert().multiply(orientation));
     }
   }
+  // Share the larger dance nod between neck and head so the bob's lower edge
+  // does not hinge through the rigid collar.
+  const neckShare = dance && !seated ? 0.6 : 0;
+  b.neck.rotation.set(
+    neckShare * (dance?.headNod ?? 0),
+    0,
+    neckShare * (dance?.headTilt ?? 0),
+  );
   b.head.rotation.set(
-    0.012 * Math.sin(seconds * 0.8) + (dance?.headNod ?? 0),
+    0.012 * Math.sin(seconds * 0.8) + (1 - neckShare) * (dance?.headNod ?? 0),
     headYaw + 0.025 * Math.sin(seconds * 0.6),
-    dance?.headTilt ?? 0,
+    (1 - neckShare) * (dance?.headTilt ?? 0),
   );
   rig.hair.pose(seconds, seated, b.head.quaternion);
   mesh.morphTargetInfluences![0] = seated ? 1 : 0;

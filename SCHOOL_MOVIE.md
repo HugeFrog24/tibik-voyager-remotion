@@ -358,6 +358,9 @@ The standing white underskirt now overlaps beneath the burgundy hem rather
 than hanging as a separate band; the seated fold remains connected.
 
 Those same six timestamps drive the hip sway, hip roll, head nod/tilt and sound.
+The stronger dance accents use 7.5 cm lateral hip sway per side, a 2.8 cm
+beat dip, 5.7° hip roll, 13.2° head nod and 5.2° counter-tilt. Neck and head
+share the nod so the longer hair clears the collar at every dancing frame.
 The drum follows the upper body, hand IK retains contacts, and two-bone leg IK
 keeps the feet planted while the hips move. All 120 frames check actual skinned
 glove/body buffers against the drum, along with foot anchors, reach, replay and
