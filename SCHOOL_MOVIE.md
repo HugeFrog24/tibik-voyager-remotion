@@ -1079,3 +1079,7 @@ rerun, while a Node22 control terminated inside V8's native stack-frame machiner
 all388 pass. No collision tolerance or pose was changed to obtain that result.
 The separate GPU reflection check uses Remotion's bundled browser and compares
 actual native PNGs, rather than mocking the renderer.
+
+The final 87-second export, rectangular western sandboxes, independent native
+replay, all-frame/audio screening, cloud transport controls and isolated-clone
+results are documented in [the December26 verification record](SCHOOL_MOVIE_REVIEW_2026-12-26.md).
