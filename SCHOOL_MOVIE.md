@@ -574,10 +574,12 @@ identification fields. The brailler's emerged paper is a thin backward-curled
 surface with raised-dot samples following its curve. The emerged sheet rises
 only 5.5cm and bends 17cm backward, ending almost horizontal within the desk.
 
-## Separate atmosphere pass reminder
+## Cloud and atmosphere pass
 
-Research the Remotion and Three.js documentation before a dedicated cloud pass.
-Add deterministic large fluffy cloud formations, with at least one formation
-visible in every film shot. Use translucent, gas-like volume and soft edges
-rather than solid balloon shapes. Keep this separate from the current character
-and courtyard shot work.
+The deferred cloud investigation is now documented in [CLOUDS_RESEARCH.md](CLOUDS_RESEARCH.md).
+A shared deterministic density volume supplies soft, translucent formations in
+sky-visible shots, including through classroom, Aula and Turnhalle windows.
+The user's clarified scope excludes downward aerials without sky and fully
+occluded interior views. Motion is frame-derived; lighting follows the schedule.
+The research note records native visibility/replay evidence, rendering cost and
+limits. Existing exported MP4s predate this pass and have not been overwritten.

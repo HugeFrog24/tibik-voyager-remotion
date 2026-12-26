@@ -20,9 +20,9 @@ export const SceneSunLight = ({ direction, color, intensity, focus, distance, ha
   </group>;
 };
 
-export const AstronomicalLighting = ({ state, hallway, focus, distance }: LightingView & { state: AtmosphereState }) => {
+export const AstronomicalLighting = ({ state, hallway, focus, distance, cloudSeconds }: LightingView & { state: AtmosphereState; cloudSeconds?: number }) => {
   return <>
-    <AtmosphericSky state={state} />
+    <AtmosphericSky state={state} cloudSeconds={cloudSeconds} />
     <group name="Astronomical sun, driven by movie date and Halle coordinates">
     <hemisphereLight args={["#e7f2ff", "#8d9275", state.fillIntensity * (hallway ? 0.39 : 1)]} />
     <SceneSunLight color={state.sunColor} intensity={state.directIntensity} direction={state.direction} focus={focus} distance={distance} hallway={hallway} />

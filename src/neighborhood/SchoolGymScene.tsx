@@ -17,6 +17,7 @@ import { schoolGymShotCamera } from "./schoolGymShotLayout";
 import { SOCIAL_SAFE_FRAME } from "../socialSafeFrame";
 import { useSchoolStoryTime } from "./SchoolStoryTime";
 import { solarLighting } from "./solarLighting";
+import { SchoolFilmSky } from "./AtmosphericSky";
 
 type GymSceneProps = {
   view: "north" | "south" | "wall" | "map";
@@ -105,6 +106,7 @@ export const SchoolGymScene = ({
             attach="background"
             args={[view === "map" ? "#e7e6df" : "#d5e0dd"]}
           />
+          {view !== "map" ? <SchoolFilmSky data={data} /> : null}
           <GymCamera data={data} view={view} movieShot={movieShot} />
           <ambientLight
             intensity={view === "map" ? 1.0 : 0.35}

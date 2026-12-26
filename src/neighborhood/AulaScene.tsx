@@ -29,6 +29,7 @@ import { SchoolWestHallway } from "./SchoolWestHallway";
 import { westHallLayout, WEST_HALL } from "./westHallLayout";
 import { courtyardPanels } from "./schoolCourtyardLayout";
 import { SchoolFoliageProvider } from "./SchoolFoliage";
+import { SchoolFilmSky } from "./AtmosphericSky";
 import { serviceWalkDoorOpen } from "./aulaConnectionLayout";
 
 const AulaCamera = ({
@@ -141,6 +142,9 @@ export const AulaScene = ({
               attach="background"
               args={[view === "map" ? "#e8e5db" : "#dce5e4"]}
             />
+            {!plan ? (
+              <SchoolFilmSky data={data} instant={story?.instant} />
+            ) : null}
             <AulaCamera
               data={data}
               view={view}

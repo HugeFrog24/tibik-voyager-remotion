@@ -1,4 +1,5 @@
 import { useSchoolData } from "./useSchoolData";
+import { SchoolFilmSky } from "./AtmosphericSky";
 import { useLayoutEffect, useMemo } from "react";
 import { useThree } from "@react-three/fiber";
 import { ThreeCanvas } from "@remotion/three";
@@ -85,6 +86,7 @@ export const ClassroomScene = ({
             attach="background"
             args={[view === "map" ? "#e6e5dc" : "#c4d2d2"]}
           />
+          {view !== "map" ? <SchoolFilmSky data={data} instant={time} /> : null}
           <Camera data={data} view={view} />
           <ambientLight
             intensity={view === "map" ? 0.9 : 0.55}

@@ -701,6 +701,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
             {sun ? (
               <AstronomicalLighting
                 state={sun}
+                cloudSeconds={story ? story.animationOffset + frame / fps : undefined}
                 hallway={props.hallway}
                 focus={[props.focusX, props.targetHeight, props.focusZ]}
                 distance={props.distance}

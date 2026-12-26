@@ -14,6 +14,7 @@ import { ClassroomInterior } from "./ClassroomInterior";
 import { ClassroomLanding } from "./ClassroomLanding";
 import { classroomDoorCamera } from "./classroomLandingLayout";
 import type { NeighborhoodData } from "./neighborhoodData";
+import { SchoolFilmSky } from "./AtmosphericSky";
 import { SceneReflections } from "./SceneReflections";
 import { SOCIAL_SAFE_FRAME } from "../socialSafeFrame";
 
@@ -71,6 +72,7 @@ const DoorInner = ({
             camera={{ near: 0.025, far: 100, fov: 52 }}
             shadows={{ type: PCFShadowMap }}
           >
+            <SchoolFilmSky data={data} />
             <Camera data={data} inspection={inspection} />
             <ambientLight intensity={0.85} />
             <hemisphereLight args={["#eef0e5", "#8a8577", 0.65]} />

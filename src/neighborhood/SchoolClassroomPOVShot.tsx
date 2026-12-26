@@ -20,6 +20,7 @@ import { classroomWorldPoint } from "./classroomLayout";
 import { horizontalBasisRotation } from "./sceneGeometry";
 import { SceneReflections } from "./SceneReflections";
 import { solarLighting } from "./solarLighting";
+import { SchoolFilmSky } from "./AtmosphericSky";
 import type { NeighborhoodData } from "./neighborhoodData";
 
 const View = ({
@@ -65,7 +66,7 @@ const View = ({
   }, [camera, p.eye, p.target, p.roll, p.fov, width, height]);
   return (
     <>
-      <color attach="background" args={["#c4d2d2"]} />
+      <SchoolFilmSky data={data} instant={time} />
       <ambientLight intensity={0.55} color="#f0efdd" />
       <hemisphereLight args={["#e1eff0", "#847456", 0.65]} />
       <primitive object={sunTarget} position={focus} />

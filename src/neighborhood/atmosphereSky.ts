@@ -1,9 +1,14 @@
 import { Color } from "three";
 import { Sky } from "three/addons/objects/Sky.js";
 import type { AtmosphereState } from "./atmosphereState.ts";
+import {
+  addCloudVolume,
+  updateCloudVolume,
+  disposeCloudVolume,
+} from "./cloudVolumeShader.ts";
 
 /** r187 WebGL scattering shader, with one shared radiance/night treatment for all captures. */
-export const createAtmosphereSky = () => {
+export const createAtmosphereSky = (clouds = true) => {
   const sky = new Sky();
   sky.name = "Frame-derived Rayleigh and Mie atmosphere";
   sky.scale.setScalar(450000);
@@ -20,7 +25,9 @@ export const createAtmosphereSky = () => {
     atmosphereGround: { value: new Color("#758276") },
   });
   material.fragmentShader = material.fragmentShader
-    .replace("uniform float time;", `uniform float time;
+    .replace(
+      "uniform float time;",
+      `uniform float time;
       uniform float atmosphereDaylight;
       uniform float atmosphereRadiance;
       uniform vec3 atmosphereSunColor;
@@ -28,10 +35,13 @@ export const createAtmosphereSky = () => {
       uniform float atmosphereWarmth;
       uniform float atmosphereExposure;
       uniform vec3 atmosphereNight;
-      uniform vec3 atmosphereGround;`)
+      uniform vec3 atmosphereGround;`,
+    )
     // Keep the solar disk colored at the horizon instead of clipping every channel white.
     .replace("( 760.0 * sundisc ) * min( vSunE * Fex, 80.0 )", "vec3( 0.0 )")
-    .replace("gl_FragColor = vec4( texColor, 1.0 );", `
+    .replace(
+      "gl_FragColor = vec4( texColor, 1.0 );",
+      `
       texColor = mix(atmosphereNight, texColor * atmosphereRadiance, atmosphereDaylight);
       // Roll off the low-sun forward lobe before it washes the orange disk/halo white.
       float warmHaze = atmosphereWarmth * smoothstep(0.65, 1.0, cosTheta);
@@ -40,17 +50,24 @@ export const createAtmosphereSky = () => {
       vec3 lowerHemisphere = atmosphereGround * (0.008 + 0.45 * atmosphereDaylight);
       texColor = mix(lowerHemisphere, texColor, smoothstep(-0.08, 0.01, direction.y));
       texColor = mix(texColor, atmosphereSunColor * atmosphereDiskIntensity, sundisc);
-      gl_FragColor = vec4( texColor, 1.0 );`);
-  material.uniforms.turbidity.value = 3.2;
-  material.uniforms.rayleigh.value = 2;
+      gl_FragColor = vec4( texColor, 1.0 );`,
+    );
+  material.uniforms.turbidity.value = 1.8;
+  material.uniforms.rayleigh.value = 3;
   material.uniforms.mieCoefficient.value = 0.005;
   material.uniforms.mieDirectionalG.value = 0.8;
-  // Start with clear sky. The clock is explicit if clouds are enabled later.
+  // Disable the addon's projected 2D cloud pattern; use our 3D density volume.
   material.uniforms.cloudCoverage.value = 0;
+  addCloudVolume(sky);
+  updateCloudVolume(sky, 0, 1, clouds);
   return sky;
 };
 
-export const updateAtmosphereSky = (sky: Sky, state: AtmosphereState) => {
+export const updateAtmosphereSky = (
+  sky: Sky,
+  state: AtmosphereState,
+  cloudSeconds = state.cloudSeconds,
+) => {
   const u = sky.material.uniforms;
   u.sunPosition.value.set(...state.direction);
   u.time.value = state.cloudSeconds;
@@ -61,4 +78,11 @@ export const updateAtmosphereSky = (sky: Sky, state: AtmosphereState) => {
   u.atmosphereWarmth.value = state.horizonWarmth;
   u.atmosphereExposure.value = state.exposure;
   u.showSunDisc.value = state.altitude > -0.3 ? 1 : 0;
+  updateCloudVolume(sky, cloudSeconds, state.daylight);
+};
+
+export const disposeAtmosphereSky = (sky: Sky) => {
+  disposeCloudVolume(sky);
+  sky.geometry.dispose();
+  sky.material.dispose();
 };
