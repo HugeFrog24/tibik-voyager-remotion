@@ -1,5 +1,6 @@
 import { SchoolAquariumShot } from "./neighborhood/SchoolAquariumShot";
 import { ClawdRigScene } from "./characters/ClawdRigScene";
+import { CapeStudentRigScene } from "./characters/CapeStudentRigScene";
 import { SchoolClassroomPOVShot } from "./neighborhood/SchoolClassroomPOVShot";
 import { SchoolClassroomDoorShot } from "./neighborhood/SchoolClassroomDoorShot";
 import { Composition, Folder, type CalculateMetadataFunction } from "remotion";
@@ -804,6 +805,8 @@ export const RemotionRoot = () => (
                 defaultProps={{view:"west",lightsOn:true,showLegend:false}} />
               <Composition id="HalleClassroomClawd" component={ClassroomScene} durationInFrames={228} fps={30} width={1920} height={1080}
                 defaultProps={{view:"clawd",lightsOn:true,showLegend:false}} />
+              <Composition id="HalleClassroomCapeStudent" component={ClassroomScene} durationInFrames={252} fps={30} width={1920} height={1080}
+                defaultProps={{view:"cape-student",lightsOn:true,showLegend:false}} />
               <Composition id="HalleClassroomWashbasin" component={ClassroomScene} durationInFrames={720} fps={30} width={1920} height={1080}
                 defaultProps={{view:"washbasin",lightsOn:true,showLegend:false}} />
             </Folder>
@@ -1148,6 +1151,15 @@ export const RemotionRoot = () => (
       width={1080}
       height={1080}
       defaultProps={{seated:false,cameraYaw:0}}
+    />
+    <Composition
+      id="CapeStudentRig"
+      component={CapeStudentRigScene}
+      durationInFrames={252}
+      fps={30}
+      width={1080}
+      height={1080}
+      defaultProps={{seated:false,wave:false,cameraYaw:0.12}}
     />
     <Composition
       id="Voyager1"

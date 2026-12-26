@@ -32,14 +32,15 @@ export const clawdBodyPoint = (p: ClawdPoint, seconds: number): ClawdPoint => {
   ];
 };
 
-export const clawdPose = (pose: ClawdPose) => {
+export const clawdPose = (
+  pose: ClawdPose,
+  armRestHeight: number = CLAWD.armRestHeight,
+) => {
   const seated = pose === "seated";
   // The seated torso rests on four horizontal thighs, not inside the chair.
   const base = seated ? 0.06 : CLAWD.legLength;
   const arms = [-1, 1].map((side) => {
-    const height = seated
-      ? CLAWD.armRestHeight + CLAWD.armWidth / 2
-      : base + 0.22;
+    const height = seated ? armRestHeight + CLAWD.armWidth / 2 : base + 0.22;
     return {
       shoulder: [side * 0.26, height, 0] as ClawdPoint,
       elbow: [side * CLAWD.handSide, height, 0.035] as ClawdPoint,

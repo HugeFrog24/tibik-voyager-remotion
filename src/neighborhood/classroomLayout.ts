@@ -1,5 +1,6 @@
 import { SCHOOL_CHAIR } from "./schoolChairLayout.ts";
 import { CLASSROOM_CLAWD } from "./classroomClawdLayout.ts";
+import { CLASSROOM_CAPE_STUDENT } from "./classroomCapeStudentLayout.ts";
 import { Vector3 } from "three";
 import type { NeighborhoodData } from "./neighborhoodData";
 import { courtyardPanels, facadePanel } from "./schoolCourtyardLayout.ts";
@@ -177,7 +178,8 @@ export type ClassroomView =
   | "windows"
   | "map"
   | "washbasin"
-  | "clawd";
+  | "clawd"
+  | "cape-student";
 export const classroomWorldPoint = (
   r: ClassroomRegistration,
   p: readonly number[],
@@ -438,13 +440,22 @@ export const classroomCameras = (
 ) => {
   const w = r.width,
     d = r.depth;
-  if (view === "clawd") {
+  if (view === "clawd" || view === "cape-student") {
     const desk = classroomDesks(r).find(
-      (p) => p.id === CLASSROOM_CLAWD.deskId,
+      (p) =>
+        p.id ===
+        (view === "clawd"
+          ? CLASSROOM_CLAWD.deskId
+          : CLASSROOM_CAPE_STUDENT.deskId),
     )!;
+    const point = (x: number, y: number, z: number) => [
+      desk.x + Math.cos(desk.yaw) * x + Math.sin(desk.yaw) * z,
+      y,
+      desk.z - Math.sin(desk.yaw) * x + Math.cos(desk.yaw) * z,
+    ];
     return {
-      eye: [desk.x - 0.9, 1.15, desk.z - 1.5],
-      target: [desk.x + 0.5, 0.7, desk.z],
+      eye: point(-1.2, 1.3, view === "clawd" ? -1.1 : 1.05),
+      target: point(0.5, view === "clawd" ? 0.7 : 0.83, 0),
       fov: 50,
     };
   }

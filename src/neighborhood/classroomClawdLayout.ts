@@ -1,10 +1,11 @@
 import { CLAWD } from "../characters/clawdLayout.ts";
-/** P3 is the middle desk just left of Tibik's sightline from P5.
+/** T1 faces the class, so Clawd's square eyes read clearly from Tibik's POV.
  * Pull only its occupied chair back; table and other chairs retain their layout. */
 export const CLASSROOM_CLAWD = {
-  deskId: "P3",
+  deskId: "T1",
   seatOffset: 0.53,
-  seatTop: 0.452,
+  seatTop: 0.474, // Office seat: 0.42 + 0.05 extrusion + 0.004 bevel.
+  armRestHeight: 0.29,
   yaw: -Math.PI / 2,
 } as const;
 export const CLAWD_HAND_RESTS = [-1, 1].map((side) => ({

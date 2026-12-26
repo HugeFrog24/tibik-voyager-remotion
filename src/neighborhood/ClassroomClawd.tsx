@@ -11,7 +11,11 @@ export const ClassroomClawd = () => {
       position={[seat.seatOffset, seat.seatTop, 0]}
       rotation={[0, seat.yaw, 0]}
     >
-      <Clawd pose="seated" timeSeconds={frame / fps} />
+      <Clawd
+        pose="seated"
+        timeSeconds={frame / fps}
+        armRestHeight={seat.armRestHeight}
+      />
     </group>
   );
 };

@@ -20,7 +20,6 @@ import {
 } from "../src/neighborhood/classroomLayout.ts";
 import { classroomStationery } from "../src/neighborhood/classroomStationeryLayout.ts";
 import { classroomPovLayout } from "../src/neighborhood/classroomPovLayout.ts";
-import { SCHOOL_CHAIR } from "../src/neighborhood/schoolChairLayout.ts";
 import { SOCIAL_SAFE_FRAME as safe } from "../src/socialSafeFrame.ts";
 import type { NeighborhoodData } from "../src/neighborhood/neighborhoodData.ts";
 
@@ -30,8 +29,8 @@ const data: NeighborhoodData = JSON.parse(
 const room = classroomRegistration(data),
   desks = classroomDesks(room),
   desk = desks.find((p) => p.id === seat.deskId)!;
-const rig = clawdPose("seated");
-// Model +Z faces the west chalkboard; model +X lies along desk +Z.
+const rig = clawdPose("seated", seat.armRestHeight);
+// Model +Z faces into the teacher's desk; its world face points toward the class.
 const deskPoint = (p: ClawdPoint) =>
   new Vector3(seat.seatOffset - p[2], seat.seatTop + p[1], p[0]);
 const world = (p: Vector3) =>
@@ -105,14 +104,12 @@ test("breathing deforms the torso smoothly without moving its contact base or dr
   body.dispose();
 });
 
-test("four seated thighs contact the shared chair; body, legs and hands clear the table and backrest", () => {
-  close(seat.seatTop, 0.438 + 0.028 / 2); // actual SchoolChairs top
+test("Clawd occupies the teacher's swivel chair; body, legs and hands clear the table and backrest", () => {
+  assert.equal(desk.id, "T1");
+  close(seat.seatTop, 0.42 + 0.05 + 0.004); // Office-chair extrusion and upper bevel.
   for (const leg of rig.legs) {
     close(seat.seatTop + leg.thigh[1] - leg.thighSize[1] / 2, seat.seatTop);
-    assert.ok(
-      Math.abs(leg.thigh[0]) - leg.thighSize[0] / 2 <
-        SCHOOL_CHAIR.width / 2 - 0.02,
-    );
+    assert.ok(Math.abs(leg.thigh[0]) - leg.thighSize[0] / 2 < 0.46 / 2 - 0.02);
     assert.ok(leg.foot[1] + seat.seatTop - leg.footSize[1] / 2 > 0.3);
     // Both feet and thighs remain below the desk shelf, with no foot animation.
     assert.ok(seat.seatTop + leg.thigh[1] + leg.thighSize[1] / 2 < 0.554);
@@ -120,7 +117,7 @@ test("four seated thighs contact the shared chair; body, legs and hands clear th
   const bodyFront = seat.seatOffset - (CLAWD.depth / 2) * 1.045;
   assert.ok(bodyFront > desk.depth / 2 + 0.07);
   const bodyBack = seat.seatOffset + (CLAWD.depth / 2) * 1.045;
-  assert.ok(bodyBack < seat.seatOffset + 0.205 - 0.025 / 2 - 0.07);
+  assert.ok(bodyBack < seat.seatOffset + 0.16 - 0.035);
   for (const arm of rig.arms) {
     close(
       seat.seatTop + arm.hand[1] - CLAWD.armWidth / 2,
@@ -145,9 +142,10 @@ test("four seated thighs contact the shared chair; body, legs and hands clear th
   );
 });
 
-test("stationery respects both full forearm/palm contact zones while keeping one pencil case", () => {
+test("teacher's Klassenbuch and writing tools respect both contact zones without a pencil case", () => {
   const stationery = classroomStationery(desk);
-  assert.equal(stationery.filter((p) => p.kind === "case").length, 1);
+  assert.equal(stationery.filter((p) => p.kind === "case").length, 0);
+  assert.equal(stationery.filter((p) => p.kind === "register").length, 1);
   for (const item of stationery) {
     const xRadius =
       (Math.abs(Math.cos(item.yaw)) * item.length) / 2 +
@@ -164,7 +162,7 @@ test("stationery respects both full forearm/palm contact zones while keeping one
   }
 });
 
-test("Tibik sees Clawd's back inside the portrait margins throughout all 270 POV frames", () => {
+test("Tibik sees Clawd's square eyes facing the class throughout all 270 POV frames", () => {
   const c = new PerspectiveCamera(90, 1080 / 1920, 0.025, 150);
   c.setViewOffset(
     1080,
@@ -186,14 +184,16 @@ test("Tibik sees Clawd's back inside the portrait margins throughout all 270 POV
     c.rotateZ(p.roll);
     c.updateMatrixWorld();
     assert.ok(
-      p.eye.clone().sub(center).dot(forward) < -1.3,
-      "Eyes face away from Tibik",
+      p.eye.clone().sub(center).dot(forward) > 3,
+      "Eyes face toward Tibik",
     );
     for (const local of [
       [-0.28, rig.base + CLAWD.height, -0.11],
       [0.28, rig.base + CLAWD.height, -0.11],
       [0, 0, 0],
       ...rig.arms.map((a) => a.hand),
+      [-0.17, rig.base + 0.307, 0.112],
+      [0.17, rig.base + 0.307, 0.112],
     ] as ClawdPoint[]) {
       const v = world(deskPoint(local)).project(c),
         x = (v.x + 1) / 2,
@@ -207,11 +207,13 @@ test("Tibik sees Clawd's back inside the portrait margins throughout all 270 POV
         `${f}: ${x}, ${y}`,
       );
     }
-    // Torso stays below the board's bottom edge in this view.
-    const top = world(
-      deskPoint([0, rig.base + CLAWD.height + 0.003, 0]),
-    ).project(c);
-    const boardBottom = classroomWorldPoint(room, [0.13, 0.88, 4.0]).project(c);
-    assert.ok(top.y < boardBottom.y);
+    // Both eyes sit above the teacher's desktop and remain separated on mobile.
+    const eyes = [-1, 1].map((side) =>
+      world(deskPoint([side * 0.17, rig.base + 0.307, 0.112])).project(c),
+    );
+    assert.ok(Math.abs(eyes[0].x - eyes[1].x) * 540 > 50);
+    assert.ok(
+      seat.seatTop + rig.base + 0.307 - 0.067 / 2 > CLASSROOM.desktopTop + 0.03,
+    );
   }
 });

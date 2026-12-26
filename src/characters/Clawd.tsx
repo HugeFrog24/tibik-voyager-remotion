@@ -35,10 +35,12 @@ export const Clawd = ({
   timeSeconds = 0,
   pose = "standing",
   scale = 1,
+  armRestHeight = CLAWD.armRestHeight,
 }: {
   timeSeconds?: number;
   pose?: ClawdPose;
   scale?: number;
+  armRestHeight?: number;
 }) => {
   const body = useMemo(() => {
     const geometry = new BoxGeometry(
@@ -71,7 +73,7 @@ export const Clawd = ({
     body.geometry.computeBoundingSphere();
   }, [body, timeSeconds]);
   useEffect(() => () => body.geometry.dispose(), [body]);
-  const rig = clawdPose(pose);
+  const rig = clawdPose(pose, armRestHeight);
   return (
     <group name="Clawd — shared four-legged coral character" scale={scale}>
       <group position={[0, rig.base, 0]}>

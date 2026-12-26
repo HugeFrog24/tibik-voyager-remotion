@@ -2,6 +2,8 @@ import { SchoolChairs } from "./SchoolChairs";
 import { ClassroomOfficeChair } from "./ClassroomOfficeChair";
 import { ClassroomStationery } from "./ClassroomStationery";
 import { ClassroomClawd } from "./ClassroomClawd";
+import { ClassroomCapeStudent } from "./ClassroomCapeStudent";
+import { CLASSROOM_CAPE_STUDENT } from "./classroomCapeStudentLayout";
 import { CLASSROOM_CLAWD } from "./classroomClawdLayout";
 import { SchoolWallClock } from "./SchoolWallClock";
 import { ClassroomTeachingTools } from "./ClassroomTeachingTools";
@@ -941,9 +943,11 @@ const Desk = ({
     seatX =
       desk.id === CLASSROOM_CLAWD.deskId
         ? CLASSROOM_CLAWD.seatOffset
-        : desk.kind === "teacher"
-          ? CLASSROOM_CHAIR.teacherSeatOffset
-          : CLASSROOM_CHAIR.seatOffset;
+        : desk.id === CLASSROOM_CAPE_STUDENT.deskId
+          ? CLASSROOM_CAPE_STUDENT.seatOffset
+          : desk.kind === "teacher"
+            ? CLASSROOM_CHAIR.teacherSeatOffset
+            : CLASSROOM_CHAIR.seatOffset;
   add(b, 0, 0.745, 0, d, 0.038, w, C.colors.desktop);
   add(b, 0.01, 0.69, 0, d - 0.07, 0.05, w - 0.06, "#818d85");
   for (const sign of [-1, 1]) {
@@ -974,7 +978,17 @@ const Desk = ({
   add(b, -d / 2 + 0.035, 0.605, 0, 0.024, 0.08, w - 0.12, "#9aa49a");
   const chair = desk.kind !== "equipment";
   const chairs = useMemo(
-    () => [{ x: seatX, z: 0, yaw: -Math.PI / 2, id: desk.id }],
+    () => [
+      {
+        x: seatX,
+        z:
+          desk.id === CLASSROOM_CAPE_STUDENT.deskId
+            ? CLASSROOM_CAPE_STUDENT.seatSide
+            : 0,
+        yaw: -Math.PI / 2,
+        id: desk.id,
+      },
+    ],
     [seatX, desk.id],
   );
   return (
@@ -1004,6 +1018,9 @@ const Desk = ({
       {desk.kind === "braille" ? <BrailleTypewriter /> : null}
       <ClassroomStationery desk={desk} />
       {desk.id === CLASSROOM_CLAWD.deskId ? <ClassroomClawd /> : null}
+      {desk.id === CLASSROOM_CAPE_STUDENT.deskId ? (
+        <ClassroomCapeStudent />
+      ) : null}
       {desk.kind === "equipment" ? (
         <group name="Low-vision reading workstation">
           <mesh

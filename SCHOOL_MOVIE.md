@@ -1,10 +1,13 @@
 # School short film
 
-The classroom now includes the requested [shared Clawd character](CLAWD.md) at
-P3, just left of Tibik's sightline. It faces the chalkboard, with four legs seated
-and both arms resting on the desktop. Its torso has deterministic breathing
-deformation; contact limbs stay fixed. The character is shared by the main film,
-standalone POV and classroom inspections without changing shot timings.
+The classroom includes the requested [shared Clawd character](CLAWD.md) in the
+teacher's swivel chair at T1, facing the class with both square eyes visible to
+Tibik. The [hairless caped student](CAPE_STUDENT.md) occupies P1, the front desk
+in the right row. Both have seated contact poses and deterministic animation.
+The characters are shared by the main film, standalone POV and classroom
+inspections without changing shot timings. Both main part timelines explicitly
+disable every shot's attribution overlay; standalone inspection credits and
+debug labels retain their existing settings, guarded by a regression check.
 
 The film now has two separate timelines at 1080 × 1920, 30 fps, with a budget
 of up to 60 seconds per part. Exactly 60 seconds remains an optional editorial

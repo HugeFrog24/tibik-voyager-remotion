@@ -950,6 +950,14 @@
       "durationInFrames": 228
     },
     {
+      "id": "HalleClassroomCapeStudent",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 252,
+      "defaultPropsSha256": "1acd7f38a2bb246191cdbac8bb9907209061cce8419d502936b2f192345ab822"
+    },
+    {
       "id": "HalleClassroomWashbasin",
       "width": 1920,
       "height": 1080,
@@ -1444,6 +1452,14 @@
       "height": 1080,
       "fps": 30,
       "durationInFrames": 228
+    },
+    {
+      "id": "CapeStudentRig",
+      "width": 1080,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 252,
+      "defaultPropsSha256": "40aa12e62a30476ec0d2f24bb534ca3bbc293779388a48c485d327d8ac93dd0c"
     },
     {
       "id": "Voyager1",
