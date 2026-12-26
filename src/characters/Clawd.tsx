@@ -1,0 +1,119 @@
+import { useEffect, useLayoutEffect, useMemo } from "react";
+import { BoxGeometry, Quaternion, Vector3 } from "three";
+import {
+  CLAWD,
+  clawdBodyPoint,
+  clawdPose,
+  type ClawdPoint,
+  type ClawdPose,
+} from "./clawdLayout";
+
+const Limb = ({ a, b }: { a: ClawdPoint; b: ClawdPoint }) => {
+  const direction = new Vector3(...b).sub(new Vector3(...a));
+  const q = new Quaternion().setFromUnitVectors(
+    new Vector3(0, 0, 1),
+    direction.clone().normalize(),
+  );
+  return (
+    <mesh
+      position={new Vector3(...a).add(new Vector3(...b)).multiplyScalar(0.5)}
+      quaternion={q}
+      castShadow
+      receiveShadow
+    >
+      <boxGeometry
+        args={[CLAWD.armWidth, CLAWD.armWidth, direction.length() + 0.025]}
+      />
+      <meshStandardMaterial color={CLAWD.color} roughness={0.92} />
+    </mesh>
+  );
+};
+
+/** Shared original 3D interpretation of Clawd; no camera/room/Remotion dependency.
+ * Contact limbs are separate from the breathing torso and remain planted. */
+export const Clawd = ({
+  timeSeconds = 0,
+  pose = "standing",
+  scale = 1,
+}: {
+  timeSeconds?: number;
+  pose?: ClawdPose;
+  scale?: number;
+}) => {
+  const body = useMemo(() => {
+    const geometry = new BoxGeometry(
+      CLAWD.width,
+      CLAWD.height,
+      CLAWD.depth,
+      8,
+      10,
+      4,
+    );
+    geometry.translate(0, CLAWD.height / 2, 0);
+    return {
+      geometry,
+      rest: Float32Array.from(geometry.getAttribute("position").array),
+    };
+  }, []);
+  useLayoutEffect(() => {
+    const position = body.geometry.getAttribute("position");
+    for (let i = 0; i < position.count; i++) {
+      position.setXYZ(
+        i,
+        ...clawdBodyPoint(
+          [body.rest[i * 3], body.rest[i * 3 + 1], body.rest[i * 3 + 2]],
+          timeSeconds,
+        ),
+      );
+    }
+    position.needsUpdate = true;
+    body.geometry.computeVertexNormals();
+    body.geometry.computeBoundingSphere();
+  }, [body, timeSeconds]);
+  useEffect(() => () => body.geometry.dispose(), [body]);
+  const rig = clawdPose(pose);
+  return (
+    <group name="Clawd — shared four-legged coral character" scale={scale}>
+      <group position={[0, rig.base, 0]}>
+        <mesh geometry={body.geometry} castShadow receiveShadow>
+          <meshStandardMaterial color={CLAWD.color} roughness={0.92} />
+        </mesh>
+        {[-1, 1].map((side) => (
+          <mesh
+            key={side}
+            name="Front-only square eye"
+            position={clawdBodyPoint(
+              [side * 0.17, 0.307, CLAWD.depth / 2 + 0.0015],
+              timeSeconds,
+            )}
+          >
+            <boxGeometry args={[0.067, 0.067, 0.002]} />
+            <meshStandardMaterial color="#151310" roughness={1} />
+          </mesh>
+        ))}
+      </group>
+      {rig.arms.map((arm, i) => (
+        <group key={i} name={`Fixed contact arm ${i}`}>
+          <Limb a={arm.shoulder} b={arm.elbow} />
+          <Limb a={arm.elbow} b={arm.hand} />
+          <mesh position={arm.hand} castShadow receiveShadow>
+            <boxGeometry args={[CLAWD.palmWidth, CLAWD.armWidth, 0.12]} />
+            <meshStandardMaterial color={CLAWD.color} roughness={0.92} />
+          </mesh>
+        </group>
+      ))}
+      {rig.legs.map((leg, i) => (
+        <group key={i} name={`Seated-capable leg ${i + 1}`}>
+          <mesh position={leg.thigh} castShadow receiveShadow>
+            <boxGeometry args={leg.thighSize} />
+            <meshStandardMaterial color={CLAWD.color} roughness={0.92} />
+          </mesh>
+          <mesh position={leg.foot} castShadow receiveShadow>
+            <boxGeometry args={leg.footSize} />
+            <meshStandardMaterial color={CLAWD.color} roughness={0.92} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+};

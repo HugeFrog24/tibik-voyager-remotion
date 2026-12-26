@@ -1,6 +1,8 @@
 import { SchoolChairs } from "./SchoolChairs";
 import { ClassroomOfficeChair } from "./ClassroomOfficeChair";
 import { ClassroomStationery } from "./ClassroomStationery";
+import { ClassroomClawd } from "./ClassroomClawd";
+import { CLASSROOM_CLAWD } from "./classroomClawdLayout";
 import { SchoolWallClock } from "./SchoolWallClock";
 import { ClassroomTeachingTools } from "./ClassroomTeachingTools";
 import { horizontalBasisRotation } from "./sceneGeometry";
@@ -937,9 +939,11 @@ const Desk = ({
   const b: Box[] = [],
     { depth: d, width: w } = desk,
     seatX =
-      desk.kind === "teacher"
-        ? CLASSROOM_CHAIR.teacherSeatOffset
-        : CLASSROOM_CHAIR.seatOffset;
+      desk.id === CLASSROOM_CLAWD.deskId
+        ? CLASSROOM_CLAWD.seatOffset
+        : desk.kind === "teacher"
+          ? CLASSROOM_CHAIR.teacherSeatOffset
+          : CLASSROOM_CHAIR.seatOffset;
   add(b, 0, 0.745, 0, d, 0.038, w, C.colors.desktop);
   add(b, 0.01, 0.69, 0, d - 0.07, 0.05, w - 0.06, "#818d85");
   for (const sign of [-1, 1]) {
@@ -999,6 +1003,7 @@ const Desk = ({
       {desk.lamp ? <TaskLamp equipment={desk.kind === "equipment"} /> : null}
       {desk.kind === "braille" ? <BrailleTypewriter /> : null}
       <ClassroomStationery desk={desk} />
+      {desk.id === CLASSROOM_CLAWD.deskId ? <ClassroomClawd /> : null}
       {desk.kind === "equipment" ? (
         <group name="Low-vision reading workstation">
           <mesh

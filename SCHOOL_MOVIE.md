@@ -1,5 +1,11 @@
 # School short film
 
+The classroom now includes the requested [shared Clawd character](CLAWD.md) at
+P3, just left of Tibik's sightline. It faces the chalkboard, with four legs seated
+and both arms resting on the desktop. Its torso has deterministic breathing
+deformation; contact limbs stay fixed. The character is shared by the main film,
+standalone POV and classroom inspections without changing shot timings.
+
 The film now has two separate timelines at 1080 × 1920, 30 fps, with a budget
 of up to 60 seconds per part. Exactly 60 seconds remains an optional editorial
 target once more shots are authored. Part 1 keeps the original 34-second morning

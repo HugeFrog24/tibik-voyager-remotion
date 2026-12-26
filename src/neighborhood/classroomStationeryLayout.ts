@@ -1,5 +1,6 @@
 import type { classroomDesks } from "./classroomLayout";
 import { CLASSROOM_POV, CLASSROOM_HAND_RESTS } from "./classroomPovLayout.ts";
+import { CLASSROOM_CLAWD, CLAWD_HAND_RESTS } from "./classroomClawdLayout.ts";
 type Desk = Pick<
   ReturnType<typeof classroomDesks>[number],
   "id" | "kind" | "depth" | "width" | "lamp"
@@ -120,6 +121,7 @@ export const classroomStationery = (desk: Desk): StationeryItem[] => {
     );
   const occupied: Footprint[] = [];
   if (desk.id === CLASSROOM_POV.deskId) occupied.push(...CLASSROOM_HAND_RESTS);
+  if (desk.id === CLASSROOM_CLAWD.deskId) occupied.push(...CLAWD_HAND_RESTS);
   if (desk.lamp)
     occupied.push({ x: 0.1, z: -0.32, yaw: 0, length: 0.26, width: 0.23 });
   if (desk.kind === "braille")

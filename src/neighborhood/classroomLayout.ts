@@ -1,4 +1,5 @@
 import { SCHOOL_CHAIR } from "./schoolChairLayout.ts";
+import { CLASSROOM_CLAWD } from "./classroomClawdLayout.ts";
 import { Vector3 } from "three";
 import type { NeighborhoodData } from "./neighborhoodData";
 import { courtyardPanels, facadePanel } from "./schoolCourtyardLayout.ts";
@@ -170,7 +171,13 @@ export const classroomRegistration = (data: NeighborhoodData) => {
   };
 };
 export type ClassroomRegistration = ReturnType<typeof classroomRegistration>;
-export type ClassroomView = "east" | "west" | "windows" | "map" | "washbasin";
+export type ClassroomView =
+  | "east"
+  | "west"
+  | "windows"
+  | "map"
+  | "washbasin"
+  | "clawd";
 export const classroomWorldPoint = (
   r: ClassroomRegistration,
   p: readonly number[],
@@ -431,6 +438,16 @@ export const classroomCameras = (
 ) => {
   const w = r.width,
     d = r.depth;
+  if (view === "clawd") {
+    const desk = classroomDesks(r).find(
+      (p) => p.id === CLASSROOM_CLAWD.deskId,
+    )!;
+    return {
+      eye: [desk.x - 0.9, 1.15, desk.z - 1.5],
+      target: [desk.x + 0.5, 0.7, desk.z],
+      fov: 50,
+    };
+  }
   if (view === "washbasin")
     return { eye: [2.45, 1.55, 2.0], target: [0.16, 1.36, 1.1], fov: 56 };
   return view === "map"

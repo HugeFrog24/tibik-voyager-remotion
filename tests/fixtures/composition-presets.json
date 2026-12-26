@@ -942,6 +942,14 @@
       "defaultPropsSha256": "1f3c609948750123e798df4f3d585c42bcb7dc0dcd47f6d1edc069b5f8c4883f"
     },
     {
+      "id": "HalleClassroomClawd",
+      "defaultPropsSha256": "90fae1b6b9bf86f266799e08fb499a446feb57aa0dc7ea75a493141a6f2f4a36",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 228
+    },
+    {
       "id": "HalleClassroomWashbasin",
       "width": 1920,
       "height": 1080,
@@ -1428,6 +1436,14 @@
       "fps": 30,
       "durationInFrames": 240,
       "defaultPropsSha256": "b1d6176d41ec23d162e783bcda282b365f5203f9ef76069e6ad50287a90794b1"
+    },
+    {
+      "id": "ClawdRig",
+      "defaultPropsSha256": "848efc57f2b11adf24b556eca6dee3fa226373aab9896da060217391fae00de9",
+      "width": 1080,
+      "height": 1080,
+      "fps": 30,
+      "durationInFrames": 228
     },
     {
       "id": "Voyager1",
