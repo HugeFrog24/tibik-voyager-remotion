@@ -16,12 +16,17 @@ import {
   WEST_HALL,
 } from "../../src/neighborhood/westHallLayout.ts";
 import { aulaWorldPoint } from "../../src/neighborhood/aulaLayout.ts";
+import { residentialForecourtLayout } from "../../src/neighborhood/residentialForecourtLayout.ts";
+import { mediMobilLayout } from "../../src/neighborhood/mediMobilLayout.ts";
 
 /** Includes every live trunk producer, after each producer's existing filters.
  * SportsCornerGarden produces shrubs only; the fan bench is a cut dead stump. */
 export const treeInventory = (d: NeighborhoodData) => {
   const h = westHallLayout(d);
+  const pavilion = mediMobilLayout(d);
   return {
+    residential: residentialForecourtLayout(d).plants.filter((p) => !p.shrub),
+    pavilion: [...pavilion.plants.filter((p) => !p.shrub), pavilion.conifer],
     osm: d.trees
       .filter(
         (t) =>

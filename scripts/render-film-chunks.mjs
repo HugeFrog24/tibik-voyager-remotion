@@ -17,6 +17,7 @@ import {
   splitChunkAtCuts,
 } from "./lib/chunk-plan.mjs";
 import { normalizeCapturedFrames } from "./lib/frame-sequence.mjs";
+import { retryCapture } from "./lib/capture-retry.mjs";
 import {
   schoolFilmBellEvents,
   schoolFilmShot,
@@ -274,7 +275,7 @@ for (const part of plan) {
       if (sequence) mkdirSync(frameDir, { recursive: true });
       for (const pass of passes) {
         if (composition.startsWith("HalleSchoolMovie")) {
-          run(process.execPath, [
+          const captureArgs = [
             join(root, "scripts/render-school-pass.mjs"),
             "--bundle",
             bundle,
@@ -291,7 +292,20 @@ for (const part of plan) {
             "--gl",
             gl,
             ...(sequence ? ["--sequence"] : []),
-          ]);
+          ];
+          retryCapture(
+            () => {
+              console.log(process.execPath, captureArgs.join(" "));
+              return spawnSync(process.execPath, captureArgs, {
+                cwd: root,
+                stdio: "inherit",
+              }).status;
+            },
+            (attempt) =>
+              console.log(
+                `Transient headless capture failure; fresh process attempt ${attempt}/3.`,
+              ),
+          );
         } else {
           run(process.execPath, [
             cli,

@@ -4,6 +4,7 @@ import {
 } from "./neighborhoodData.ts";
 import type { FoliagePlant, GroundPoint } from "./sceneTypes.ts";
 import { parkedVehicleLayout } from "./parkingVehiclePlacement.ts";
+import { pointInGroundPolygon } from "./schoolWestGroundsLayout.ts";
 
 export const MEDI_MOBIL_ID = "DEST_DESTLIKA0000SG4U";
 import { MEDI_MOBIL_IMAGE } from "./mediMobilAnchors.ts";
@@ -209,6 +210,7 @@ export const mediMobilGround = (data: NeighborhoodData) => {
 export const MEDI_MOBIL_SOIL = rectangle(-125, -70, -72.9, 45.4);
 export const mediMobilLayout = (data: NeighborhoodData) => {
   const r = mediMobilRegistration(data),
+    surfaces = mediMobilGround(data),
     y = (x: number, z: number): [number, number, number] => [
       x,
       terrainSurfaceHeight(data, x, z) + 0.009,
@@ -254,8 +256,22 @@ export const mediMobilLayout = (data: NeighborhoodData) => {
   }
   return {
     registration: r,
-    surfaces: mediMobilGround(data),
-    plants,
+    surfaces,
+    plants: plants.filter(
+      (p) =>
+        !p.shrub ||
+        Array.from({ length: 25 }, (_, i) =>
+          i === 24
+            ? [p.position[0], p.position[2]]
+            : [
+                p.position[0] + Math.cos((i * Math.PI) / 12) * p.crownRadius,
+                p.position[2] + Math.sin((i * Math.PI) / 12) * p.crownRadius,
+              ],
+        ).every(
+          ([x, z]) =>
+            !surfaces.some((s) => pointInGroundPolygon(x, z, s.polygon)),
+        ),
+    ),
     conifer: {
       id: "medi-entrance-spruce",
       position: [-77.2, terrainSurfaceHeight(data, -77.2, 5.9), 5.9] as [

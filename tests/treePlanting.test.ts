@@ -22,6 +22,8 @@ test("every rendered live tree fits known soil; original survey registrations ar
   assert.deepEqual(
     Object.fromEntries(Object.entries(groups).map(([k, v]) => [k, v.length])),
     {
+      residential: 5,
+      pavilion: 6,
       osm: 37,
       west: 13,
       perimeter: 64,
@@ -36,11 +38,11 @@ test("every rendered live tree fits known soil; original survey registrations ar
     },
   );
   const final = checkedPlanting(data, all);
-  assert.equal(final.length, 398);
-  assert.equal(new Set(final.map((t) => t.id)).size, 398);
+  assert.equal(final.length, 409);
+  assert.equal(new Set(final.map((t) => t.id)).size, 409);
   assert.deepEqual(
     final.map((t) => treePlantingIssue(data, t)),
-    Array(398).fill(null),
+    Array(409).fill(null),
   );
   assert.equal(final.filter((t, i) => t !== all[i]).length, 25);
   for (let i = 0; i < final.length; i++)

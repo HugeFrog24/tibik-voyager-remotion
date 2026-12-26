@@ -5,6 +5,7 @@ import {
   renderFrames,
   renderMedia,
 } from "@remotion/renderer";
+import { captureExitCode } from "./lib/capture-retry.mjs";
 // One process/browser per editorial range. This uses the same documented API as
 // native review captures, avoiding the CLI setup hang on the large school bundle.
 const args = process.argv.slice(2),
@@ -36,8 +37,9 @@ if (
   )
 )
   throw Error("Unsupported graphics backend");
-const browser = await openBrowser("chrome", { chromiumOptions: { gl } });
+let browser;
 try {
+  browser = await openBrowser("chrome", { chromiumOptions: { gl } });
   const composition = await selectComposition({
     serveUrl,
     id,
@@ -74,6 +76,9 @@ try {
       frameRange: [first, last],
       isProduction: false,
     });
+} catch (error) {
+  console.error(error);
+  process.exitCode = captureExitCode(error);
 } finally {
-  await browser.close({ silent: true }).catch(() => {});
+  await browser?.close({ silent: true }).catch(() => {});
 }

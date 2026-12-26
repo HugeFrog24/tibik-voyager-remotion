@@ -112,3 +112,14 @@ test("northwest public approach follows the independent aerial diagonal, leaving
     "an east-west road was incorrectly laid across source grass",
   );
 });
+test("garden hedge crowns leave the parking apron and gate approach clear", () => {
+  for (const p of layout.plants.filter((p) => p.shrub))
+    for (let i = 0; i < 24; i++) {
+      const x = p.position[0] + Math.cos((i * Math.PI) / 12) * p.crownRadius,
+        z = p.position[2] + Math.sin((i * Math.PI) / 12) * p.crownRadius;
+      assert.ok(
+        !layout.surfaces.some((s) => pointInGroundPolygon(x, z, s.polygon)),
+        `${p.id} overlaps paving`,
+      );
+    }
+});
