@@ -7,6 +7,7 @@ import { SchoolAulaShot, SchoolAulaBalconyShot } from "./SchoolAulaShot";
 import { SocialSafeArea } from "../SocialSafeArea";
 import { SchoolGymShot } from "./SchoolGymShot";
 import { SchoolSwingShot } from "./SchoolSwingShot";
+import { SchoolCourtyardFlybyShot } from "./SchoolCourtyardFlybyShot";
 import { SchoolDrumShot } from "./SchoolDrumShot";
 
 /** Part 2 opening. Extend with the retained outdoor shots as authored. */
@@ -57,6 +58,12 @@ export const SchoolAfternoonTimeline = ({
           playDrum={false}
           from={29 * fps}
           durationInFrames={4 * fps}
+        />
+        <SchoolCourtyardFlybyShot
+          name="07 · South courtyard crane flyby — 15:25"
+          showAttribution={false}
+          from={33 * fps}
+          durationInFrames={5 * fps}
         />
       </Track>
       {showSafeArea ? <SocialSafeArea /> : null}

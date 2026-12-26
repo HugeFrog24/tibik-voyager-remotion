@@ -1,6 +1,7 @@
 import {
   Html5Audio,
   Sequence,
+  Track,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
@@ -37,14 +38,15 @@ export const SchoolDrumAudio = ({
       {SCHOOL_DRUM_HITS.map((hit, i) => {
         const from = Math.round((offset + hit) * fps);
         return from >= durationInFrames ? null : (
-          <Sequence
-            key={i}
-            from={from}
-            durationInFrames={Math.ceil(SCHOOL_DRUM_SOUND.seconds * fps)}
-            name={`Hand drum · strike ${i + 1}`}
-          >
-            <Hit available={(durationInFrames - from) / fps} />
-          </Sequence>
+          <Track key={i} name={`Hand drum · decay ${i + 1}`}>
+            <Sequence
+              from={from}
+              durationInFrames={Math.ceil(SCHOOL_DRUM_SOUND.seconds * fps)}
+              name={`Hand drum · strike ${i + 1}`}
+            >
+              <Hit available={(durationInFrames - from) / fps} />
+            </Sequence>
+          </Track>
         );
       })}
     </>

@@ -20,6 +20,7 @@ import { SOCIAL_SAFE_FRAME } from "../socialSafeFrame";
 import { useSchoolStoryTime } from "./SchoolStoryTime";
 import { solarLighting } from "./solarLighting";
 import type { NeighborhoodData } from "./neighborhoodData";
+import { AulaDiningFrog } from "./AulaDiningFrog";
 import { AulaInterior } from "./AulaInterior";
 import { aulaRegistration, aulaWorldPoint, type AulaView } from "./aulaLayout";
 import { SchoolFacadePanel } from "./SchoolCourtyardFacades";
@@ -210,6 +211,7 @@ export const AulaScene = ({
                   : serviceDoorOpen
               }
             />
+            {aulaShot ? <AulaDiningFrog room={r} /> : null}
             <SchoolNorthHallway
               interiorView={kitchen}
               lightsOn={lightsOn}

@@ -15,7 +15,7 @@ The film now has two separate timelines at 1080 × 1920, 30 fps, with a budget
 of up to 60 seconds per part. Exactly 60 seconds remains an optional editorial
 target once more shots are authored. Part 1 keeps the original 34-second morning
 edit as `HalleSchoolMovie`; Part 2 is `HalleSchoolMoviePart2`, currently a
-33-second afternoon assembly. Composition durations follow the completed shots.
+38-second afternoon assembly. Composition durations follow the completed shots.
 Each timeline has its own safe-area companion and six-second export chunk cache.
 
 | Shot                                     | Proposed seconds | State                                                                                                                  |
@@ -24,21 +24,22 @@ Each timeline has its own safe-area companion and six-second export chunk cache.
 | Plush frog approaching the west entrance |               10 | Built: high roof overview with continuous descent and a gentle rear-following arc throughout the walk                  |
 | Classroom 306 stair landing / door plate |                3 | Built: leftward camera turn with a centered plate close-up                                                             |
 | Classroom desk POV / chalkboard          |                9 | Built: seated P5 desk, restrained handheld pan, shared plush arms and the 07:30 bell                                    |
-| Aquarium and braille board               |                9 | Built: fixed-position handheld optical zoom, fish macro hold, then focus pull/pan to R/S/T letter detail                |
+| Aquarium and braille board               |                9 | Built: fixed-position handheld optical zoom, gentler tank close-up, then focus pull/pan to R/S/T letter detail                |
 | Afternoon north entrance establishment   |                3 | Built: northeast school-side sidewalk angle at 13:00; starts Part 2                                                     |
-| Aula dining / performance-stage panorama  |                8 | Built: east cross-aisle operator pans from dining across the audience to the stage                                      |
+| Aula dining / performance-stage panorama  |                8 | Built: Tibik sits at the nearest dining table; east cross-aisle camera pans across the audience to the stage                                      |
 | Aula balcony facing performer            |                4 | Built: standing on the north balcony, gently panning over the rail toward the full stage at 13:20–13:25                  |
 | Turnhalle interior pan                   |                6 | Built: southeast operator pans from the north basket/court to west climbing fixtures, starting at 13:30                  |
 | Frog riding the courtyard swing          |                8 | Built: closer frontal nest-swing shot at 15:10, with checked seat, feet, palm and suspension contacts                                                           |
 | Courtyard hand drum / Clawd dance         |                4 | Built: north-facing sandbox camera, caped student playing an hourglass hand drum, with the fan bench and Aula terrace visible |
-| South courtyard crane                    |                5 | Planned                                                                                                                |
+| South courtyard crane                    |                5 | Built: straight eastbound flight, facing east at an oblique ground angle, 15:25–15:30                                                                                                                |
 | Sportplatz pan                           |                5 | Planned                                                                                                                |
 
 Part 1 ends on the aquarium's Braille detail at story time 08:20. Part 2 restarts
-at 13:00, includes the swing at 15:10 and hand drum at 15:20, and retains south courtyard and Sportplatz
-as planned additions. Their present allocations bring Part 2 to 43 seconds,
+at 13:00, includes the swing at 15:10, hand drum at 15:20 and five-second south
+courtyard flyby at 15:25. The Sportplatz pan remains planned; its allocation
+brings Part 2 to 43 seconds,
 leaving 17 seconds within its budget. Part 1 has 26 seconds of available capacity
-while its existing shots remain unchanged. Every earlier shot idea is retained.
+while its duration remains 34 seconds. Every earlier shot idea is retained.
 The two parts live under `Halle/Movie/Part-1-Morning` and `Part-2-Afternoon`;
 existing composition IDs remain registered once. Scene timing and individual
 shot props live inline in `SchoolMovieTimeline.tsx` and
@@ -292,7 +293,8 @@ uses a 0.25-second fade to avoid cutting off its local recording. Studio and
 the chunk export share the envelope; the source WAV is unchanged. This follows
 Remotion's [frame-derived numeric volume guidance](https://www.remotion.dev/docs/html5-audio#volume).
 
-The present Part 2 is 990 frames / 33 seconds, through the courtyard drum shot.
+The earlier drum-pass Part 2 was 990 frames / 33 seconds; the current courtyard
+pass extends it to 1,140 frames / 38 seconds.
 The south courtyard flyby and Sportplatz pan remain planned. `HalleSchoolMoviePart2SafeArea` shows the editing margins.
 Each new shot also has its own connected standalone inspection. Camera tests
 check operator/furniture clearance, stair/stage portrait framing and smooth
@@ -400,7 +402,7 @@ continuous soundtrack mux, avoiding independently encoded audio joins. The
 chunks cover frames 0–179, 180–359 and 360–449. Omit `--seconds` for the whole
 current 34-second assembly (six chunks; the last ends at frame 1019).
 Use `--composition HalleSchoolMoviePart2` for the separate afternoon timeline;
-its current 990 frames use six chunks and a separate cache. Its independent
+its current 1,140 frames use seven chunks and a separate cache. Its independent
 event planner starts at 13:00 and does not inherit the morning bell.
 
 ```sh
@@ -626,3 +628,56 @@ a mathematical proof of zero perceptual flicker. Fresh-page boundary replays are
 also compared: two swing frames differ in 39 and 51 pixels by at most one 8-bit channel
 level; the affected drum boundary frames reproduce exactly. The report retains
 this small backend rounding difference instead of claiming universal byte identity.
+
+
+## Straight eastbound courtyard flyby and Aula dining occupant
+
+Part 2 now ends with `SchoolCourtyardFlybyShot` at movie seconds 33–38. Its
+connected standalone inspection is `HalleSchoolCourtyardFlybyShot`, registered
+once under Part-2-Afternoon/Shots. The camera travels on one constant-height,
+constant-speed west-to-east line above the southern yard. It faces east along
+the flight and looks approximately 39 degrees down, producing an oblique ground
+sweep instead of an overhead map. There is no yaw sweep, lateral bend or optical
+zoom. The bench grove, paths, timber S walkway and play hills pass through the
+reaction-safe region. Geometry and planting placements are unchanged.
+
+`SchoolStoryTime` supplies the existing courtyard schedule, 15:25–15:30 on
+13 May 2026 in Berlin. The same instant drives sunlight and all modeled clocks;
+foliage/cloud animation uses the continuous physical film offset at 33 seconds.
+No extra bell is added. Both main part registrations keep overlays hidden, and
+the new standalone inspection retains source credits.
+
+Tibik sits in the existing north-side chair of dining table 6, the table nearest
+the opening Aula camera. His two eyes face into the initial view. A small
+breathing scale and torso lean are re-seated against the real chair support
+surface on every frame. Asymmetrically placed palms rest on the tabletop while
+arm IK absorbs body movement. Bent legs and slightly toe-down, asynchronous
+foot movement give the short-legged plush a relaxed dangling pose. Feet are
+not forced to reach the floor. The same occupant remains present in the balcony
+shot; ordinary room inspections retain their original unoccupied furniture.
+
+The Part 1 tank zoom now takes 2.8 seconds instead of 1.4 seconds, reaching a
+36-degree vertical FOV instead of approximately 15.54 degrees. Fish occupy
+about 42% of their former linear apparent size. The wide opening, fixed operator
+position, focus pull and final R/S/T letter-detail magnification remain.
+
+Part 2's non-musical ambience is a 60-second local crossfaded extension of the
+existing bed. Its first 33.75 seconds are sample-identical; Part 1 retains the
+original file. Studio and the chunk exporter select the same part-specific
+source. Separate drum decay tracks preserve overlapping sounds without the
+Studio Track overlap error. See `public/audio/SCHOOL-AMBIENCE.md`.
+
+Native start/middle/end previews and parent/standalone comparisons are under
+`outputs/courtyard-flyby-review/`. Both Aula and flyby paired frames match byte
+for byte. All 326 Node tests, lint/types, strict production Knip, dependency and
+publication checks pass. The dining regressions sample rendered torso/thigh,
+limb, palm and foot geometry through all 240 Aula poses, checking seat/table
+contacts, reach, floor/furniture clearance and actual chair tubes. The camera
+regressions check all 150 flyby frames for a straight line, eastward heading,
+oblique pitch, terrain clearance, framing and scheduled lighting.
+
+The existing complete MP4s and their full-cloud QA report predate these authoring
+changes; this pass updates Studio and native PNG reviews. For the next incremental
+export, rebuild Part 1 chunks 4/5 and Part 2 chunks 0/1/2/5/6 (Aula occupant,
+extended last chunk and new courtyard), retaining the Vulkan/capture settings.
+The earlier full-export report remains historical evidence for those exact files.

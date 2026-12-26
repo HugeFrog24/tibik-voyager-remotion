@@ -333,7 +333,7 @@ const school =
   composition === "HalleSchoolMovie" || composition === "HalleSchoolMoviePart2";
 const schoolPart = composition === "HalleSchoolMoviePart2" ? 2 : 1;
 const a = school
-  ? SCHOOL_PLACEHOLDER_AUDIO
+  ? { ...SCHOOL_PLACEHOLDER_AUDIO, file: schoolPart === 2 ? SCHOOL_PLACEHOLDER_AUDIO.afternoonFile : SCHOOL_PLACEHOLDER_AUDIO.file }
   : { file: "audio/theme.mp3", gain: 0.65, fadeIn: 1.5, fadeOut: 2.5 };
 const audio = join(root, "public", a.file);
 const audioDuration = Number(

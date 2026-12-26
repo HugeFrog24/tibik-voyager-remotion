@@ -2,6 +2,7 @@ import { SCHOOL_BELL_DURATION_SECONDS } from "./neighborhood/schoolBellSchedule.
 
 export const SCHOOL_PLACEHOLDER_AUDIO = {
   file: "audio/school-opening-placeholder.wav",
+  afternoonFile: "audio/school-afternoon-placeholder.wav",
   gain: 0.32,
   fadeIn: 0.5,
   fadeOut: 0.5,

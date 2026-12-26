@@ -158,16 +158,14 @@ export const SchoolFilmAudio = ({ part = 1 }: { part?: SchoolFilmPart }) => {
     <>
       <Track name="School day — continuous placeholder ambience">
         <Html5Audio
-          src={staticFile(SCHOOL_PLACEHOLDER_AUDIO.file)}
+          src={staticFile(part === 2 ? SCHOOL_PLACEHOLDER_AUDIO.afternoonFile : SCHOOL_PLACEHOLDER_AUDIO.file)}
           volume={schoolAudioGain(frame / fps, durationInFrames / fps, bells)}
         />
       </Track>
       <Track name="School bells — authored lesson signals">
         <SchoolScheduledBells part={part} />
       </Track>
-      <Track name="Courtyard hand drum — strike-synchronized booms">
-        <SchoolDrumAudio part={part} />
-      </Track>
+      <SchoolDrumAudio part={part} />
     </>
   );
 };

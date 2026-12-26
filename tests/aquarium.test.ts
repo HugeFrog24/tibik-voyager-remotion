@@ -127,7 +127,7 @@ test("fixed-position handheld macro zoom frames the opening pair, tracked fish a
       eye = new Vector3(...p.eye);
     poses.push(p);
     assert.deepEqual(p.eye, firstEye, "optical zoom must not move the camera");
-    assert.ok(p.fov >= 14 - 1e-10 && p.fov <= 116 + 1e-10);
+    assert.ok(p.fov >= 19 - 1e-10 && p.fov <= 116 + 1e-10);
     if (f && f <= 114) assert.ok(p.fov <= poses[f - 1].fov + 1e-10);
     assert.ok(
       eye.x > h.west + 0.15 &&
@@ -224,18 +224,32 @@ test("fixed-position handheld macro zoom frames the opening pair, tracked fish a
   for (const f of [269, 0, 163, 40])
     assert.deepEqual(aquariumShotCamera(data, f / 30), poses[f]);
   assert.equal(poses[0].fov, 116);
-  for (const [frame, oldFov] of [
-    [75, 14],
-    [240, 18],
-  ]) {
-    const magnificationRatio =
-      Math.tan((oldFov * Math.PI) / 360) /
-      Math.tan((poses[frame].fov * Math.PI) / 360);
-    assert.ok(
-      Math.abs(magnificationRatio - 0.9) < 1e-10,
-      "both close-ups should be ten percent wider optically",
+  assert.ok(Math.abs(poses[102].fov - 36) < 1e-10);
+  assert.ok(
+    Math.abs(
+      poses[240].fov -
+        (Math.atan(Math.tan((18 * Math.PI) / 360) / 0.9) * 360) / Math.PI,
+    ) < 0.001,
+  );
+  const oldFishMagnification = 0.9 / Math.tan((14 * Math.PI) / 360);
+  const newFishMagnification = 1 / Math.tan((poses[102].fov * Math.PI) / 360);
+  assert.ok(
+    newFishMagnification / oldFishMagnification < 0.43,
+    "fish should occupy less than half their earlier apparent size",
+  );
+  for (let f = 1; f <= 102; f++) {
+    const step = Math.abs(
+      Math.log(
+        Math.tan((poses[f].fov * Math.PI) / 360) /
+          Math.tan((poses[f - 1].fov * Math.PI) / 360),
+      ),
     );
+    assert.ok(step < 0.04, "tank zoom must ease gently over 2.8 seconds");
   }
+  assert.ok(
+    poses[60].fov > 36,
+    "do not rush to the final tank zoom at two seconds",
+  );
 });
 
 test("lens focus holds the near fish, pulls smoothly in scene metres, then holds the farther board", () => {

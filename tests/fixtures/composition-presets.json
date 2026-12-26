@@ -106,6 +106,14 @@
       "defaultPropsSha256": "4844ad7cf54e63a33fdb155806c736ef1829d50359078a3f1c09bb1e6b7e1645"
     },
     {
+      "id": "HalleSchoolCourtyardFlybyShot",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 150,
+      "defaultPropsSha256": "fe0840d49dfddad5c62f7c50659fd5fe6ed7dc473f71b77ee124f2d76ae1ef78"
+    },
+    {
       "id": "HalleNeighborhood",
       "width": 1920,
       "height": 1080,

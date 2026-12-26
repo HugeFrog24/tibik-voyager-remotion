@@ -104,7 +104,7 @@ const shotSubjects = (data: NeighborhoodData, seconds: number) => {
 export const aquariumShotCamera = (data: NeighborhoodData, seconds: number) => {
   const h = westHallLayout(data),
     t = Math.max(0, Math.min(9, seconds)),
-    zoom = lensEase((t - 0.6) / 1.4),
+    zoom = lensEase((t - 0.6) / 2.8),
     pan = boardPull(t),
     subjects = shotSubjects(data, t),
     target = new Vector3(h.west + 0.1, 1.4, 8.45)
@@ -113,11 +113,12 @@ export const aquariumShotCamera = (data: NeighborhoodData, seconds: number) => {
     // Interpolate lens magnification geometrically rather than cropping the image.
     lens =
       Math.tan((116 * Math.PI) / 360) *
-      (Math.tan((14 * Math.PI) / 360) / Math.tan((116 * Math.PI) / 360)) **
+      (Math.tan((36 * Math.PI) / 360) / Math.tan((116 * Math.PI) / 360)) **
         zoom *
-      (Math.tan((18 * Math.PI) / 360) / Math.tan((14 * Math.PI) / 360)) ** pan,
-    // Ten percent less macro magnification; preserve the wide opening and hand motion.
-    fov = (Math.atan(lens / 0.9 ** zoom) * 360) / Math.PI,
+      (Math.tan((18 * Math.PI) / 360) / 0.9 / Math.tan((36 * Math.PI) / 360)) **
+        pan,
+    // A longer, gentler tank zoom retains context; the board still ends on letter detail.
+    fov = (Math.atan(lens) * 360) / Math.PI,
     steadiness = 0.2 + (0.8 * lens) / Math.tan((116 * Math.PI) / 360);
   target.y += 0.06 * pan; // Include the print labels above the raised-dot cells.
   return {
