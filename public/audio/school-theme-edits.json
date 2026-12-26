@@ -1,0 +1,34 @@
+{
+  "source": "audio/school-theme.mp3",
+  "sampleRate": 48000,
+  "edits": [
+    {
+      "part": 1,
+      "file": "audio/school-theme-part1.wav",
+      "seconds": 34,
+      "sourceIn": 0,
+      "sourceOut": 33.2,
+      "sendSeconds": 0.38,
+      "rt60": 0.85,
+      "releaseSeconds": 0.7999999999999972,
+      "gainBakedIn": 0.5,
+      "sourceSha256": "40d8f57839367cd0574778dd2174433cfbe2bb473af7340240bbf624dcab860a",
+      "sha256": "f56dcef44f4e975e6130f5d94c2fa17d5d757594bff155960c7a7ed58c037922",
+      "filter": "[0:a]atrim=start=0:end=33.2,asetpts=PTS-STARTPTS,aresample=48000,volume=0.5,asplit=2[direct][send];[direct]afade=t=in:st=0:d=0.012,afade=t=out:st=33.175000000000004:d=0.025,apad=whole_dur=34[dry];[send]atrim=start=32.82,asetpts=PTS-STARTPTS,afade=t=in:d=0.035,highpass=f=180,lowpass=f=6500,volume=0.48,apad=pad_dur=1.05[excite];[excite][1:a]afir=dry=1:wet=1:irnorm=-1:irgain=1:precision=double,atrim=duration=1.179999999999997,afade=t=out:st=1.119999999999997:d=0.06,adelay=1575360S:all=1[wet];[dry][wet]amix=inputs=2:normalize=0:duration=first:dropout_transition=0,atrim=duration=34,asetpts=PTS-STARTPTS[out]"
+    },
+    {
+      "part": 2,
+      "file": "audio/school-theme-part2.wav",
+      "seconds": 53,
+      "sourceIn": 51.58,
+      "sourceOut": 103.22,
+      "sendSeconds": 0.48,
+      "rt60": 1.25,
+      "releaseSeconds": 1.3599999999999994,
+      "gainBakedIn": 0.5,
+      "sourceSha256": "40d8f57839367cd0574778dd2174433cfbe2bb473af7340240bbf624dcab860a",
+      "sha256": "c494e39a6ffceb38d297c5c18b4615631ad97747a0bedadbb60b56c3fbb9c53e",
+      "filter": "[0:a]atrim=start=51.58:end=103.22,asetpts=PTS-STARTPTS,aresample=48000,volume=0.5,asplit=2[direct][send];[direct]afade=t=in:st=0:d=0.012,afade=t=out:st=51.615:d=0.025,apad=whole_dur=53[dry];[send]atrim=start=51.160000000000004,asetpts=PTS-STARTPTS,afade=t=in:d=0.035,highpass=f=180,lowpass=f=6500,volume=0.48,apad=pad_dur=1.45[excite];[excite][1:a]afir=dry=1:wet=1:irnorm=-1:irgain=1:precision=double,atrim=duration=1.8399999999999994,afade=t=out:st=1.7799999999999994:d=0.06,adelay=2455680S:all=1[wet];[dry][wet]amix=inputs=2:normalize=0:duration=first:dropout_transition=0,atrim=duration=53,asetpts=PTS-STARTPTS[out]"
+    }
+  ]
+}

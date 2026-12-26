@@ -18,6 +18,21 @@ export type ParkingVehicleSpec = {
  * Mirror span/tyres/track are interpreted where absent from the cited sheet. */
 export const PARKING_VEHICLE_SPECS: ParkingVehicleSpec[] = [
   {
+    id: "caddy",
+    label: "Volkswagen Caddy compact van class, 2015",
+    style: "van",
+    length: 4.408,
+    width: 1.793,
+    mirrorWidth: 2.065,
+    height: 1.836,
+    wheelbase: 2.682,
+    frontOverhang: 0.879,
+    wheelRadius: 0.303,
+    track: 1.54,
+    sources: ["https://autocatalogarchive.com/wp-content/uploads/2019/06/VW-Caddy-Van-2015-UK-.pdf"],
+    precision: "Manufacturer brochure dimension drawing; representative window van using the shared parametric van body. Tyres, track, trim and observed vehicle identity interpreted.",
+  },
+  {
     id: "a3",
     label: "Audi A3 Sportback class, 2020",
     style: "hatch",

@@ -79,6 +79,8 @@ const lensEase = (value: number) => {
   const u = Math.max(0, Math.min(1, value));
   return u * u * u * (u * (u * 6 - 15) + 10);
 };
+const aquariumBoardRise = (seconds: number) =>
+  0.55 * lensEase((seconds - 7.05) / 1.9);
 const boardPull = (seconds: number) => lensEase((seconds - 3.8) / 3);
 const shotSubjects = (data: NeighborhoodData, seconds: number) => {
   const h = westHallLayout(data),
@@ -93,13 +95,14 @@ const shotSubjects = (data: NeighborhoodData, seconds: number) => {
     // S, with R/T and their print labels alongside it, using the real mounted cells.
     board: new Vector3(
       h.west + 0.11,
-      WEST_HALL.boardY + cell.y - 0.078,
+      WEST_HALL.boardY + cell.y - 0.078 + aquariumBoardRise(seconds),
       WEST_HALL.boardZ - cell.x - 0.039,
     ),
   };
 };
 
-/** Fixed operator position: optical zoom, tank hold, then pan/zoom to the board.
+/** Fixed operator during optical zoom; after the R/S/T hold, smoothly raise
+ * eye and board target together with unchanged lens magnification.
  * Incommensurate angular frequencies combine framing drift and hand tremor. */
 export const aquariumShotCamera = (data: NeighborhoodData, seconds: number) => {
   const h = westHallLayout(data),
@@ -107,34 +110,63 @@ export const aquariumShotCamera = (data: NeighborhoodData, seconds: number) => {
     zoom = lensEase((t - 0.6) / 2.8),
     pan = boardPull(t),
     subjects = shotSubjects(data, t),
+    // Operator stands 1.2m farther north, looking diagonally south-west at
+    // the tank. Recalibrate both lens stops to retain the chosen subject scale.
+    eyeZ = 6.2,
+    referenceEye = new Vector3(h.east - 0.3, 1.9, 7.4),
+    operatorEye = new Vector3(h.east - 0.3, 1.9, eyeZ),
+    fishStop = shotSubjects(data, 3.4).fish,
+    boardStop = shotSubjects(data, 7).board,
+    fishLens =
+      (Math.tan((36 * Math.PI) / 360) * referenceEye.distanceTo(fishStop)) /
+      operatorEye.distanceTo(fishStop),
+    boardLens =
+      ((Math.tan((18 * Math.PI) / 360) / 0.9) *
+        referenceEye.distanceTo(boardStop)) /
+      operatorEye.distanceTo(boardStop),
     target = new Vector3(h.west + 0.1, 1.4, 8.45)
       .lerp(subjects.fish, zoom)
       .lerp(subjects.board, pan),
     // Interpolate lens magnification geometrically rather than cropping the image.
     lens =
       Math.tan((116 * Math.PI) / 360) *
-      (Math.tan((36 * Math.PI) / 360) / Math.tan((116 * Math.PI) / 360)) **
-        zoom *
-      (Math.tan((18 * Math.PI) / 360) / 0.9 / Math.tan((36 * Math.PI) / 360)) **
-        pan,
+      (fishLens / Math.tan((116 * Math.PI) / 360)) ** zoom *
+      (boardLens / fishLens) ** pan,
     // A longer, gentler tank zoom retains context; the board still ends on letter detail.
     fov = (Math.atan(lens) * 360) / Math.PI,
-    steadiness = 0.2 + (0.8 * lens) / Math.tan((116 * Math.PI) / 360);
+    steadiness = 1; // Constant angular camcorder shake becomes proportionally larger in pixels as focal length increases.
   target.y += 0.06 * pan; // Include the print labels above the raised-dot cells.
+  // Uneven 1.4–3.2Hz wrist motion, in addition to the slow framing drift. Constant
+  // angular amplitude naturally magnifies on screen at the longer lens stops.
+  const grip = 1 + 0.35 * Math.sin(t * 3.1 + 0.2);
+  const yawTremor =
+    grip *
+    (0.0018 * Math.sin(t * 9.1 + 2) +
+      0.0009 * Math.sin(t * 14.3 + 0.3) +
+      0.00035 * Math.sin(t * 20.1 + 1.9));
+  const pitchTremor =
+    grip *
+    (0.0016 * Math.sin(t * 9.7 + 0.7) +
+      0.0008 * Math.sin(t * 15.7 + 2.3) +
+      0.0003 * Math.sin(t * 19.1 + 0.5));
   return {
-    eye: [h.east - 0.3, 1.9, 7.4],
+    eye: [h.east - 0.3, 1.9 + aquariumBoardRise(t), eyeZ],
     target: target.toArray(),
     yaw:
+      yawTremor +
       steadiness *
-      (0.008 * Math.sin(t * 0.79 + 0.2) +
-        0.003 * Math.sin(t * 2.13 + 1.4) +
-        0.0015 * Math.sin(t * 5.4 + 2.1)),
+        (0.008 * Math.sin(t * 0.79 + 0.2) +
+          0.003 * Math.sin(t * 2.13 + 1.4) +
+          0.0015 * Math.sin(t * 5.4 + 2.1)),
     pitch:
+      pitchTremor +
       steadiness *
-      (0.005 * Math.sin(t * 1.17 + 0.8) +
-        0.0023 * Math.sin(t * 3.43 + 0.2) +
-        0.0009 * Math.sin(t * 7.1 + 0.6)),
+        (0.005 * Math.sin(t * 1.17 + 0.8) +
+          0.0023 * Math.sin(t * 3.43 + 0.2) +
+          0.0009 * Math.sin(t * 7.1 + 0.6)),
     roll:
+      grip *
+        (0.0018 * Math.sin(t * 8.9 + 1.1) + 0.0008 * Math.sin(t * 14.9 + 0.4)) +
       0.008 * Math.sin(t * 1.05 + 0.4) +
       0.0035 * Math.sin(t * 2.9 + 1.6) +
       0.0017 * Math.sin(t * 6.7 + 0.2),

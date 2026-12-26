@@ -26,6 +26,7 @@ export type CapeStudentHands = Partial<
       center: Point3;
       rotation: readonly [number, number, number, number];
       bendHint: Point3;
+      elbow?: Point3;
     }
   >
 >;
@@ -35,6 +36,10 @@ export type CapeStudentDance = {
   headNod: number;
   headTilt: number;
 };
+export type CapeStudentFeet = Record<
+  "left" | "right",
+  { ankle: Point3; yaw: number }
+>;
 
 export const CAPE_STUDENT = {
   seatHeight: 0.452,
@@ -107,6 +112,8 @@ export const createCapeStudentRig = () => {
     weights: (p: Vector3) => Skin,
     seated?: Deform,
     breathing?: Deform,
+    carrying?: Deform,
+    dancing?: Deform,
   ) => {
     const p = g.getAttribute("position"),
       indices: number[] = [],
@@ -123,7 +130,7 @@ export const createCapeStudentRig = () => {
     g.setAttribute("skinWeight", new Float32BufferAttribute(skin, 4));
     g.morphAttributes.position = [];
     g.morphAttributes.normal = [];
-    for (const deform of [seated, breathing]) {
+    for (const deform of [seated, breathing, carrying, dancing]) {
       const target = g.clone(),
         values: number[] = [];
       for (let i = 0; i < p.count; i++) {
@@ -191,6 +198,12 @@ export const createCapeStudentRig = () => {
       new CapsuleGeometry(0.047, 0.13, 5, 16).translate(x, 0.765, 0),
       c.robe,
       rigid(`${side}UpperArm`),
+    );
+    // Continuous rounded sleeve joint; its 38mm radius also clears the seated desktop.
+    add(
+      sphere([0.038, 0.038, 0.038], [x, 0.665, 0]),
+      c.robe,
+      rigid(`${side}Forearm`),
     );
     add(
       new CapsuleGeometry(0.038, 0.13, 5, 16).translate(x, 0.57, 0),
@@ -280,7 +293,27 @@ export const createCapeStudentRig = () => {
     return p;
   };
   const robeGeometry = grid(48, 10, robe);
-  add(robeGeometry, c.robe, rigid("pelvis"), foldRobe);
+  // Forward ease for the crouched dance only. The skirt and inset underskirt
+  // share this profile; seated/default standing geometry stays unchanged.
+  const kneeEase =
+    (g: BufferGeometry, hem = false): Deform =>
+    (p, i) => {
+      const uv = g.getAttribute("uv"),
+        v = hem ? 0.92 + uv.getY(i) * 0.08 : uv.getY(i),
+        front = Math.max(0, Math.cos(uv.getX(i) * Math.PI * 2));
+      p.z += 0.14 * v ** 2 * front;
+      p.x += 0.035 * v ** 2 * Math.sin(uv.getX(i) * Math.PI * 2);
+      return p;
+    };
+  add(
+    robeGeometry,
+    c.robe,
+    rigid("pelvis"),
+    foldRobe,
+    undefined,
+    undefined,
+    kneeEase(robeGeometry),
+  );
   const hemGeometry = grid(48, 2, (u, v) => {
     const p = robe(u, 0.92 + v * 0.08);
     p[0] *= 0.97;
@@ -289,17 +322,25 @@ export const createCapeStudentRig = () => {
     p[1] -= 0.012;
     return p;
   });
-  add(hemGeometry, c.white, rigid("pelvis"), (p, i) => {
-    const uv = hemGeometry.getAttribute("uv"),
-      a = uv.getX(i) * Math.PI * 2,
-      v = 0.92 + uv.getY(i) * 0.08;
-    p.set(
-      Math.sin(a) * (0.145 + v * 0.07),
-      0.604 - 0.003 * v,
-      Math.cos(a) * (0.1 + v * 0.11) + 0.09 * v,
-    );
-    return p;
-  });
+  add(
+    hemGeometry,
+    c.white,
+    rigid("pelvis"),
+    (p, i) => {
+      const uv = hemGeometry.getAttribute("uv"),
+        a = uv.getX(i) * Math.PI * 2,
+        v = 0.92 + uv.getY(i) * 0.08;
+      p.set(
+        Math.sin(a) * (0.145 + v * 0.07),
+        0.604 - 0.003 * v,
+        Math.cos(a) * (0.1 + v * 0.11) + 0.09 * v,
+      );
+      return p;
+    },
+    undefined,
+    undefined,
+    kneeEase(hemGeometry, true),
+  );
   const capePoint = (
     u: number,
     v: number,
@@ -330,6 +371,14 @@ export const createCapeStudentRig = () => {
     p.y += 0.003 * profile;
     return p;
   };
+  // The split front panel folds behind a carried object instead of passing through it.
+  const tuckCape: Deform = (p) => {
+    const w =
+      Math.max(0, Math.min(1, (0.94 - p.y) / 0.1)) *
+      Math.max(0, Math.min(1, (p.y - 0.5) / 0.08));
+    if (p.z > 0.105) p.z += (0.105 - p.z) * w;
+    return p;
+  };
   const cape = (start: number, end: number, lift: number, color: string) => {
     const g = grid(64, 12, (u, v) =>
       capePoint(u, start + v * (end - start), false, lift),
@@ -350,6 +399,7 @@ export const createCapeStudentRig = () => {
         );
       },
       breatheCape,
+      tuckCape,
     );
   };
   cape(0, 1, 0, c.cape);
@@ -369,6 +419,7 @@ export const createCapeStudentRig = () => {
       clothSkin,
       (p) => p.add(new Vector3(...target).sub(new Vector3(...anchor))),
       breatheCape,
+      tuckCape,
     );
   }
   for (let j = 0; j < 5; j++) {
@@ -396,6 +447,7 @@ export const createCapeStudentRig = () => {
       clothSkin,
       (p, i) => p.set(...capePoint(uv[i][0], uv[i][1], true, 0.0025)),
       breatheCape,
+      tuckCape,
     );
   }
   const geometry = mergeGeometries(parts, true)!;
@@ -435,16 +487,20 @@ export const poseCapeStudent = (
     wave = false,
     seatHeight = CAPE_STUDENT.seatHeight,
     headYaw = 0,
+    breathStrength = 1,
     hands,
     dance,
+    feet,
   }: {
     seated?: boolean;
     seconds?: number;
     wave?: boolean;
     seatHeight?: number;
     headYaw?: number;
+    breathStrength?: number;
     hands?: CapeStudentHands;
     dance?: CapeStudentDance;
+    feet?: CapeStudentFeet;
   },
 ) => {
   rig.skeleton.bones.forEach((b, i) => {
@@ -453,9 +509,11 @@ export const poseCapeStudent = (
     b.scale.set(1, 1, 1);
   });
   const { bones: b, mesh } = rig;
-  if (dance && !seated) {
-    b.pelvis.position.add(new Vector3(...dance.hipOffset));
-    b.pelvis.rotation.z = dance.hipRoll;
+  if ((dance || feet) && !seated) {
+    if (dance) {
+      b.pelvis.position.add(new Vector3(...dance.hipOffset));
+      b.pelvis.rotation.z = dance.hipRoll;
+    }
     mesh.updateMatrixWorld(true);
     for (const [side, s] of [
       ["left", -1],
@@ -467,9 +525,11 @@ export const poseCapeStudent = (
       const root = mesh.worldToLocal(thigh.getWorldPosition(new Vector3()));
       const solved = solveTwoBone(
         root.toArray() as Point3,
-        [s * 0.085, 0.07, 0],
+        feet?.[side].ankle ?? [s * 0.085, 0.07, 0],
         0.25,
         0.23,
+        // +Z is anatomical forward. This pole cannot cross the hip/ankle
+        // sagittal plane, so the knee never selects the backward IK solution.
         [s * 0.085, 0.3, 0.2],
       );
       const down = new Vector3(0, -1, 0);
@@ -486,6 +546,13 @@ export const poseCapeStudent = (
       thigh.quaternion.copy(b.pelvis.quaternion.clone().invert().multiply(qa));
       calf.quaternion.copy(qa.clone().invert().multiply(qb));
       foot.quaternion.copy(qb.clone().invert());
+      if (feet)
+        foot.quaternion.multiply(
+          new Quaternion().setFromAxisAngle(
+            new Vector3(0, 1, 0),
+            feet[side].yaw,
+          ),
+        );
     }
   }
   if (seated) b.pelvis.position.y = seatHeight + CAPE_STUDENT.thighRadius;
@@ -521,13 +588,15 @@ export const poseCapeStudent = (
       const wrist = new Vector3(...target.center).sub(
         new Vector3(0, -0.035, 0).applyQuaternion(orientation),
       );
-      const solved = solveTwoBone(
-        root.toArray() as Point3,
-        wrist.toArray() as Point3,
-        CAPE_STUDENT.upperArm,
-        CAPE_STUDENT.forearm,
-        target.bendHint,
-      );
+      const solved = target.elbow
+        ? { joint: target.elbow, end: wrist.toArray() as Point3 }
+        : solveTwoBone(
+            root.toArray() as Point3,
+            wrist.toArray() as Point3,
+            CAPE_STUDENT.upperArm,
+            CAPE_STUDENT.forearm,
+            target.bendHint,
+          );
       const down = new Vector3(0, -1, 0);
       const qa = new Quaternion().setFromUnitVectors(
         down,
@@ -561,10 +630,19 @@ export const poseCapeStudent = (
     headYaw + 0.025 * Math.sin(seconds * 0.6),
     (1 - neckShare) * (dance?.headTilt ?? 0),
   );
-  rig.hair.pose(seconds, seated, b.head.quaternion);
+  const breath =
+    ((1 - Math.cos((seconds * Math.PI * 2) / CAPE_STUDENT.breathSeconds)) / 2) *
+    breathStrength;
+  rig.hair.pose(seconds, seated, b.head.quaternion, Math.max(0, breath - 1));
   mesh.morphTargetInfluences![0] = seated ? 1 : 0;
-  mesh.morphTargetInfluences![1] =
-    (1 - Math.cos((seconds * Math.PI * 2) / CAPE_STUDENT.breathSeconds)) / 2;
+  mesh.morphTargetInfluences![1] = breath;
+  mesh.morphTargetInfluences![2] = hands?.left?.elbow ? 1 : 0;
+  mesh.morphTargetInfluences![3] =
+    feet && !seated
+      ? 1
+      : dance && !seated
+        ? Math.min(1, -dance.hipOffset[1] / 0.085)
+        : 0;
   mesh.updateMatrixWorld(true);
   rig.skeleton.update();
   mesh.computeBoundingSphere();

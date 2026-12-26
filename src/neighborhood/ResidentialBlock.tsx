@@ -21,6 +21,7 @@ import {
   type NeighborhoodData,
 } from "./neighborhoodData";
 import type { FacadeBox } from "./sceneTypes.ts";
+import { RESIDENTIAL_REFUSE_CENTERS } from "./residentialForecourtAnchors";
 import {
   RESIDENTIAL_STOREY_PITCH,
   residentialPanels,
@@ -455,7 +456,7 @@ const ResidentialGrounds = ({
         [x1, z1],
         [x0, z1],
       ]);
-    rect(50.9, 172.7, 65.8, 67.4);
+    rect(50.9, 172.7, 66.0, 67.4);
     rect(50.9, 172.7, 70.7, 73.12);
     towers.forEach((t) => rect(t.apex[0] - 2.2, t.apex[0] + 2.2, 67.4, 70.7));
     const paving = groundSurfaceGeometry(
@@ -466,6 +467,7 @@ const ResidentialGrounds = ({
         pitch: [0.105, 0.21],
         gap: 0.004,
         stagger: true,
+        bond: "herringbone" as const,
       })),
       0.003,
     );
@@ -489,6 +491,12 @@ const ResidentialGrounds = ({
         const x = l + 0.6 + shrub * 1.3,
           z = 69.15,
           y = terrainSurfaceHeight(data, x, z);
+        if (
+          RESIDENTIAL_REFUSE_CENTERS.some(
+            ([rx, rz]) => Math.abs(x - rx) < 1.61 && Math.abs(z - rz) < 1.25,
+          )
+        )
+          continue;
         boxes.push({
           position: [x, y + 0.56, z],
           scale: [1.32, 1.12, 0.8],
@@ -496,32 +504,6 @@ const ResidentialGrounds = ({
         });
       }
     }
-    // The clearest panorama entrance has aggregate-concrete refuse screens.
-    const x = 160.15,
-      z = 68.9,
-      floor = terrainSurfaceHeight(data, x, z);
-    for (const side of [-1, 1])
-      boxes.push({
-        position: [x + side * 0.73, floor + 0.85, z],
-        scale: [0.16, 1.7, 1.55],
-        color: "#8a8878",
-      });
-    boxes.push({
-      position: [x, floor + 0.85, z + 0.7],
-      scale: [1.6, 1.7, 0.16],
-      color: "#8a8878",
-    });
-    boxes.push({
-      position: [x, floor + 0.72, z - 0.73],
-      scale: [1.3, 1.4, 0.07],
-      color: "#c4cec7",
-    });
-    for (let bar = 0; bar < 11; bar++)
-      boxes.push({
-        position: [x - 0.6 + bar * 0.12, floor + 0.72, z - 0.78],
-        scale: [0.012, 1.35, 0.025],
-        color: "#8e9b94",
-      });
     return { paving, boxes };
   }, [data, towers]);
   useEffect(() => () => model.paving.dispose(), [model]);

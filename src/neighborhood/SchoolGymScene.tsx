@@ -13,6 +13,8 @@ import type { NeighborhoodData } from "./neighborhoodData";
 import { gymCameras, gymRegistration, gymWorldPoint } from "./schoolGymLayout";
 import { SchoolGymInterior } from "./SchoolGymInterior";
 import { SceneReflections } from "./SceneReflections";
+import { Clawd } from "../characters/Clawd";
+import { schoolGymClawdPose } from "./schoolGymShotLayout";
 import { schoolGymShotCamera } from "./schoolGymShotLayout";
 import { SOCIAL_SAFE_FRAME } from "../socialSafeFrame";
 import { useSchoolStoryTime } from "./SchoolStoryTime";
@@ -61,6 +63,22 @@ const GymCamera = ({
     camera.updateMatrixWorld();
   }, [camera, data, view, movieShot, frame, fps, width, height]);
   return null;
+};
+
+const GymClawd = ({ room }: { room: ReturnType<typeof gymRegistration> }) => {
+  const frame = useCurrentFrame(),
+    { fps } = useVideoConfig(),
+    pose = schoolGymClawdPose(room, frame / fps);
+  const eastYaw = Math.atan2(room.east.z, room.east.x);
+  return (
+    <group
+      name="Clawd hopping on the clear Turnhalle court"
+      position={gymWorldPoint(room, pose.position)}
+      rotation={[0, -eastYaw + pose.yaw, 0]}
+    >
+      <Clawd timeSeconds={frame / fps} scale={pose.scale} />
+    </group>
+  );
 };
 
 export const SchoolGymScene = ({
@@ -148,6 +166,7 @@ export const SchoolGymScene = ({
             cutaway={view === "map"}
             lightsOn={lightsOn}
           />
+          {movieShot ? <GymClawd room={room} /> : null}
           <SceneReflections
             probePosition={
               movieShot

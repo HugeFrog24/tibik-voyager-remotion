@@ -13,6 +13,7 @@ export const ClassroomCapeStudent = ({ headYaw }: { headYaw: number }) => {
       <CapeStudent
         seated
         seatHeight={seat.seatTop}
+        breathStrength={4.5}
         timeSeconds={frame / fps}
         headYaw={headYaw}
       />

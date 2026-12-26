@@ -8,14 +8,14 @@ const Inner = ({ showAttribution = true }: { showAttribution?: boolean }) => (
       sportsShot
       socialSafeFrame
       showAttribution={showAttribution}
-      azimuth={125}
-      altitude={32}
-      distance={65}
+      azimuth={90}
+      altitude={1.62}
+      distance={45}
       orbit={false}
-      focusX={81}
-      focusZ={0}
+      focusX={72}
+      focusZ={8}
       targetHeight={9}
-      fieldOfView={64}
+      fieldOfView={78}
       showTrees
       showLabels={false}
     />

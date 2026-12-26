@@ -141,8 +141,10 @@ test("all foliage render sites use the common guarded renderer and catalogue pro
   const producers: Record<string, number> = {
     "HalleNeighborhoodScene.tsx": 2,
     "HundewiesePlanting.tsx": 1,
+    "MediMobilPavilion.tsx": 1,
     "NorthLandscape.tsx": 1,
     "PerimeterPlanting.tsx": 1,
+    "ResidentialForecourt.tsx": 1,
     "SchoolApronGarden.tsx": 1,
     "SchoolBenchGrove.tsx": 1,
     "SchoolWestHallway.tsx": 1,
@@ -186,4 +188,5 @@ test("all foliage render sites use the common guarded renderer and catalogue pro
   const renderer = readFileSync("src/neighborhood/SchoolFoliage.tsx", "utf8");
   assert.match(renderer, /return checkedPlanting\(data, candidates\)/);
   assert.match(renderer, /for \(const p of plants\)/);
+  assert.match(readFileSync("src/neighborhood/WindConifer.tsx", "utf8"), /checkedPlanting\(data,\s*\[plant\]\)/);
 });

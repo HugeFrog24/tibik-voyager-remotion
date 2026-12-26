@@ -12,12 +12,15 @@ export const schoolKatharinenDeparturePlan = (data: NeighborhoodData) => {
   let plan = plans.get(data);
   if (!plan) {
     const k = katharinenLayout(data),
-      [ax, az] = k.world(6, 5.2),
-      [bx, bz] = k.world(7.7, 5.2);
+      // Same northbound axis and .475s cadence, with enough unseen continuation
+      // to avoid decelerating before the new five-second cut. Preserve the old
+      // 1.7/(2.85-.57) m/s cruise speed from the original C2 walk profile.
+      [ax, az] = k.world(0.5, 5.2),
+      [bx, bz] = k.world(0.5 + (1.7 / (2.85 - 0.57)) * (6.65 - 1.15), 5.2);
     plan = planPlushWalk(
       new LineCurve3(new Vector3(ax, 0, az), new Vector3(bx, 0, bz)),
       (x, z) => terrainSurfaceHeight(data, x, z) + 0.003,
-      { scale: 0.27, start: 0.1, end: 2.95, steps: 6 },
+      { scale: 0.27, start: 0.1, end: 6.75, steps: 14 },
     );
     plans.set(data, plan);
   }
@@ -29,7 +32,7 @@ export const schoolKatharinenCornerCamera = (
   data: NeighborhoodData,
   seconds: number,
 ) => {
-  const u = Math.max(0, Math.min(1, seconds / 3));
+  const u = Math.max(0, Math.min(1, seconds / 5));
   const ease = u ** 3 * (10 - 15 * u + 6 * u * u);
   const x = -24.5 - 0.65 * ease,
     z = -35.5 - 0.35 * ease;

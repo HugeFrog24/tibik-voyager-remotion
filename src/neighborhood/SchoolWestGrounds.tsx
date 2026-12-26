@@ -20,6 +20,8 @@ import {
   type NeighborhoodData,
 } from "./neighborhoodData";
 import { groundNoise, groundSurfaceGeometry } from "./groundSurfaceGeometry";
+import { schoolSandPatches } from "./schoolSandLayout";
+import { schoolSandGeometry } from "./schoolSandGeometry";
 import {SchoolWestGarden} from "./SchoolWestGarden";
 import { SchoolPlayground } from "./SchoolPlayground";
 import { WestLandscape } from "./WestLandscape";
@@ -101,7 +103,7 @@ const TimberEdges = ({
       const delta = b.clone().sub(a);
       object.position.copy(a).add(b).multiplyScalar(0.5);
       object.quaternion.setFromUnitVectors(up, delta.clone().normalize());
-      object.scale.set(0.18, delta.length() - 0.012, 0.18);
+      object.scale.set(0.18, delta.length() + 0.006, 0.18);
       object.updateMatrix();
       mesh.setMatrixAt(i, object.matrix);
       mesh.setColorAt(
@@ -247,17 +249,7 @@ export const SchoolWestGrounds = ({ data, swingSeconds }: { data: NeighborhoodDa
         })),
         0.0007,
       ),
-      sand: groundSurfaceGeometry(
-        data,
-        WEST_SAND_AREAS.map((area) => ({
-          polygon: area.polygon,
-          color: WEST_GROUNDS_MATERIALS.sand,
-          pitch: [0.4, 0.4],
-          gap: 0,
-        })),
-        0.045,
-        0.008,
-      ),
+      sand: schoolSandGeometry(data,schoolSandPatches().slice(0,2)),
     };
   }, [data]);
   const grain = useMemo(() => grainTexture(), []),
@@ -296,7 +288,8 @@ export const SchoolWestGrounds = ({ data, swingSeconds }: { data: NeighborhoodDa
       <mesh
         geometry={surfaces.sand}
         receiveShadow
-        name="Warm beige loose sand with shallow surface variation"
+        name="Irregular loose sand mounds and hollows — registered west play areas"
+        castShadow
       >
         <meshStandardMaterial
           vertexColors

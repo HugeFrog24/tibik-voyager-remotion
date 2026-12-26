@@ -48,3 +48,25 @@ export const chunkSignature = (settings, chunk) =>
     .digest("hex");
 export const concatEntry = (file) =>
   `file '${file.replaceAll("\\", "/").replaceAll("'", "'\\''")}'`;
+
+/** Fresh browser passes at editorial cuts, without changing chunk cache ranges. */
+export const splitChunkAtCuts = ({ first, last }, cuts) => {
+  if (
+    ![first, last, ...cuts].every(Number.isInteger) ||
+    first < 0 ||
+    last < first
+  )
+    throw Error("Invalid capture boundaries");
+  const boundaries = [
+    first,
+    ...new Set(cuts.filter((f) => f > first && f <= last)),
+    last + 1,
+  ].sort((a, b) => a - b);
+  return boundaries
+    .slice(0, -1)
+    .map((a, i) => ({
+      first: a,
+      last: boundaries[i + 1] - 1,
+      frames: boundaries[i + 1] - a,
+    }));
+};

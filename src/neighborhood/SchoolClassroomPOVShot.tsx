@@ -90,7 +90,7 @@ const View = ({
         shadow-bias={-0.00005}
         shadow-normalBias={0.005}
       />
-      <ClassroomInterior data={data} standalone lightsOn time={time} />
+      <ClassroomInterior data={data} standalone lightsOn teaching time={time} />
       {showArms ? (
         <group
           position={r.origin}

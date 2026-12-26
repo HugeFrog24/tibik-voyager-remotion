@@ -80,6 +80,8 @@ const AulaCamera = ({
       camera.updateProjectionMatrix();
     }
     camera.updateMatrixWorld();
+    if (aulaShot) camera.layers.enable(1);
+    else camera.layers.disable(1);
   }, [camera, data, view, frame, fps, aquariumShot, aulaShot, width, height]);
   return null;
 };
@@ -201,6 +203,8 @@ export const AulaScene = ({
               cutaway={plan}
               lightsOn={lightsOn}
               time={story?.instant}
+              stageBeams={Boolean(aulaShot)}
+              stageBeamTimeOffset={aulaShot === "balcony" ? 8 : 0}
               serviceDoorOpen={
                 walking
                   ? serviceWalkDoorOpen(

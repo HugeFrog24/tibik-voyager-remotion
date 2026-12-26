@@ -11,6 +11,76 @@ import { schoolDrumLayout } from "../src/neighborhood/schoolDrumLayout.ts";
 import { SCHOOL_DRUM_HITS } from "../src/schoolDrumBeats.ts";
 import { SOCIAL_SAFE_FRAME as safe } from "../src/socialSafeFrame.ts";
 import { face, cells, separated } from "./helpers/triangleClearance.ts";
+import { aulaStagePerformerPose } from "../src/neighborhood/aulaStagePerformerLayout.ts";
+import { aulaRegistration } from "../src/neighborhood/aulaLayout.ts";
+
+test("both dancing knees vary their forward flexion without hyperextension, foot drift or leg stretching", () => {
+  const rig = createCapeStudentRig(),
+    samples = { left: [] as number[], right: [] as number[] };
+  try {
+    for (let frame = 0; frame <= 480; frame++) {
+      const t = frame / 120,
+        pose = courtyardDrumPose(t);
+      poseCapeStudent(rig, {
+        seconds: t,
+        hands: pose.hands,
+        dance: pose.dance,
+      });
+      for (const [side, s] of [
+        ["left", -1],
+        ["right", 1],
+      ] as const) {
+        const hip = rig.bones[`${side}Thigh`].getWorldPosition(new Vector3()),
+          knee = rig.bones[`${side}Calf`].getWorldPosition(new Vector3()),
+          ankle = rig.bones[`${side}Foot`].getWorldPosition(new Vector3()),
+          upper = knee.clone().sub(hip),
+          lower = ankle.clone().sub(knee),
+          flexion = upper.angleTo(lower);
+        assert.ok(Math.abs(upper.length() - 0.25) < 1e-10);
+        assert.ok(Math.abs(lower.length() - 0.23) < 1e-10);
+        assert.ok(ankle.distanceTo(new Vector3(s * 0.085, 0.07, 0)) < 1e-10);
+        // +Z is the face: the knee must remain in front of the hip–ankle
+        // plane. The signed sagittal cross product rejects a backward bend
+        // even if its unsigned angle would look numerically plausible.
+        assert.ok(
+          knee.z > Math.max(hip.z, ankle.z) + 0.05,
+          `${side} knee at ${t}`,
+        );
+        assert.ok(
+          upper.clone().cross(lower).x > 0,
+          `backward ${side} knee at ${t}`,
+        );
+        assert.ok(flexion > 0 && flexion < Math.PI * 0.55);
+        const previous = samples[side].at(-1);
+        if (previous !== undefined)
+          assert.ok(Math.abs(flexion - previous) < 0.04);
+        samples[side].push(flexion);
+      }
+    }
+    for (const [side, angles] of Object.entries(samples)) {
+      const minimum = Math.min(...angles),
+        maximum = Math.max(...angles);
+      assert.ok(maximum - minimum > 0.6, `${side} knee motion too small`);
+      const peaks = SCHOOL_DRUM_HITS.map((hit) =>
+        Math.max(
+          ...angles.slice(
+            Math.floor(hit * 120),
+            Math.min(angles.length, Math.ceil((hit + 0.2) * 120)),
+          ),
+        ),
+      );
+      assert.ok(
+        Math.max(...peaks) - Math.min(...peaks) > 0.09,
+        "identical repeated squats",
+      );
+      console.log(
+        `${side} knee flexion: ${((minimum * 180) / Math.PI).toFixed(2)}–${((maximum * 180) / Math.PI).toFixed(2)} degrees`,
+      );
+    }
+  } finally {
+    rig.dispose();
+  }
+});
 
 test("rendered leg and skirt triangles stay separated throughout the dance, including between output frames", () => {
   const rig = createCapeStudentRig(),
@@ -45,13 +115,23 @@ test("rendered leg and skirt triangles stay separated throughout the dance, incl
   const used = [...new Set([...cloth, ...legs].flat())],
     margin = 0.001;
   try {
-    for (let frame = 0; frame <= 480; frame++) {
-      const t = frame / 120,
-        pose = courtyardDrumPose(t);
+    const room = aulaRegistration(
+      JSON.parse(
+        readFileSync(
+          "public/neighborhood/halle-oebisfelder/scene.json",
+          "utf8",
+        ),
+      ),
+    );
+    for (let frame = 0; frame <= 1201; frame++) {
+      const stage = frame > 480,
+        t = stage ? (frame - 481) / 60 : frame / 120,
+        pose = stage ? aulaStagePerformerPose(room, t) : courtyardDrumPose(t);
       poseCapeStudent(rig, {
         seconds: t,
         hands: pose.hands,
         dance: pose.dance,
+        ...("feet" in pose ? { feet: pose.feet, headYaw: pose.headYaw } : {}),
       });
       const vertices = new Map(
         used.map((i) => [i, rig.mesh.getVertexPosition(i, new Vector3())]),
@@ -82,7 +162,7 @@ test("rendered leg and skirt triangles stay separated throughout the dance, incl
             continue;
           assert.ok(
             separated(leg, c, margin),
-            `leg/skirt contact at t=${t}, leg ${ids}, skirt ${cloth[i]}`,
+            `leg/skirt contact in ${stage ? "stage" : "drum"} at t=${t}, leg ${ids}, skirt ${cloth[i]}`,
           );
         }
       }

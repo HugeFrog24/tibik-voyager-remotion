@@ -162,7 +162,7 @@ test("teacher's Klassenbuch and writing tools respect both contact zones without
   }
 });
 
-test("Tibik sees Clawd's square eyes facing the class throughout all 270 POV frames", () => {
+test("Tibik sees Clawd's square eyes facing the class after the opening desk glance", () => {
   const c = new PerspectiveCamera(90, 1080 / 1920, 0.025, 150);
   c.setViewOffset(
     1080,
@@ -176,7 +176,7 @@ test("Tibik sees Clawd's square eyes facing the class throughout all 270 POV fra
     .sub(world(deskPoint([0, 0.3, 0])))
     .normalize();
   const center = world(deskPoint([0, rig.base + 0.2, 0]));
-  for (let f = 0; f < 270; f++) {
+  for (let f = 66; f < 270; f++) {
     const p = classroomPovLayout(data, f / 30);
     c.position.copy(p.eye);
     c.up.set(0, 1, 0);

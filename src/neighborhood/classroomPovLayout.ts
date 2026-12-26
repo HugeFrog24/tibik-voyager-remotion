@@ -29,26 +29,70 @@ export const CLASSROOM_HAND_RESTS = [-1, 1].map((side) => ({
 export const classroomPovLayout = (data: NeighborhoodData, seconds: number) => {
   const room = classroomRegistration(data),
     desk = classroomDesks(room).find((d) => d.id === CLASSROOM_POV.deskId)!;
-  const t = Math.max(0, Math.min(9, seconds)),
-    u = t / 9;
+  const t = Math.max(0, Math.min(9, seconds));
+  const ease = (n: number) => {
+    const a = Math.max(0, Math.min(1, n));
+    return a * a * a * (10 - 15 * a + 6 * a * a);
+  };
+  const keys = [
+    [2.1, 0],
+    [3.6, -0.095],
+    [4.15, -0.095],
+    [6.3, 0.1],
+    [7.1, 0.1],
+    [9, -0.025],
+  ];
+  const k = keys.findIndex(([time]) => time > t);
+  const yaw =
+    k <= 0
+      ? k === 0
+        ? 0
+        : keys.at(-1)![1]
+      : keys[k - 1][1] +
+        (keys[k][1] - keys[k - 1][1]) *
+          ease((t - keys[k - 1][0]) / (keys[k][0] - keys[k - 1][0]));
   const point = (x: number, y: number, z: number) =>
     new Vector3(
       desk.x + Math.cos(desk.yaw) * x + Math.sin(desk.yaw) * z,
       y,
       desk.z - Math.sin(desk.yaw) * x + Math.cos(desk.yaw) * z,
     );
-  // Low-frequency, frame-addressed sway: millimetres and fractions of a degree.
+  const q = Math.max(0, Math.min(1, (t - 0.45) / 1.65));
+  const headLift = q ** 3 * (10 - 15 * q + 6 * q * q);
+  // A curious seated sweep after the lift, with two small affirmative nods.
   const eye = point(
-    CLASSROOM_POV.eyeX + 0.003 * Math.sin(t * 1.9),
-    CLASSROOM_POV.eyeHeight + 0.0025 * Math.sin(t * 1.4),
-    0.004 * Math.sin(t * 1.7 + 0.3),
+    CLASSROOM_POV.eyeX +
+      0.018 * headLift * Math.sin(t * 1.1) +
+      0.007 * Math.sin(t * 1.9),
+    CLASSROOM_POV.eyeHeight -
+      0.012 * (1 - headLift) +
+      0.006 * Math.sin(t * 1.4),
+    0.018 * headLift * Math.sin(t * 0.85) + 0.009 * Math.sin(t * 1.7 + 0.3),
   );
-  const pan = 0.17 * Math.sin((u - 0.5) * Math.PI) + 0.012 * Math.sin(t * 1.3);
-  const target = new Vector3(
+  const pan = 0.012 * Math.sin(t * 1.3);
+  const boardTarget = new Vector3(
     0.045,
-    1.1 + 0.014 * Math.sin(t * 0.9),
+    1.1 + 0.065 * Math.sin(t * 0.9) + 0.018 * Math.sin(t * 2.7 + 0.3),
     classroomBoardZ(room) + pan,
   );
+  const deskDirection = point(-0.04, CLASSROOM.desktopTop + 0.025, -0.04)
+    .sub(eye)
+    .normalize();
+  const boardDirection = boardTarget.sub(eye).normalize();
+  const nod =
+    0.035 * Math.exp(-(((t - 4.9) / 0.28) ** 2)) +
+    0.043 * Math.exp(-(((t - 7.7) / 0.32) ** 2));
+  boardDirection.applyAxisAngle(new Vector3(0, 1, 0), yaw);
+  boardDirection.applyAxisAngle(
+    new Vector3(0, 1, 0).cross(boardDirection).normalize(),
+    nod,
+  );
+  const target = eye
+    .clone()
+    .addScaledVector(
+      deskDirection.lerp(boardDirection, headLift).normalize(),
+      3,
+    );
   const handY = CLASSROOM.desktopTop + 0.21 * CLASSROOM_POV.scale + 0.003;
   const arms = Object.fromEntries(
     ([-1, 1] as const).map((side) => {
@@ -92,8 +136,9 @@ export const classroomPovLayout = (data: NeighborhoodData, seconds: number) => {
       classroomSink().z,
     ]),
     target: classroomWorldPoint(room, target.toArray()),
-    roll: 0.0018 * Math.sin(t * 1.1),
+    roll: 0.012 * Math.sin(t * 1.1) + 0.004 * Math.sin(t * 2.8 + 0.5),
     fov: 90,
+    headLift,
     arms,
     handRotations: { left: handRotation, right: handRotation },
     body: [CLASSROOM_POV.bodyX, CLASSROOM_POV.bodyY, 0] as [

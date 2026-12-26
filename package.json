@@ -46,6 +46,8 @@
     "test": "node --test tests/*.test.ts",
     "test:collisions": "node --test tests/frogPlanetCollision.test.ts",
     "render:chunks": "node scripts/render-film-chunks.mjs",
+    "audio:school-theme": "node scripts/prepare-school-theme.mjs",
+    "audit:residential-frontage": "node scripts/audit-residential-frontage.mjs",
     "format:check": "prettier --check src tests scripts",
     "audit:unused": "knip --no-suppressions",
     "audit:unused:production": "knip --strict --no-suppressions",
@@ -55,7 +57,8 @@
     "audit:dependencies": "depcruise src tests scripts --config .dependency-cruiser.cjs",
     "audit:sonar": "eslint src tests scripts *.mjs --config eslint.audit.config.mjs",
     "audit:cpd": "node scripts/audit-cpd.mjs",
-    "check:publication": "node scripts/check-publication.mjs"
+    "check:publication": "node scripts/check-publication.mjs",
+    "audit:medi-mobil": "node scripts/audit-medi-mobil.mjs"
   },
   "allowScripts": {
     "esbuild": false

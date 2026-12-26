@@ -19,6 +19,8 @@ import { aulaWorldPoint } from "./aulaLayout.ts";
 import { aulaTerraceLayout, westPanels } from "./schoolWestLayout.ts";
 
 import { treeRootRadius } from "./foliageGeometry.ts";
+import { residentialMedianSoil } from "./residentialForecourtLayout.ts";
+import { MEDI_MOBIL_SOIL, mediMobilGround } from "./mediMobilLayout.ts";
 
 type Plant = {
   id: string;
@@ -62,6 +64,8 @@ const makeCatalogue = (data: NeighborhoodData) => {
   const rings = perimeterFenceRoutes(data),
     street = easternStreetPlan(data);
   const soft: Surface[] = [
+    { id: "Medi mobil garden soil", polygon: MEDI_MOBIL_SOIL },
+    { id: "residential median soil", polygon: residentialMedianSoil(data) },
     { id: "west lawn", polygon: data.westGrassBoundary },
     { id: "Hundewiese grass", polygon: rings.grassRing },
     ...NORTH_LAWN_REGIONS.map((r) => ({ id: r.id, polygon: r.polygon })),
@@ -83,6 +87,7 @@ const makeCatalogue = (data: NeighborhoodData) => {
     { id: "western garden east lawn", polygon: rectangle(-161, -74, -118, 2) },
   ];
   const hard: Surface[] = [
+    ...mediMobilGround(data).map(p=>({id:`Medi mobil ${p.id}`,polygon:p.polygon})),
     ...northLandscapeExclusions(data, false).map((polygon, i) => ({
       id: `modeled surface ${i}`,
       polygon,

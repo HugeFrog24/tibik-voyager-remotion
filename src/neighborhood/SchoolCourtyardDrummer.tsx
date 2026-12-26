@@ -2,6 +2,7 @@ import { useCurrentFrame, useVideoConfig } from "remotion";
 import { CapeStudent } from "../characters/CapeStudent";
 import { Clawd } from "../characters/Clawd";
 import { HandDrum } from "../characters/HandDrum";
+import { DrumImpactPuffs } from "../characters/DrumImpactPuffs";
 import { courtyardDrumPose } from "../characters/courtyardDrum";
 import type { NeighborhoodData } from "./neighborhoodData";
 import { schoolDrumLayout } from "./schoolDrumLayout";
@@ -39,6 +40,7 @@ export const SchoolCourtyardDrummer = ({
           <group position={pose.carryPosition} quaternion={pose.carryRotation}>
             <HandDrum />
           </group>
+          <DrumImpactPuffs seconds={seconds} />
         </group>
       }
     </>

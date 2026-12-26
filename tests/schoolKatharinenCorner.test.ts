@@ -25,22 +25,22 @@ import {
 const data: NeighborhoodData = JSON.parse(
   readFileSync("public/neighborhood/halle-oebisfelder/scene.json", "utf8"),
 );
-test("the three-second corner cut follows departure continuously in story time without another bell", () => {
+test("the five-second corner cut follows departure continuously in story time without another bell", () => {
   const departure = schoolFilmShot("departure"),
     corner = schoolFilmShot("katharinen-corner");
   assert.equal(corner.at, departure.at + departure.seconds);
-  assert.equal(corner.at + corner.seconds, 52);
+  assert.equal(corner.at + corner.seconds, 53);
   assert.equal(
     schoolShotTime("departure", 180, 30).getTime(),
     schoolShotTime("katharinen-corner", 0, 30).getTime(),
   );
   assert.equal(
-    schoolShotTime("katharinen-corner", 90, 30).toISOString(),
+    schoolShotTime("katharinen-corner", 150, 30).toISOString(),
     "2026-05-13T13:42:00.000Z",
   );
   assert.deepEqual(
-    schoolFilmBellEvents(30, 1560, 2).map((e) => e.frame),
-    [450],
+    schoolFilmBellEvents(30, 1590, 2).map((e) => e.frame),
+    [420],
   );
 });
 
@@ -48,7 +48,7 @@ test("the frontage departure walks away along the footway, with reachable plante
   const plan = schoolKatharinenDeparturePlan(data),
     k = katharinenLayout(data);
   const [sx, sz] = k.world(k.skip.u, k.skip.out);
-  for (let f = 0; f <= 180; f++) {
+  for (let f = 0; f <= 300; f++) {
     const pose = plushWalkPose(plan, f / 60),
       camera = schoolKatharinenCornerCamera(data, f / 60);
     const towardCamera = camera.eye
@@ -120,7 +120,7 @@ test("all service doors and the container remain visible as the street-level cor
   const [x, z] = layout.world(layout.skip.u, layout.skip.out);
   subjects.push(new Vector3(x, layout.skip.base + 0.75, z));
   let previous = schoolKatharinenCornerCamera(data, 0);
-  for (let f = 0; f < 90; f++) {
+  for (let f = 0; f < 150; f++) {
     const view = schoolKatharinenCornerCamera(data, f / 30);
     camera.position.copy(view.eye);
     camera.lookAt(view.target);

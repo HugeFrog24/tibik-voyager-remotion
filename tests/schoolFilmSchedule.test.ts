@@ -47,6 +47,8 @@ test("story time progresses proportionally inside shots, jumps only at cuts and 
     "drum",
     "courtyard",
     "sports",
+    "departure",
+    "katharinen-corner",
   ] as const) {
     const shot = schoolFilmShot(id);
     if (shot.part !== part) {
@@ -68,7 +70,8 @@ test("story time progresses proportionally inside shots, jumps only at cuts and 
     end = finish;
     movieEnd += shot.seconds;
   }
-  assert.equal(movieEnd, 43);
+  assert.equal(movieEnd, 53);
+  assert.equal(schoolFilmShot("afternoon-establish").seconds, 2);
   assert.equal(schoolFilmShot("aula").seconds, 8);
   assert.equal(schoolFilmShot("balcony").seconds, 4);
   assert.equal(schoolFilmShot("aquarium").seconds, 9);
@@ -87,14 +90,14 @@ test("each part has its own bell coordinates; the aquarium and lunch do not ring
     schoolFilmBellEvents(30, 1020).map((e) => [e.frame, e.time]),
     [[480, "07:30"]],
   );
-  assert.deepEqual(schoolFilmBellEvents(30, 450, 2), []);
+  assert.deepEqual(schoolFilmBellEvents(30, 420, 2), []);
   assert.deepEqual(
-    schoolFilmBellEvents(30, 630, 2).map((e) => [e.frame, e.time]),
-    [[450, "13:30"]],
+    schoolFilmBellEvents(30, 600, 2).map((e) => [e.frame, e.time]),
+    [[420, "13:30"]],
   );
   assert.deepEqual(
     schoolFilmBellEvents(30, 1170, 2).map((e) => [e.frame, e.time]),
-    [[450, "13:30"]],
+    [[420, "13:30"]],
   );
   const afternoon = schoolShotTime("afternoon-establish", 0, 30);
   assert.equal(

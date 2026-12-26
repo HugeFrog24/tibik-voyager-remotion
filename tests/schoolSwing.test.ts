@@ -30,6 +30,11 @@ import {
 import { solarLighting } from "../src/neighborhood/solarLighting.ts";
 import { schoolBellEnvelope } from "../src/schoolFilmAudio.ts";
 import { SOCIAL_SAFE_FRAME as safe } from "../src/socialSafeFrame.ts";
+import {
+  schoolSandPatches,
+  sandReliefHeight,
+} from "../src/neighborhood/schoolSandLayout.ts";
+import { pointInGroundPolygon } from "../src/neighborhood/schoolWestGroundsLayout.ts";
 
 const data: NeighborhoodData = JSON.parse(
   readFileSync("public/neighborhood/halle-oebisfelder/scene.json", "utf8"),
@@ -38,6 +43,7 @@ const poses = Array.from({ length: 240 }, (_, frame) =>
   schoolSwingPose(data, frame / 30),
 );
 const swingSeatSurface = poses[0].seatSurface;
+const sand = schoolSandPatches()[2];
 const support = plushSeatedSupportPoints();
 const g = plushFinGeometry(),
   vertices = g.attributes.position;
@@ -193,6 +199,15 @@ test("rendered limb buffers clear the basket, frame and ropes; suspension joins 
         assert.ok(
           world.y - terrainSurfaceHeight(data, world.x, world.z) > 0.15,
         );
+        if (pointInGroundPolygon(world.x, world.z, sand.polygon))
+          assert.ok(
+            world.y -
+              terrainSurfaceHeight(data, world.x, world.z) -
+              sand.top -
+              sandReliefHeight(sand, world.x, world.z) >
+              0.1,
+            "limb clips new sand relief",
+          );
         for (const bar of model.wood)
           assert.ok(
             pointDistance(
@@ -277,8 +292,8 @@ test("swing motion is seekable, smooth and gravitational; the closer front camer
   );
 });
 
-test("Part 2 swing starts at 21 seconds / 15:10, shares scheduled sunlight, and adds no bell", () => {
-  assert.equal(schoolFilmShot("swing").at, 21);
+test("Part 2 swing starts at 20 seconds / 15:10, shares scheduled sunlight, and adds no bell", () => {
+  assert.equal(schoolFilmShot("swing").at, 20);
   assert.equal(schoolFilmShot("swing").seconds, 8);
   assert.equal(
     schoolShotTime("swing", 0, 30).toISOString(),
@@ -290,7 +305,7 @@ test("Part 2 swing starts at 21 seconds / 15:10, shares scheduled sunlight, and 
   );
   assert.deepEqual(
     schoolFilmBellEvents(30, 870, 2).map((b) => b.frame),
-    [450],
+    [420],
   );
   assert.equal(
     schoolBellEnvelope(29 - 15).fadeOut,

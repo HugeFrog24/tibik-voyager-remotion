@@ -9,10 +9,11 @@ import {
   Vector3,
 } from "three";
 import type { NeighborhoodData } from "./neighborhoodData";
-import { groundSurfaceGeometry } from "./groundSurfaceGeometry";
+import { schoolSandPatches } from "./schoolSandLayout";
+import { schoolSandGeometry } from "./schoolSandGeometry";
+import { nestSandboxBorderGeometry } from "./nestSandboxBorderGeometry";
 import {
   NEST_SWING as C,
-  NEST_SANDBOXES,
   nestSwingLayout,
   nestSwingBench,
   type SwingBar,
@@ -109,22 +110,13 @@ export const NestSwing = ({
 }) => {
   const model = useMemo(() => nestSwingLayout(data), [data]);
   const bench = useMemo(() => nestSwingBench(data), [data]);
+  const retaining = useMemo(() => nestSandboxBorderGeometry(data), [data]);
   const sand = useMemo(
-    () =>
-      groundSurfaceGeometry(
-        data,
-        NEST_SANDBOXES.map((polygon) => ({
-          polygon,
-          color: "#b09a74",
-          pitch: [0.4, 0.4],
-          gap: 0,
-        })),
-        0.045,
-        0.007,
-      ),
+    () => schoolSandGeometry(data, schoolSandPatches().slice(2, 4)),
     [data],
   );
   useEffect(() => () => sand.dispose(), [sand]);
+  useEffect(() => () => retaining.dispose(), [retaining]);
   return (
     <group name="Small sand area with north-south timber nest swing; travel east-west">
       <group name="Wooden bench facing north into the schoolyard">
@@ -140,7 +132,12 @@ export const NestSwing = ({
           </mesh>
         ))}
       </group>
-      <mesh geometry={sand} receiveShadow>
+      <mesh
+        geometry={sand}
+        receiveShadow
+        castShadow
+        name="Sculpted swing and companion sandbox sand"
+      >
         <meshStandardMaterial
           vertexColors
           bumpMap={grain}
@@ -151,6 +148,19 @@ export const NestSwing = ({
       {[...model.wood, ...model.edging].map((b, i) => (
         <Bar key={i} {...b} wood={wood} />
       ))}
+      <mesh
+        name="Solid terrain-following timber retaining skirts below the round edging"
+        geometry={retaining}
+        castShadow
+        receiveShadow
+      >
+        <meshStandardMaterial
+          color="#887252"
+          roughness={0.94}
+          bumpMap={wood}
+          bumpScale={0.003}
+        />
+      </mesh>
       <group
         position={[C.center[0], model.beamY - 0.1, C.center[1]]}
         rotation={[

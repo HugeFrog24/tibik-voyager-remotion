@@ -939,9 +939,13 @@ const TaskLamp = ({ equipment = false }: { equipment?: boolean }) => {
 const Desk = ({
   desk,
   lookTarget,
+  room,
+  teaching,
 }: {
   desk: ReturnType<typeof classroomDesks>[number];
   lookTarget: readonly [number, number];
+  room: ClassroomRegistration;
+  teaching: boolean;
 }) => {
   const b: Box[] = [],
     { depth: d, width: w } = desk,
@@ -1022,7 +1026,9 @@ const Desk = ({
       {desk.lamp ? <TaskLamp equipment={desk.kind === "equipment"} /> : null}
       {desk.kind === "braille" ? <BrailleTypewriter /> : null}
       <ClassroomStationery desk={desk} />
-      {desk.id === CLASSROOM_CLAWD.deskId ? <ClassroomClawd /> : null}
+      {desk.id === CLASSROOM_CLAWD.deskId ? (
+        <ClassroomClawd room={room} animate={teaching} />
+      ) : null}
       {desk.id === CLASSROOM_CAPE_STUDENT.deskId ? (
         <ClassroomCapeStudent
           headYaw={classroomCapeStudentHeadYaw(desk, lookTarget)}
@@ -1164,12 +1170,14 @@ export const ClassroomInterior = ({
   standalone = false,
   lightsOn = true,
   time,
+  teaching = false,
 }: {
   data: NeighborhoodData;
   cutaway?: boolean;
   standalone?: boolean;
   lightsOn?: boolean;
   time?: Date;
+  teaching?: boolean;
 }) => {
   const r = useMemo(() => classroomRegistration(data), [data]);
   const northClip = useMemo(() => classroomClerestoryClip(r), [r]);
@@ -1208,6 +1216,8 @@ export const ClassroomInterior = ({
         {classroomDesks(r).map((d) => (
           <Desk
             desk={d}
+            room={r}
+            teaching={teaching}
             key={d.id}
             lookTarget={[0.8, classroomBoardZ(r) + 0.42]}
           />

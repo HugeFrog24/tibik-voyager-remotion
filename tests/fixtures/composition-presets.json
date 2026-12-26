@@ -6,6 +6,14 @@
       "defaultPropsSha256": "0c5236a7e4ecaf82bc71ad35dea342c5485282c9e025e46dea650d4cc37dafbd"
     },
     {
+      "id": "HalleSchoolMovieFull",
+      "defaultPropsSha256": "0c5236a7e4ecaf82bc71ad35dea342c5485282c9e025e46dea650d4cc37dafbd"
+    },
+    {
+      "id": "HalleSchoolMovieFullSafeArea",
+      "defaultPropsSha256": "0e53efe3eda06f5c9e060e0b1b2db15eee214c7fdb62f91172227395c3ec9dd3"
+    },
+    {
       "id": "HalleSchoolMovieSafeArea",
       "defaultPropsSha256": "0e53efe3eda06f5c9e060e0b1b2db15eee214c7fdb62f91172227395c3ec9dd3"
     },
@@ -164,6 +172,14 @@
     {
       "id": "HalleZscherbenerSchoolWarningSigns",
       "defaultPropsSha256": "75df4cb4e2e1ae2f720705ac42e60082e4e2bfb7d809dda5f4e50e77f8601f93"
+    },
+    {
+      "id": "HalleResidentialForecourtMap",
+      "defaultPropsSha256": "f21632780bd6fdd2e0b5688608b6c44f0bab0a390f73d7af7fb33392e07ed0cb"
+    },
+    {
+      "id": "HalleResidentialForecourtStreet",
+      "defaultPropsSha256": "2340d576fc09992d8defabeb891531ab9c4068e961dca29e52a55f5586d9a735"
     },
     {
       "id": "HalleZscherbenerEastStreetMap",
@@ -1084,6 +1100,14 @@
       "fps": 30,
       "durationInFrames": 1080,
       "defaultPropsSha256": "24db6bac694daf4dbfb42095e603d1e28ce8bfbccbd83ffb3422831a0b0fe1b1"
+    },
+    {
+      "id": "HalleMediMobilMap",
+      "defaultPropsSha256": "57672c2ad749461184701f3ee2e20019e159be9d3531b5948d2bd9ada9cbc03e"
+    },
+    {
+      "id": "HalleMediMobilEntrance",
+      "defaultPropsSha256": "6482f129ceb73d3920b154be13335df0243c0604c5c6b2dbe9ea45edd8cfd8bf"
     },
     {
       "id": "HalleAwoBuilding",

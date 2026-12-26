@@ -110,6 +110,7 @@ export const ClassroomScene = ({
             shadow-normalBias={0.005}
           />
           <ClassroomInterior
+            teaching
             time={time}
             data={data}
             standalone

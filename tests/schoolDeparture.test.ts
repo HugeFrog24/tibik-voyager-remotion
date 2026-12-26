@@ -71,8 +71,8 @@ for (const { plan, seconds, steps, label } of [
   },
   {
     plan: schoolKatharinenDeparturePlan(data),
-    seconds: 3,
-    steps: 6,
+    seconds: 5,
+    steps: 10,
     label: "Zerbster frontage",
   },
 ])
@@ -384,11 +384,11 @@ test("the pullback rises smoothly, keeps Tibik reaction-safe and preserves an un
   }
 });
 
-test("the departure ends at 49 seconds, starts at 15:40 and adds no bell", () => {
+test("the departure ends at 48 seconds, starts at 15:40 and adds no bell", () => {
   const shot = schoolFilmShot("departure"),
     sports = schoolFilmShot("sports");
   assert.equal(shot.at, sports.at + sports.seconds);
-  assert.equal(shot.at, 43);
+  assert.equal(shot.at, 42);
   assert.equal(shot.seconds, 6);
   assert.equal(
     schoolShotTime("departure", 0, 30).toISOString(),
@@ -399,8 +399,8 @@ test("the departure ends at 49 seconds, starts at 15:40 and adds no bell", () =>
     "2026-05-13T13:41:00.000Z",
   );
   assert.deepEqual(
-    schoolFilmBellEvents(30, 1560, 2).map((e) => e.frame),
-    [450],
+    schoolFilmBellEvents(30, 1530, 2).map((e) => e.frame),
+    [420],
   );
   const sun = [0, 90, 179].map((f) =>
     solarLighting(

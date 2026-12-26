@@ -9,7 +9,6 @@ export type { PlayPoint, PlayBox, PlayBar } from "./playgroundTypes.ts";
 
 // User sketch: east-side tower, ladder immediately west, net farther west.
 // The slide leaves the north side. Dimensions are interpreted, not surveyed.
-/** @internal Test/build inspection API; retained outside the render graph. */
 export const CLIMBING_FRAME = {
   towerX: -41.7,
   towerZ: 18.3,

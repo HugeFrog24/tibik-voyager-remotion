@@ -16,3 +16,12 @@ export const silenceIntervals = (log) => {
   }
   return intervals;
 };
+
+/** Musical rests already present in the reference are not export dropouts. */
+export const unexpectedSilences = (actual, reference, tolerance = 0.06) =>
+  actual.filter(
+    ([start, end]) =>
+      !reference.some(
+        ([a, b]) => start >= a - tolerance && end <= b + tolerance,
+      ),
+  );

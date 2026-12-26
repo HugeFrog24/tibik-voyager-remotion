@@ -15,7 +15,7 @@ import {
   zscherbenerStreetPaint,
 } from "./zscherbenerStreetLayout";
 
-const StreetLamp = ({
+export const StreetLamp = ({
   lamp,
   night,
 }: {

@@ -1,4 +1,5 @@
 import { Vector3 } from "three";
+import { clawdHopPose } from "../characters/clawdHop.ts";
 import type { GymRegistration } from "./schoolGymLayout.ts";
 
 /** Fixed operator in the clear southeast corner: north basket/court to west
@@ -25,5 +26,24 @@ export const schoolGymShotCamera = (r: GymRegistration, seconds: number) => {
       )
       .toArray(),
     fov: 74,
+  };
+};
+
+export const schoolGymClawdPose = (r: GymRegistration, seconds: number) => {
+  const hop = clawdHopPose(
+    Math.max(0, Math.min(6, seconds)),
+    [0.25, 1.3, 2.32, 3.35, 4.4, 5.4],
+    () => 0.003,
+    { seed: 7, initialYaw: 0.3 },
+  );
+  return {
+    position: [
+      r.width * 0.355 + hop.x,
+      hop.height,
+      r.length * 0.389 + hop.z,
+    ] as [number, number, number],
+    yaw: hop.yaw,
+    hop: hop.hop,
+    scale: 1.65,
   };
 };

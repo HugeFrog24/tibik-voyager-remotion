@@ -29,6 +29,8 @@ import {
   brailleBoardCell,
   brailleBoardDots,
 } from "../src/neighborhood/brailleAlphabet.ts";
+const measuredBoardRise = (seconds: number) =>
+  aquariumShotCamera(data, seconds).eye[1] - 1.9;
 const data = JSON.parse(
   readFileSync("public/neighborhood/halle-oebisfelder/scene.json", "utf8"),
 );
@@ -126,8 +128,13 @@ test("fixed-position handheld macro zoom frames the opening pair, tracked fish a
     const p = aquariumShotCamera(data, f / 30),
       eye = new Vector3(...p.eye);
     poses.push(p);
-    assert.deepEqual(p.eye, firstEye, "optical zoom must not move the camera");
-    assert.ok(p.fov >= 19 - 1e-10 && p.fov <= 116 + 1e-10);
+    assert.equal(p.eye[0], firstEye[0]);
+    assert.equal(p.eye[2], firstEye[2]);
+    assert.ok(
+      p.eye[1] >= firstEye[1] && p.eye[1] <= firstEye[1] + 0.55 + 1e-12,
+      "only the late board rise may translate the camera",
+    );
+    assert.ok(p.fov >= 15.5 - 1e-10 && p.fov <= 116 + 1e-10);
     if (f && f <= 114) assert.ok(p.fov <= poses[f - 1].fov + 1e-10);
     assert.ok(
       eye.x > h.west + 0.15 &&
@@ -200,7 +207,11 @@ test("fixed-position handheld macro zoom frames the opening pair, tracked fish a
         : f >= 60 && f <= 114
           ? fishPoints
           : f >= 204
-            ? detailPoints
+            ? detailPoints.map((v) => [
+                v[0],
+                v[1] + measuredBoardRise(f / 30),
+                v[2],
+              ])
             : [];
     for (const v of points) {
       const p = aulaWorldPoint(h.r, v).project(camera),
@@ -218,23 +229,53 @@ test("fixed-position handheld macro zoom frames the opening pair, tracked fish a
       Math.max(...angles) - Math.min(...angles) >
         (axis === "roll" ? 0.008 : 0.002),
     );
-    assert.ok(angles.every((a) => Math.abs(a) < 0.015));
-    assert.ok(angles.slice(1).every((a, i) => Math.abs(a - angles[i]) < 0.002));
+    assert.ok(angles.every((a) => Math.abs(a) < 0.02));
+    assert.ok(
+      angles.slice(1).every((a, i) => Math.abs(a - angles[i]) < 0.0025),
+    );
+    const highPass = angles
+      .slice(2, -2)
+      .map((a, i) => a - angles.slice(i, i + 5).reduce((s, n) => s + n, 0) / 5);
+    const tremorRms = Math.sqrt(
+      highPass.reduce((s, n) => s + n * n, 0) / highPass.length,
+    );
+    assert.ok(
+      tremorRms > 0.00005 && tremorRms < 0.0006,
+      "retain uneven handheld motion without the former rapid chatter",
+    );
   }
   for (const f of [269, 0, 163, 40])
     assert.deepEqual(aquariumShotCamera(data, f / 30), poses[f]);
   assert.equal(poses[0].fov, 116);
-  assert.ok(Math.abs(poses[102].fov - 36) < 1e-10);
+  assert.equal(poses[0].eye[2], 6.2, "operator must stand 1.2m farther north");
+  const referenceEye = new Vector3(poses[0].eye[0], 1.9, 7.4),
+    newEye = new Vector3(...poses[0].eye),
+    fishStop = new Vector3(...poses[102].target),
+    boardStop = new Vector3(...poses[210].target).sub(new Vector3(0, 0.06, 0)),
+    fishDistanceRatio =
+      referenceEye.distanceTo(fishStop) / newEye.distanceTo(fishStop),
+    boardDistanceRatio =
+      referenceEye.distanceTo(boardStop) / newEye.distanceTo(boardStop);
+  assert.ok(
+    Math.atan2(fishStop.z - newEye.z, newEye.x - fishStop.x) > 0.3,
+    "still too frontal to the tank",
+  );
   assert.ok(
     Math.abs(
-      poses[240].fov -
-        (Math.atan(Math.tan((18 * Math.PI) / 360) / 0.9) * 360) / Math.PI,
-    ) < 0.001,
+      Math.tan((poses[102].fov * Math.PI) / 360) -
+        Math.tan((36 * Math.PI) / 360) * fishDistanceRatio,
+    ) < 1e-10,
+  );
+  assert.ok(
+    Math.abs(
+      Math.tan((poses[240].fov * Math.PI) / 360) -
+        (Math.tan((18 * Math.PI) / 360) / 0.9) * boardDistanceRatio,
+    ) < 1e-10,
   );
   const oldFishMagnification = 0.9 / Math.tan((14 * Math.PI) / 360);
   const newFishMagnification = 1 / Math.tan((poses[102].fov * Math.PI) / 360);
   assert.ok(
-    newFishMagnification / oldFishMagnification < 0.43,
+    (newFishMagnification / oldFishMagnification) * fishDistanceRatio < 0.43,
     "fish should occupy less than half their earlier apparent size",
   );
   for (let f = 1; f <= 102; f++) {
@@ -271,7 +312,10 @@ test("lens focus holds the near fish, pulls smoothly in scene metres, then holds
       distance(
         t,
         h.west + 0.11,
-        WEST_HALL.boardY + brailleBoardCell(18).y - 0.078,
+        WEST_HALL.boardY +
+          brailleBoardCell(18).y -
+          0.078 +
+          measuredBoardRise(t),
         WEST_HALL.boardZ - brailleBoardCell(18).x - 0.039,
       );
   assert.ok(far(0) - near(0) > 0.8);

@@ -18,6 +18,7 @@ import {
 } from "remotion";
 import { SchoolStoryTime } from "./SchoolStoryTime";
 import { schoolAudioGain, SCHOOL_PLACEHOLDER_AUDIO } from "../schoolFilmAudio";
+import { SCHOOL_THEME_AUDIO, schoolThemeMix } from "../schoolThemeAudio";
 import { HalleNeighborhoodScene } from "./HalleNeighborhoodScene";
 import type { SchoolArrivalSettings } from "./schoolArrivalLayout";
 import { SocialSafeArea } from "../SocialSafeArea";
@@ -147,6 +148,7 @@ export const SchoolAfternoonEstablishShot = Interactive.create({
 export const SchoolFilmAudio = ({ part = 1 }: { part?: SchoolFilmPart }) => {
   const frame = useCurrentFrame(),
     { fps, durationInFrames } = useVideoConfig();
+  const music = schoolThemeMix(part);
   const bells = useMemo(
     () =>
       schoolFilmBellEvents(fps, durationInFrames, part).map(
@@ -156,16 +158,29 @@ export const SchoolFilmAudio = ({ part = 1 }: { part?: SchoolFilmPart }) => {
   );
   return (
     <>
+      <Track name="School theme — music-only final mix">
+        <Html5Audio
+          src={staticFile(music.file)}
+          durationInFrames={durationInFrames}
+          muted={!SCHOOL_THEME_AUDIO.enabled}
+          volume={music.gain}
+        />
+      </Track>
       <Track name="School day — continuous placeholder ambience">
         <Html5Audio
-          src={staticFile(part === 2 ? SCHOOL_PLACEHOLDER_AUDIO.afternoonFile : SCHOOL_PLACEHOLDER_AUDIO.file)}
+          muted={SCHOOL_THEME_AUDIO.enabled}
+          src={staticFile(
+            part === 2
+              ? SCHOOL_PLACEHOLDER_AUDIO.afternoonFile
+              : SCHOOL_PLACEHOLDER_AUDIO.file,
+          )}
           volume={schoolAudioGain(frame / fps, durationInFrames / fps, bells)}
         />
       </Track>
       <Track name="School bells — authored lesson signals">
-        <SchoolScheduledBells part={part} />
+        <SchoolScheduledBells part={part} muted={SCHOOL_THEME_AUDIO.enabled} />
       </Track>
-      <SchoolDrumAudio part={part} />
+      <SchoolDrumAudio part={part} muted={SCHOOL_THEME_AUDIO.enabled} />
     </>
   );
 };
@@ -173,13 +188,15 @@ export const SchoolFilmAudio = ({ part = 1 }: { part?: SchoolFilmPart }) => {
 /** Part 1: the original 34-second morning assembly, with one classroom bell. */
 export const SchoolMovieTimeline = ({
   showSafeArea = false,
+  includeAudio = true,
 }: {
   showSafeArea?: boolean;
+  includeAudio?: boolean;
 }) => {
   const { fps } = useVideoConfig();
   return (
     <>
-      <SchoolFilmAudio />
+      {includeAudio ? <SchoolFilmAudio /> : null}
       <Track name="School film — shots">
         <SchoolEstablishShot
           name="01 · North school facade — establishment"

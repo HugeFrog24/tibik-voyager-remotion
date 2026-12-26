@@ -73,15 +73,19 @@ export const WEST_SAND_AREAS: SandArea[] = [
     ],
     polygon: [],
   },
-].map((area) => ({
+].map((area) => {
+  const mapped = area.aerialPixels.map((pixel) => {
+    const [x,z]=aerialGroundPoint(pixel);
+    return [x+area.offsetXZ[0],z+area.offsetXZ[1]];
+  });
+  // User's rectangular-border revision. Preserve the original image picks and
+  // equipment registrations; square off within their existing extremal bounds.
+  return ({
   ...area,
   aerialPixels: area.aerialPixels as GroundPoint[],
   offsetXZ: area.offsetXZ as GroundPoint,
-  polygon: area.aerialPixels.map((pixel) => {
-    const [x, z] = aerialGroundPoint(pixel);
-    return [x + area.offsetXZ[0], z + area.offsetXZ[1]] as GroundPoint;
-  }),
-}));
+  polygon: groundRectangle(Math.min(...mapped.map(p=>p[0])),Math.max(...mapped.map(p=>p[0])),Math.min(...mapped.map(p=>p[1])),Math.max(...mapped.map(p=>p[1]))),
+});});
 
 export const WEST_GROUNDS_MATERIALS = {
   slab: {

@@ -14,6 +14,8 @@ const signTexture = (p: StreetSignPlate) => {
   const c = document.createElement("canvas");
   c.width = p.kind === "name" ? 1024 : 512;
   c.height = p.kind === "name" ? 192 : p.kind === "zone-30" ? 768 : 512;
+  if (["no-parking-zone-end", "pedestrian-zone", "bicycle-free"].includes(p.kind))
+    c.height = Math.round((512 * p.sizeY) / p.width);
   const ctx = c.getContext("2d")!,
     w = c.width,
     h = c.height;
@@ -78,6 +80,34 @@ const signTexture = (p: StreetSignPlate) => {
         ],
         "#c34841",
         38,
+      );
+  } else if (p.kind === "no-parking-zone-end") {
+    fill("#e8e8da");
+    ctx.strokeStyle = "#656c66";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(10, 10, w - 20, h - 20);
+    circle(256, h * 0.35, 145, "#949b95");
+    circle(256, h * 0.35, 123, "#c2c7bf");
+    line(
+      [
+        [161, h * 0.35 - 95],
+        [351, h * 0.35 + 95],
+      ],
+      "#8b938b",
+      22,
+    );
+    ctx.fillStyle = "#727b72";
+    ctx.textAlign = "center";
+    ctx.font = "bold 82px Arial";
+    ctx.fillText("ZONE", 256, h * 0.83);
+    for (let d = -80; d < 380; d += 40)
+      line(
+        [
+          [d, h - 12],
+          [d + 300, 12],
+        ],
+        "#a4aaa2",
+        12,
       );
   } else if (p.kind === "priority") {
     fill("#e9e9d8");
@@ -195,6 +225,22 @@ const signTexture = (p: StreetSignPlate) => {
       ] as [number[][], number][])
         line(points, "#293333", width);
     }
+  } else if (p.kind === "pedestrian-zone") {
+    fill("#efefdf");
+    ctx.strokeStyle="#37463e";ctx.lineWidth=7;ctx.strokeRect(10,10,w-20,h-20);
+    circle(w/2,h*.37,w*.41,"#316993");
+    circle(208,151,27,"#f6f5e7");circle(328,213,21,"#f6f5e7");
+    line([[209,191],[205,285],[165,378]],"#f6f5e7",28);
+    line([[205,281],[253,376]],"#f6f5e7",25);
+    line([[206,206],[265,264],[307,247]],"#f6f5e7",20);
+    line([[327,245],[327,308],[302,370]],"#f6f5e7",21);
+    line([[327,307],[359,370]],"#f6f5e7",19);
+    ctx.fillStyle="#26342e";ctx.font="bold 88px Arial";ctx.textAlign="center";ctx.fillText("ZONE",w/2,h*.89);
+  } else if (p.kind === "bicycle-free") {
+    fill("#efefdf");ctx.strokeStyle="#344239";ctx.lineWidth=7;ctx.strokeRect(8,8,w-16,h-16);
+    for(const x of [165,340]){ctx.beginPath();ctx.arc(x,106,46,0,Math.PI*2);ctx.stroke();}
+    line([[165,106],[218,36],[274,106],[165,106],[208,53],[295,53],[340,106],[303,23],[326,23]],"#344239",9);
+    ctx.fillStyle="#26342e";ctx.font="bold 65px Arial";ctx.textAlign="center";ctx.fillText("frei",256,231);
   } else if (p.kind === "zone-30") {
     fill("#ecece0");
     ctx.strokeStyle = "#3e4742";
@@ -298,7 +344,13 @@ const signTexture = (p: StreetSignPlate) => {
   return texture;
 };
 
-const Plate = ({ p, mounted }: { p: StreetSignPlate; mounted: boolean }) => {
+export const Plate = ({
+  p,
+  mounted,
+}: {
+  p: StreetSignPlate;
+  mounted: boolean;
+}) => {
   const g = useMemo(() => streetSignGeometry(p.kind, p.width, p.sizeY), [p]);
   const texture = useMemo(() => signTexture(p), [p]);
   useEffect(

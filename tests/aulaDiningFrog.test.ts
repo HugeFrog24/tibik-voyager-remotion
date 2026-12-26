@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { Euler, Quaternion, Vector3 } from "three";
+import { Euler, Quaternion, Vector3, SphereGeometry } from "three";
+import { schoolFilmShot } from "../src/neighborhood/schoolFilmSchedule.ts";
+import { headRotationAt } from "../src/frog/headMotion.ts";
 import { aulaDiningFrogPose } from "../src/neighborhood/aulaDiningFrogPose.ts";
 import {
   aulaRegistration,
@@ -29,8 +31,61 @@ const fins = Array.from({ length: a.count }, (_, i) =>
 );
 g.dispose();
 const poses = Array.from({ length: 240 }, (_, f) =>
-  aulaDiningFrogPose(r, 3 + f / 30),
+  aulaDiningFrogPose(r, schoolFilmShot("aula").at + f / 30),
 );
+
+test("the handheld lens leaves breathing room around Tibik's actual posed head surface", () => {
+  const geometry = new SphereGeometry(1, 48, 32),
+    points = geometry.attributes.position;
+  let minimum = Infinity,
+    maximum = 0;
+  for (let f = 0; f < 240; f += 3) {
+    const time = schoolFilmShot("aula").at + f / 30,
+      p = aulaDiningFrogPose(r, time),
+      eye = new Vector3(...schoolAulaShotCamera(r, f / 30).eye),
+      rotation = new Euler(...headRotationAt(time));
+    let gap = Infinity;
+    for (let i = 0; i < points.count; i++) {
+      const v = new Vector3()
+        .fromBufferAttribute(points, i)
+        .multiply(new Vector3(1.32, 0.9, 0.98))
+        .add(new Vector3(0, 0.38, 0.28))
+        .applyEuler(rotation)
+        .add(new Vector3(0, 1.48, 0.02))
+        .multiplyScalar(p.scale)
+        .applyQuaternion(p.rotation)
+        .add(p.position);
+      gap = Math.min(gap, v.distanceTo(eye));
+    }
+    minimum = Math.min(minimum, gap);
+    maximum = Math.max(maximum, gap);
+    assert.ok(gap > 0.65 && gap < 1.05, `cheek clearance ${gap}m at ${f}`);
+    assert.ok(eye.y > 0.7685 + 0.5, "lens clears tabletop and props");
+  }
+  geometry.dispose();
+  console.log("Aula cheek lens clearance:", { minimum, maximum });
+});
+
+test("moving the Aula operator preserves the prior pan directions, timing and lens exactly", () => {
+  const baseline: {
+    samples: {
+      frame: number;
+      fov: number;
+      direction: [number, number, number];
+    }[];
+  } = JSON.parse(readFileSync("tests/fixtures/aula-dining-pan.json", "utf8"));
+  for (const sample of baseline.samples) {
+    const p = schoolAulaShotCamera(r, sample.frame / 30),
+      direction = new Vector3(...p.target)
+        .sub(new Vector3(...p.eye))
+        .normalize();
+    assert.ok(
+      direction.distanceTo(new Vector3(...sample.direction)) < 1e-12,
+      `pan changed at ${sample.frame}`,
+    );
+    assert.equal(p.fov, sample.fov);
+  }
+});
 
 test("Tibik occupies an existing chair at the table closest to the Aula camera, with animated breathing and feet", () => {
   const eye = new Vector3(...schoolAulaShotCamera(r, 0).eye);
@@ -46,7 +101,7 @@ test("Tibik occupies an existing chair at the table closest to the Aula camera, 
       0.001,
   );
   assert.ok(poses[0].ankles[0].distanceTo(poses[90].ankles[0]) > 0.01);
-  assert.deepEqual(aulaDiningFrogPose(r, 3), poses[0]);
+  assert.deepEqual(aulaDiningFrogPose(r, schoolFilmShot("aula").at), poses[0]);
 });
 
 test("seat support and tabletop palms remain attached; all limbs reach and dangling feet clear furniture and floor", () => {

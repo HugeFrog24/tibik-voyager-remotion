@@ -73,11 +73,61 @@ their original poses. The standing white underskirt is tucked into the burgundy
 hem with overlap; it no longer has the former 2 cm gap. The drum is a separate
 reusable blue/gold hourglass model, with the original end diameters preserved.
 
-The current drum performance uses continuous beat-phase head rocking rather than
-brief isolated nods. A hugging support pose turns the glove inward at the waist,
-with the elbow and wrist spanning more than 31 degrees around the barrel axis.
-Both IK targets and bend hints follow the carried instrument. Regression checks
-cover all output poses for sleeve/body/barrel clearance, exact palm attachment,
-planted feet and striking contacts; the separate skirt triangle sweep includes
-intermediate poses between output frames. Hair and collar checks retain their
-existing separation reserve. The default classroom poses are unchanged.
+The current drum performance clamps a lower barrel band under the upper arm
+against the inner elbow. The forearm runs along the barrel; the lightly flexed
+hand rests farther along it. Explicit elbow targets preserve the 0.20m upper arm
+and 0.19m forearm. The rounded sleeve joint and a third carried-object cape morph
+keep the barrel clear of cloth. The default classroom pose does not use this fold.
+Actual mesh/skin contacts, arm lengths, striking contacts, planted feet, hair and
+skirt clearance remain regression checked over the full performance.
+
+The reusable component also accepts `breathStrength` (default 1). In the classroom
+it is 4.5 so breathing reads at mobile size. Free braid ends respond to expanding
+cloth while scalp attachment and link lengths stay fixed. The full posed
+hair/cloth collision sweep includes this stronger seated breathing.
+
+The striking arm now opens outward and above shoulder height between impacts.
+Its larger wind-up retains the same authored hit times and padded drumhead
+contacts. The continuous hand path, actual reach and hair/sleeve/glove clearance
+remain checked; the underarm support pose does not change.
+
+The latest strike refinement concentrates each half-stroke into a sharp smooth
+jolt. The authored impacts, 55 ms drumhead contact holds, midpoint apexes, dance
+accents and inter-beat timings remain unchanged. Faint translucent impact wisps
+are emitted only after these same contacts, at the actual carried drumhead pose;
+they expand and drift independently for 0.42 s. Their larger soft volumes and
+stronger opacity are chosen for readability in a 360 × 640 mobile export. They
+add no new audio events.
+
+The drummer also makes unequal, deterministically varied knee dips around the
+beats. Planted-foot IK keeps both shoes fixed while the hips drop; a forward
+knee pole prevents selection of the backward solution. At 120 Hz across the
+entire performance, actual joint flexion ranges from about 37° to 75°, with
+fixed 25/23 cm leg segments and no hyperextension. A dance-only fourth morph
+gives the robe and inset white hem forward/side ease around the bent knees.
+The existing full triangle sweep still checks leg/skirt separation with a 1 mm
+reserve. Seated and ordinary standing poses do not use this morph.
+
+Both Aula film shots share one 12-second stage briefing performance, with the
+balcony continuing at an eight-second animation offset. The speaker makes small
+sideways passes while facing the audience. Indexed world-space shoe anchors,
+swing lifts and fixed-length leg IK retain stance contacts; the robe's forward
+ease is enabled for walking. Head nods/turns, breathing and a free-hand gesture
+accompany the pacing. Ordinary/classroom defaults retain their existing poses.
+
+The right glove holds a black wireless microphone with a metal grille. Its
+shaft aims from the grip toward the head rig's actual posed mouth. Across 721
+samples, direction/raycast checks reject vertical or audience-facing pointing,
+verify that the ray reaches the head material, and reserve clearance between
+the grille and face. The microphone stays attached to the glove. Full stage
+hair/cloth and leg/skirt triangle sweeps remain in the regression suite. The
+shared component exposes its skinned mesh reference for the stage beams' actual
+posed-mesh occlusion raycasts; colored spotlights supply physical lighting and
+cast shadows. Other compositions do not mount this stage performance.
+
+The courtyard close approach is confined to the yard drum shot. Its original
+opening is retained; the final camera reaches 1.65 m from the student. The
+hourglass barrel consists of straight conical halves meeting at the narrow
+middle ring, with unchanged 290 mm end diameters and 560 mm length. The latest
+yard revision narrows the waist to 159.5 mm diameter. Arm/barrel/hand contacts
+are checked against this updated profile.

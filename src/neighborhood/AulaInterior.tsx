@@ -1,7 +1,12 @@
+import { AulaDiningDressing } from "./AulaDiningDressing";
+import { AulaStageBeam } from "./AulaStageBeam";
+import { AulaStagePerformer } from "./AulaStagePerformer";
+import { aulaStageBeams } from "./aulaStageLightingLayout";
+import { useCurrentFrame, useVideoConfig } from "remotion";
 import { SchoolChairs } from "./SchoolChairs";
 import { SchoolWallClock } from "./SchoolWallClock";
 import { horizontalBasisRotation } from "./sceneGeometry";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef, type RefObject } from "react";
 import {
   CanvasTexture,
   DoubleSide,
@@ -9,6 +14,7 @@ import {
   RepeatWrapping,
   Shape,
   SRGBColorSpace,
+  type SkinnedMesh,
 } from "three";
 import type { NeighborhoodData } from "./neighborhoodData";
 import { FacadeBatch } from "./SchoolCourtyardFacades";
@@ -322,12 +328,23 @@ const Stage = ({
   wood,
   lightsOn,
   cutaway,
+  stageBeams,
+  stageBeamTimeOffset,
+  performer,
 }: {
   room: AulaRegistration;
   wood: CanvasTexture;
   lightsOn: boolean;
   cutaway: boolean;
+  stageBeams: boolean;
+  stageBeamTimeOffset: number;
+  performer: RefObject<SkinnedMesh | null>;
 }) => {
+  const frame = useCurrentFrame(),
+    { fps } = useVideoConfig();
+  const beams = stageBeams
+    ? aulaStageBeams(r, stageBeamTimeOffset + frame / fps)
+    : [];
   const cx = aulaStageCenter(r),
     z = AULA.stageFront,
     w = AULA.stageWidth,
@@ -573,6 +590,9 @@ const Stage = ({
       {!cutaway
         ? Array.from({ length: 10 }, (_, i) => {
             const x = 1.2 + (i * (r.width - 2.4)) / 9;
+            const beam = beams.find((b) => b.fixture === i);
+            if (beam)
+              return <AulaStageBeam key={i} beam={beam} occluder={performer} />;
             return (
               <group key={i} position={[x, 4.13, z - 0.55]}>
                 <mesh rotation={[0.35, 0, 0.12 * ((i % 3) - 1)]} castShadow>
@@ -893,14 +913,19 @@ export const AulaInterior = ({
   lightsOn = false,
   serviceDoorOpen = 1,
   time,
+  stageBeams = false,
+  stageBeamTimeOffset = 0,
 }: {
   data: NeighborhoodData;
   cutaway?: boolean;
   lightsOn?: boolean;
   time?: Date;
   serviceDoorOpen?: number;
+  stageBeams?: boolean;
+  stageBeamTimeOffset?: number;
 }) => {
   const r = useMemo(() => aulaRegistration(data), [data]);
+  const performer = useRef<SkinnedMesh>(null);
   const wood = useMemo(() => woodTexture(), []);
   const q = useMemo(() => horizontalBasisRotation(r.east, r.south), [r]);
   const audience = useMemo(() => aulaAudience(r), [r]),
@@ -941,11 +966,27 @@ export const AulaInterior = ({
       </mesh>
       <Parquet room={r} />
       <WallsAndDoors room={r} cutaway={cutaway} wood={wood} />
-      <Stage room={r} wood={wood} lightsOn={lightsOn} cutaway={cutaway} />
+      {stageBeams ? (
+        <AulaStagePerformer
+          room={r}
+          timeOffset={stageBeamTimeOffset}
+          meshRef={performer}
+        />
+      ) : null}
+      <Stage
+        room={r}
+        wood={wood}
+        lightsOn={lightsOn}
+        cutaway={cutaway}
+        stageBeams={stageBeams}
+        stageBeamTimeOffset={stageBeamTimeOffset}
+        performer={performer}
+      />
       <SchoolChairs placements={audience} />
       <group name="Six dining tables, six chairs each">
         <FacadeBatch boxes={tables} surfaceMap={wood} />
         <SchoolChairs placements={dining.chairs} />
+        <AulaDiningDressing room={r} />
       </group>
       <NorthArea
         room={r}

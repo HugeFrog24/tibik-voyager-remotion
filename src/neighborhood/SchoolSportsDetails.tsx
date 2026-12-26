@@ -1,6 +1,8 @@
 import { useEffect, useMemo } from "react";
 import { BufferGeometry, DataTexture, Float32BufferAttribute } from "three";
 import { groundSurfaceGeometry } from "./groundSurfaceGeometry";
+import { schoolSandPatches } from "./schoolSandLayout";
+import { schoolSandGeometry } from "./schoolSandGeometry";
 import {
   terrainSurfaceHeight,
   type NeighborhoodData,
@@ -94,7 +96,7 @@ export const SchoolSportsDetails = ({
         0.003,
       ),
       paint: surface(m.paint, RUNNING_TRACK.white, 0.008),
-      sand: surface([m.pit], LONG_JUMP.sand, 0.003, 0.13),
+      sand: schoolSandGeometry(data, schoolSandPatches().slice(4)),
       pitBorder: surface(m.pitBorder, LONG_JUMP.border, 0.006),
       border: surface(m.trampoline.border, t.border, t.borderHeight),
       skirt: borderSkirt(data, [
@@ -119,7 +121,7 @@ export const SchoolSportsDetails = ({
           name={name}
           geometry={geometry}
           receiveShadow
-          castShadow={name === "border" || name === "skirt"}
+          castShadow={name === "sand" || name === "border" || name === "skirt"}
         >
           <meshStandardMaterial
             vertexColors={name !== "skirt"}

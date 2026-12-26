@@ -41,18 +41,11 @@ import {
 import { applyFoliageWind, type WindUniforms } from "./foliageWind.ts";
 import type { NeighborhoodData } from "./neighborhoodData.ts";
 import { checkedPlanting } from "./treePlanting.ts";
+import type { FoliagePlant } from "./sceneTypes.ts";
+export type { FoliagePlant } from "./sceneTypes.ts";
 
 const PlantingData = createContext<NeighborhoodData | null>(null);
 
-export type FoliagePlant = {
-  id: string;
-  position: readonly [number, number, number];
-  height: number;
-  crownRadius: number;
-  shrub?: boolean;
-  color?: string;
-  windScale?: number;
-};
 const path = "neighborhood/halle-oebisfelder/foliage/";
 const loadResources = async () => {
   const loader = new TextureLoader();

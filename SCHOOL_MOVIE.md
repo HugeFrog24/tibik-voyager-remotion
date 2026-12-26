@@ -6,6 +6,11 @@ Tibik. The [white-haired caped student](CAPE_STUDENT.md) occupies P1, the front 
 in the right row, turning toward the teacher. Its longer twin plaits follow the
 head, its cape is longer, and chest/cape breathing retains planted hand contacts.
 Both characters have seated contact poses and deterministic animation.
+Clawd also holds a bright yellow pointer toward the actual chalkboard, with one
+hand kept on the desk, and uses shared seeded eye blinks in every scene.
+After the desk glance/head lift, Tibik deliberately sweeps across the classroom
+and nods twice, with a small seated sway. It is a readable curious look rather
+than only subpixel camera drift.
 The characters are shared by the main film, standalone POV and classroom
 inspections without changing shot timings. Both main part timelines explicitly
 disable every shot's attribution overlay; standalone inspection credits and
@@ -15,24 +20,67 @@ The film now has two separate timelines at 1080 × 1920, 30 fps, with a budget
 of up to 60 seconds per part. Exactly 60 seconds remains an optional editorial
 target once more shots are authored. Part 1 keeps the original 34-second morning
 edit as `HalleSchoolMovie`; Part 2 is `HalleSchoolMoviePart2`, currently a
-49-second afternoon assembly. Composition durations follow the completed shots.
+52-second afternoon assembly. Composition durations follow the completed shots.
 Each timeline has its own safe-area companion and six-second export chunk cache.
+
+The sole audible track in both main timelines is now the user's supplied
+`school-theme.mp3`; all former ambience/bells/drum SFX are retained but muted in
+the main mix. See [soundtrack settings and ending advice](public/audio/SCHOOL-THEME.md).
+The provisional 0–34 / 34–86 s source selections have short edge fades; a designed
+musical ending/reverb treatment remains an editorial proposal, not an applied FX.
+
+Both Aula film shots activate three existing overhead stage heads as slowly
+sweeping cyan, magenta and violet spotlights with soft translucent shafts. Their
+narrow cones and floor footprints stay in the stage/empty rail-to-stage corridor,
+away from the audience and dining area. They add no colored ambient light and
+are excluded from cubemap probes; other Aula views keep the static rig. The sweep
+continues from the eight-second lunch panorama into the balcony cut.
+
+The courtyard/sports [sand inventory](SCHOOL_SAND_INVENTORY.md) identifies five
+actual sand footprints. They now use independent aperiodic geometric mounds and
+hollows, preserving borders and equipment/rider clearance areas.
+
+The aquarium operator now stands 1.2 m farther north in the same clear hall,
+filming diagonally toward the tank. Both optical lens stops are recalibrated for
+the longer sightlines: roughly 34.35° for the fish and 16.21° for the final board
+detail. Subject scale, the gentle zoom timing, handheld shake and late constant-
+magnification rise are retained; the operator remains positionally fixed until
+that vertical rise. Tank/glass/decorations and the room footprint are unchanged.
+Uneven 4–9 Hz angular micro-jitters supplement the slower framing drift; they
+are evaluated from absolute time and become more pronounced on screen at higher
+magnification, rather than being smoothed like a stabilized rig.
+
+The arrival crane flies through a local translucent cloud layer at scene Y
+60–138 m, then clears it as the camera drops below the layer. The postprocessing
+ray march uses the actual depth buffer and current camera matrices, stopping at
+visible surfaces. It reuses the original seeded density field, has no temporal
+history/jitter, and keeps the existing ACES response. This separate low layer is
+limited to the arrival shot; the existing high sky/window clouds are retained.
+Eight [shared black crows](CROW.md) cross at cloud altitude with individually
+phased, genuinely bending wings. Both fog and birds are world-space elements.
+
+Tibik's full arrival walk now plans 22 steps through 11.6 seconds, so the
+ten-second shot cuts during steady walking before its final stop ramp. The route
+still ends short of the entrance; no door or handle animation is added. In the
+Katharinen outro, the same northbound path is translated 5.5 m toward the camera
+and leftward in frame. Its 1.7 m travel, speed profile and six-step cadence stay
+unchanged.
 
 | Shot                                     | Proposed seconds | State                                                                                                                  |
 | ---------------------------------------- | ---------------: | ---------------------------------------------------------------------------------------------------------------------- |
 | North Haupteingang establishment         |                3 | Built: pedestrian eye height on the school-side sidewalk northwest of the entrance, looking southeast with a 0.9m move |
 | Plush frog approaching the west entrance |               10 | Built: high roof overview with continuous descent and a gentle rear-following arc throughout the walk                  |
 | Classroom 306 stair landing / door plate |                3 | Built: leftward camera turn with a centered plate close-up                                                             |
-| Classroom desk POV / chalkboard          |                9 | Built: seated P5 desk, restrained handheld pan, shared plush arms and the 07:30 bell                                    |
-| Aquarium and braille board               |                9 | Built: fixed-position handheld optical zoom, gentler tank close-up, then focus pull/pan to R/S/T letter detail                |
+| Classroom desk POV / chalkboard          |                9 | Built: P5 desk glance and head lift, continuing handheld, shared plush arms and the 07:30 bell                                    |
+| Aquarium and braille board               |                9 | Built: handheld optical zoom to fish and R/S/T, followed by a smooth upper-row rise at unchanged magnification                |
 | Afternoon north entrance establishment   |                3 | Built: northeast school-side sidewalk angle at 13:00; starts Part 2                                                     |
-| Aula dining / performance-stage panorama  |                8 | Built: Tibik sits at the nearest dining table; east cross-aisle camera pans across the audience to the stage                                      |
+| Aula dining / performance-stage panorama  |                8 | Built: Tibik with lunch at the nearest table, beige thermoses on all six tables; panorama toward the stage                                      |
 | Aula balcony facing performer            |                4 | Built: standing on the north balcony, gently panning over the rail toward the full stage at 13:20–13:25                  |
-| Turnhalle interior pan                   |                6 | Built: southeast operator pans from the north basket/court to west climbing fixtures, starting at 13:30                  |
+| Turnhalle interior pan                   |                6 | Built: basket-to-climbing-fixtures pan at 13:30, with gravity-driven hopping/turning Clawd                  |
 | Frog riding the courtyard swing          |                8 | Built: closer frontal nest-swing shot at 15:10, with checked seat, feet, palm and suspension contacts                                                           |
 | Courtyard hand drum / Clawd dance         |                4 | Built: north-facing sandbox camera, caped student playing an hourglass hand drum, with the fan bench and Aula terrace visible |
 | South courtyard crane                    |                5 | Built: straight eastbound flight, facing east at an oblique ground angle, 15:25–15:30                                                                                                                |
-| Sportplatz pan                           |                5 | Built: elevated southeast operator pans from the goals/table tennis to the courts and northern track, 15:30–15:35 |
+| Sportplatz pan                           |                5 | Built: anonymous eye-height walk from the east exit over the paved front yard, revealing goals/track and distant Hundewiese, 15:30–15:35 |
 | West courtyard departure                 |                6 | Built: Tibik leaves the west entrance while the camera backs out beside the Transit and rises, 15:40–15:41 |
 | Katharinen southeast corner               |                3 | Built: Tibik walks away along the Zerbster frontage sidewalk, 15:41–15:42 |
 
@@ -79,8 +127,9 @@ the flight rig's initial whole-body settling, which would otherwise move a
 planted foot. The small ankle cover is shortened only in the walking pose so
 it remains inside the flat sole envelope.
 
-The walk covers about 5.6m of the existing paved west apron and stops before
-the actual ground-floor entrance. Eighteen alternating steps use fixed world
+The full walk plan covers about 5.6m of the existing paved west apron and ends
+before the actual ground-floor entrance, after the movie has cut away.
+Twenty-two alternating planned steps use fixed world
 anchors, 59% stance with double support, C2 swing easing and terrain support
 sampled from the broad rendered fins, including the bevel and cream sole.
 Distance along the curve controls root travel. Mild pelvis sway, vertical
@@ -687,29 +736,17 @@ export, rebuild Part 1 chunks 4/5 and Part 2 chunks 0/1/2/5/6/7/8 (Aula occupant
 extended courtyard/sports/departure chunks and new final chunk), retaining the Vulkan/capture settings.
 The earlier full-export report remains historical evidence for those exact files.
 
-## Sportplatz pan — 38–43 seconds / 15:30–15:35
+## East exit Sportplatz POV — 38–43 seconds / 15:30–15:35
 
-The final five-second shot follows the courtyard flyby. A fixed operator 32m
-above the southeast ground pans from the two goals and table-tennis island toward
-the gravel playing court, basketball court and northern track. Quintic easing
-starts and stops the yaw/pitch sweep smoothly; the 64-degree lens stays fixed.
-The surveyed equipment, trees and terrain retain their existing positions.
-The shared story-time provider advances clocks and sunlight from 15:30 to 15:35,
-joining the preceding shot's endpoint exactly. This cut adds no bell.
-
-`HalleSchoolSportsShot` is the connected 150-frame inspection, with its source
-credits enabled; Part 2 hides those credits. All original shot ideas are now
-authored, with 8 seconds available after the Katharinen cut in Part 2's 60-second budget.
-Native 1080 × 1920 start/middle/end previews are under
-`outputs/school-sports-shot-review/`; the midpoint matches Part 2 frame 1215
-byte for byte. Across all 150 frames, complete goal frames stay inside the
-reaction-safe rectangle for 55/86 frames, the table for all 150, the basketball
-court for 69 and the gravel playing court for 90. Source-wall/roof raycasts
-check the exposed objects; native images additionally confirm foliage does not
-hide the requested subjects. These are authoring/frame checks, not a fresh
-full-movie temporal or audio QA run. Existing MP4s have not been replaced.
-All 329 Node tests pass, together with lint/TypeScript, strict production Knip,
-dependency boundaries, publication checks and `git diff --check`.
+The anonymous operator walks five metres from the grade-level eastern corridor
+exit across its retained paved yard, with a 1.62m eye height, small walking bob
+and roll. The 78-degree lens faces the front sports ground: goals, track,
+existing planted boundary and the Hundewiese beyond. The unfinished block
+behind Zerbster Straße stays outside the frustum throughout the shot. Tests
+check the real paving footprint, source-wall clearance and sustained goal
+exposure. No terrain, fixture or building is moved to accommodate the camera.
+`HalleSchoolSportsShot` retains its existing ID and five-second duration.
+Clock/sun advance 15:30–15:35 with no additional bell.
 
 ## Departure — 43–49 seconds / 15:40–15:41
 
@@ -765,7 +802,7 @@ planter route connect through one aligned pale junction pad, with old faces
 clipped out beneath it to avoid coplanar overlap. Geometry regressions sample
 route continuity, soil limits, flower variation and absence of duplicate faces.
 
-## Current exports and verification — 26 December 2026
+## Previous exports and verification — before the performance/table-dressing revisions
 
 The updated chunked exports are `renders/school-movie-part1.mp4` (34s, 1,020
 frames) and `renders/school-movie-part2.mp4` (52s, 1,560 frames), both native
@@ -804,3 +841,226 @@ Export SHA-256 values:
 
 - Part 1: `41ba2012696a408f356cc2bddea837d2a18c0abd023ef168ec38222197f3d485`
 - Part 2: `e3702435fd904312a6af7ba9dd9fa60acc119c57e94754899a0ff137aaa3a07c`
+
+## Performance and Aula dressing revision — 26 December 2026
+
+The classroom holds a desk glance for 0.45s and raises its gaze with quintic
+easing over 1.65s. The rest retains independent yaw/pitch/roll drift. Classroom
+Clawd and the caped student use 4.5-times the shared breathing amplitude; their
+hand and seat contacts remain anchored. Projection tests measure maximum
+breathing displacements of 1.62px and 2.82px respectively at 360×640. Expanding
+cloth gently deflects the free braid ends, preserving scalp roots/link lengths;
+posed hair/cloth/desk/chair triangle tests cover the stronger deformation.
+
+After the R/S/T close-up, the aquarium camera and board target rise together
+by 0.55m from 7.05 to 8.95s. The optical magnification remains constant. Unequal
+angular shake frequencies continue throughout the shot; their screen-space
+amplitude grows naturally with focal length, including during the rise.
+The focus distance follows the real raised board target. Ghosting is omitted.
+
+Gym and yard Clawd share frame-addressed Earth-gravity hops. Each hop accumulates
+a different non-cardinal turn, including an occasional reverse; headings hold
+through ground contact. The gym actor remains inside the clear court, with
+floor/wall/ceiling bounds tested. The drum now clamps at a lower gold band
+against the inner elbow under the upper arm. Its forearm lies along the barrel
+and its hand rests relaxed. A rounded sleeve elbow and a carried-object cape
+fold retain actual-mesh clearance; arm lengths, striking contacts, planted feet,
+hair, skirt and arbitrary seeks remain checked.
+
+The closest Aula table has a seeded, skewed plate, dessert bowl, ceramic cup,
+fork, knife, spoon and three folded napkins. Procedural Schnitzel, rice, sauce
+and a lemon slice sit on the plate; vanilla pudding has glossy cherry icing.
+Every one of the six dining tables has a beige tapered thermos with a domed lid,
+top lever, short spout and large D-shaped handle matching the supplied shape.
+Positions and headings vary deterministically. Conservative rotated envelopes
+stay on their tabletops without overlapping the meal, and the actual animated
+plush hand vertices clear every item across all 240 lunch frames.
+
+Current render/QA evidence is written to `outputs/school-revisions-review/`.
+The two exports remain 34s/52s with the same IDs, shot boundaries and clock/bell
+schedule. Main timelines hide attribution; inspections retain their labels.
+
+The subsequent striking-arm revision raises the wind-up outward above the
+shoulder between the same six booms. The palm returns to the unchanged drumhead
+contact on each onset. Regression checks retain exact bone lengths and reach,
+and the hair sweep now also checks sleeves and gloves. Only Part 2 chunks 4/5
+need another rebuild for this change.
+
+Clawd's yard and gym hops now also scatter horizontally within their existing
+clear areas. The shared indexed rejection sampler produces distinct off-centre
+landings and varied step lengths, with no playback RNG/history. Floor/terrain,
+framing, stationary ground contacts and ballistic acceleration are checked.
+Native landing-frame review is recorded separately in the current QA directory.
+
+The native scatter review caught the first gym landing clipping the left frame
+edge. The hop zone was moved farther onto the clear court, with the approved
+camera/FOV unchanged. A 60fps silhouette-envelope projection now checks the full
+actor against both horizontal frame edges over the entire gym shot.
+
+## Final visual and audio refinements — 26 December 2026
+
+The aquarium operator is 1.2 m farther north, with recalibrated lens stops that
+preserve the intended fish/letter detail. The board rise retains magnification.
+Following mobile review, the very fast 4–9 Hz tremor was replaced by smaller,
+uneven 1.4–3.2 Hz wrist motion over the slow drift. Per-frame angular movement
+is constrained to less than 0.0025 rad; magnification still enlarges its visible
+effect without rapid chatter. The classroom's post-lift view sweeps deliberately
+across the room. Teacher Clawd holds a yellow pointer to the actual chalkboard,
+and the shared model blinks at indexed plausible intervals.
+
+The drummer's knees now make unequal beat-linked dips. Actual joint positions
+are checked at 120 Hz across all four seconds: both knees bend forward about
+37–75°, with planted shoes and fixed segment lengths. A dance-only robe/hem
+morph adds clearance; the full triangle collision sweep keeps its 1 mm reserve.
+The larger impact wisps remain bound to the same six authored hand contacts.
+The Aula lunch and balcony lights share one continuous stage-only sweep.
+
+The high arrival crane passes through depth-aware low wisps and eight large
+black crows with subdivided, bending wing meshes. The walk continues through the
+cut. The nearer Katharinen departure translates the path while retaining its
+heading, speed and cadence. Four courtyard sand areas and the long-jump pit use
+aperiodic clipped relief; see `SCHOOL_SAND_INVENTORY.md` and `CROW.md`.
+
+Fresh-seek comparison found that the arrival volume composer's tone-mapping
+state could change the glazing cubemap. Arrival reflection capture now explicitly
+uses linear HDR and restores renderer state afterward. The GPU regression
+`node scripts/check-reflection-seeks.mjs` compares a continued render with a
+fresh native frame, reserving one channel level for GPU rounding. Other scene
+reflection modes retain their defaults.
+
+Both main films use only the supplied music. The approved short Part 1 release
+and separate Part 2 section pickup are implemented as reproducible prepared
+WAVs, shared by Studio and the chunk exporter. See `public/audio/SCHOOL-THEME.md`
+for exact source cues, reverb parameters, rebuild command and audition caveat.
+The previous direct 0:34 audio split is superseded. Legacy SFX remain muted in
+main films and available in inspections. Film duration, schedule, shot IDs and
+inspection credit behavior stay unchanged.
+
+## Consolidated 85-second delivery
+
+The preferred upload is now `HalleSchoolMovieFull`: 2550 frames, 30 fps,
+1080 × 1920. It nests the existing 34 s morning and 51 s afternoon assemblies,
+retaining every shot and each sequence-local camera, clock and lighting schedule.
+The afternoon north entrance remains a deliberate second establishment at 34 s.
+The original two compositions and their inspection views remain available.
+
+The full film plays source music 0–85 s continuously. The sole ending fade is
+83.8–85 s; there is no music fade/restart or inter-part effect at 34 s. Main
+credits remain hidden and the shared safe-area guide is optional.
+
+Duration eligibility checked 26 December 2026: [YouTube Shorts](https://support.google.com/youtube/answer/15424877?hl=en-GB)
+supports vertical videos up to three minutes; [TikTok media requirements](https://developers.tiktok.com/docs/en/content-posting-api-media-requirements)
+support at least three minutes for all creators; [Instagram's Reel help](https://srt.facebook.com/help/instagram/2720958398006062)
+lists a maximum exceeding 86 seconds. YouTube Shorts over one minute with an
+active Content ID claim are blocked; duration eligibility alone does not resolve
+that separate music condition.
+
+Render the preferred film with:
+
+```sh
+npm run render:chunks -- --composition HalleSchoolMovieFull --capture-frames --gl vulkan --concurrency 1 --output renders/school-movie-full.mp4
+```
+
+The same exporter retains six-second video chunks and encodes one continuous
+soundtrack after concatenation. Subsequent edits can select `--changed` indices.
+The Aula performance occupies full-film frames 1080–1439 (chunks 6–8); the
+courtyard drum performance occupies 1860–1979 (chunk 10).
+
+In both Aula shots, the caped student paces sideways on the raised deck, facing
+the audience, with planted-foot IK, breathing, head tilts and briefing gestures.
+The performance clock continues across the dining/balcony edit. A handheld
+microphone stays in the right glove. Its axis follows the actual posed mouth;
+60 Hz checks reject upward/outward pointing and verify the ray reaches the head,
+with a reserve between the grille and face. Clothing/hair and leg/skirt sweeps
+include the full 12 s performance. The central projector tracks the torso, casts
+real shadows and raycasts the posed student to shorten its translucent shaft.
+The colored cone footprints remain confined to the stage.
+
+Clawd's classroom pointer now moves deliberately between explanation points,
+holding still between them. The grip and arm follow a fixed-length rod, with
+fixed limb lengths. The follow-up mobile-readability revision begins after the
+head lift and spans 68 cm vertically and 78 cm across the board. A fixed-camera
+regression requires over 58 pixels of tip travel at 360 px width, so camera
+movement cannot disguise an almost-static pointer. The courtyard drum camera retains its opening and approaches
+to 1.65 m at the end; the Aula cameras stay unchanged. The drum retains its
+290 mm end diameters and 560 mm length, with straight conical halves rather
+than the former curved profile. The subsequent waist revision narrows the
+middle to 159.5 mm diameter. Underarm and striking contacts are rechecked.
+
+The swing sandbox's straight round edging previously spanned an approximately
+12 cm terrain dip, exposing sand below the log. Buried solid retaining timber
+now follows the ground below all eight edges of the two small sandboxes. Sand
+height and the source terrain remain unchanged. Ray regressions include the
+formerly open seam as a positive control.
+
+The afternoon north-facade shot at 00:34 is now **two seconds**, reduced from
+three by exactly one second. All following shots retain their durations and
+story-clock ranges; Part 1 stays 34 seconds, Part 2 is 51 seconds, and the full
+film is 85 seconds. Its soundtrack remains continuous with the outro fade only.
+
+## Individual color review, Dec26
+
+All fifteen authored shots were reviewed at mobile display size and with native
+stills where detail mattered. The swing alone receives a scoped sky/sand hemisphere
+fill; scheduled sun direction, exposure and other scene branches are unchanged.
+Measured sand, leaf and frog-face regions brighten without clipped pixels, while
+sand relief and the seat/chain shadows remain visible. This is shot fill, not a
+blanket grade. See swing-light-proof.json and individual-color-review-1/2.jpg in
+the local school-revisions-review output directory.
+
+Morning entrance: cool shaded plaster and darker grass remain readable against
+sky; retained. Arrival: dark roof/shaded yard is consistent with the morning,
+with pale paths and red van separated; retained. Door plate: neutral paper and
+blue door keep readable contrast. Classroom: pale walls/paper, green board and
+orange teacher remain distinct. Aquarium: intentional bright glass/refraction
+and focus treatment retained rather than reducing it to match outdoor shadows.
+Afternoon entrance: warmer sun and shaded facade remain coherent. Aula dining
+and balcony: matching warm timber/white walls, stage colors stay confined to the
+performer. Gym: green floor, wood and orange Clawd separate clearly. Swing:
+corrected. Drum: white hair, gold/blue drum and burgundy clothing retain detail.
+Flyby: green planting and neutral concrete distinguish from gray roofs. Sports
+POV: bright paving/sky and shaded foreground remain intentional. West departure:
+white joinery, red van and frog separate. Katharinen outro: shaded cream wall and
+sunlit sidewalk retain visible frog silhouette; no global exposure lift applied.
+These are individual visual judgments, not automatic histogram verdicts.
+
+## Five-second outro and close dining camera, Dec26
+
+The preferred Full composition is now87s (2610frames); Part1 remains34s and
+Part2 is53s. Only the Katharinen corner grew, from3s to5s. It keeps Tibik's
+0.475s stepping interval and0.7456m/s cruising speed, with unseen path continuation
+so deceleration begins after the cut. Native posed sole/fixture checks span the
+whole visible5s. Its camera ease spans5s; the original supplied soundtrack runs
+through87s and fades over85–87s. Standalone corner inspection also lasts5s.
+
+The dining lens now leans beside Tibik's cheek, with30–35cm clearance to the
+posed head surface. Original angular pan directions/timing and84-degree lens are
+frozen against the previous-commit fixture. The meal remains visible as the pan
+clears his face; the final stage is inside the viewport and its performer remains
+inside reaction margins. The closest curtain edge sits closer to the frame edge
+than in the former distant view. The balcony camera is unchanged.
+
+The chunk exporter still caches six-second H.264 chunks. New school captures
+split at editorial cuts using Remotion's supported --frames ranges, with a fresh
+bundled browser per pass. This avoids observed browser failures during heavy
+scene replacement. The image sequence is normalized across decimal padding
+changes before encoding, and an in-progress chunk loses its trusted cache marker
+until its frame count and encode validate. A failed chunk cannot advertise old
+cache validity beside partly replaced PNGs. Audio is still muxed continuously
+after the video concat, with no audio starts at subpass or chunk boundaries.
+See https://www.remotion.dev/docs/cli/render#--frames and
+https://www.remotion.dev/docs/cli/render#--image-sequence-pattern .
+
+Reproduce the frontage image overlay with npm run audit:residential-frontage.
+It writes a standalone SVG with the registered official orthophoto and a numeric
+report; interpretation still requires visual comparison with the native views.
+# December26 final refinements
+
+The Katharinen corner outro is five seconds, extending the consolidated film to
+87seconds while Tibik continues at the existing walking speed through the cut.
+The final two seconds fade the sole enabled music track. The Aula dining camera
+retains the original angular pan and84° lens, with a pulled-back seated-subject
+position; the actual posed head surface stays about0.87–0.90m from the lens.
+Rice is cream/beige and the sauce is tomato red for separation from the white
+plate and golden Schnitzel. The circular Medi mobil pavilion is now modeled;
+see MEDI_MOBIL.md for its source survey and alignment evidence.

@@ -61,8 +61,10 @@ export const schoolArrivalLayout = (data: NeighborhoodData) => {
 export const arrivalWalkSettings = (scale: number) => ({
   scale,
   start: 0.35,
-  end: 9.35,
-  steps: 18,
+  // The ten-second edit cuts during steady travel, before the stop ramp or
+  // final plants. The full planned route still ends safely short of the door.
+  end: 11.6,
+  steps: 22,
 });
 
 export const schoolArrivalCamera = (

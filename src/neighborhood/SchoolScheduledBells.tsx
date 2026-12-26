@@ -12,11 +12,18 @@ import {
 import { SCHOOL_BELL_DURATION_SECONDS } from "./schoolBellSchedule";
 import { schoolBellEnvelope } from "../schoolFilmAudio";
 
-const BellAudio = ({ availableSeconds }: { availableSeconds: number }) => {
+const BellAudio = ({
+  availableSeconds,
+  muted,
+}: {
+  availableSeconds: number;
+  muted: boolean;
+}) => {
   const frame = useCurrentFrame(),
     { fps } = useVideoConfig();
   return (
     <Html5Audio
+      muted={muted}
       src={staticFile("neighborhood/halle-oebisfelder/school-bell.wav")}
       volume={schoolBellEnvelope(availableSeconds).gain(frame / fps)}
     />
@@ -27,9 +34,11 @@ const BellAudio = ({ availableSeconds }: { availableSeconds: number }) => {
 export const SchoolScheduledBells = ({
   offsetSeconds = 0,
   part = 1,
+  muted = false,
 }: {
   offsetSeconds?: number;
   part?: SchoolFilmPart;
+  muted?: boolean;
 }) => {
   const { fps, durationInFrames } = useVideoConfig(),
     offset = Math.round(offsetSeconds * fps);
@@ -45,6 +54,7 @@ export const SchoolScheduledBells = ({
             name={`School bell · ${e.time}`}
           >
             <BellAudio
+              muted={muted}
               availableSeconds={(durationInFrames - e.frame + offset) / fps}
             />
           </Sequence>

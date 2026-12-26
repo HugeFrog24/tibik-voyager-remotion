@@ -5,6 +5,7 @@ import {
   readFileSync,
   readdirSync,
   writeFileSync,
+  unlinkSync,
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { openBrowser, selectComposition } from "@remotion/renderer";
@@ -13,19 +14,30 @@ import {
   changedChunks,
   chunkSignature,
   concatEntry,
+  splitChunkAtCuts,
 } from "./lib/chunk-plan.mjs";
+import { normalizeCapturedFrames } from "./lib/frame-sequence.mjs";
 import {
   schoolFilmBellEvents,
   schoolFilmShot,
+  schoolFilmRenderCuts,
 } from "../src/neighborhood/schoolFilmSchedule.ts";
 import { SCHOOL_DRUM_HITS, SCHOOL_DRUM_SOUND } from "../src/schoolDrumBeats.ts";
 import { SCHOOL_PLACEHOLDER_AUDIO } from "../src/schoolFilmAudio.ts";
+import {
+  SCHOOL_THEME_AUDIO,
+  SCHOOL_FULL_THEME_AUDIO,
+  schoolThemeMix,
+} from "../src/schoolThemeAudio.ts";
 import {
   schoolBellDuckExpression,
   schoolBellEndFilter,
   schoolDrumMixFilters,
 } from "./lib/school-audio.mjs";
-import { silenceIntervals } from "./lib/silence-intervals.mjs";
+import {
+  silenceIntervals,
+  unexpectedSilences,
+} from "./lib/silence-intervals.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const cli = join(root, "node_modules", "@remotion", "cli", "remotion-cli.js");
@@ -40,7 +52,11 @@ const output = value("--output");
 const seed = value("--seed");
 const changedText = value("--changed");
 const gl = value("--gl") ?? "angle";
-if (!["angle", "vulkan", "egl", "swangle", "swiftshader", "angle-egl"].includes(gl))
+if (
+  !["angle", "vulkan", "egl", "swangle", "swiftshader", "angle-egl"].includes(
+    gl,
+  )
+)
   throw new Error("Unsupported --gl renderer");
 if (!composition || !output) {
   throw new Error(
@@ -54,6 +70,7 @@ const compositions = new Set([
   "FrogVoyagerPortraitMotionBlur",
   "HalleSchoolMovie",
   "HalleSchoolMoviePart2",
+  "HalleSchoolMovieFull",
 ]);
 if (!compositions.has(composition))
   throw new Error(`Unsupported composition: ${composition}`);
@@ -96,6 +113,7 @@ try {
     serveUrl: bundle,
     id: composition,
     puppeteerInstance: browser,
+    timeoutInMilliseconds: 180000,
   });
 } finally {
   await browser.close({ silent: true });
@@ -182,6 +200,16 @@ const report = {
   chunks: [],
 };
 const chunks = [];
+const renderCuts = composition.startsWith("HalleSchoolMovie")
+  ? schoolFilmRenderCuts(
+      fps,
+      composition === "HalleSchoolMovieFull"
+        ? "full"
+        : composition === "HalleSchoolMoviePart2"
+          ? 2
+          : 1,
+    )
+  : [];
 for (const part of plan) {
   const { index, first, last, frames } = part;
   const chunk = join(cache, `shot-${String(index).padStart(2, "0")}.mp4`);
@@ -191,6 +219,8 @@ for (const part of plan) {
     cache,
     `frames-${String(index).padStart(2, "0")}-${first}-${last}`,
   );
+  const passes = splitChunkAtCuts(part, renderCuts),
+    sequence = captureFrames || passes.length > 1;
   chunks.push(chunk);
   let cacheMatches = false;
   try {
@@ -210,6 +240,9 @@ for (const part of plan) {
           frames));
   if (reused) console.log(`Reusing cached chunk ${index} [${first}-${last}]`);
   else {
+    // A failed capture must never leave an old trusted cache marker beside
+    // partially overwritten native frames. Only a verified encode restores it.
+    if (existsSync(manifest)) unlinkSync(manifest);
     const canSeed =
       !captureFrames &&
       changed !== null &&
@@ -238,24 +271,49 @@ for (const part of plan) {
         chunk,
       ]);
     if (!canSeed || !valid(chunk, frames)) {
-      if (captureFrames) mkdirSync(frameDir, { recursive: true });
-      run(process.execPath, [
-        cli,
-        "render",
-        bundle,
-        composition,
-        captureFrames ? frameDir : chunk,
-        `--frames=${first}-${last}`,
-        ...(captureFrames
-          ? ["--sequence", "--image-format=png"]
-          : ["--codec=h264", "--crf=18"]),
-        `--gl=${gl}`,
-        "--muted",
-        `--concurrency=${concurrency}`,
-        "--timeout=120000",
-        "--is-production=false",
-      ]);
-      if (captureFrames) {
+      if (sequence) mkdirSync(frameDir, { recursive: true });
+      for (const pass of passes) {
+        if (composition.startsWith("HalleSchoolMovie")) {
+          run(process.execPath, [
+            join(root, "scripts/render-school-pass.mjs"),
+            "--bundle",
+            bundle,
+            "--composition",
+            composition,
+            "--output",
+            sequence ? frameDir : chunk,
+            "--first",
+            String(pass.first),
+            "--last",
+            String(pass.last),
+            "--concurrency",
+            String(concurrency),
+            "--gl",
+            gl,
+            ...(sequence ? ["--sequence"] : []),
+          ]);
+        } else {
+          run(process.execPath, [
+            cli,
+            "render",
+            bundle,
+            composition,
+            sequence ? frameDir : chunk,
+            `--frames=${pass.first}-${pass.last}`,
+            ...(sequence
+              ? ["--sequence", "--image-format=png"]
+              : ["--codec=h264", "--crf=18"]),
+            `--gl=${gl}`,
+            "--muted",
+            `--concurrency=${concurrency}`,
+            "--timeout=120000",
+            "--is-production=false",
+          ]);
+        }
+        if (sequence)
+          normalizeCapturedFrames(frameDir, pass.first, pass.last, last);
+      }
+      if (sequence) {
         const names = readdirSync(frameDir)
           .filter((f) => /\.png$/.test(f))
           .sort();
@@ -294,13 +352,18 @@ for (const part of plan) {
       throw new Error(`Chunk ${index} is not exactly ${frames} frames`);
     writeFileSync(
       manifest,
-      JSON.stringify({ signature, ...part, settings }, null, 2),
+      JSON.stringify(
+        { signature, ...part, settings, renderPassPlan: passes },
+        null,
+        2,
+      ),
     );
   }
   report.chunks.push({
     ...part,
     reused,
     file: chunk,
+    renderPassPlan: passes,
     ...(captureFrames ? { frameDir } : {}),
   });
 }
@@ -330,11 +393,28 @@ if (!valid(video, frameCount))
 // Voyager's gap fix: never concatenate independently encoded audio chunks.
 // Mux one continuous source after joining muted video, with only outer fades.
 const school =
-  composition === "HalleSchoolMovie" || composition === "HalleSchoolMoviePart2";
+  composition === "HalleSchoolMovie" ||
+  composition === "HalleSchoolMoviePart2" ||
+  composition === "HalleSchoolMovieFull";
 const schoolPart = composition === "HalleSchoolMoviePart2" ? 2 : 1;
-const a = school
-  ? { ...SCHOOL_PLACEHOLDER_AUDIO, file: schoolPart === 2 ? SCHOOL_PLACEHOLDER_AUDIO.afternoonFile : SCHOOL_PLACEHOLDER_AUDIO.file }
-  : { file: "audio/theme.mp3", gain: 0.65, fadeIn: 1.5, fadeOut: 2.5 };
+const themeOnly = school && SCHOOL_THEME_AUDIO.enabled;
+const sourceStart = 0;
+const a = themeOnly
+  ? {
+      ...(composition === "HalleSchoolMovieFull"
+        ? SCHOOL_FULL_THEME_AUDIO
+        : schoolThemeMix(schoolPart)),
+      mode: "theme-only",
+    }
+  : school
+    ? {
+        ...SCHOOL_PLACEHOLDER_AUDIO,
+        file:
+          schoolPart === 2
+            ? SCHOOL_PLACEHOLDER_AUDIO.afternoonFile
+            : SCHOOL_PLACEHOLDER_AUDIO.file,
+      }
+    : { file: "audio/theme.mp3", gain: 0.65, fadeIn: 1.5, fadeOut: 2.5 };
 const audio = join(root, "public", a.file);
 const audioDuration = Number(
   outputOf("ffprobe", [
@@ -347,13 +427,14 @@ const audioDuration = Number(
     audio,
   ]),
 );
-if (audioDuration + 1 / fps < duration)
+if (audioDuration + 1 / fps < sourceStart + duration)
   throw new Error(
     "Continuous soundtrack is shorter than this export; extend it before exporting.",
   );
-const bells = school ? schoolFilmBellEvents(fps, frameCount, schoolPart) : [];
+const bells =
+  school && !themeOnly ? schoolFilmBellEvents(fps, frameCount, schoolPart) : [];
 const drumHits =
-  school && schoolPart === 2
+  school && !themeOnly && schoolPart === 2
     ? SCHOOL_DRUM_HITS.map((t) => t + schoolFilmShot("drum").at).filter(
         (t) => t < duration,
       )
@@ -365,7 +446,8 @@ const bellFile = join(
 const duck = bells.length
   ? `,aeval='val(ch)*${schoolBellDuckExpression(bells.map((e) => e.frame / fps))}':c=same`
   : "";
-const ambienceFilter = `atrim=duration=${duration},asetpts=PTS-STARTPTS,volume=${a.gain},afade=t=in:st=0:d=${a.fadeIn},afade=t=out:st=${duration - a.fadeOut}:d=${a.fadeOut}${duck}`;
+const fades = `${a.fadeIn ? `,afade=t=in:st=0:d=${a.fadeIn}` : ""}${a.fadeOut ? `,afade=t=out:st=${duration - a.fadeOut}:d=${a.fadeOut}` : ""}`;
+const ambienceFilter = `atrim=start=${sourceStart}:duration=${duration},asetpts=PTS-STARTPTS,volume=${a.gain}${fades}${duck}`;
 const audioFilters = [
   `[1:a]${ambienceFilter}[amb]`,
   ...bells.map((bell, i) => {
@@ -414,6 +496,16 @@ report.audio = {
   ...a,
   bells: bells.map(({ frame, time }) => ({ frame, time })),
   drumHits,
+  ...(themeOnly
+    ? {
+        mutedSources: [
+          SCHOOL_PLACEHOLDER_AUDIO.file,
+          SCHOOL_PLACEHOLDER_AUDIO.afternoonFile,
+          "neighborhood/halle-oebisfelder/school-bell.wav",
+          SCHOOL_DRUM_SOUND.file,
+        ],
+      }
+    : {}),
 };
 if (!valid(destination, frameCount))
   throw new Error("Incorrect final movie frame count");
@@ -436,8 +528,38 @@ const silenceCheck = spawnSync(
 );
 if (silenceCheck.status !== 0)
   throw new Error(`Could not check soundtrack: ${silenceCheck.stderr}`);
-report.audioGaps = silenceIntervals(silenceCheck.stderr).filter(
+const actualInteriorSilences = silenceIntervals(silenceCheck.stderr).filter(
   ([start, end]) => start > a.fadeIn && end < duration - a.fadeOut,
+);
+const sourceSilenceCheck = themeOnly
+  ? spawnSync(
+      "ffmpeg",
+      [
+        "-hide_banner",
+        "-loglevel",
+        "info",
+        "-i",
+        audio,
+        "-af",
+        `${ambienceFilter},silencedetect=noise=-50dB:d=0.08`,
+        "-t",
+        String(duration),
+        "-vn",
+        "-f",
+        "null",
+        "-",
+      ],
+      { cwd: root, encoding: "utf8" },
+    )
+  : null;
+if (sourceSilenceCheck && sourceSilenceCheck.status !== 0)
+  throw new Error("Could not check the supplied music's reference rests");
+report.audioSourceRests = sourceSilenceCheck
+  ? silenceIntervals(sourceSilenceCheck.stderr)
+  : [];
+report.audioGaps = unexpectedSilences(
+  actualInteriorSilences,
+  report.audioSourceRests,
 );
 writeFileSync(destination + ".json", JSON.stringify(report, null, 2));
 if (report.audioGaps.length)

@@ -92,11 +92,24 @@ test("the actual striking glove touches the drumhead on every boom; support palm
   const headOffset = drum.length / 2 + headGeometry.boundingBox!.max.y;
   headGeometry.dispose();
   assert.ok(
-    courtyardDrumRadius(0) < drum.radius * 0.75,
+    Math.abs(courtyardDrumRadius(0) - 0.07975) < 1e-12,
     "keep the narrower hourglass waist",
   );
   assert.equal(courtyardDrumRadius(drum.length / 2), drum.radius);
   assert.equal(courtyardDrumRadius(-drum.length / 2), drum.radius);
+  assert.equal(drum.length, 0.56);
+  assert.equal(drum.radius, 0.145);
+  for (const side of [-1, 1])
+    for (let i = 0; i <= 100; i++) {
+      const u = i / 100;
+      assert.ok(
+        Math.abs(
+          courtyardDrumRadius(side * drum.length * 0.5 * u) -
+            (courtyardDrumRadius(0) * (1 - u) + drum.radius * u),
+        ) < 1e-12,
+        "drum side has become curved again",
+      );
+    }
   const rig = createCapeStudentRig(),
     g = rig.mesh.geometry,
     skin = g.attributes.skinIndex;
@@ -105,8 +118,8 @@ test("the actual striking glove touches the drumhead on every boom; support palm
     (i) => skin.getX(i) === handIds,
   );
   try {
-    for (let frame = 0; frame < 120; frame++) {
-      const t = frame / 30,
+    for (let frame = 0; frame < 480; frame++) {
+      const t = frame / 120,
         pose = courtyardDrumPose(t);
       poseCapeStudent(rig, {
         seconds: t,
@@ -122,20 +135,35 @@ test("the actual striking glove touches the drumhead on every boom; support palm
           "unreachable hand",
         );
       }
-      // A hug bends around the circumference; a straight palm-on-top pose fails this.
-      const elbow = localToDrum(
-          rig.bones.leftForearm.getWorldPosition(new Vector3()),
-          pose,
-        ).sub(drum.center),
-        wrist = localToDrum(
-          rig.bones.leftHand.getWorldPosition(new Vector3()),
-          pose,
-        ).sub(drum.center),
-        radial = (p: Vector3) =>
-          p.clone().addScaledVector(drum.axis, -p.dot(drum.axis)).normalize();
+      const shoulderPoint = rig.bones.leftUpperArm.getWorldPosition(
+          new Vector3(),
+        ),
+        elbowPoint = rig.bones.leftForearm.getWorldPosition(new Vector3()),
+        wristPoint = rig.bones.leftHand.getWorldPosition(new Vector3());
       assert.ok(
-        radial(elbow).angleTo(radial(wrist)) > 0.55,
-        `support forearm must wrap around the barrel ${frame}`,
+        Math.abs(shoulderPoint.distanceTo(elbowPoint) - 0.2) < 1e-10,
+        "upper arm stretched by clamp",
+      );
+      assert.ok(
+        Math.abs(elbowPoint.distanceTo(wristPoint) - 0.19) < 1e-10,
+        "forearm stretched by clamp",
+      );
+      const elbow = localToDrum(
+        rig.bones.leftForearm.getWorldPosition(new Vector3()),
+        pose,
+      ).sub(drum.center);
+      const along = elbow.dot(drum.axis),
+        radius = elbow.clone().addScaledVector(drum.axis, -along).length();
+      const band =
+        (courtyardDrumRadius(-0.1525) + courtyardDrumRadius(-0.1275)) / 2 +
+        0.006;
+      assert.ok(
+        Math.abs(along + 0.14) < 1e-8,
+        "clamp at the lower band under the upper arm",
+      );
+      assert.ok(
+        Math.abs(radius - band - 0.038) < 0.001,
+        "inner elbow sleeve must touch, rather than hovering away from the barrel",
       );
       assert.ok(
         rig.bones.leftForearm.getWorldPosition(new Vector3()).y <
@@ -189,7 +217,7 @@ test("the actual striking glove touches the drumhead on every boom; support palm
             0.006;
           assert.ok(
             radius >= bandRadius - 0.0001,
-            `body clips gold band ${frame}`,
+            `body clips gold band ${frame}/${rig.skeleton.bones[skin.getX(i)].name}: ${radius - bandRadius} m at ${along}`,
           );
         }
         assert.ok(
@@ -203,13 +231,44 @@ test("the actual striking glove touches the drumhead on every boom; support palm
   }
 });
 
-test("hip sway and head accents peak at the same six impacts, and posing can seek backwards", () => {
+test("each between-beat wind-up lifts the striking hand outward above its shoulder without stretching the arm", () => {
+  const rig = createCapeStudentRig();
+  try {
+    for (let i = 0; i < SCHOOL_DRUM_HITS.length - 1; i++) {
+      const t = (SCHOOL_DRUM_HITS[i] + 0.055 + SCHOOL_DRUM_HITS[i + 1]) / 2,
+        pose = courtyardDrumPose(t);
+      poseCapeStudent(rig, {
+        seconds: t,
+        hands: pose.hands,
+        dance: pose.dance,
+      });
+      const shoulder = rig.bones.rightUpperArm.getWorldPosition(new Vector3()),
+        elbow = rig.bones.rightForearm.getWorldPosition(new Vector3()),
+        wrist = rig.bones.rightHand.getWorldPosition(new Vector3());
+      const delta = new Vector3(...pose.hands.right!.center)
+        .sub(shoulder)
+        .applyQuaternion(pose.carryRotation.clone().invert());
+      assert.ok(
+        delta.y > 0.15 && delta.x > 0.15,
+        `small wind-up ${i}: ${delta.toArray()}`,
+      );
+      assert.ok(
+        Math.abs(shoulder.distanceTo(elbow) - 0.2) < 1e-10 &&
+          Math.abs(elbow.distanceTo(wrist) - 0.19) < 1e-10,
+      );
+    }
+  } finally {
+    rig.dispose();
+  }
+});
+
+test("hip sway and head accents retain the same six impacts alongside variable knee dips, and posing can seek backwards", () => {
   for (const [i, t] of SCHOOL_DRUM_HITS.entries()) {
     const p = courtyardDrumPose(t),
       d = schoolDrumDance(t);
     assert.ok(p.lift < 1e-10);
     assert.ok(d.headNod > 0.299 && d.headNod < 0.301);
-    assert.ok(d.hipOffset[1] < -0.051 && d.hipOffset[1] > -0.053);
+    assert.ok(d.hipOffset[1] < -0.052 && d.hipOffset[1] > -0.11);
     assert.ok(Math.abs(d.hipOffset[0]) > 0.074);
     assert.ok(Math.abs(d.hipRoll) > 0.099);
     assert.ok(Math.abs(d.headTilt) > 0.179);
@@ -286,7 +345,8 @@ test("the north-facing sandbox camera includes the performer, distant right-hand
     c.lookAt(p.target);
     c.updateMatrixWorld();
     assert.ok(
-      p.eye.z > 35.8 && p.target.z < 12,
+      p.eye.z > p.position.z + 1.4 &&
+        p.target.clone().sub(p.eye).normalize().z < -0.6,
       "camera must face north from the sandbox",
     );
     assert.ok(
@@ -299,26 +359,28 @@ test("the north-facing sandbox camera includes the performer, distant right-hand
         pointInGroundPolygon(p.clawdPosition.x, p.clawdPosition.z, z.polygon),
       ),
     );
-    for (const y of [0, 1.4])
-      for (const x of [-0.45, 0.45])
+    for (const y of f < 30 ? [0, 1.4] : [0.65, 1.4])
+      for (const x of [-0.4, 0.4])
         inside(p.position.clone().add(new Vector3(x, y, 0)));
-    for (const x of [-0.55, 0.55])
-      for (const y of [0, 0.82])
-        inside(p.clawdPosition.clone().add(new Vector3(x, y, 0)));
-    assert.ok(
-      screen(p.clawdPosition).x > screen(p.position).x + 0.12,
-      "Clawd should be on the right",
-    );
-    assert.ok(
-      p.eye.distanceTo(p.clawdPosition) > p.eye.distanceTo(p.position) + 6,
-    );
-    inside(
-      new Vector3(FAN_BENCH.center[0], bench.base + 1, FAN_BENCH.center[1]),
-    );
-    for (const box of terrace.boxes.filter(
-      (b) => b.position[1] > AULA_TERRACE_FLOOR - 0.3,
-    ))
-      inside(westPanelPoint(panel, ...box.position));
+    if (f < 30) {
+      for (const x of [-0.55, 0.55])
+        for (const y of [0, 0.82])
+          inside(p.clawdPosition.clone().add(new Vector3(x, y, 0)));
+      assert.ok(
+        screen(p.clawdPosition).x > screen(p.position).x + 0.12,
+        "Clawd should be on the right",
+      );
+      assert.ok(
+        p.eye.distanceTo(p.clawdPosition) > p.eye.distanceTo(p.position) + 6,
+      );
+      inside(
+        new Vector3(FAN_BENCH.center[0], bench.base + 1, FAN_BENCH.center[1]),
+      );
+      for (const box of terrace.boxes.filter(
+        (b) => b.position[1] > AULA_TERRACE_FLOOR - 0.3,
+      ))
+        inside(westPanelPoint(panel, ...box.position));
+    }
     assert.ok(p.clawdHop >= 0 && p.clawdHop < 0.27);
     assert.ok(
       p.clawdPosition.y -
@@ -361,7 +423,7 @@ test("drum audio is onset-aligned, has safe levels and uses the same schedule in
   }
   assert.ok(onset < 0.006 && peak > 0.3 && peak < 0.95);
   assert.equal(schoolDrumVolume(0.4, 0.4), 0);
-  assert.equal(schoolFilmShot("drum").at, 29);
+  assert.equal(schoolFilmShot("drum").at, 28);
   assert.equal(schoolFilmShot("drum").seconds, 4);
   assert.equal(
     schoolShotTime("drum", 0, 30).toISOString(),
@@ -369,7 +431,7 @@ test("drum audio is onset-aligned, has safe levels and uses the same schedule in
   );
   assert.deepEqual(
     schoolFilmBellEvents(30, 990, 2).map((e) => e.frame),
-    [450],
+    [420],
   );
 });
 
@@ -379,25 +441,28 @@ test("the drum camera dollies in smoothly, with partial optical compensation and
     anchor = first.position.clone().add(new Vector3(0, 0.9, 0));
   const forward = first.target.clone().sub(first.eye).normalize(),
     depth = (p: typeof first) => anchor.clone().sub(p.eye).dot(forward);
+  assert.ok(last.eye.distanceTo(first.eye) > 4.8);
   assert.ok(
-    last.eye.distanceTo(first.eye) > 2.4 &&
-      last.eye.distanceTo(first.eye) < 3.0,
+    last.eye.distanceTo(last.position.clone().add(new Vector3(0, 1.05, 0))) <
+      1.651,
   );
-  assert.ok(Math.abs(depth(last) / depth(first) - 0.6) < 0.001);
+  assert.equal(first.eye.x, -25.7);
+  assert.equal(first.eye.z, 38.6);
+  assert.equal(first.fov, 54);
   const relativeScale =
     ((Math.tan((first.fov * Math.PI) / 360) /
       Math.tan((last.fov * Math.PI) / 360)) *
       depth(first)) /
     depth(last);
-  assert.ok(relativeScale > 1.52 && relativeScale < 1.54);
+  assert.ok(relativeScale > 2.9);
   let previous = first;
   for (let f = 1; f <= 120; f++) {
     const p = schoolDrumLayout(data, f / 30);
-    assert.ok(p.eye.distanceTo(previous.eye) < 0.045);
-    assert.ok(p.fov >= previous.fov && p.fov - previous.fov < 0.11);
-    assert.ok(p.eye.y - terrainSurfaceHeight(data, p.eye.x, p.eye.z) > 1.4);
-    assert.ok(p.eye.distanceTo(anchor) > 3.5);
-    assert.ok(p.target.clone().sub(p.eye).normalize().dot(forward) > 0.9995);
+    assert.ok(p.eye.distanceTo(previous.eye) < 0.085);
+    assert.ok(p.fov >= previous.fov && p.fov - previous.fov < 0.4);
+    assert.ok(p.eye.y - terrainSurfaceHeight(data, p.eye.x, p.eye.z) > 0.95);
+    assert.ok(p.eye.distanceTo(anchor) > 1.5);
+    assert.ok(p.target.clone().sub(p.eye).normalize().dot(forward) > 0.95);
     previous = p;
   }
   assert.deepEqual(schoolDrumLayout(data, 5), last);

@@ -46,6 +46,36 @@ dependency and publication checks pass. No MP4 export was requested for this
 addition; saved movie files retain their earlier content.
 
 The courtyard drum shot uses the standing model farther back on the right,
-scaled to 1.35. Fixed beat events launch 0.46-second ballistic hops, with one
-quarter-turn per hop and no rotation during planted intervals. Terrain contact
-is fitted to the rotated footprint; classroom seating is unchanged.
+scaled to 1.35. Fixed beat events launch 0.46-second ballistic hops. Current
+turns and landings vary as described below, with no rotation while planted.
+
+The classroom uses `breathStrength={4.5}` for visible movement after mobile
+compression, with unchanged tabletop contacts. Other contexts retain strength 1.
+`clawdHop.ts` supplies shared yard/gym ballistic hops at 9.81m/s², varied accumulated
+turns and stationary landing headings. The gym actor uses the existing floor
+coordinate system and clears the perimeter fixtures and ceiling.
+
+Every shared hop now travels horizontally to a seeded landing 0.34–0.64m from
+its clear-zone centre. Successive steps vary from 0.32–1.10m; duplicate/nearby
+landings are rejected. Flight uses constant horizontal velocity with the same
+ballistic vertical acceleration, and the actor holds its exact position and
+heading during ground contact. Yard terrain datums sample each rotated landing
+footprint; the gym retains its flat floor and perimeter clearances.
+
+Clawd now teaches with a bright yellow pointer held in the raised right hand.
+The left hand remains on the teacher's desk. The reusable model accepts optional
+arm targets and held accessories; its default arms and four seated legs are
+unchanged. The pointer tip is derived from the actual skewed T1 desk transform
+and real chalkboard panel, rather than assuming a perfectly square desk.
+
+Every use of the shared model has deterministic eye blinks: variable 3–5.6 second
+intervals, 70 ms closing, 30 ms closed and 130 ms opening. Both square eyes flatten
+to a narrow line, with a separate fixed seed from Tibik. `clawdBlink.ts` evaluates
+the same schedule at any requested time without mutable animation state.
+
+In active classroom views, the teacher moves the pointer deliberately between
+board locations and holds each explanation point still. The grip and arm follow
+the tip while both limb lengths and the rod length remain fixed. The hand lies
+on the intersection of shoulder-reach and pointer-length spheres, avoiding a
+telescoping rod or stretched arm. The static first pose remains the default in
+distant exterior/reflection scenery.

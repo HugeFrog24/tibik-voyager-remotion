@@ -5,7 +5,20 @@ import {
   changedChunks,
   chunkSignature,
   concatEntry,
+  splitChunkAtCuts,
 } from "../scripts/lib/chunk-plan.mjs";
+import { normalizeCapturedFrames } from "../scripts/lib/frame-sequence.mjs";
+import { schoolFilmRenderCuts } from "../src/neighborhood/schoolFilmSchedule.ts";
+import {
+  mkdtempSync,
+  writeFileSync,
+  readFileSync,
+  readdirSync,
+  unlinkSync,
+  rmdirSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { schoolAudioGain } from "../src/schoolFilmAudio.ts";
 
 test("15-second school export has three contiguous chunks and a partial final chunk; Voyager retains ten", () => {
@@ -59,5 +72,59 @@ test("placeholder audio has outer fades only; chunk joins have continuous, ident
   for (const t of [6, 12]) {
     assert.equal(schoolAudioGain(t - 1 / 48000, 15), 0.32);
     assert.equal(schoolAudioGain(t + 1 / 48000, 15), 0.32);
+  }
+});
+
+test("six-second chunks isolate every school shot while preserving all frames and Voyager ranges", () => {
+  const cuts = schoolFilmRenderCuts(30, "full");
+  assert.deepEqual(
+    cuts,
+    [
+      0, 90, 390, 480, 750, 1020, 1080, 1320, 1440, 1620, 1860, 1980, 2130,
+      2280, 2460,
+    ],
+  );
+  assert.deepEqual(splitChunkAtCuts({ first: 2160, last: 2339 }, cuts), [
+    { first: 2160, last: 2279, frames: 120 },
+    { first: 2280, last: 2339, frames: 60 },
+  ]);
+  const plan = planChunks({ durationInFrames: 2610, fps: 30 }),
+    captured = plan.flatMap((p) => splitChunkAtCuts(p, cuts));
+  assert.equal(
+    captured.reduce((s, p) => s + p.frames, 0),
+    2610,
+  );
+  captured.forEach((p, i) => {
+    if (i) assert.equal(p.first, captured[i - 1].last + 1);
+    assert.ok(!cuts.some((c) => c > p.first && c <= p.last));
+  });
+  assert.deepEqual(splitChunkAtCuts({ first: 0, last: 179 }, []), [
+    { first: 0, last: 179, frames: 180 },
+  ]);
+  assert.throws(() => splitChunkAtCuts({ first: 0, last: 10 }, [2.5]));
+});
+test("subpass filenames normalize across decimal padding changes and replace stale captures", () => {
+  const dir = mkdtempSync(join(tmpdir(), "school-frame-padding-"));
+  try {
+    writeFileSync(join(dir, "element-008.png"), "old frame");
+    writeFileSync(join(dir, "element-8.png"), "new eight");
+    writeFileSync(join(dir, "element-9.png"), "new nine");
+    normalizeCapturedFrames(dir, 8, 9, 179);
+    assert.deepEqual(readdirSync(dir).sort(), [
+      "element-008.png",
+      "element-009.png",
+    ]);
+    assert.equal(
+      readFileSync(join(dir, "element-008.png"), "utf8"),
+      "new eight",
+    );
+    assert.equal(
+      readFileSync(join(dir, "element-009.png"), "utf8"),
+      "new nine",
+    );
+    assert.throws(() => normalizeCapturedFrames(dir, -1, 9, 179));
+  } finally {
+    for (const p of readdirSync(dir)) unlinkSync(join(dir, p));
+    rmdirSync(dir);
   }
 });

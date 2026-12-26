@@ -63,7 +63,7 @@ const safePoint = (p: Vector3, c: PerspectiveCamera) => {
     y < safe.bottom
   );
 };
-test("Aula panorama clears furniture, surveys dining and keeps the full stage within portrait reaction margins", () => {
+test("close Aula panorama clears furniture, surveys dining and keeps the stage visible with its performer in the safe region", () => {
   const c = camera(),
     seen = new Set<string>(),
     first = schoolAulaShotCamera(r, 0).eye;
@@ -87,15 +87,23 @@ test("Aula panorama clears furniture, surveys dining and keeps the full stage wi
         p.eye[2] > 0.25 &&
         p.eye[2] < AULA.stageFront - 0.5,
     );
-    // Operator's floor footprint clears all fixed seats and tabletop outlines.
+    // The operator leans the held lens beside Tibik, above the adjacent chair.
+    // Test its3D clearance instead of treating a leaned camera as a floor disk.
     for (const seat of [...aulaAudience(r), ...dining.chairs])
-      assert.ok(Math.hypot(p.eye[0] - seat.x, p.eye[2] - seat.z) > 0.65);
+      assert.ok(
+        Math.hypot(
+          p.eye[0] - seat.x,
+          p.eye[2] - seat.z,
+          Math.max(0, p.eye[1] - 0.85),
+        ) > 0.45,
+      );
     for (const t of dining.tables) {
       const dx = p.eye[0] - t.x,
         dz = p.eye[2] - t.z;
       assert.ok(
-        Math.abs(dx * Math.cos(t.yaw) - dz * Math.sin(t.yaw)) >
-          t.width / 2 + 0.25 ||
+        p.eye[1] > 0.7685 + 0.5 ||
+          Math.abs(dx * Math.cos(t.yaw) - dz * Math.sin(t.yaw)) >
+            t.width / 2 + 0.25 ||
           Math.abs(dx * Math.sin(t.yaw) + dz * Math.cos(t.yaw)) >
             t.length / 2 + 0.25,
       );
@@ -104,11 +112,19 @@ test("Aula panorama clears furniture, surveys dining and keeps the full stage wi
     if (f >= 200)
       for (const x of [-AULA.stageWidth / 2, AULA.stageWidth / 2])
         for (const y of [AULA.stageRise, AULA.stageRise + AULA.stageHeight]) {
+          const v = new Vector3(aulaStageCenter(r) + x, y, 16.75).project(c);
           assert.ok(
-            safePoint(new Vector3(aulaStageCenter(r) + x, y, 16.75), c),
-            `stage outside safe frame at ${f}`,
+            v.x > -1 && v.x < 1 && v.y > -1 && v.y < 1 && v.z < 1,
+            `stage clipped at ${f}`,
           );
         }
+    if (f >= 200)
+      for (const x of [-0.6, 0.6])
+        for (const y of [AULA.stageRise + 0.1, AULA.stageRise + 1.8])
+          assert.ok(
+            safePoint(new Vector3(aulaStageCenter(r) + x, y, 16.75), c),
+            `performer outside reaction margins at ${f}`,
+          );
   }
   assert.ok(seen.size >= 4, `only ${seen.size} dining tables surveyed`);
   assert.ok(maxStep < (Math.PI / 180) * 1.1);
@@ -245,7 +261,7 @@ test("balcony starts continuously after lunch at 13:20, ends at 13:25 and has no
     end = schoolShotTime("balcony", 120, 30);
   assert.equal(start.toISOString(), "2026-05-13T11:20:00.000Z");
   assert.equal(end.toISOString(), "2026-05-13T11:25:00.000Z");
-  assert.deepEqual(schoolFilmBellEvents(30, 450, 2), []);
+  assert.deepEqual(schoolFilmBellEvents(30, 420, 2), []);
 });
 
 test("Turnhalle pan clears fixtures, walls and roof while surveying basket, court and climbing ladder", () => {
@@ -312,14 +328,14 @@ test("the gym cut begins at 13:30 with exactly one bell, and advances to 14:15",
     schoolShotTime("gym", 180, 30).toISOString(),
     "2026-05-13T12:15:00.000Z",
   );
-  const bells = schoolFilmBellEvents(30, 630, 2);
+  const bells = schoolFilmBellEvents(30, 600, 2);
   assert.deepEqual(
     bells.map(({ frame, time }) => [frame, time]),
-    [[450, "13:30"]],
+    [[420, "13:30"]],
   );
   assert.equal(bells[0].instant, schoolShotTime("gym", 0, 30).getTime());
   assert.equal(
-    bells[0].frame - 15 * 30,
+    bells[0].frame - 14 * 30,
     0,
     "standalone bell starts at local frame zero",
   );

@@ -1,15 +1,25 @@
 import { Vector3 } from "three";
-import { aulaStageCenter, type AulaRegistration } from "./aulaLayout.ts";
+import {
+  aulaDining,
+  aulaStageCenter,
+  type AulaRegistration,
+} from "./aulaLayout.ts";
 
-/** Fixed operator in the clear east cross-aisle. A wide lens surveys the dining
- * area, sweeps across the audience, then settles on the performance stage. */
+/** A held camera leans close beside Tibik's cheek, above the adjacent furniture.
+ * Preserve the original angular pan, pitch and wide lens exactly. */
 export const schoolAulaShotCamera = (r: AulaRegistration, seconds: number) => {
   const t = Math.max(0, Math.min(8, seconds)),
     u = Math.max(0, Math.min(1, (t - 1) / 5.5)),
     pan = u * u * u * (u * (u * 6 - 15) + 10),
-    eye = new Vector3(r.width - 0.65, 1.75, 7.25),
-    dining = new Vector3(r.width * 0.36, 1.1, 3.9).sub(eye).normalize(),
-    stage = new Vector3(aulaStageCenter(r), 1.95, 16.75).sub(eye).normalize(),
+    referenceEye = new Vector3(r.width - 0.65, 1.75, 7.25),
+    chair = aulaDining(r).chairs.find((c) => c.id === "dining-6-chair-33")!,
+    eye = new Vector3(chair.x + 1.05, 1.5, chair.z + 0.68),
+    dining = new Vector3(r.width * 0.36, 1.1, 3.9)
+      .sub(referenceEye)
+      .normalize(),
+    stage = new Vector3(aulaStageCenter(r), 1.95, 16.75)
+      .sub(referenceEye)
+      .normalize(),
     // Interpolate azimuth rather than target coordinates to keep angular speed
     // controlled while subjects lie at very different distances.
     yaw =

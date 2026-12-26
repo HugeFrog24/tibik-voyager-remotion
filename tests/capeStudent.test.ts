@@ -63,7 +63,7 @@ test("the shared cape student has normalized skinning, articulated limbs and hea
       ])
         assert.ok(index >= 0 && index < 18);
     }
-    assert.equal(r.mesh.geometry.morphAttributes.position!.length, 2);
+    assert.equal(r.mesh.geometry.morphAttributes.position!.length, 4);
     for (const side of ["left", "right"])
       assert.equal(r.bones[`${side}Hand`].parent, r.bones[`${side}Forearm`]);
     poseCapeStudent(r, {});
@@ -101,7 +101,12 @@ test("seated skinned triangles clear the tabletop, underframe, shelf and chair b
     const count = r.mesh.geometry.getAttribute("position").count,
       index = r.mesh.geometry.index!;
     for (const seconds of [0, 1.05, 2.1, 4.2, 8.9667]) {
-      poseCapeStudent(r, { seated: true, seconds, seatHeight: seat.seatTop });
+      poseCapeStudent(r, {
+        seated: true,
+        seconds,
+        seatHeight: seat.seatTop,
+        breathStrength: 4.5,
+      });
       const vertices = Array.from({ length: count }, (_, i) =>
         inDesk(r.mesh.getVertexPosition(i, new Vector3())),
       );

@@ -398,3 +398,16 @@ All 20 northern vehicles now use flat 8mm side/10mm front-and-rear gasket bands,
 ## School movie opening
 
 See [SCHOOL_MOVIE.md](SCHOOL_MOVIE.md) for the proposed60-second portrait cut and the16-second opening assembly. The north shot is at pedestrian eye level on the school-side sidewalk northwest of the Haupteingang, looking southeast. The ten-second west approach uses the original Voyager plush with fixed world-space foot plants and freely hanging, opposed arm swing. The main movie has no on-screen credit/header overlays; standalone inspections retain them. All180 previous presets and surveyed school/terrain assets are preserved.
+
+Southern residential service frontage (Dec 26): see RESIDENTIAL_FRONTAGE.md.
+The concrete parking and aisle now occupy Z57.6..62.8 and62.8..66, respectively;
+the old extrapolated lane overlapped the existing planting/entrance geometry.
+Existing facade source masks, roofs and stair towers are unchanged. Shared vehicle
+rendering retains the already corrected flat window seals and physically fitted
+panes; Oebisfelder placements and tyre support math retain their previous values.
+
+Circular Medi mobil pavilion (Dec26): see [MEDI_MOBIL.md](MEDI_MOBIL.md).
+The source footprint is retained and independently checked against DOP20;
+the radial roof, facade, garden gates/fencing, parking and fixtures now replace
+the flat context rendering. `npm run audit:medi-mobil` generates the source-image
+overlay and numerical checks. Unseen garden details remain explicitly estimated.

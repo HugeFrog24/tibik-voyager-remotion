@@ -7,3 +7,13 @@ export type FacadeBox = {
 };
 
 export type GroundPoint = [number, number];
+
+export type FoliagePlant = {
+  id: string;
+  position: readonly [number, number, number];
+  height: number;
+  crownRadius: number;
+  shrub?: boolean;
+  color?: string;
+  windScale?: number;
+};

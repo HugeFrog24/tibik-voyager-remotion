@@ -15,6 +15,8 @@ import {
 import { readFileSync } from "node:fs";
 import { classroomCapeStudentHeadYaw } from "../src/neighborhood/classroomCapeStudentLayout.ts";
 import { courtyardDrumPose } from "../src/characters/courtyardDrum.ts";
+import { aulaStagePerformerPose } from "../src/neighborhood/aulaStagePerformerLayout.ts";
+import { aulaRegistration } from "../src/neighborhood/aulaLayout.ts";
 import {
   classroomRegistration,
   classroomDesks,
@@ -92,6 +94,8 @@ test("hair triangles retain clearance from the collar, longer cape and seated ch
         CAPE_STUDENT.colors.cape,
         CAPE_STUDENT.colors.trim,
         CAPE_STUDENT.colors.white,
+        CAPE_STUDENT.colors.robe,
+        CAPE_STUDENT.colors.glove,
       ]
         .map((c) => c.slice(1))
         .includes(color)
@@ -104,7 +108,12 @@ test("hair triangles retain clearance from the collar, longer cape and seated ch
   r.hair.root.traverse((o) => {
     if (o instanceof Mesh) hairMeshes.push(o);
   });
-  const scenarios = [
+  const stage = aulaRegistration(
+    JSON.parse(
+      readFileSync("public/neighborhood/halle-oebisfelder/scene.json", "utf8"),
+    ),
+  );
+  const scenarios: Parameters<typeof poseCapeStudent>[1][] = [
     ...Array.from({ length: 270 }, (_, f) => ({
       seated: true,
       seconds: f / 30,
@@ -120,12 +129,23 @@ test("hair triangles retain clearance from the collar, longer cape and seated ch
       hands: courtyardDrumPose(f / 30).hands,
       dance: courtyardDrumPose(f / 30).dance,
     })),
+    ...Array.from({ length: 361 }, (_, f) => {
+      const p = aulaStagePerformerPose(stage, f / 30);
+      return {
+        seconds: f / 30,
+        feet: p.feet,
+        hands: p.hands,
+        dance: p.dance,
+        headYaw: p.headYaw,
+      };
+    }),
   ];
   try {
     for (const scenario of scenarios) {
       poseCapeStudent(r, {
         ...scenario,
-        headYaw: scenario.seated ? heading : 0,
+        breathStrength: scenario.seated ? 4.5 : 1,
+        headYaw: scenario.seated ? heading : (scenario.headYaw ?? 0),
       });
       const hair: Face[] = [];
       for (const m of hairMeshes) {

@@ -240,9 +240,31 @@ test("planted Voyager soles stay fixed in world space while IK hips travel past 
   );
   assert.equal(
     previous.size,
-    20,
-    "both initial plants and all 18 alternating steps checked",
+    Object.values(plan.plants)
+      .flat()
+      .filter((p) => p.on <= 10).length,
+    "all planted contacts visible before the cut are checked",
   );
+});
+
+test("arrival walking remains at steady speed through the very last frame, before any stop ramp", () => {
+  for (let f = 270; f <= 300; f++) {
+    const t = f / 30,
+      a = plushWalkRoot(layout.path, plan.settings, t),
+      b = plushWalkRoot(layout.path, plan.settings, t - 1 / 30);
+    assert.ok(
+      a.position.distanceTo(b.position) * 30 > 0.5,
+      "Tibik slows or halts before the cut",
+    );
+    assert.ok(
+      a.u < 1 && plushWalkPose(plan, t).moving > 0.999,
+      "closing gait fades before the cut",
+    );
+    assert.ok(
+      a.position.distanceTo(layout.entrance) > 2,
+      "avoid reaching the sealed door",
+    );
+  }
 });
 
 test("both broad plush feet clear the actual triangular terrain and settle onto it", () => {
@@ -277,7 +299,11 @@ test("both broad plush feet clear the actual triangular terrain and settle onto 
       );
     }
   }
-  assert.ok(minClearance > -1e-9 && highestSwing > 0.07 && doubleSupport > 25);
+  assert.ok(minClearance > -1e-9);
+  assert.ok(highestSwing > 0.07);
+  // About 18% double support for a 59% stance gait, plus the initial stance.
+  // The old final halt artificially inflated this count.
+  assert.ok(doubleSupport > 15 && doubleSupport < 35);
 });
 
 test("free arms oppose the legs, hang below the waist and remain reachable; no belly hold", () => {
@@ -337,7 +363,12 @@ test("walk poses have smooth liftoff/touchdown and are identical after random se
   assert.equal(snapshot(0), zero);
   for (const fps of [24, 30, 60])
     assert.equal(snapshot((8 * fps) / fps), eight);
-  assert.equal(snapshot(10), snapshot(100));
+  assert.notEqual(
+    snapshot(10),
+    snapshot(100),
+    "the edit must cut before the full walk stops",
+  );
+  assert.equal(snapshot(plan.settings.end), snapshot(100));
   // A separate sloped/undulating ground fixture guards against flat-ground-only gait.
   const slope = (x: number, z: number) =>
     x * 0.035 + z * 0.018 + 0.008 * Math.sin(x * 2);

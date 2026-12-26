@@ -121,10 +121,13 @@ test("the user-adjusted sand areas retain base registration, clear buildings and
   const south = WEST_SAND_AREAS.find((a) => a.shade)!;
   assert.deepEqual(manifest.westGroundsUserCorrections.southSandOffsetLocalXZ, south.offsetXZ);
   for (const area of WEST_SAND_AREAS) {
-    area.polygon.forEach((point, i) => {
-      const base = aerialGroundPoint(area.aerialPixels[i]);
-      assert.deepEqual(point, [base[0] + area.offsetXZ[0], base[1] + area.offsetXZ[1]]);
-    });
+    const source=area.aerialPixels.map(p=>aerialGroundPoint(p)).map(([x,z])=>[x+area.offsetXZ[0],z+area.offsetXZ[1]]);
+    assert.equal(area.polygon.length,4,"western sandbox must have four straight edges");
+    for(let i=0;i<4;i++){const a=area.polygon[i],b=area.polygon[(i+1)%4],c=area.polygon[(i+2)%4];assert.ok(Math.abs((b[0]-a[0])*(c[0]-b[0])+(b[1]-a[1])*(c[1]-b[1]))<1e-10,"sandbox corner must be a right angle");}
+    for(const axis of [0,1]){
+      assert.equal(Math.min(...area.polygon.map(p=>p[axis])),Math.min(...source.map(p=>p[axis])));
+      assert.equal(Math.max(...area.polygon.map(p=>p[axis])),Math.max(...source.map(p=>p[axis])));
+    }
     for (const [x, z] of area.polygon)
       for (const b of data.buildings) {
         assert.equal(

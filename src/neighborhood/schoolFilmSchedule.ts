@@ -61,7 +61,7 @@ const SCHOOL_FILM_SCHEDULE = [
     part: 2,
     bells: false,
     at: 0,
-    seconds: 3,
+    seconds: 2,
     begin: "13:00",
     end: "13:00",
     activity: "Afternoon school entrance / lunch begins",
@@ -70,7 +70,7 @@ const SCHOOL_FILM_SCHEDULE = [
     id: "aula",
     part: 2,
     bells: false,
-    at: 3,
+    at: 2,
     seconds: 8,
     begin: "13:00",
     end: "13:20",
@@ -80,7 +80,7 @@ const SCHOOL_FILM_SCHEDULE = [
     id: "balcony",
     part: 2,
     bells: false,
-    at: 11,
+    at: 10,
     seconds: 4,
     begin: "13:20",
     end: "13:25",
@@ -90,7 +90,7 @@ const SCHOOL_FILM_SCHEDULE = [
     id: "gym",
     part: 2,
     bells: true,
-    at: 15,
+    at: 14,
     seconds: 6,
     begin: "13:30",
     end: "14:15",
@@ -100,7 +100,7 @@ const SCHOOL_FILM_SCHEDULE = [
     id: "swing",
     part: 2,
     bells: false,
-    at: 21,
+    at: 20,
     seconds: 8,
     begin: "15:10",
     end: "15:20",
@@ -110,7 +110,7 @@ const SCHOOL_FILM_SCHEDULE = [
     id: "drum",
     part: 2,
     bells: false,
-    at: 29,
+    at: 28,
     seconds: 4,
     begin: "15:20",
     end: "15:21",
@@ -120,7 +120,7 @@ const SCHOOL_FILM_SCHEDULE = [
     id: "courtyard",
     part: 2,
     bells: false,
-    at: 33,
+    at: 32,
     seconds: 5,
     begin: "15:25",
     end: "15:30",
@@ -130,7 +130,7 @@ const SCHOOL_FILM_SCHEDULE = [
     id: "sports",
     part: 2,
     bells: false,
-    at: 38,
+    at: 37,
     seconds: 5,
     begin: "15:30",
     end: "15:35",
@@ -140,7 +140,7 @@ const SCHOOL_FILM_SCHEDULE = [
     id: "departure",
     part: 2,
     bells: false,
-    at: 43,
+    at: 42,
     seconds: 6,
     begin: "15:40",
     end: "15:41",
@@ -150,8 +150,8 @@ const SCHOOL_FILM_SCHEDULE = [
     id: "katharinen-corner",
     part: 2,
     bells: false,
-    at: 49,
-    seconds: 3,
+    at: 48,
+    seconds: 5,
     begin: "15:41",
     end: "15:42",
     activity: "Katharinen southeast corner / homeward cut",
@@ -160,6 +160,25 @@ const SCHOOL_FILM_SCHEDULE = [
 export type SchoolFilmShot = (typeof SCHOOL_FILM_SCHEDULE)[number]["id"];
 export const schoolFilmShot = (id: SchoolFilmShot) =>
   SCHOOL_FILM_SCHEDULE.find((shot) => shot.id === id)!;
+/** @internal Build/test inspection API: editorial browser cuts; export chunks stay6s. */
+export const schoolFilmRenderCuts = (
+  fps: number,
+  part: SchoolFilmPart | "full",
+) => {
+  if (!Number.isFinite(fps) || fps <= 0) throw Error("Invalid render fps");
+  const firstPartSeconds = Math.max(
+    ...SCHOOL_FILM_SCHEDULE.filter((s) => s.part === 1).map(
+      (s) => s.at + s.seconds,
+    ),
+  );
+  return SCHOOL_FILM_SCHEDULE.filter(
+    (s) => part === "full" || s.part === part,
+  ).map((s) =>
+    Math.round(
+      (s.at + (part === "full" && s.part === 2 ? firstPartSeconds : 0)) * fps,
+    ),
+  );
+};
 const instant = (time: string) => `${SCHOOL_FILM_DAY}T${time}:00+02:00`;
 const schoolShotClock = (id: SchoolFilmShot): MovieClockConfig => {
   const shot = schoolFilmShot(id);

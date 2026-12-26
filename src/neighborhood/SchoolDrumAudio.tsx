@@ -13,11 +13,12 @@ import {
 } from "../schoolDrumBeats";
 import { schoolFilmShot, type SchoolFilmPart } from "./schoolFilmSchedule";
 
-const Hit = ({ available }: { available: number }) => {
+const Hit = ({ available, muted }: { available: number; muted: boolean }) => {
   const frame = useCurrentFrame(),
     { fps } = useVideoConfig();
   return (
     <Html5Audio
+      muted={muted}
       src={staticFile(SCHOOL_DRUM_SOUND.file)}
       volume={schoolDrumVolume(frame / fps, available)}
     />
@@ -26,9 +27,11 @@ const Hit = ({ available }: { available: number }) => {
 export const SchoolDrumAudio = ({
   part = 2,
   standalone = false,
+  muted = false,
 }: {
   part?: SchoolFilmPart;
   standalone?: boolean;
+  muted?: boolean;
 }) => {
   const { fps, durationInFrames } = useVideoConfig();
   if (part !== 2) return null;
@@ -44,7 +47,7 @@ export const SchoolDrumAudio = ({
               durationInFrames={Math.ceil(SCHOOL_DRUM_SOUND.seconds * fps)}
               name={`Hand drum · strike ${i + 1}`}
             >
-              <Hit available={(durationInFrames - from) / fps} />
+              <Hit available={(durationInFrames - from) / fps} muted={muted} />
             </Sequence>
           </Track>
         );

@@ -1,11 +1,13 @@
-import { useEffect, useLayoutEffect, useMemo } from "react";
+import { useEffect, useLayoutEffect, useMemo, type ReactNode } from "react";
 import { BoxGeometry, Quaternion, Vector3 } from "three";
+import { clawdBlink } from "./clawdBlink";
 import {
   CLAWD,
   clawdBodyPoint,
   clawdPose,
   type ClawdPoint,
   type ClawdPose,
+  type ClawdArmTargets,
 } from "./clawdLayout";
 
 const Limb = ({ a, b }: { a: ClawdPoint; b: ClawdPoint }) => {
@@ -36,11 +38,17 @@ export const Clawd = ({
   pose = "standing",
   scale = 1,
   armRestHeight = CLAWD.armRestHeight,
+  breathStrength = 1,
+  armTargets,
+  children,
 }: {
   timeSeconds?: number;
   pose?: ClawdPose;
   scale?: number;
   armRestHeight?: number;
+  breathStrength?: number;
+  armTargets?: ClawdArmTargets;
+  children?: ReactNode;
 }) => {
   const body = useMemo(() => {
     const geometry = new BoxGeometry(
@@ -65,17 +73,20 @@ export const Clawd = ({
         ...clawdBodyPoint(
           [body.rest[i * 3], body.rest[i * 3 + 1], body.rest[i * 3 + 2]],
           timeSeconds,
+          breathStrength,
         ),
       );
     }
     position.needsUpdate = true;
     body.geometry.computeVertexNormals();
     body.geometry.computeBoundingSphere();
-  }, [body, timeSeconds]);
+  }, [body, timeSeconds, breathStrength]);
   useEffect(() => () => body.geometry.dispose(), [body]);
-  const rig = clawdPose(pose, armRestHeight);
+  const rig = clawdPose(pose, armRestHeight, armTargets);
+  const blink = clawdBlink(timeSeconds);
   return (
     <group name="Clawd — shared four-legged coral character" scale={scale}>
+      {children}
       <group position={[0, rig.base, 0]}>
         <mesh geometry={body.geometry} castShadow receiveShadow>
           <meshStandardMaterial color={CLAWD.color} roughness={0.92} />
@@ -84,9 +95,11 @@ export const Clawd = ({
           <mesh
             key={side}
             name="Front-only square eye"
+            scale={[1, 1 - 0.97 * blink, 1]}
             position={clawdBodyPoint(
               [side * 0.17, 0.307, CLAWD.depth / 2 + 0.0015],
               timeSeconds,
+              breathStrength,
             )}
           >
             <boxGeometry args={[0.067, 0.067, 0.002]} />

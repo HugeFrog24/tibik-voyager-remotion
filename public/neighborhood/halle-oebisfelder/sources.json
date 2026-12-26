@@ -611,8 +611,18 @@
   "sportsLandscapeRefinements": {
     "reference": "User-marked HalleZerbsterRowSouth sports-field regions",
     "paving": "1.5 m-wide gray center with brick borders, from the table-tennis/gravel island east edge to the rotated long-jump runway west edge at its southern end; dimensions interpreted; original DGM triangle surface plus 3 mm.",
-    "treeCrownCandidates": ["C015", "C024", "C030", "C033"],
-    "treeHeightsMeters": [10.32, 9.52, 5.33, 5.68],
+    "treeCrownCandidates": [
+      "C015",
+      "C024",
+      "C030",
+      "C033"
+    ],
+    "treeHeightsMeters": [
+      10.32,
+      9.52,
+      5.33,
+      5.68
+    ],
     "heightSource": "Direct original 1 m sources/dom1.tif minus sources/dgm1.tif samples at the retained aerial crown candidates. Source rasters and previous registrations unchanged.",
     "limitations": "Crown centers, radii and species interpreted; not surveyed trunks or structural tree physics. Shared deterministic frame-driven branch sway and leaf flutter with matching surface/depth/distance shader deformation. Crown plus 0.35 m buffers kept off sports surfaces and the paved link."
   },
@@ -623,10 +633,20 @@
     "registration": "Twelve original LoD2 parts DEST_DESTLIKA0000SG4m through SG4k, explicitly enumerated in zerbsterRowLayout.ts. Exact triangle-pair masks; original ground, roofs and party walls retained.",
     "observed": "12 single-leaf entrances numbered 1 to 23 odd; 36 ordinary north window columns over five rows; 9 patterned half-level stair-screen panels per entrance; 11 apertures per screen; off-white plaster, lime/cream surrounds, white frames, dark plinth, thin dark-blue entrance canopies; both ends largely blank; five occupied blue-violet balcony levels on the south side.",
     "estimated": "120 south balcony compartments and 120 intervening south windows in the reconstructed repeat schedule; trees prevent an independent complete south census. Opening and balcony dimensions, floor pitch, per-window reveal colors, awning/blind selections and obscured lower end details are visual estimates, not measured construction data.",
-    "inspectionCompositions": ["HalleZerbsterRowNorth", "HalleZerbsterRowSouth", "HalleZerbsterRowEntrance", "HalleZerbsterRowBalconies", "HalleZerbsterRowWestEnd", "HalleZerbsterRowEastEnd"]
+    "inspectionCompositions": [
+      "HalleZerbsterRowNorth",
+      "HalleZerbsterRowSouth",
+      "HalleZerbsterRowEntrance",
+      "HalleZerbsterRowBalconies",
+      "HalleZerbsterRowWestEnd",
+      "HalleZerbsterRowEastEnd"
+    ]
   },
   "boundsUTM32": [
-    702344.1464445918, 5706337.107194726, 702844.1464445918, 5706837.107194726
+    702344.1464445918,
+    5706337.107194726,
+    702844.1464445918,
+    5706837.107194726
   ],
   "requests": [
     {
@@ -658,13 +678,15 @@
       "url": "https://api.openstreetmap.org/api/0.6/map?bbox=11.9157%2C51.4733%2C11.9208%2C51.4751"
     }
   ],
-  "stateAttribution": "\u00a9 GeoBasis-DE / LVermGeo ST, dl-de/by-2-0",
+  "stateAttribution": "© GeoBasis-DE / LVermGeo ST, dl-de/by-2-0",
   "stateLicense": "https://www.govdata.de/dl-de/by-2-0",
-  "osmAttribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0",
+  "osmAttribution": "© OpenStreetMap contributors, ODbL 1.0",
   "osmLicense": "https://www.openstreetmap.org/copyright",
   "noStandardBuildingDimensionsUsed": true,
   "noStandardDimensionsUsed": false,
-  "standardDimensionExceptions": ["zebra crossing signs and markings"],
+  "standardDimensionExceptions": [
+    "zebra crossing signs and markings"
+  ],
   "measurementPriority": [
     "official georeferenced LoD2/DGM/DOM geometry",
     "other municipal records and building plans",
@@ -681,47 +703,110 @@
   "westGroundsReconstruction": {
     "sandAerialPolygons": [
       [
-        [987, 1291],
-        [1062, 1295],
-        [1062, 1339],
-        [1049, 1344],
-        [1055, 1364],
-        [1039, 1379],
-        [987, 1379],
-        [978, 1353],
-        [978, 1311]
+        [
+          987,
+          1291
+        ],
+        [
+          1062,
+          1295
+        ],
+        [
+          1062,
+          1339
+        ],
+        [
+          1049,
+          1344
+        ],
+        [
+          1055,
+          1364
+        ],
+        [
+          1039,
+          1379
+        ],
+        [
+          987,
+          1379
+        ],
+        [
+          978,
+          1353
+        ],
+        [
+          978,
+          1311
+        ]
       ],
       [
-        [988, 1380],
-        [1022, 1377],
-        [1039, 1383],
-        [1058, 1390],
-        [1064, 1412],
-        [1052, 1422],
-        [988, 1422],
-        [980, 1407]
+        [
+          988,
+          1380
+        ],
+        [
+          1022,
+          1377
+        ],
+        [
+          1039,
+          1383
+        ],
+        [
+          1058,
+          1390
+        ],
+        [
+          1064,
+          1412
+        ],
+        [
+          1052,
+          1422
+        ],
+        [
+          988,
+          1422
+        ],
+        [
+          980,
+          1407
+        ]
       ]
     ]
   },
   "westGroundsUserCorrections": {
-    "southSandOffsetLocalXZ": [-0.6, 3.4]
+    "southSandOffsetLocalXZ": [
+      -0.6,
+      3.4
+    ]
   },
   "zebraCrossingRefinement": {
     "source": "user-marked July 2022 Street View, panorama 3v9UTXAqt4ThDovjvCJHSw, heading 88.02 degrees; compared with retained DOP20",
     "referenceFile": "references/zebra-crossing-sign-reference.png",
-    "centerLocalXZ": [-22.099, 53.932],
-    "aerialPixel": [1139.505, 1519.66],
-    "roadEastTangentXZ": [0.9994721, -0.0324897],
+    "centerLocalXZ": [
+      -22.099,
+      53.932
+    ],
+    "aerialPixel": [
+      1139.505,
+      1519.66
+    ],
+    "roadEastTangentXZ": [
+      0.9994721,
+      -0.0324897
+    ],
     "stripeCount": 7,
     "stripeWidthMeters": 0.5,
     "stripeGapMeters": 0.5,
-    "stripeLengthMeters": 3.0,
+    "stripeLengthMeters": 3,
     "signs": {
       "format": "VZ 350, 750 x 750 mm",
       "roadsideCount": 2,
       "curvedMastOverheadCount": 1,
       "bothFaces": true,
-      "overheadMinimumRoadClearanceMeters": 5.0,
+      "overheadMinimumRoadClearanceMeters": 5,
       "roadsideBottomHeightMeters": 2.1,
       "nominalFlatPlateThicknessMeters": 0.003,
       "overheadBoxDepthMeters": 0.12
@@ -756,7 +841,11 @@
   },
   "trampolinePlanting": {
     "reference": "Three user-marked HalleSchoolTrampoline regions",
-    "newTreeCounts": { "northOfTrampoline": 4, "southOfTrampoline": 4, "easternFieldAcrossFence": 9 },
+    "newTreeCounts": {
+      "northOfTrampoline": 4,
+      "southOfTrampoline": 4,
+      "easternFieldAcrossFence": 9
+    },
     "heightEvidence": "North/south: 5 x 5 m neighborhood peaks from retained DOM1 minus DGM1. Eastern field: new planting uses nearby 8.69 m canopy at scene (122,-12) and 13.03 m canopy at (129,-11.5) as height references; those values are not measured at each proposed root.",
     "placementAccuracy": "User-requested interpreted roots, crown spreads and species; not a historical tree census or planting survey",
     "clearance": "Every new tree uses its full crown radius plus 0.65 m wind/clearance envelope against running loop, long-jump runway/pit, trampoline, soccer goals and all fence segments. Original tree arrays and registrations retained.",
@@ -766,7 +855,12 @@
   "katharinenEastFacade": {
     "reference": "User-identified Katharinen-Wohnanlage northwest of the school; navigated Google Maps Street View, July 2022 imagery",
     "referenceUrl": "https://www.google.com/maps/@51.4745547,11.9170271,3a,75y,313.24h,122.33t/data=!3m7!1e1!3m5!1ssdPE944K-ANuWSOXvlcQ8Q!2e0!7i16384!8i8192",
-    "visitedPanoramas": ["sdPE944K-ANuWSOXvlcQ8Q", "jXPCLn28d_LsasLPjbpOxQ", "wp9Ehy7renmFBPSUdbcvTQ", "CkhA2gk3q2f9uIU-3LEtdw"],
+    "visitedPanoramas": [
+      "sdPE944K-ANuWSOXvlcQ8Q",
+      "jXPCLn28d_LsasLPjbpOxQ",
+      "wp9Ehy7renmFBPSUdbcvTQ",
+      "CkhA2gk3q2f9uIU-3LEtdw"
+    ],
     "scope": "Only first 16 paired bays of source DEST_DESTLIKA0000SG2W east wall, original triangle offsets 0 and 9. Attached houses are refined in a separate pass documented below. Earlier south screen gable at original offsets 72 and 81 retained.",
     "layout": "Ten rows, 314 individual windows, 157 shallow alternating right/left flower-box cages; three single gray electrical service doors at the southern end and 29 ventilation openings",
     "palette": "Pale off-white plaster, cream-white frames and shutters, galvanized gray cages, blue-gray glass and gray plinth; uneven red/magenta/pale flowers with green foliage",
@@ -775,12 +869,35 @@
     "accuracy": "Source wall outline and roof retained; window/door dimensions, fixture offsets, individual shutters, colors and paving bond are image interpretations, not surveyed measurements. The Street View road label is not assigned as a verified house number.",
     "inspectionLighting": "Chosen frozen morning daylight at 2022-07-15 10:00 CEST; day/time are not asserted as Street View capture metadata",
     "retained": "Original scene, terrain, orthophoto, roofs, other context walls and registered trees; no Google image pixels or resident data embedded",
-    "inspectionCompositions": ["HalleKatharinenFacade", "HalleKatharinenStreetView", "HalleKatharinenFlowers", "HalleKatharinenService"]
+    "inspectionCompositions": [
+      "HalleKatharinenFacade",
+      "HalleKatharinenStreetView",
+      "HalleKatharinenFlowers",
+      "HalleKatharinenService"
+    ]
   },
   "katharinenAttachedFacade": {
     "reference": "Live navigated July 2022 Google Street View, east side of the Katharinen-Wohnanlage compound, followed north from the first sixteen paired bays; expanded map checked",
     "referenceUrl": "https://www.google.com/maps/@51.4751984,11.9170004,3a,75y,295.93h,116.61t/data=!3m7!1e1!3m5!1s2124Tgk8nfTjZnZ-P3xieQ!2e0!7i16384!8i8192",
-    "visitedPanoramas": ["QU8nbL5z6a3cD9Gj_1Q6sw", "I9MoKteOV0WaDlyVVI3G1A", "0rstauCC_tXm2swPjRoKuw", "2124Tgk8nfTjZnZ-P3xieQ", "uGMBlrvF5J9MiuFIuvoAyQ", "7qKC0PEvgAquovEyySswJA", "yrPTI-WDXRUKSLFGQin5PQ", "_SolRNGJ_LY65y0Phf1UOw", "wBRyvo8pCEPaw6M7ogHFgw", "yOnpHR-PyzdlG5nvNrl1bw", "Dpz5IlxRWND1E208jatFRw", "ELciduP3bXk97CJUDcugNQ", "xglwr1f0JNTrwiOBbi8JoA", "IZKkY1QlxofXBkBeQEvCzw", "eb-y1lkjSVNWcO8V_-tSnQ", "QsFjGzwRXh_J7FOCEvkj6g", "RSl9N3tWxswKutjHM-PEug"],
+    "visitedPanoramas": [
+      "QU8nbL5z6a3cD9Gj_1Q6sw",
+      "I9MoKteOV0WaDlyVVI3G1A",
+      "0rstauCC_tXm2swPjRoKuw",
+      "2124Tgk8nfTjZnZ-P3xieQ",
+      "uGMBlrvF5J9MiuFIuvoAyQ",
+      "7qKC0PEvgAquovEyySswJA",
+      "yrPTI-WDXRUKSLFGQin5PQ",
+      "_SolRNGJ_LY65y0Phf1UOw",
+      "wBRyvo8pCEPaw6M7ogHFgw",
+      "yOnpHR-PyzdlG5nvNrl1bw",
+      "Dpz5IlxRWND1E208jatFRw",
+      "ELciduP3bXk97CJUDcugNQ",
+      "xglwr1f0JNTrwiOBbi8JoA",
+      "IZKkY1QlxofXBkBeQEvCzw",
+      "eb-y1lkjSVNWcO8V_-tSnQ",
+      "QsFjGzwRXh_J7FOCEvkj6g",
+      "RSl9N3tWxswKutjHM-PEug"
+    ],
     "scope": "User confirmed existing modeled sections only: DEST_DESTLIKA0000SG2R, SG2S, SG2T, SG2U and SG2V. No terrain extension or invented north end wall. The compound continues beyond this scene.",
     "retainedFirstPass": "SG2W facade/layout files, all original first-section camera props, three service doors, skip, two covers, flower cages and south screen retained unchanged",
     "observedRhythm": "White plaster wing: ten rows of two-pane units, with five-cell decorative screen groups at rows 2, 5 and 8 (counted upward from ground row 0), separated by four plain columns. Two taller blue-gray tiled connectors have four three-pane groups across nine window rows and upper slit vents. Two small projecting tiled porches occur between them.",
@@ -789,12 +906,29 @@
     "geometry": "Exact selected original source facade rectangles and original roofs retained. Door/screen apertures are real mesh openings, including guarded openings through duplicate connector part boundaries. Separate elongated slit profile leaves the first south-gable screen unchanged.",
     "accuracy": "Dimensions, tile pitch, screen-hole proportions, staircase rises/run, lights, hidden window repeats and individual curtain/shutter settings are interpretations. The northernmost seven white columns are the retained scene portion, not a surveyed building end. Street View road labels do not establish individual entrance addresses.",
     "imageryHandling": "Visual survey only; no Google pixels, residents, notices, branding or private room contents embedded",
-    "inspectionCompositions": ["HalleKatharinenAttachedFacade", "HalleKatharinenAttachedEntrance", "HalleKatharinenAttachedScreens", "HalleKatharinenAttachedNorth"]
+    "inspectionCompositions": [
+      "HalleKatharinenAttachedFacade",
+      "HalleKatharinenAttachedEntrance",
+      "HalleKatharinenAttachedScreens",
+      "HalleKatharinenAttachedNorth"
+    ]
   },
   "katharinenRearFacade": {
     "reference": "Live navigated Google Maps park-side contribution panoramas; image footer June 2020, contribution header March 2021",
-    "visitedRearPanoramas": ["CIHM0ogKEICAgIDqha2vjAE", "CIHM0ogKEICAgIDqhZ3ZhQE"],
-    "referenceLocations": [[51.4757193, 11.9160076], [51.4747444, 11.9163948]],
+    "visitedRearPanoramas": [
+      "CIHM0ogKEICAgIDqha2vjAE",
+      "CIHM0ogKEICAgIDqhZ3ZhQE"
+    ],
+    "referenceLocations": [
+      [
+        51.4757193,
+        11.9160076
+      ],
+      [
+        51.4747444,
+        11.9163948
+      ]
+    ],
     "referenceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgIDqha2vjAE&heading=56.56&pitch=19.95",
     "scope": "West/park-facing sides of existing SG2W and SG2R–SG2V only. No scene extension; northern source cutoff is not a real end gable.",
     "observedProfiles": "First sixteen-pair section has paired windows and alternating shallow flower cages on its rear. Attached white wing has deep recessed loggias, pale cream opaque fronts, slim silver upper rails, full-height divider walls, mixed rear glazing and occasional striped awnings. Two blue-gray tiled connector strips have triple-pane groups and through-passages.",
@@ -804,7 +938,12 @@
     "accuracy": "Contribution coordinates are map labels, not measured camera stations. Tree-hidden bay repeats, glazing subdivisions, shutters, flower occupancy, awning selection and stair geometry are interpretations. The original source geometry fixes placement and extent.",
     "inspectionLighting": "Chosen frozen afternoon daylight, 2022-07-15 16:00 CEST; not asserted as capture metadata",
     "imageryHandling": "Visual survey only; no Google pixels, residents, notices, branding or private room contents embedded",
-    "inspectionCompositions": ["HalleKatharinenRear", "HalleKatharinenRearFirstSection", "HalleKatharinenRearBalconies", "HalleKatharinenRearEntrance"]
+    "inspectionCompositions": [
+      "HalleKatharinenRear",
+      "HalleKatharinenRearFirstSection",
+      "HalleKatharinenRearBalconies",
+      "HalleKatharinenRearEntrance"
+    ]
   },
   "files": {
     "mural-stitched.png": {
@@ -897,5 +1036,130 @@
       "Block dimensions and joint widths"
     ],
     "scope": "Southern frontage and junction exposed by the three-second corner movie shot; source terrain/facades remain unchanged"
+  },
+  "southernResidentialForecourt": {
+    "reviewedAt": "2026-12-26",
+    "area": "Southern residential frontage opposite school and sports field, local X62.2..169.2",
+    "evidence": [
+      "Registered official DOP20 orthophoto, 2500x2500 pixels over the existing 500m terrain",
+      "Navigated July 2022 Street View: service aisle in both directions, west exit, main-road frontage and east termination"
+    ],
+    "streetView": [
+      {
+        "pano": "T1JyhiYr-7ZJrzBH9ECS5A",
+        "lat": 51.4735099,
+        "lon": 11.918017,
+        "scene": [
+          51.234,
+          65.451
+        ]
+      },
+      {
+        "pano": "Q55oCADEgoo4WpLduepYhw",
+        "lat": 51.4734938,
+        "lon": 11.9187221,
+        "scene": [
+          100.262,
+          65.288
+        ]
+      },
+      {
+        "pano": "08bj9h9u76EE4toAdybDTg",
+        "lat": 51.4734715,
+        "lon": 11.9196317,
+        "scene": [
+          163.518,
+          65.248
+        ]
+      }
+    ],
+    "observations": [
+      "Jointed concrete access aisle and unpainted parking strip",
+      "Herringbone building approaches with planted beds between glazed stair entrances",
+      "Two compact pale yard lanterns, aggregate refuse screens with pale slatted fronts and metal upper rails",
+      "West restricted-parking-zone end sign and yield plate; unreadable supplementary text left unlettered",
+      "One confidently visible rectangular drainage grate; not a complete hidden-cover census",
+      "Existing completed AWO facade retained rather than reverting to July 2022 construction imagery"
+    ],
+    "registration": {
+      "crs": "EPSG:25832",
+      "center": [
+        702594.1464445918,
+        5706587.107194726
+      ],
+      "coordinates": "X=easting-centerE; Z=centerN-northing; px=(X+250)*5; py=(Z+250)*5",
+      "parking": [
+        57.6,
+        62.8
+      ],
+      "accessAisle": [
+        62.8,
+        66
+      ],
+      "buildingWalk": [
+        66,
+        67.4
+      ],
+      "carPixelPicks": "residentialForecourtAnchors.ts: RESIDENTIAL_CAR_ANCHORS",
+      "maximumCarCenterDeviationMeters": 0.58
+    },
+    "limits": [
+      "Image interpretation, not survey-grade edge or fixture measurements; obscured details about 1m uncertainty",
+      "Vehicle models, colors and occupancy representative; no real plates or owner identification",
+      "Tree roots interpreted within visible canopy/soft-ground regions, not accurately measured trunks",
+      "No Google panorama pixels or historical construction works embedded"
+    ]
+  },
+  "mediMobil": {
+    "reviewedAt": "2026-12-26",
+    "buildingId": "DEST_DESTLIKA0000SG4U",
+    "documentation": "MEDI_MOBIL.md",
+    "streetView": [
+      {
+        "pano": "kaXu397-C9sHuyDng_KOKQ",
+        "date": "July 2022",
+        "lat": 51.474141,
+        "lon": 11.9163853
+      },
+      {
+        "pano": "JukAXY_HF2zEQ6ZIoWllfw",
+        "date": "July 2022",
+        "lat": 51.474052,
+        "lon": 11.9163869
+      },
+      {
+        "pano": "UHR0kRa6SaztVWadhSBM_Q",
+        "date": "July 2022",
+        "lat": 51.4742296,
+        "lon": 11.9163843
+      },
+      {
+        "pano": "CIHM0ogKEICAgICxhZr2twE",
+        "date": "May 2023",
+        "lat": 51.4742698,
+        "lon": 11.9163808
+      },
+      {
+        "pano": "CIHM0ogKEICAgICxhZr2Zw",
+        "date": "May 2023",
+        "lat": 51.4744524,
+        "lon": 11.9163315
+      }
+    ],
+    "registration": {
+      "center": [
+        -97.373,
+        -6.781
+      ],
+      "roofRadiusMeters": 19.2,
+      "roofRibs": 50,
+      "crs": "EPSG:25832",
+      "method": "Retained official LoD2 footprint; independent DOP20 roof-edge and vehicle-centre picks; DOM1 radial height samples. See audit:medi-mobil."
+    },
+    "limits": [
+      "Close western Street View unavailable and vegetation obscures fixtures. No complete hidden-cover/window census.",
+      "Vehicle identities and colors representative, fitted through shared parametric models.",
+      "No Google panorama pixels embedded; physical white X distinguished from map overlays."
+    ]
   }
 }

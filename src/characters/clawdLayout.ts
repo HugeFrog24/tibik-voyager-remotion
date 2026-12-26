@@ -1,5 +1,14 @@
 export type ClawdPoint = [number, number, number];
 export type ClawdPose = "standing" | "seated";
+export type ClawdArmTargets = Partial<
+  Record<
+    "left" | "right",
+    {
+      hand: ClawdPoint;
+      elbow: ClawdPoint;
+    }
+  >
+>;
 /** Metres; front is +Z. Silhouette follows the user's coral Clawd reference.
  * Seated origin is the seat surface; standing origin is the floor. */
 export const CLAWD = {
@@ -20,9 +29,14 @@ export const CLAWD = {
 
 /** Bulges the torso, with zero displacement on its seated base. Every vertex
  * comes from its rest position, so arbitrary/repeated seeks cannot accumulate. */
-export const clawdBodyPoint = (p: ClawdPoint, seconds: number): ClawdPoint => {
+export const clawdBodyPoint = (
+  p: ClawdPoint,
+  seconds: number,
+  strength = 1,
+): ClawdPoint => {
   const breath =
-    (1 - Math.cos((seconds * Math.PI * 2) / CLAWD.breathSeconds)) / 2;
+    ((1 - Math.cos((seconds * Math.PI * 2) / CLAWD.breathSeconds)) / 2) *
+    strength;
   const y = Math.max(0, Math.min(1, p[1] / CLAWD.height));
   const profile = Math.sin(Math.PI * y);
   return [
@@ -35,6 +49,7 @@ export const clawdBodyPoint = (p: ClawdPoint, seconds: number): ClawdPoint => {
 export const clawdPose = (
   pose: ClawdPose,
   armRestHeight: number = CLAWD.armRestHeight,
+  targets: ClawdArmTargets = {},
 ) => {
   const seated = pose === "seated";
   // The seated torso rests on four horizontal thighs, not inside the chair.
@@ -43,12 +58,16 @@ export const clawdPose = (
     const height = seated ? armRestHeight + CLAWD.armWidth / 2 : base + 0.22;
     return {
       shoulder: [side * 0.26, height, 0] as ClawdPoint,
-      elbow: [side * CLAWD.handSide, height, 0.035] as ClawdPoint,
-      hand: [
-        side * (seated ? CLAWD.handSide : 0.36),
-        height,
-        seated ? CLAWD.handForward : 0.035,
-      ] as ClawdPoint,
+      elbow:
+        targets[side < 0 ? "left" : "right"]?.elbow ??
+        ([side * CLAWD.handSide, height, 0.035] as ClawdPoint),
+      hand:
+        targets[side < 0 ? "left" : "right"]?.hand ??
+        ([
+          side * (seated ? CLAWD.handSide : 0.36),
+          height,
+          seated ? CLAWD.handForward : 0.035,
+        ] as ClawdPoint),
     };
   });
   const legs = CLAWD.legCenters.map((x) =>

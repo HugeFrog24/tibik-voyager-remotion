@@ -132,6 +132,9 @@ import { northHallwayCamera } from "./northHallwayLayout";
 import { serviceWalkDoorOpen } from "./aulaConnectionLayout";
 import { AwoBuilding } from "./AwoBuilding";
 import { ResidentialBlock } from "./ResidentialBlock";
+import { ResidentialForecourt } from "./ResidentialForecourt";
+import { MediMobilPavilion } from "./MediMobilPavilion";
+import { MEDI_MOBIL_ID } from "./mediMobilLayout";
 import { ZscherbenerSealedFacade } from "./ZscherbenerSealedFacade";
 import { sealedCellarWells } from "./zscherbenerSealedLayout";
 import { sealedRowAllContextWalls } from "./zscherbenerRearLayout";
@@ -151,13 +154,21 @@ import { UtilityShed } from "./UtilityShed";
 
 import { SchoolArrivalFrog } from "./SchoolArrivalFrog";
 import { PlushWalkingFrog } from "../frog/PlushWalkingFrog";
-import { schoolKatharinenCornerCamera, schoolKatharinenDeparturePlan } from "./schoolKatharinenCornerLayout";
-import { schoolDepartureCamera, schoolDeparturePlan } from "./schoolDepartureLayout";
+import {
+  schoolKatharinenCornerCamera,
+  schoolKatharinenDeparturePlan,
+} from "./schoolKatharinenCornerLayout";
+import {
+  schoolDepartureCamera,
+  schoolDeparturePlan,
+} from "./schoolDepartureLayout";
 import { schoolSwingCamera } from "./schoolSwingMotion";
 import { schoolSportsShotCamera } from "./schoolSportsShotLayout";
 import { schoolCourtyardShotCamera } from "./schoolCourtyardShotLayout";
 import { schoolDrumLayout } from "./schoolDrumLayout";
 import { SchoolCourtyardDrummer } from "./SchoolCourtyardDrummer";
+import { SchoolArrivalClouds } from "./SchoolArrivalClouds";
+import { SchoolArrivalCrows } from "./SchoolArrivalCrows";
 import { SOCIAL_SAFE_FRAME } from "../socialSafeFrame";
 import {
   schoolArrivalCamera,
@@ -307,6 +318,7 @@ const SurveyGeometry = ({
           .filter(
             (b) =>
               b.id !== "DEST_DESTLIKA0000SG35" &&
+              b.id !== MEDI_MOBIL_ID &&
               !AWO_BUILDING_IDS.includes(b.id) &&
               !RESIDENTIAL_IDS.includes(b.id) &&
               b.id !== UTILITY_SHED_ID,
@@ -380,6 +392,7 @@ const SurveyGeometry = ({
           .filter(
             (b) =>
               b.id !== SCHOOL_BUILDING_ID &&
+              b.id !== MEDI_MOBIL_ID &&
               !AWO_BUILDING_IDS.includes(b.id) &&
               b.id !== UTILITY_SHED_ID,
           )
@@ -532,22 +545,30 @@ const Camera = (props: HalleNeighborhoodProps & { data: NeighborhoodData }) => {
         );
       else if (camera.view?.enabled) camera.clearViewOffset();
     }
-    if (props.courtyardShot || props.sportsShot || props.departureShot || props.katharinenCornerShot) {
+    if (
+      props.courtyardShot ||
+      props.sportsShot ||
+      props.departureShot ||
+      props.katharinenCornerShot
+    ) {
       const view = props.katharinenCornerShot
         ? schoolKatharinenCornerCamera(props.data, frame / fps)
         : props.departureShot
-        ? schoolDepartureCamera(props.data, frame / fps)
-        : props.sportsShot
-          ? schoolSportsShotCamera(props.data, frame / fps)
-          : schoolCourtyardShotCamera(props.data, frame / fps);
+          ? schoolDepartureCamera(props.data, frame / fps)
+          : props.sportsShot
+            ? schoolSportsShotCamera(props.data, frame / fps)
+            : schoolCourtyardShotCamera(props.data, frame / fps);
       if (camera instanceof PerspectiveCamera) {
         camera.fov = view.fov;
-        if ("near" in view && typeof view.near === "number") camera.near = view.near;
+        if ("near" in view && typeof view.near === "number")
+          camera.near = view.near;
         camera.updateProjectionMatrix();
       }
       camera.position.copy(view.eye);
       camera.up.set(0, 1, 0);
       camera.lookAt(view.target);
+      if ("roll" in view && typeof view.roll === "number")
+        camera.rotateZ(view.roll);
       camera.updateMatrixWorld();
       return;
     }
@@ -572,7 +593,11 @@ const Camera = (props: HalleNeighborhoodProps & { data: NeighborhoodData }) => {
       return;
     }
     if (props.establishShot) {
-      const view = schoolEstablishCamera(props.data, frame / fps, props.establishShot === "afternoon");
+      const view = schoolEstablishCamera(
+        props.data,
+        frame / fps,
+        props.establishShot === "afternoon",
+      );
       camera.position.copy(view.eye);
       camera.up.set(0, 1, 0);
       camera.lookAt(view.target);
@@ -706,7 +731,9 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
           camera={{
             fov: props.hallway ? 64 : (props.fieldOfView ?? 40),
             near:
-              props.arrivalShot || props.swingShot || props.drumShot ||
+              props.arrivalShot ||
+              props.swingShot ||
+              props.drumShot ||
               props.classroomView?.length ||
               props.aulaView ||
               props.westGroundView
@@ -738,7 +765,9 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
             {sun ? (
               <AstronomicalLighting
                 state={sun}
-                cloudSeconds={story ? story.animationOffset + frame / fps : undefined}
+                cloudSeconds={
+                  story ? story.animationOffset + frame / fps : undefined
+                }
                 hallway={props.hallway}
                 focus={[props.focusX, props.targetHeight, props.focusZ]}
                 distance={props.distance}
@@ -759,11 +788,29 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
                 />
               </>
             )}
+            {props.swingShot ? (
+              <hemisphereLight
+                name="Swing shot — open-sky and warm sand bounce fill"
+                args={["#eaf3ff", "#b3a17b", 1.1 * (sun?.daylight ?? 1)]}
+              />
+            ) : null}
             <SurveyGeometry {...assets} />
-            {props.drumShot ? <SchoolCourtyardDrummer data={assets.data} /> : null}
-            {props.katharinenCornerShot ? <PlushWalkingFrog plan={schoolKatharinenDeparturePlan(assets.data)} /> : null}
+            {props.drumShot ? (
+              <SchoolCourtyardDrummer data={assets.data} />
+            ) : null}
+            {props.katharinenCornerShot ? (
+              <PlushWalkingFrog
+                plan={schoolKatharinenDeparturePlan(assets.data)}
+              />
+            ) : null}
             {props.departureShot ? (
               <PlushWalkingFrog plan={schoolDeparturePlan(assets.data)} />
+            ) : null}
+            {props.arrivalShot ? (
+              <SchoolArrivalCrows
+                data={assets.data}
+                settings={props.arrivalShot}
+              />
             ) : null}
             {props.arrivalShot ? (
               <SchoolArrivalFrog
@@ -773,6 +820,8 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
             ) : null}
             <AwoBuilding data={assets.data} />
             <ResidentialBlock data={assets.data} />
+            <ResidentialForecourt data={assets.data} />
+            <MediMobilPavilion data={assets.data} />
             <ZscherbenerSealedFacade data={assets.data} />
             <ZscherbenerRearFacade data={assets.data} />
             <ZscherbenerStreet data={assets.data} sunAltitude={sun?.altitude} />
@@ -805,6 +854,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
             />
             <ClassroomLanding data={assets.data} />
             <ClassroomInterior
+              teaching={Boolean(props.classroomView)}
               time={movieTime ?? undefined}
               data={assets.data}
               lightsOn={Boolean(
@@ -841,7 +891,10 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
             />
             <SchoolSouthFacades data={assets.data} />
             <SchoolWestFacades data={assets.data} />
-            <SchoolWestGrounds data={assets.data} swingSeconds={props.swingShot ? frame / fps : undefined} />
+            <SchoolWestGrounds
+              data={assets.data}
+              swingSeconds={props.swingShot ? frame / fps : undefined}
+            />
             <SchoolCirculation data={assets.data} />
             {props.showTrees ? <PerimeterPlanting data={assets.data} /> : null}
             {props.showTrees ? (
@@ -929,7 +982,11 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
                 </mesh>
               </group>
             ) : null}
-            <SceneReflections lightingKey={sun?.key} />
+            <SceneReflections
+              lightingKey={sun?.key}
+              linearCapture={Boolean(props.arrivalShot)}
+            />
+            {props.arrivalShot ? <SchoolArrivalClouds sun={sun} /> : null}
           </SchoolFoliageProvider>
         </ThreeCanvas>
       ) : null}

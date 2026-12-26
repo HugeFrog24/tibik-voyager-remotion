@@ -120,6 +120,6 @@ test("the new five-second cut follows the drum, keeps the afternoon clock and su
     );
   assert.deepEqual(
     schoolFilmBellEvents(30, 1140, 2).map((e) => e.frame),
-    [450],
+    [420],
   );
 });

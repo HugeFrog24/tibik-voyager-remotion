@@ -102,7 +102,7 @@ test("rendered road stays continuous through the retained street chain, zebra an
     [19.9, 59],
     [36.3, 61],
     [200.9, 22],
-    [110, 68],
+    [110, 64.5],
   ] as Point[])
     assert.ok(
       plan.roads.some((s) => inside(p, s.polygon)),

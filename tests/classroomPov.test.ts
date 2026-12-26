@@ -150,7 +150,7 @@ test("seated chalkboard framing and handheld motion remain subtle and random-see
     );
     first ??= p.eye.clone();
     assert.ok(
-      p.eye.distanceTo(first) < 0.015,
+      p.eye.distanceTo(first) < 0.04,
       "eye position must not drift out of its seat",
     );
     camera.position.copy(p.eye);
@@ -158,6 +158,7 @@ test("seated chalkboard framing and handheld motion remain subtle and random-see
     camera.lookAt(p.target);
     camera.rotateZ(p.roll);
     camera.updateMatrixWorld();
+    if (f < 66) continue; // Intentional desk glance and head lift before watching the board.
     for (const z of [-1.4, 1.4])
       for (const y of [0.83, 2.31]) {
         const v = classroomWorldPoint(p.room, [

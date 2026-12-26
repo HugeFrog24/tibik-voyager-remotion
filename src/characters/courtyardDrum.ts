@@ -2,10 +2,28 @@ import { CylinderGeometry, Matrix4, Quaternion, Vector3 } from "three";
 import type { CapeStudentHands } from "./capeStudentRig.ts";
 import { SCHOOL_DRUM_HITS, schoolDrumDance } from "../schoolDrumBeats.ts";
 
-/** Large hand drum, held diagonally across the left side of the torso. */
+const axis = new Vector3(0.91, 0.4, 0.1).normalize();
+const clampRadial = new Vector3(-0.15, 0.45, -0.88)
+  .projectOnPlane(axis)
+  .normalize();
+const clampElbow = new Vector3(-0.17, 0.865, 0).addScaledVector(
+  new Vector3(-0.58, -0.65, 0.5).normalize(),
+  0.2,
+);
+const clampAlong = -0.14;
+const barrelRadius = (along: number) =>
+  0.145 * (0.55 + 0.45 * Math.abs((2 * along) / 0.56));
+const clampBand =
+  (barrelRadius(clampAlong - 0.0125) + barrelRadius(clampAlong + 0.0125)) / 2 +
+  0.006;
+/** The inner elbow clamps a gold-band section under the upper arm. The forearm
+ * lies along the barrel, with a lightly flexed, relaxed hand resting farther on. */
 export const COURTYARD_DRUM = {
-  center: new Vector3(-0.16, 0.65, 0.32),
-  axis: new Vector3(0.91, 0.4, 0.1).normalize(),
+  center: clampElbow
+    .clone()
+    .addScaledVector(axis, -clampAlong)
+    .addScaledVector(clampRadial, -clampBand - 0.03899),
+  axis,
   radius: 0.145,
   length: 0.56,
   hits: SCHOOL_DRUM_HITS,
@@ -13,9 +31,8 @@ export const COURTYARD_DRUM = {
 const c = COURTYARD_DRUM;
 export const courtyardDrumHeadGeometry = () =>
   new CylinderGeometry(c.radius - 0.008, c.radius - 0.008, 0.012, 48);
-/** Fixed end diameters with a smooth 27% reduction at the waist. */
-export const courtyardDrumRadius = (along: number) =>
-  c.radius * (0.73 + 0.27 * ((2 * along) / c.length) ** 2);
+/** Fixed end/waist diameters, with straight conical halves meeting at the ring. */
+export const courtyardDrumRadius = barrelRadius;
 const orientation = (normal: Vector3, along: Vector3) => {
   const y = along
     .clone()
@@ -46,43 +63,52 @@ export const courtyardDrumPose = (seconds: number) => {
   const next = c.hits.find((hit) => hit > t) ?? 4.3;
   const begin = last === undefined ? -0.35 : last + 0.055;
   const phase = Math.max(0, Math.min(1, (t - begin) / (next - begin)));
-  const lift = 0.085 * Math.sin(Math.PI * phase) ** 2;
+  // Keep the 55ms contact hold, beat boundaries and midpoint apex. A normalized
+  // sigmoid concentrates each half-stroke into a sharp, smooth jolt, without
+  // changing either endpoint or advancing/retarding a single authored impact.
+  const half = phase <= 0.5 ? phase * 2 : (1 - phase) * 2;
+  const edge = Math.tanh(5);
+  const windup = (Math.tanh(10 * (half - 0.5)) + edge) / (2 * edge);
+  const lift = 0.3 * windup;
   const head = c.center.clone().addScaledVector(c.axis, c.length / 2 + 0.006);
-  const strike = head.clone().addScaledVector(c.axis, 0.025 + lift);
-  const supportNormal = new Vector3(-0.4, 0.91, 0)
-    .normalize()
-    .applyAxisAngle(c.axis, 0.25);
-  // Cradle the waist from the outside, with the forearm wrapping across the barrel.
-  const supportAlong = 0;
-  const slope = (c.radius * 0.27 * 8 * supportAlong) / c.length ** 2;
-  const surfaceNormal = supportNormal
+  // Open the striking arm above and outside the shoulder, then return to the
+  // same padded drumhead contact at each authored boom.
+  const strike = head
     .clone()
-    .addScaledVector(c.axis, -slope)
-    .normalize();
-  const cradle = c.center
+    .addScaledVector(c.axis, 0.025)
+    .lerp(new Vector3(0.38, 1.08, 0.12), windup);
+  const wrist = clampElbow
     .clone()
-    .addScaledVector(c.axis, supportAlong)
     .addScaledVector(
-      supportNormal,
-      (courtyardDrumRadius(supportAlong - 0.0125) +
-        courtyardDrumRadius(supportAlong + 0.0125)) /
-        2 +
-        0.006,
-    )
-    .addScaledVector(surfaceNormal, 0.027);
+      c.axis.clone().addScaledVector(clampRadial, -0.065).normalize(),
+      0.19,
+    );
+  const handUp = c.axis
+    .clone()
+    .negate()
+    .addScaledVector(clampRadial, 0.145)
+    .normalize();
+  const handNormal = clampRadial
+    .clone()
+    .negate()
+    .projectOnPlane(handUp)
+    .normalize();
+  const supportRotation = orientation(handNormal, handUp);
+  const cradle = wrist
+    .clone()
+    .add(new Vector3(0, -0.035, 0).applyQuaternion(supportRotation));
   const hands: CapeStudentHands = {
-    left: handPose(
-      cradle,
-      surfaceNormal.clone().negate(),
-      supportNormal.clone().cross(c.axis),
-      [-0.45, 0.86, 0.2],
-    ),
-    right: handPose(
-      strike,
-      c.axis.clone().negate(),
-      new Vector3(0, 1, 0),
-      [0.42, 0.8, 0.12],
-    ),
+    left: {
+      center: cradle.toArray() as [number, number, number],
+      rotation: supportRotation.toArray() as [number, number, number, number],
+      bendHint: clampElbow.toArray() as [number, number, number],
+      elbow: clampElbow.toArray() as [number, number, number],
+    },
+    right: handPose(strike, c.axis.clone().negate(), new Vector3(0, 1, 0), [
+      0.42,
+      0.8 + 0.22 * windup,
+      0.12,
+    ]),
   };
   const dance = schoolDrumDance(t);
   const carryRotation = new Quaternion().setFromAxisAngle(
@@ -95,6 +121,11 @@ export const courtyardDrumPose = (seconds: number) => {
     .add(new Vector3(...dance.hipOffset))
     .sub(pivot.clone().applyQuaternion(carryRotation));
   for (const hand of Object.values(hands)) {
+    if (hand.elbow)
+      hand.elbow = new Vector3(...hand.elbow)
+        .applyQuaternion(carryRotation)
+        .add(carryPosition)
+        .toArray() as [number, number, number];
     hand.center = new Vector3(...hand.center)
       .applyQuaternion(carryRotation)
       .add(carryPosition)

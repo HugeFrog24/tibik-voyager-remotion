@@ -234,6 +234,7 @@ export const createCapeStudentHair = (anchor: Bone) => {
     seconds: number,
     seated: boolean,
     headRotation = new Quaternion(),
+    clothExpansion = 0,
   ) => {
     const inverse = headRotation.clone().invert(),
       offset = new Vector3(0, 0, 0.006);
@@ -254,6 +255,9 @@ export const createCapeStudentHair = (anchor: Bone) => {
         const q = body.lerp(attached, attachment);
         q.x += 0.0025 * Math.sin(seconds * 1.05 + side * 0.4 - i * 0.2) * u * u;
         q.z += 0.0015 * Math.sin((seconds - 0.16) * 0.8 - i * 0.3) * u * u;
+        // Breathing cloth gently deflects the free plaits; scalp roots stay fixed.
+        q.x += side * 0.004 * clothExpansion * u;
+        q.z -= 0.003 * clothExpansion * u;
         return q;
       });
       // Preserve link lengths while settling the free ends back over the shoulders.

@@ -86,7 +86,7 @@ test("padded mirror envelopes are on paving, clear each other and keep the easte
   }
 });
 
-test("all seven bodies have open glazing apertures and wheel arches, not opaque backing", () => {
+test("every shared vehicle body has open glazing apertures and wheel arches, not opaque backing", () => {
   const material = new MeshBasicMaterial({ side: DoubleSide });
   for (const spec of PARKING_VEHICLE_SPECS) {
     const g = parkingVehicleGeometry(spec),

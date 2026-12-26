@@ -269,16 +269,16 @@ export const easternStreetPlan = (data: NeighborhoodData) => {
     [
       ...quad(onAxis(axis, 26.8, c.halfRoad), [31.5, 55.8], [31.8, 59]),
       [34.1, 63.5],
-      [39.8, 69.1],
-      [48.8, 71.0],
-      [62.2, 70.6],
+      [39.8, 66.4],
+      [48.8, 66.5],
+      [62.2, 66.0],
     ],
     [
       ...quad(onAxis(axis, 43.5, c.halfRoad), [37.0, 55.0], [37.0, 58.6]),
       [39.1, 61.1],
-      [43.0, 64.5],
-      [49.8, 66.6],
-      [62.2, 66.2],
+      [43.0, 62.2],
+      [49.8, 62.8],
+      [62.2, 62.8],
     ],
     1,
     0.65,
@@ -291,48 +291,52 @@ export const easternStreetPlan = (data: NeighborhoodData) => {
     ),
   );
   // Retained source way 1300227339 reaches this frontage lane. Its eastward
-  // continuation and parking-strip outlines are traced from DOP20, not invented
-  // OSM center-line records. Stop before the kiosk/utility footprints.
+  // continuation is re-aligned to DOP20 car footprints and the residential
+  // approach paving. The old OSM-extrapolated lane crossed the planting beds.
+  // Street View points at (100.26,65.29) and (163.52,65.25) corroborate this aisle.
+  // Stop before the kiosk/utility footprints; do not invent an eastern road exit.
   const frontageSouth: GroundPoint[] = [
-    [62.2, 70.6],
-    [110, 70.1],
-    [151, 69.3],
-    [169.2, 69.2],
+    [62.2, 66],
+    [110, 66],
+    [151, 66],
+    [169.2, 66],
   ];
   const frontageNorth: GroundPoint[] = [
-    [62.2, 66.2],
-    [110, 65.7],
-    [151, 64.9],
-    [169.2, 64.8],
+    [62.2, 62.8],
+    [110, 62.8],
+    [151, 62.8],
+    [169.2, 62.8],
   ];
   roads.push(
     surface(
       "residential-frontage-lane",
       [...frontageSouth, ...[...frontageNorth].reverse()],
-      "#70716a",
+      "#929387",
     ),
   );
   roads.push(
     surface(
       "frontage-parking-apron",
       [
-        [62.2, 60.9],
-        [110, 61.0],
-        [151, 61.0],
-        [169.2, 61.1],
+        [62.2, 57.6],
+        [110, 57.6],
+        [151, 57.6],
+        [169.2, 57.6],
         ...[...frontageNorth].reverse(),
       ],
-      "#85847a",
+      "#97978a",
     ),
   );
-  walks.push(
-    surface(
-      "frontage-door-walk",
-      ribbon(frontageSouth, 0.65, -1),
-      "#949286",
-      true,
-    ),
-  );
+  // These are jointed concrete panels, with no painted parking-bay divisions.
+  for (const p of roads.filter(
+    (p) =>
+      p.id === "residential-frontage-lane" || p.id === "frontage-parking-apron",
+  )) {
+    p.pitch = p.id === "frontage-parking-apron" ? [2.65, 5.2] : [3, 3.2];
+    p.gap = 0.014;
+    p.gridYaw = 0;
+  }
+  // ResidentialGrounds owns the herringbone footways and entrance links.
 
   mouth(
     "tangermuender-junction",
