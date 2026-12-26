@@ -42,6 +42,7 @@ const compositions = new Set([
   "FrogVoyagerMotionBlur",
   "FrogVoyagerPortraitMotionBlur",
   "HalleSchoolMovie",
+  "HalleSchoolMoviePart2",
 ]);
 if (!compositions.has(composition))
   throw new Error(`Unsupported composition: ${composition}`);
@@ -316,7 +317,9 @@ if (!valid(video, frameCount))
 
 // Voyager's gap fix: never concatenate independently encoded audio chunks.
 // Mux one continuous source after joining muted video, with only outer fades.
-const school = composition === "HalleSchoolMovie";
+const school =
+  composition === "HalleSchoolMovie" || composition === "HalleSchoolMoviePart2";
+const schoolPart = composition === "HalleSchoolMoviePart2" ? 2 : 1;
 const a = school
   ? SCHOOL_PLACEHOLDER_AUDIO
   : { file: "audio/theme.mp3", gain: 0.65, fadeIn: 1.5, fadeOut: 2.5 };
@@ -336,7 +339,7 @@ if (audioDuration + 1 / fps < duration)
   throw new Error(
     "Continuous soundtrack is shorter than this export; extend it before exporting.",
   );
-const bells = school ? schoolFilmBellEvents(fps, frameCount) : [];
+const bells = school ? schoolFilmBellEvents(fps, frameCount, schoolPart) : [];
 const bellFile = join(
   root,
   "public/neighborhood/halle-oebisfelder/school-bell.wav",

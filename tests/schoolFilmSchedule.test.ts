@@ -32,12 +32,14 @@ test("the authored opening has no bell; classroom begins on the first-lesson bel
 test("story time progresses proportionally inside shots, jumps only at cuts and is seek-order independent", () => {
   let end = -Infinity,
     movieEnd = 0;
+  let part = 1;
   for (const id of [
     "establish",
     "arrival",
     "door",
     "classroom",
     "aquarium",
+    "afternoon-establish",
     "aula",
     "balcony",
     "gym",
@@ -46,10 +48,16 @@ test("story time progresses proportionally inside shots, jumps only at cuts and 
     "sports",
   ] as const) {
     const shot = schoolFilmShot(id);
+    if (shot.part !== part) {
+      assert.equal(movieEnd, 34);
+      part = shot.part;
+      movieEnd = 0;
+    }
     assert.equal(shot.at, movieEnd);
     const begin = schoolShotTime(shot.id, 0, 30).getTime();
     const finish = schoolShotTime(shot.id, shot.seconds * 30, 30).getTime();
-    assert.ok(begin >= end && finish > begin);
+    assert.ok(begin >= end && finish >= begin);
+    assert.equal(finish === begin, id === "afternoon-establish");
     for (const frame of [shot.seconds * 15, 0, shot.seconds * 30, 1, 0]) {
       assert.equal(
         schoolShotTime(shot.id, frame, 30).getTime(),
@@ -59,7 +67,7 @@ test("story time progresses proportionally inside shots, jumps only at cuts and 
     end = finish;
     movieEnd += shot.seconds;
   }
-  assert.equal(movieEnd, 70);
+  assert.equal(movieEnd, 39);
   assert.equal(schoolFilmShot("aula").seconds, 8);
   assert.equal(schoolFilmShot("balcony").seconds, 4);
   assert.equal(schoolFilmShot("aquarium").seconds, 9);
@@ -67,6 +75,31 @@ test("story time progresses proportionally inside shots, jumps only at cuts and 
     schoolFilmBellEvents(30, 1800).every((e) => e.time !== "08:25"),
     "skipping off-screen lessons must not emit their bells",
   );
+});
+
+test("each part has its own bell coordinates; the aquarium and lunch do not ring or duck the ambience", () => {
+  assert.deepEqual(
+    schoolFilmBellEvents(30, 1020),
+    schoolFilmBellEvents(30, 1800, 1),
+  );
+  assert.deepEqual(
+    schoolFilmBellEvents(30, 1020).map((e) => [e.frame, e.time]),
+    [[480, "07:30"]],
+  );
+  assert.deepEqual(schoolFilmBellEvents(30, 330, 2), []);
+  assert.deepEqual(
+    schoolFilmBellEvents(30, 1170, 2).map((e) => [e.frame, e.time]),
+    [[450, "13:30"]],
+  );
+  const afternoon = schoolShotTime("afternoon-establish", 0, 30);
+  assert.equal(
+    schoolShotTime("afternoon-establish", 89, 30).getTime(),
+    afternoon.getTime(),
+  );
+  assert.equal(schoolShotTime("aula", 0, 30).getTime(), afternoon.getTime());
+  const hands = analogClockAngles(afternoon);
+  assert.ok(Math.abs(hands.hour + Math.PI / 6) < 1e-10);
+  assert.equal(Math.abs(hands.minute), 0);
 });
 
 test("clock hands point from a shared center, clockwise, with fractional hour and minute motion", () => {

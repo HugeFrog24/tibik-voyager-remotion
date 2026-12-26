@@ -11,6 +11,7 @@ import {
 } from "remotion";
 import { PCFShadowMap, PerspectiveCamera, Object3D } from "three";
 import { aquariumShotCamera } from "./aquariumLayout";
+import { schoolAulaShotCamera } from "./schoolAulaShotLayout";
 import { AquariumFocus } from "./AquariumFocus";
 import { SOCIAL_SAFE_FRAME } from "../socialSafeFrame";
 import { useSchoolStoryTime } from "./SchoolStoryTime";
@@ -31,10 +32,12 @@ const AulaCamera = ({
   data,
   view,
   aquariumShot,
+  aulaShot,
 }: {
   data: NeighborhoodData;
   view: AulaView;
   aquariumShot: boolean;
+  aulaShot: boolean;
 }) => {
   const { camera } = useThree();
   const frame = useCurrentFrame(),
@@ -43,7 +46,9 @@ const AulaCamera = ({
     const r = aulaRegistration(data),
       c = aquariumShot
         ? aquariumShotCamera(data, frame / fps)
-        : aulaCameras(r, view, frame / fps);
+        : aulaShot
+          ? schoolAulaShotCamera(r, frame / fps)
+          : aulaCameras(r, view, frame / fps);
     camera.position.copy(aulaWorldPoint(r, c.eye));
     camera.up.set(0, 1, 0);
     camera.lookAt(aulaWorldPoint(r, c.target));
@@ -55,7 +60,7 @@ const AulaCamera = ({
     }
     if (camera instanceof PerspectiveCamera) {
       camera.fov = c.fov;
-      if (aquariumShot)
+      if (aquariumShot || aulaShot)
         camera.setViewOffset(
           width,
           height,
@@ -68,7 +73,7 @@ const AulaCamera = ({
       camera.updateProjectionMatrix();
     }
     camera.updateMatrixWorld();
-  }, [camera, data, view, frame, fps, aquariumShot, width, height]);
+  }, [camera, data, view, frame, fps, aquariumShot, aulaShot, width, height]);
   return null;
 };
 
@@ -78,6 +83,7 @@ export const AulaScene = ({
   showLegend,
   serviceDoorOpen = 1,
   aquariumShot = false,
+  aulaShot = false,
   depthOfField = true,
 }: {
   view: AulaView;
@@ -85,6 +91,7 @@ export const AulaScene = ({
   showLegend: boolean;
   serviceDoorOpen?: number;
   aquariumShot?: boolean;
+  aulaShot?: boolean;
   depthOfField?: boolean;
 }) => {
   const { width, height } = useVideoConfig();
@@ -93,7 +100,7 @@ export const AulaScene = ({
   const story = useSchoolStoryTime(),
     sunTarget = useMemo(() => new Object3D(), []);
   const sun =
-    aquariumShot && story && data
+    (aquariumShot || aulaShot) && story && data
       ? solarLighting(
           story.instant,
           data.center.lat,
@@ -126,7 +133,12 @@ export const AulaScene = ({
               attach="background"
               args={[view === "map" ? "#e8e5db" : "#dce5e4"]}
             />
-            <AulaCamera data={data} view={view} aquariumShot={aquariumShot} />
+            <AulaCamera
+              data={data}
+              view={view}
+              aquariumShot={aquariumShot}
+              aulaShot={aulaShot}
+            />
             <ambientLight
               intensity={plan ? (kitchen ? 0.8 : 1.2) : kitchen ? 0.35 : 0.48}
               color={kitchen ? "#f0f8ff" : "#fff8e7"}
@@ -135,7 +147,11 @@ export const AulaScene = ({
               args={[
                 "#e4f0f3",
                 kitchen ? "#a3b2b4" : "#9d8760",
-                kitchen ? 0.35 : 0.65,
+                aulaShot
+                  ? (sun?.hemisphereIntensity ?? 0.65)
+                  : kitchen
+                    ? 0.35
+                    : 0.65,
               ]}
             />
             {sun && focus ? (
@@ -171,6 +187,7 @@ export const AulaScene = ({
               data={data}
               cutaway={plan}
               lightsOn={lightsOn}
+              time={story?.instant}
               serviceDoorOpen={
                 walking
                   ? serviceWalkDoorOpen(
@@ -223,10 +240,14 @@ export const AulaScene = ({
                       1.35,
                       WEST_HALL.aquariumZ,
                     ])
-                  : undefined
+                  : aulaShot
+                    ? aulaWorldPoint(r, [r.width / 2, 1.5, 7.25])
+                    : undefined
               }
             />
-            {aquariumShot && depthOfField ? <AquariumFocus data={data} /> : null}
+            {aquariumShot && depthOfField ? (
+              <AquariumFocus data={data} />
+            ) : null}
           </SchoolFoliageProvider>
         </ThreeCanvas>
       ) : null}

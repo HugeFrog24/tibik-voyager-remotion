@@ -113,6 +113,7 @@ export const schoolArrivalCamera = (
 export const schoolEstablishCamera = (
   data: NeighborhoodData,
   seconds: number,
+  afternoon = false,
 ) => {
   const u = Math.max(0, Math.min(1, seconds / 3));
   const s = u * u * (3 - 2 * u);
@@ -127,7 +128,7 @@ export const schoolEstablishCamera = (
         Math.cos(SCHOOL_NORTH.yaw) * z,
     );
   const eye = world(
-    -16.5 + 0.9 * s,
+    afternoon ? 16.5 - 0.9 * s : -16.5 + 0.9 * s,
     0,
     (ENTRANCE_PAVING.sidewalkFront + ENTRANCE_PAVING.sidewalkBack) / 2,
   );

@@ -141,12 +141,31 @@ export const AulaServiceArea = ({
       add(silver, x, 1.28, 0.21, 0.014, 0.025, 0.09, "#626f68");
       add(silver, x, 1.315, 0.25, 0.014, 0.075, 0.014, "#626f68");
     }
-    const p = AULA_SERVICE.pillar;
-    add(timber, p.x, p.height / 2, 0.13, p.width, p.height, p.depth, "#b98e56");
-    add(timber, 2.39, 2.09, 0.12, 4.76, 0.17, 0.4, "#ba915b");
+    const p = AULA_SERVICE.pillar,
+      pavilion = aulaWardrobePavilion(r),
+      supportHeight = r.balcony - 0.18;
+    add(
+      timber,
+      p.x,
+      supportHeight / 2,
+      0.13,
+      p.width,
+      supportHeight,
+      p.depth,
+      "#b98e56",
+    );
+    add(
+      timber,
+      2.39,
+      pavilion.beams[0].position[1],
+      0.12,
+      4.76,
+      0.17,
+      0.4,
+      "#ba915b",
+    );
     // User correction: deepen the surround into an open pavilion. The rail and
     // all ten hooks above retain their original positions, dimensions and finish.
-    const pavilion = aulaWardrobePavilion();
     timber.push(...pavilion.posts, ...pavilion.beams);
     if (!cutaway) timber.push(pavilion.canopy);
     // Menu/pinboard at the east/right end; no invented menu or personal names.

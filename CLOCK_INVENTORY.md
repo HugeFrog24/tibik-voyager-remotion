@@ -32,10 +32,17 @@ any digital scene readout. The film bell planner uses the same shot mappings;
 it emits only bells whose instants are actually shown. The supplied bell
 recording retains its natural speed and full duration. At the authored classroom
 cut (film second 16 / frame 480), the scene starts at 07:30 and the first-lesson
-bell starts at that same frame. The current 34-second opening includes the
-entire 07:30 recording and the 08:15 end-of-lesson recording. The aquarium
-starts at film second 25 / frame 750. The full proposed schedule retains every shot idea and runs 70
-seconds before an optional second establishment for a two-part edit.
+bell starts at that same frame. Part 1 keeps the entire 07:30 recording; the
+08:15 aquarium bell is deliberately omitted, as is its ambience duck. The
+aquarium still starts at second 25 / frame 750 and story time 08:15. Part 2
+starts its own timeline at 13:00, with a three-second afternoon establishment
+holding that instant, then the Aula lunch panorama progressing from 13:00 to
+13:20. Its clock and sun share the same story instant. The lunch opening is
+silent apart from the ambience; the underlying eight-lesson timetable remains
+available to other inspections. The retained allocation is 34 seconds for Part 1
+and 39 for Part 2, of which the first 11 seconds are authored. Each may grow
+to 60 seconds. Bell events use part-local coordinates to prevent morning events
+from appearing in the afternoon export.
 
 Walking, camera motion and wind use movie seconds rather than the accelerated
 civil time. Existing undated inspections retain their original lighting and

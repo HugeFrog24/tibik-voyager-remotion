@@ -1,23 +1,16 @@
 import { AbsoluteFill, Interactive } from "remotion";
 import { AulaScene } from "./AulaScene";
 import { SchoolStoryTime } from "./SchoolStoryTime";
-import { SchoolScheduledBells } from "./SchoolScheduledBells";
-import { schoolFilmShot } from "./schoolFilmSchedule";
 
 const Inner = ({
-  playBell = true,
   showAttribution = true,
   depthOfField = true,
 }: {
-  playBell?: boolean;
   showAttribution?: boolean;
   depthOfField?: boolean;
 }) => (
   <SchoolStoryTime shot="aquarium">
     <AbsoluteFill>
-      {playBell ? (
-        <SchoolScheduledBells offsetSeconds={schoolFilmShot("aquarium").at} />
-      ) : null}
       <AulaScene
         view="west-aquarium"
         lightsOn
@@ -55,12 +48,6 @@ export const SchoolAquariumShot = Interactive.create({
       default: true,
       hiddenFromList: false,
       description: "Lens focus pull from the fish tank to the Braille board",
-    },
-    playBell: {
-      type: "boolean",
-      default: true,
-      hiddenFromList: false,
-      description: "Scheduled 08:15 bell for standalone playback",
     },
     showAttribution: {
       type: "boolean",

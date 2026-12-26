@@ -1,0 +1,175 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { PerspectiveCamera, Quaternion, Vector3 } from "three";
+import {
+  aulaRegistration,
+  aulaStageCenter,
+  aulaDining,
+  aulaAudience,
+  AULA,
+} from "../src/neighborhood/aulaLayout.ts";
+import { schoolAulaShotCamera } from "../src/neighborhood/schoolAulaShotLayout.ts";
+import { schoolEstablishCamera } from "../src/neighborhood/schoolArrivalLayout.ts";
+import {
+  SCHOOL_NORTH,
+  ENTRANCE_PAVING,
+  toSchoolNorthLocal,
+} from "../src/neighborhood/schoolNorthLayout.ts";
+import {
+  terrainSurfaceHeight,
+  type NeighborhoodData,
+} from "../src/neighborhood/neighborhoodData.ts";
+import { schoolShotTime } from "../src/neighborhood/schoolFilmSchedule.ts";
+import { solarLighting } from "../src/neighborhood/solarLighting.ts";
+import { SOCIAL_SAFE_FRAME as safe } from "../src/socialSafeFrame.ts";
+const data: NeighborhoodData = JSON.parse(
+  readFileSync("public/neighborhood/halle-oebisfelder/scene.json", "utf8"),
+);
+const r = aulaRegistration(data);
+const camera = () => {
+  const c = new PerspectiveCamera(84, 1080 / 1920, 0.025, 200);
+  c.setViewOffset(
+    1080,
+    1920,
+    (0.5 - safe.centerX) * 1080,
+    (0.5 - safe.centerY) * 1920,
+    1080,
+    1920,
+  );
+  return c;
+};
+const safePoint = (p: Vector3, c: PerspectiveCamera) => {
+  const v = p.clone().project(c),
+    x = (v.x + 1) / 2,
+    y = (1 - v.y) / 2;
+  return (
+    v.z < 1 &&
+    x > safe.left &&
+    x < safe.right &&
+    y > safe.top &&
+    y < safe.bottom
+  );
+};
+test("Aula panorama clears furniture, surveys dining and keeps the full stage within portrait reaction margins", () => {
+  const c = camera(),
+    seen = new Set<string>(),
+    first = schoolAulaShotCamera(r, 0).eye;
+  let last: Quaternion | undefined,
+    maxStep = 0;
+  const dining = aulaDining(r);
+  for (let f = 0; f < 240; f++) {
+    const p = schoolAulaShotCamera(r, f / 30);
+    assert.deepEqual(p.eye, first);
+    c.position.set(...p.eye);
+    c.up.set(0, 1, 0);
+    c.lookAt(new Vector3(...p.target));
+    c.fov = p.fov;
+    c.updateProjectionMatrix();
+    c.updateMatrixWorld();
+    if (last) maxStep = Math.max(maxStep, last.angleTo(c.quaternion));
+    last = c.quaternion.clone();
+    assert.ok(
+      p.eye[0] > 0.25 &&
+        p.eye[0] < r.width - 0.25 &&
+        p.eye[2] > 0.25 &&
+        p.eye[2] < AULA.stageFront - 0.5,
+    );
+    // Operator's floor footprint clears all fixed seats and tabletop outlines.
+    for (const seat of [...aulaAudience(r), ...dining.chairs])
+      assert.ok(Math.hypot(p.eye[0] - seat.x, p.eye[2] - seat.z) > 0.65);
+    for (const t of dining.tables) {
+      const dx = p.eye[0] - t.x,
+        dz = p.eye[2] - t.z;
+      assert.ok(
+        Math.abs(dx * Math.cos(t.yaw) - dz * Math.sin(t.yaw)) >
+          t.width / 2 + 0.25 ||
+          Math.abs(dx * Math.sin(t.yaw) + dz * Math.cos(t.yaw)) >
+            t.length / 2 + 0.25,
+      );
+      if (f < 120 && safePoint(new Vector3(t.x, 0.77, t.z), c)) seen.add(t.id);
+    }
+    if (f >= 200)
+      for (const x of [-AULA.stageWidth / 2, AULA.stageWidth / 2])
+        for (const y of [AULA.stageRise, AULA.stageRise + AULA.stageHeight]) {
+          assert.ok(
+            safePoint(new Vector3(aulaStageCenter(r) + x, y, 16.75), c),
+            `stage outside safe frame at ${f}`,
+          );
+        }
+  }
+  assert.ok(seen.size >= 4, `only ${seen.size} dining tables surveyed`);
+  assert.ok(maxStep < (Math.PI / 180) * 1.1);
+  assert.deepEqual(schoolAulaShotCamera(r, 8), schoolAulaShotCamera(r, 80));
+  const before = schoolAulaShotCamera(r, 2);
+  schoolAulaShotCamera(r, 7);
+  assert.deepEqual(before, schoolAulaShotCamera(r, 2));
+});
+test("afternoon establishment uses the opposite school-side sidewalk angle and afternoon solar time", () => {
+  const c = camera();
+  c.fov = 62;
+  c.far = 3000;
+  c.updateProjectionMatrix();
+  const world = (x: number, y: number, z: number) =>
+    new Vector3(
+      SCHOOL_NORTH.origin[0] +
+        Math.cos(SCHOOL_NORTH.yaw) * x +
+        Math.sin(SCHOOL_NORTH.yaw) * z,
+      y,
+      SCHOOL_NORTH.origin[2] -
+        Math.sin(SCHOOL_NORTH.yaw) * x +
+        Math.cos(SCHOOL_NORTH.yaw) * z,
+    );
+  for (let f = 0; f < 90; f++) {
+    const p = schoolEstablishCamera(data, f / 30, true),
+      local = toSchoolNorthLocal(...p.eye.toArray());
+    assert.ok(
+      local[0] > 15 &&
+        local[2] > ENTRANCE_PAVING.sidewalkFront &&
+        local[2] < ENTRANCE_PAVING.sidewalkBack,
+    );
+    assert.ok(
+      Math.abs(
+        p.eye.y -
+          terrainSurfaceHeight(data, p.eye.x, p.eye.z) -
+          ENTRANCE_PAVING.surfaceHeight -
+          1.65,
+      ) < 1e-10,
+    );
+    c.position.copy(p.eye);
+    c.lookAt(p.target);
+    c.updateMatrixWorld();
+    for (const x of [-SCHOOL_NORTH.stairWidth / 2, SCHOOL_NORTH.stairWidth / 2])
+      for (const [z, y] of [
+        [ENTRANCE_PAVING.stairFoot, 0],
+        [SCHOOL_NORTH.stairTopZ, SCHOOL_NORTH.stairRise],
+      ])
+        assert.ok(
+          safePoint(world(x, SCHOOL_NORTH.origin[1] + y, z), c),
+          `stairs outside safe frame at ${f}`,
+        );
+  }
+  const afternoon = solarLighting(
+    schoolShotTime("aula", 0, 30),
+    data.center.lat,
+    data.center.lon,
+    data.gridNorthConvergenceDegrees,
+  );
+  const exterior = solarLighting(
+    schoolShotTime("afternoon-establish", 0, 30),
+    data.center.lat,
+    data.center.lon,
+    data.gridNorthConvergenceDegrees,
+  );
+  assert.deepEqual(afternoon, exterior);
+  assert.ok(afternoon.altitude > 50);
+  assert.notDeepEqual(
+    afternoon.direction,
+    solarLighting(
+      schoolShotTime("establish", 0, 30),
+      data.center.lat,
+      data.center.lon,
+      data.gridNorthConvergenceDegrees,
+    ).direction,
+  );
+});

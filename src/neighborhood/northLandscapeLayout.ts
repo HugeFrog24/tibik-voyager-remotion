@@ -16,6 +16,35 @@ import { westLandscapeLayout } from "./westLandscapeLayout.ts";
 import { perimeterPlantingLayout } from "./perimeterPlantingLayout.ts";
 import type { GroundPoint } from "./sceneTypes.ts";
 import { northParkingGroundLayout } from "./northParkingLayout.ts";
+import { SCHOOL_NORTH, ENTRANCE_PAVING } from "./schoolNorthLayout.ts";
+
+/** Close the user-identified bare verge against the modeled sidewalk. Retain the
+ * aerial estimates for tree/shrub registration; only the turf edge is refined. */
+const lawnBoundary = (region: (typeof NORTH_LAWN_REGIONS)[number]) => {
+  if (!["campus-north-west", "campus-north-east"].includes(region.id))
+    return region.polygon;
+  const c = Math.cos(SCHOOL_NORTH.yaw),
+    s = Math.sin(SCHOOL_NORTH.yaw),
+    z = ENTRANCE_PAVING.sidewalkBack;
+  const edgeAtWorldX = (x: number): GroundPoint => {
+    const localX = (x - SCHOOL_NORTH.origin[0] - s * z) / c;
+    return [x, SCHOOL_NORTH.origin[2] - s * localX + c * z];
+  };
+  if (region.id === "campus-north-west")
+    return [
+      edgeAtWorldX(region.polygon[0][0]),
+      edgeAtWorldX(region.polygon[1][0]),
+      ...region.polygon.slice(2),
+    ];
+  // The eastern lawn continues beyond the modeled sidewalk's +30m end. Keep
+  // its farther aerial corner and transition there, rather than moving the street.
+  const endX = SCHOOL_NORTH.origin[0] + c * 30 + s * z;
+  return [
+    edgeAtWorldX(region.polygon[0][0]),
+    edgeAtWorldX(endX),
+    ...region.polygon.slice(1),
+  ];
+};
 
 const edgeDistance = (x: number, z: number, polygon: GroundPoint[]) =>
   Math.min(
@@ -127,13 +156,14 @@ export const northLandscapeLayout = (data: NeighborhoodData) => {
       }
   }
   const lawns = NORTH_LAWN_REGIONS.flatMap((region) =>
-    groundPolygonRemainder([region.polygon], [...obstacles, ...parking]).map(
-      (polygon) => ({
-        id: region.id,
-        scope: region.scope,
-        polygon,
-      }),
-    ),
+    groundPolygonRemainder(
+      [lawnBoundary(region)],
+      [...obstacles, ...parking],
+    ).map((polygon) => ({
+      id: region.id,
+      scope: region.scope,
+      polygon,
+    })),
   );
   return { trees, shrubs, lawns };
 };

@@ -160,7 +160,7 @@ const ASSETS = "neighborhood/halle-oebisfelder/";
 
 export type HalleNeighborhoodProps = {
   arrivalShot?: SchoolArrivalSettings;
-  establishShot?: boolean;
+  establishShot?: boolean | "afternoon";
   socialSafeFrame?: boolean;
   showAttribution?: boolean;
   inspection?: import("./inspectionMetadata").InspectionMetadata;
@@ -518,7 +518,7 @@ const Camera = (props: HalleNeighborhoodProps & { data: NeighborhoodData }) => {
       else if (camera.view?.enabled) camera.clearViewOffset();
     }
     if (props.establishShot) {
-      const view = schoolEstablishCamera(props.data, frame / fps);
+      const view = schoolEstablishCamera(props.data, frame / fps, props.establishShot === "afternoon");
       camera.position.copy(view.eye);
       camera.up.set(0, 1, 0);
       camera.lookAt(view.target);

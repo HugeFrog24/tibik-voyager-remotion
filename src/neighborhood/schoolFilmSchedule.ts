@@ -4,9 +4,12 @@ import { SCHOOL_CALENDAR_2026 } from "./schoolCalendar2026.ts";
 
 /** Editorial fiction, using the existing eight-lesson bell timetable. Berlin CEST. */
 const SCHOOL_FILM_DAY = "2026-05-13";
+export type SchoolFilmPart = 1 | 2;
 const SCHOOL_FILM_SCHEDULE = [
   {
     id: "establish",
+    part: 1,
+    bells: false,
     at: 0,
     seconds: 3,
     begin: "07:20",
@@ -15,6 +18,8 @@ const SCHOOL_FILM_SCHEDULE = [
   },
   {
     id: "arrival",
+    part: 1,
+    bells: false,
     at: 3,
     seconds: 10,
     begin: "07:21",
@@ -23,6 +28,8 @@ const SCHOOL_FILM_SCHEDULE = [
   },
   {
     id: "door",
+    part: 1,
+    bells: false,
     at: 13,
     seconds: 3,
     begin: "07:28",
@@ -31,6 +38,8 @@ const SCHOOL_FILM_SCHEDULE = [
   },
   {
     id: "classroom",
+    part: 1,
+    bells: true,
     at: 16,
     seconds: 9,
     begin: "07:30",
@@ -39,6 +48,8 @@ const SCHOOL_FILM_SCHEDULE = [
   },
   {
     id: "aquarium",
+    part: 1,
+    bells: false,
     at: 25,
     seconds: 9,
     begin: "08:15",
@@ -46,8 +57,20 @@ const SCHOOL_FILM_SCHEDULE = [
     activity: "Break / aquarium and braille board",
   },
   {
+    id: "afternoon-establish",
+    part: 2,
+    bells: false,
+    at: 0,
+    seconds: 3,
+    begin: "13:00",
+    end: "13:00",
+    activity: "Afternoon school entrance / lunch begins",
+  },
+  {
     id: "aula",
-    at: 34,
+    part: 2,
+    bells: false,
+    at: 3,
     seconds: 8,
     begin: "13:00",
     end: "13:20",
@@ -55,7 +78,9 @@ const SCHOOL_FILM_SCHEDULE = [
   },
   {
     id: "balcony",
-    at: 42,
+    part: 2,
+    bells: false,
+    at: 11,
     seconds: 4,
     begin: "13:20",
     end: "13:25",
@@ -63,7 +88,9 @@ const SCHOOL_FILM_SCHEDULE = [
   },
   {
     id: "gym",
-    at: 46,
+    part: 2,
+    bells: true,
+    at: 15,
     seconds: 6,
     begin: "13:30",
     end: "14:15",
@@ -71,7 +98,9 @@ const SCHOOL_FILM_SCHEDULE = [
   },
   {
     id: "swing",
-    at: 52,
+    part: 2,
+    bells: false,
+    at: 21,
     seconds: 8,
     begin: "15:10",
     end: "15:20",
@@ -79,7 +108,9 @@ const SCHOOL_FILM_SCHEDULE = [
   },
   {
     id: "courtyard",
-    at: 60,
+    part: 2,
+    bells: false,
+    at: 29,
     seconds: 5,
     begin: "15:20",
     end: "15:25",
@@ -87,7 +118,9 @@ const SCHOOL_FILM_SCHEDULE = [
   },
   {
     id: "sports",
-    at: 65,
+    part: 2,
+    bells: false,
+    at: 34,
     seconds: 5,
     begin: "15:25",
     end: "15:30",
@@ -116,8 +149,14 @@ export const schoolShotTime = (
 
 /** Include only instants actually visited by an authored shot, never skipped lessons.
  * Ring recordings retain their natural duration, independently of story-time compression. */
-export const schoolFilmBellEvents = (fps: number, durationInFrames: number) =>
-  SCHOOL_FILM_SCHEDULE.flatMap((shot) => {
+export const schoolFilmBellEvents = (
+  fps: number,
+  durationInFrames: number,
+  part: SchoolFilmPart = 1,
+) =>
+  SCHOOL_FILM_SCHEDULE.filter(
+    (shot) => shot.part === part && shot.bells,
+  ).flatMap((shot) => {
     const offset = Math.round(shot.at * fps);
     const frames = Math.min(
       Math.round(shot.seconds * fps),

@@ -271,16 +271,13 @@ test("lens focus holds the near fish, pulls smoothly in scene metres, then holds
   );
 });
 
-test("three-second hook leads to aquarium at 08:15 with a full, single scheduled break bell", () => {
+test("three-second hook leads to a silent aquarium break at 08:15, retaining only the classroom bell", () => {
   assert.equal(schoolFilmShot("establish").seconds, 3);
   assert.equal(schoolFilmShot("aquarium").at, 25);
   assert.match(formatMovieTime(schoolShotTime("aquarium", 0, 30)), /08:15:00/);
   assert.deepEqual(
     schoolFilmBellEvents(30, 1020).map((e) => [e.frame, e.time]),
-    [
-      [480, "07:30"],
-      [750, "08:15"],
-    ],
+    [[480, "07:30"]],
   );
   assert.ok(schoolFilmShot("aquarium").seconds > SCHOOL_BELL_DURATION_SECONDS);
 });

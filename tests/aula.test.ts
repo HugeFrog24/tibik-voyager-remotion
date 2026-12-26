@@ -483,8 +483,8 @@ test("Industrial kitchen work runs fit the north block and leave the door routes
   );
 });
 
-test("Deep wardrobe pavilion clears all dining chairs, the staff door and balcony underside", () => {
-  const pavilion = aulaWardrobePavilion(),
+test("Deep wardrobe pavilion clears all dining chairs and the staff door, and meets the balcony underside", () => {
+  const pavilion = aulaWardrobePavilion(r),
     chairs = aulaDining(r).chairs,
     door = aulaDoors(r).find((d) => d.id === "north-service")!;
   for (const post of pavilion.posts) {
@@ -494,7 +494,10 @@ test("Deep wardrobe pavilion clears all dining chairs, the staff door and balcon
       x - w / 2 > 0 && x + w / 2 < door.u - door.width / 2,
       "posts stay west of the staff door",
     );
-    assert.ok(y + h / 2 < r.balcony - 0.18, "pavilion fits under balcony");
+    assert.ok(
+      Math.abs(y + h / 2 - (r.balcony - 0.18)) < 1e-10,
+      "posts reach the balcony underside",
+    );
     for (const c of chairs)
       assert.ok(
         Math.abs(c.x - x) > (w + AULA.chair.depth) / 2 + 0.05 ||
@@ -511,4 +514,10 @@ test("Deep wardrobe pavilion clears all dining chairs, the staff door and balcon
     pavilion.beams.every((b) => b.position[1] - b.scale[1] / 2 >= 2.0),
     "open pavilion preserves headroom below its beams",
   );
+  for (const roof of [pavilion.canopy, ...pavilion.beams])
+    assert.ok(
+      Math.abs(roof.position[1] + roof.scale[1] / 2 - (r.balcony - 0.18)) <
+        1e-10,
+      "roof must meet the balcony without a vertical gap or slab penetration",
+    );
 });

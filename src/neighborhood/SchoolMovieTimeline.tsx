@@ -1,5 +1,8 @@
 import { useMemo } from "react";
-import { schoolFilmBellEvents } from "./schoolFilmSchedule";
+import {
+  schoolFilmBellEvents,
+  type SchoolFilmPart,
+} from "./schoolFilmSchedule";
 import { SchoolClassroomPOVShot } from "./SchoolClassroomPOVShot";
 import { SchoolAquariumShot } from "./SchoolAquariumShot";
 import { SchoolScheduledBells } from "./SchoolScheduledBells";
@@ -85,12 +88,14 @@ export const SchoolArrivalShot = Interactive.create({
 
 const EstablishInner = ({
   showAttribution = true,
+  afternoon = false,
 }: {
   showAttribution?: boolean;
+  afternoon?: boolean;
 }) => (
-  <SchoolStoryTime shot="establish">
+  <SchoolStoryTime shot={afternoon ? "afternoon-establish" : "establish"}>
     <HalleNeighborhoodScene
-      establishShot
+      establishShot={afternoon ? "afternoon" : true}
       showAttribution={showAttribution}
       socialSafeFrame
       azimuth={179}
@@ -119,12 +124,34 @@ export const SchoolEstablishShot = Interactive.create({
   },
 });
 
-const SchoolFilmAudio = () => {
+const AfternoonEstablishInner = ({
+  showAttribution = true,
+}: {
+  showAttribution?: boolean;
+}) => <EstablishInner afternoon showAttribution={showAttribution} />;
+/** A distinct connection keeps Studio drill-down on the afternoon clock/angle. */
+export const SchoolAfternoonEstablishShot = Interactive.create({
+  Component: AfternoonEstablishInner,
+  layout: "absolute-fill",
+  schema: {
+    showAttribution: {
+      type: "boolean",
+      default: true,
+      hiddenFromList: false,
+      description: "Source credits in standalone inspection",
+    },
+  },
+});
+
+export const SchoolFilmAudio = ({ part = 1 }: { part?: SchoolFilmPart }) => {
   const frame = useCurrentFrame(),
     { fps, durationInFrames } = useVideoConfig();
   const bells = useMemo(
-    () => schoolFilmBellEvents(fps, durationInFrames).map((e) => e.frame / fps),
-    [fps, durationInFrames],
+    () =>
+      schoolFilmBellEvents(fps, durationInFrames, part).map(
+        (e) => e.frame / fps,
+      ),
+    [fps, durationInFrames, part],
   );
   return (
     <>
@@ -134,14 +161,14 @@ const SchoolFilmAudio = () => {
           volume={schoolAudioGain(frame / fps, durationInFrames / fps, bells)}
         />
       </Track>
-      <Track name="School bells — scheduled lesson and break signals">
-        <SchoolScheduledBells />
+      <Track name="School bells — authored lesson signals">
+        <SchoolScheduledBells part={part} />
       </Track>
     </>
   );
 };
 
-/** Opening assembly. The remaining planned scenes are not yet authored. */
+/** Part 1: the original 34-second morning assembly, with one classroom bell. */
 export const SchoolMovieTimeline = ({
   showSafeArea = false,
 }: {
@@ -186,7 +213,6 @@ export const SchoolMovieTimeline = ({
           name="05 · Aquarium and Braille alphabet — 08:15 break"
           from={25 * fps}
           durationInFrames={9 * fps}
-          playBell={false}
           showAttribution={false}
         />
       </Track>

@@ -88,3 +88,12 @@ test("ambience ducking is continuous at both ends of a full bell recording", () 
       ) < 0.00005,
     );
 });
+
+test("removing the break bell also removes its duck; the two-part afternoon opening uses ambience only", () => {
+  const morning = schoolFilmBellEvents(30, 1020, 1).map((e) => e.frame / 30);
+  const afternoon = schoolFilmBellEvents(30, 330, 2).map((e) => e.frame / 30);
+  for (const t of [25, 28, 32])
+    assert.equal(schoolAudioGain(t, 34, morning), 0.32);
+  for (const t of [1, 3, 6, 10])
+    assert.equal(schoolAudioGain(t, 11, afternoon), 0.32);
+});

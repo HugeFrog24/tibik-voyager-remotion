@@ -11,6 +11,10 @@ import {
 import { pointInGroundPolygon } from "../src/neighborhood/schoolWestGroundsLayout.ts";
 import { westLandscapeLayout } from "../src/neighborhood/westLandscapeLayout.ts";
 import { groundSurfaceGeometry } from "../src/neighborhood/groundSurfaceGeometry.ts";
+import {
+  SCHOOL_NORTH,
+  ENTRANCE_PAVING,
+} from "../src/neighborhood/schoolNorthLayout.ts";
 
 const data: NeighborhoodData = JSON.parse(
   readFileSync("public/neighborhood/halle-oebisfelder/scene.json", "utf8"),
@@ -21,6 +25,37 @@ const before = digest(data),
   layout = northLandscapeLayout(data);
 const grassAt = (x: number, z: number) =>
   layout.lawns.some((p) => pointInGroundPolygon(x, z, p.polygon));
+
+test("both north entrance lawns meet the sidewalk without grass over the paving or bicycle pads", () => {
+  const point = (x: number, z: number) =>
+    [
+      SCHOOL_NORTH.origin[0] +
+        Math.cos(SCHOOL_NORTH.yaw) * x +
+        Math.sin(SCHOOL_NORTH.yaw) * z,
+      SCHOOL_NORTH.origin[2] -
+        Math.sin(SCHOOL_NORTH.yaw) * x +
+        Math.cos(SCHOOL_NORTH.yaw) * z,
+    ] as const;
+  for (const x of [-16, -14, -12, -8, 8, 12, 16, 20, 24]) {
+    for (const d of [0.001, 0.01, 0.1, 0.3])
+      assert.ok(
+        grassAt(...point(x, ENTRANCE_PAVING.sidewalkBack + d)),
+        `bare verge at ${x}, ${d}`,
+      );
+    assert.equal(
+      grassAt(...point(x, ENTRANCE_PAVING.sidewalkBack - 0.001)),
+      false,
+      `grass on sidewalk at ${x}`,
+    );
+  }
+  for (const x of [-5.35, 5.35])
+    assert.equal(grassAt(...point(x, -7)), false, "bike pad must stay clear");
+  assert.equal(
+    grassAt(...point(0, -8)),
+    false,
+    "main stair approach must stay clear",
+  );
+});
 
 test("lawn infill occupies the intended gardens and infield while retaining routes, courts, roofs and play beds", () => {
   for (const [x, z] of [

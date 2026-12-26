@@ -1,11 +1,11 @@
 # School short film
 
-The initial target was approximately 60 seconds at 1080 × 1920, 30 fps. All
-shot ideas are retained; duration can grow or the film can become two logical,
-self-contained parts. The current `HalleSchoolMovie` is the **34-second opening
-assembly**, containing the five
-completed shots below. Unfinished shots have not been filled with black frames
-or repeated footage. `HalleSchoolMovieSafeArea` shows the editing guides.
+The film now has two separate timelines at 1080 × 1920, 30 fps, with a budget
+of up to 60 seconds per part. Exactly 60 seconds remains an optional editorial
+target once more shots are authored. Part 1 keeps the original 34-second morning
+edit as `HalleSchoolMovie`; Part 2 is `HalleSchoolMoviePart2`, currently an
+11-second afternoon opening. Composition durations follow the completed shots.
+Each timeline has its own safe-area companion and six-second export chunk cache.
 
 | Shot                                     | Proposed seconds | State                                                                                                                  |
 | ---------------------------------------- | ---------------: | ---------------------------------------------------------------------------------------------------------------------- |
@@ -14,24 +14,29 @@ or repeated footage. `HalleSchoolMovieSafeArea` shows the editing guides.
 | Classroom 306 stair landing / door plate |                3 | Built: leftward camera turn with a centered plate close-up                                                             |
 | Classroom desk POV / chalkboard          |                9 | Built: seated P5 desk, restrained handheld pan, shared plush arms and the 07:30 bell                                    |
 | Aquarium and braille board               |                9 | Built: fixed-position handheld optical zoom, fish macro hold, then focus pull/pan to R/S/T letter detail                |
-| Aula dining / performer panorama         |                8 | Planned                                                                                                                |
+| Afternoon north entrance establishment   |                3 | Built: northeast school-side sidewalk angle at 13:00; starts Part 2                                                     |
+| Aula dining / performance-stage panorama  |                8 | Built: east cross-aisle operator pans from dining across the audience to the stage                                      |
 | Aula balcony facing performer            |                4 | Planned; retained as its own idea                                                                                      |
 | Turnhalle interior pan                   |                6 | Planned                                                                                                                |
 | Frog riding the courtyard swing          |                8 | Planned; requires a separate checked swing/contact animation                                                           |
 | South courtyard crane                    |                5 | Planned                                                                                                                |
 | Sportplatz pan                           |                5 | Planned                                                                                                                |
 
-These editorial allocations now sum to 70 seconds and remain a proposal,
-before any second establishment shot or transitions. Nothing is shortened or
-replaced to enforce the original target. A possible split is a morning part
-(arrival, classroom and aquarium), then an afternoon part with another school
-establishment, Aula, gym and outdoor activities. The split and extra establishment
-are editorial options, not authored footage. Scene timing and individual shot
-props live inline in `SchoolMovieTimeline.tsx`. The connected standalone shots
+Part 1 ends on the aquarium's Braille detail at story time 08:20. Part 2 restarts
+at 13:00 and retains Aula balcony, Turnhalle, swing, south courtyard and Sportplatz
+as planned additions. Their present allocations bring Part 2 to 39 seconds,
+leaving 21 seconds within its budget. Part 1 has 26 seconds of available capacity
+while its existing shots remain unchanged. Every earlier shot idea is retained.
+The two parts live under `Halle/Movie/Part-1-Morning` and `Part-2-Afternoon`;
+existing composition IDs remain registered once. Scene timing and individual
+shot props live inline in `SchoolMovieTimeline.tsx` and
+`SchoolAfternoonTimeline.tsx`. The connected standalone morning shots
 are `HalleSchoolEstablishShot`, `HalleSchoolArrivalShot`,
 `HalleSchoolClassroomEastDoorShot`, `HalleSchoolClassroomPOVShot` and
 `HalleSchoolAquariumShot`; double-click their
-clips to open them. Generated terrain, vegetation and character joints are one
+clips to open them. The afternoon shots are `HalleSchoolAfternoonEstablishShot`
+and `HalleSchoolAulaShot`; their distinct connections open the correct clock and
+camera in Studio. Generated terrain, vegetation and character joints are one
 procedural template per shot, rather than individually editable timeline clips.
 
 ## Framing and credits
@@ -105,7 +110,7 @@ contact-boundary continuity, random-seek determinism, source wall and fixture
 clearance, camera sightlines, portrait reserves and sidewalk camera placement.
 The remaining tests protect the existing school/vehicle geometry and the
 composition registry. The movie/shot/guide/landing compositions bring the
-registry to 188 unique IDs, including the seated POV and aquarium. Existing IDs are preserved; the arrival shot's
+registry to 192 unique IDs, including both parts and their connected shots. Existing IDs are preserved; the arrival shot's
 camera defaults were deliberately revised at the user's request.
 
 Local review renders and motion samples are under `outputs/school-movie-review/`
@@ -125,6 +130,7 @@ claim about a particular pupil's real timetable.
 | Stair landing / room 306 plate        | 07:28–07:30 |
 | Classroom, seated at the first bell   | 07:30–08:15 |
 | Aquarium / braille board during break | 08:15–08:20 |
+| Afternoon entrance establishment     | 13:00 hold  |
 | Aula lunch / performance              | 13:00–13:20 |
 | Aula balcony                          | 13:20–13:25 |
 | Turnhalle, seventh lesson             | 13:30–14:15 |
@@ -137,7 +143,11 @@ hours are skipped at cuts. Sun/sky, analog hands, digital scene time and bell
 events consume that mapping. Wind, gait and camera motion retain physical movie
 seconds. The current opening includes the classroom cut at second 16 / frame
 480: its clock and first-lesson bell start together at 07:30. The aquarium cut at
-second 25 / frame 750 starts at 08:15 with the end-of-lesson bell. See
+second 25 / frame 750 starts at 08:15 without a second bell or ambience duck.
+Part 2 has its own frame origin: a three-second 13:00 entrance hold, then the
+Aula panorama beginning at frame 90 / second 3. Its clock and lighting advance
+together through the proposed 13:00–13:20 lunch interval. The part-aware film
+planner deliberately omits the lunch boundary bell as well. See
 [the clock inventory](CLOCK_INVENTORY.md).
 
 ## Classroom landing shot
@@ -177,7 +187,8 @@ the subtle camera motion and character motion use movie seconds.
 ## Aquarium and Braille-board shot
 
 The nine-second shot follows the classroom at film second 25 / frame 750 and
-starts at story time 08:15. It lets the supplied bell finish naturally. The
+starts at story time 08:15, with ambience only. The earlier classroom bell has
+already finished before the cut. The
 camera begins diagonally with both subjects visible, then uses a substantial
 lens zoom to track a fish, before panning/refocusing to a few Braille letters.
 It stays in the existing first-floor
@@ -226,6 +237,27 @@ provides the broader German Braille context.
 This verification covers the alphabet board. The classroom brailler's unlabelled
 paper still contains repeated raised-dot samples rather than authored lesson text.
 
+## Afternoon opening
+
+Part 2's first three seconds use a separate northeast-sidewalk camera, at the
+same pedestrian eye height and with the full entrance stair inside the portrait
+safe frame. This re-establishes the building at 13:00 with the shared solar
+lighting; no arrival actor is included. The following eight-second Aula shot
+uses the original registered hall, furniture, stage and piano. A fixed operator
+in the east cross-aisle holds the dining view briefly, pans smoothly across the
+audience and settles on the performance stage. A fixed reflection probe keeps
+arbitrary seeks independent of the previous view. Clocks and exterior/interior
+daylight use the same `SchoolStoryTime` mapping. Undated inspections retain
+their earlier camera and lighting defaults.
+
+The present Part 2 is 330 frames / 11 seconds, without the still-planned balcony,
+gym and outdoor shots. `HalleSchoolMoviePart2SafeArea` shows the editing margins.
+Each new shot also has its own connected standalone inspection. Camera tests
+check operator/furniture clearance, stair/stage portrait framing and smooth
+angular motion. Native main/standalone and discontinuous-seek PNG comparisons
+match byte for byte; the morning classroom/aquarium stills retain their previous
+hashes. Current evidence is under `outputs/school-parts-review/`.
+
 ## Incremental export and quality review
 
 Export the first 15 seconds at native 1080 × 1920 / 30 fps:
@@ -238,6 +270,9 @@ This uses the Voyager workflow: muted H.264 video chunks followed by one
 continuous soundtrack mux, avoiding independently encoded audio joins. The
 chunks cover frames 0–179, 180–359 and 360–449. Omit `--seconds` for the whole
 current 34-second assembly (six chunks; the last ends at frame 1019).
+Use `--composition HalleSchoolMoviePart2` for the separate afternoon timeline;
+its current 330 frames use two chunks and a separate cache. Its independent
+event planner starts at 13:00 and does not inherit the morning bell.
 
 ```sh
 # Rerender only the last three seconds, reusing chunks 0 and 1:
@@ -335,7 +370,7 @@ and letter-detail PNGs match their main-timeline frames 825 and 990 byte for
 byte on fresh pages. The close-up also exposed a tail/body seam; a small caudal
 joint now closes it within the existing conservative fish collision envelope.
 
-The complete macro revision is now exported as `renders/school-movie-34s.mp4`
+The pre-split complete macro revision was exported as `renders/school-movie-34s.mp4`
 using six chunks (five six-second chunks and a final four-second chunk). Review
 artifacts are under `outputs/school-movie-34s-review/`. All 1,020 decoded native
 frames have regular timestamps and no duplicates. Thirteen fresh-page PNG
@@ -356,8 +391,36 @@ autofocus. The telephoto sweep is brisk; these checks do not certify every
 perceptual motion preference or subpixel shimmer. The final 1,632,000 audio
 samples have no interior silent windows or clipping, correlate 0.999935 with the
 reference mix, and preserve the bells at 16s and 25s. Audio was checked
-programmatically, without a listening claim. All 271 code tests, eight Python
+programmatically, without a listening claim. That pre-split review had 271 code tests, eight Python
 QA controls, lint/type checks, strict Knip and dependency checks pass.
+
+The initial two-part edit reused all six Part 1 picture chunks and replaced
+the continuous soundtrack mix to remove the 08:15 bell and its duck. Native
+decoded checksums confirm all 1,020 video frames are unchanged. The updated audio
+is compared with a one-bell PCM reference, including the aquarium interval on its
+own; it has no detected interior gaps or clipping. The existing MP4 now contains
+this revised mix. All 275 code tests, lint/types, strict Knip and dependency checks
+pass for the split. Part 2 has been reviewed in Studio and with native stills;
+it has not yet been exported as a new MP4.
+
+Two subsequent geometry corrections refine this split. The bare north verge
+measured about 40–63cm west of the entrance and 70–73cm east of it. Both lawn
+boundaries now meet the existing sidewalk edge; paving, bicycle pads, planting
+registrations and source terrain remain intact. Fresh native entrance views
+from both sides show the join. The Aula wardrobe canopy and its supports now
+reach the balcony underside at 2.67m above the hall floor, closing the roughly
+50cm gap while retaining the hook rail and footprint. Native dining frames
+show the direct connection. All 276 code tests, lint/types, strict Knip,
+dependency and publication checks pass. Only Part 1's outdoor chunks 0–2 are
+rebuilt for the lawn correction; later classroom/aquarium chunks retain their
+previously reviewed pictures and the single 07:30 bell mix.
+The three rebuilt chunks contain 540 frames: the unchanged optical-flow screen
+flags no flicker or motion candidates and finds no duplicates. All 1,020 native
+decoded timestamps remain regular, and frames 540–1019 match the previous export
+exactly. The continuous audio retains 1,632,000 samples, no interior silent
+10ms windows or clipping, and 0.99992 correlation with the one-bell reference.
+Current native geometry proofs and the detailed report are under
+`outputs/school-parts-review/`; earlier aquarium screening limits still apply.
 
 ## Classroom dressing
 

@@ -14,7 +14,9 @@ import { HalleNeighborhoodScene } from "./neighborhood/HalleNeighborhoodScene";
 import { SchoolGymScene } from "./neighborhood/SchoolGymScene";
 import { ClassroomScene } from "./neighborhood/ClassroomScene";
 import { AulaScene } from "./neighborhood/AulaScene";
-import { SchoolArrivalShot, SchoolEstablishShot, SchoolMovieTimeline } from "./neighborhood/SchoolMovieTimeline";
+import { SchoolArrivalShot, SchoolEstablishShot, SchoolAfternoonEstablishShot, SchoolMovieTimeline } from "./neighborhood/SchoolMovieTimeline";
+import { SchoolAfternoonTimeline } from "./neighborhood/SchoolAfternoonTimeline";
+import { SchoolAulaShot } from "./neighborhood/SchoolAulaShot";
 import { SchoolFloorScene } from "./neighborhood/SchoolFloorScene";
 
 type OutputSettings = Pick<
@@ -66,6 +68,7 @@ export const RemotionRoot = () => (
   <>
     <Folder name="Halle">
       <Folder name="Movie">
+        <Folder name="Part-1-Morning">
         <Composition id="HalleSchoolMovie" component={SchoolMovieTimeline} durationInFrames={1020} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: false }} />
         <Composition id="HalleSchoolMovieSafeArea" component={SchoolMovieTimeline} durationInFrames={1020} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: true }} />
         <Folder name="Shots">
@@ -73,7 +76,16 @@ export const RemotionRoot = () => (
           <Composition id="HalleSchoolArrivalShot" component={SchoolArrivalShot} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ frogScale: 0.27, craneHeight: 4.8, orbitDegrees: 60, showAttribution: true }} />
           <Composition id="HalleSchoolClassroomEastDoorShot" component={SchoolClassroomDoorShot} durationInFrames={90} fps={30} width={1080} height={1920} defaultProps={{ inspection: false, showAttribution: true }} />
           <Composition id="HalleSchoolClassroomPOVShot" component={SchoolClassroomPOVShot} durationInFrames={270} fps={30} width={1080} height={1920} defaultProps={{ showArms: true, playBell: true, showAttribution: true }} />
-          <Composition id="HalleSchoolAquariumShot" component={SchoolAquariumShot} durationInFrames={270} fps={30} width={1080} height={1920} defaultProps={{ playBell: true, showAttribution: true }} />
+          <Composition id="HalleSchoolAquariumShot" component={SchoolAquariumShot} durationInFrames={270} fps={30} width={1080} height={1920} defaultProps={{ showAttribution: true }} />
+        </Folder>
+        </Folder>
+        <Folder name="Part-2-Afternoon">
+          <Composition id="HalleSchoolMoviePart2" component={SchoolAfternoonTimeline} durationInFrames={330} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: false }} />
+          <Composition id="HalleSchoolMoviePart2SafeArea" component={SchoolAfternoonTimeline} durationInFrames={330} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: true }} />
+          <Folder name="Shots">
+            <Composition id="HalleSchoolAfternoonEstablishShot" component={SchoolAfternoonEstablishShot} durationInFrames={90} fps={30} width={1080} height={1920} defaultProps={{ showAttribution: true }} />
+            <Composition id="HalleSchoolAulaShot" component={SchoolAulaShot} durationInFrames={240} fps={30} width={1080} height={1920} defaultProps={{ showAttribution: true }} />
+          </Folder>
         </Folder>
       </Folder>
       <Composition

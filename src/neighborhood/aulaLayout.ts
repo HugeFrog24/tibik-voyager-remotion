@@ -123,18 +123,18 @@ export const AULA_SERVICE = {
   room: { west: 4.78, eastInset: 0.14, back: -4.1, front: -0.15, height: 2.18 },
   corridorDoor: { z: SERVICE_DOOR_AULA_Z, width: 1.04, height: 2.08 },
   doorPane: { width: 0.75, bottom: 0.93, height: 0.96 },
-  pillar: { x: 4.58, width: 0.38, depth: 0.38, height: 2.17 },
+  pillar: { x: 4.58, width: 0.38, depth: 0.38 },
   wardrobePavilion: {
     west: 0.23,
     east: 4.58,
     front: 1.22,
     postWidth: 0.3,
-    beamHeight: 2.09,
   },
 } as const;
-export const aulaWardrobePavilion = () => {
+export const aulaWardrobePavilion = (r: AulaRegistration) => {
   const p = AULA_SERVICE.wardrobePavilion,
-    height = AULA_SERVICE.pillar.height;
+    height = r.balcony - 0.18,
+    beamHeight = height - 0.17 / 2;
   const box = (
     x: number,
     y: number,
@@ -151,14 +151,14 @@ export const aulaWardrobePavilion = () => {
   const beams = [
     box(
       (p.west + p.east) / 2,
-      p.beamHeight,
+      beamHeight,
       p.front,
       p.east - p.west + 0.38,
       0.17,
       0.34,
     ),
     ...[p.west, p.east].map((x) =>
-      box(x, p.beamHeight, (p.front + 0.13) / 2, 0.28, 0.17, p.front + 0.2),
+      box(x, beamHeight, (p.front + 0.13) / 2, 0.28, 0.17, p.front + 0.2),
     ),
   ];
   return {
@@ -166,7 +166,7 @@ export const aulaWardrobePavilion = () => {
     beams,
     canopy: box(
       (p.west + p.east) / 2,
-      2.14,
+      height - 0.055 / 2,
       (p.front + 0.13) / 2,
       p.east - p.west,
       0.055,
