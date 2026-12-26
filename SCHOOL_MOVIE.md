@@ -2,8 +2,10 @@
 
 The classroom includes the requested [shared Clawd character](CLAWD.md) in the
 teacher's swivel chair at T1, facing the class with both square eyes visible to
-Tibik. The [hairless caped student](CAPE_STUDENT.md) occupies P1, the front desk
-in the right row. Both have seated contact poses and deterministic animation.
+Tibik. The [white-haired caped student](CAPE_STUDENT.md) occupies P1, the front desk
+in the right row, turning toward the teacher. Its longer twin plaits follow the
+head, its cape is longer, and chest/cape breathing retains planted hand contacts.
+Both characters have seated contact poses and deterministic animation.
 The characters are shared by the main film, standalone POV and classroom
 inspections without changing shot timings. Both main part timelines explicitly
 disable every shot's attribution overlay; standalone inspection credits and

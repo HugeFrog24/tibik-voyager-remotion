@@ -12,3 +12,22 @@ export const CAPE_STUDENT_HAND_RESTS = [-1, 1].map((side) => ({
   length: 0.3,
   width: 0.12,
 }));
+/** Heading from this occupied chair to the teacher/board in room coordinates. */
+export const classroomCapeStudentHeadYaw = (
+  desk: { x: number; z: number; yaw: number },
+  target: readonly [number, number],
+) => {
+  const c = Math.cos(desk.yaw),
+    s = Math.sin(desk.yaw);
+  const x =
+    desk.x +
+    c * CLASSROOM_CAPE_STUDENT.seatOffset +
+    s * CLASSROOM_CAPE_STUDENT.seatSide;
+  const z =
+    desk.z -
+    s * CLASSROOM_CAPE_STUDENT.seatOffset +
+    c * CLASSROOM_CAPE_STUDENT.seatSide;
+  const dx = target[0] - x,
+    dz = target[1] - z;
+  return Math.atan2(s * dx + c * dz, -(c * dx - s * dz));
+};

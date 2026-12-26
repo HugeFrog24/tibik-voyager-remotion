@@ -93,7 +93,7 @@ export const CapeStudentRigScene = Interactive.create({
       min: -3.1416,
       max: 3.1416,
       step: 0.01,
-      description: "View the hairless rig from any side",
+      description: "View the braided character rig from any side",
       hiddenFromList: false,
     },
   },

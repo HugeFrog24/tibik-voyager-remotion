@@ -3,7 +3,10 @@ import { ClassroomOfficeChair } from "./ClassroomOfficeChair";
 import { ClassroomStationery } from "./ClassroomStationery";
 import { ClassroomClawd } from "./ClassroomClawd";
 import { ClassroomCapeStudent } from "./ClassroomCapeStudent";
-import { CLASSROOM_CAPE_STUDENT } from "./classroomCapeStudentLayout";
+import {
+  CLASSROOM_CAPE_STUDENT,
+  classroomCapeStudentHeadYaw,
+} from "./classroomCapeStudentLayout";
 import { CLASSROOM_CLAWD } from "./classroomClawdLayout";
 import { SchoolWallClock } from "./SchoolWallClock";
 import { ClassroomTeachingTools } from "./ClassroomTeachingTools";
@@ -935,8 +938,10 @@ const TaskLamp = ({ equipment = false }: { equipment?: boolean }) => {
 
 const Desk = ({
   desk,
+  lookTarget,
 }: {
   desk: ReturnType<typeof classroomDesks>[number];
+  lookTarget: readonly [number, number];
 }) => {
   const b: Box[] = [],
     { depth: d, width: w } = desk,
@@ -1019,7 +1024,9 @@ const Desk = ({
       <ClassroomStationery desk={desk} />
       {desk.id === CLASSROOM_CLAWD.deskId ? <ClassroomClawd /> : null}
       {desk.id === CLASSROOM_CAPE_STUDENT.deskId ? (
-        <ClassroomCapeStudent />
+        <ClassroomCapeStudent
+          headYaw={classroomCapeStudentHeadYaw(desk, lookTarget)}
+        />
       ) : null}
       {desk.kind === "equipment" ? (
         <group name="Low-vision reading workstation">
@@ -1199,7 +1206,11 @@ export const ClassroomInterior = ({
         <Storage r={r} />
         <NorthDetails r={r} cutaway={cutaway} />
         {classroomDesks(r).map((d) => (
-          <Desk desk={d} key={d.id} />
+          <Desk
+            desk={d}
+            key={d.id}
+            lookTarget={[0.8, classroomBoardZ(r) + 0.42]}
+          />
         ))}
         {!standalone ? (
           <>

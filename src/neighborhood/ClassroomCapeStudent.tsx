@@ -2,7 +2,7 @@ import { useCurrentFrame, useVideoConfig } from "remotion";
 import { CapeStudent } from "../characters/CapeStudent";
 import { CLASSROOM_CAPE_STUDENT as seat } from "./classroomCapeStudentLayout";
 
-export const ClassroomCapeStudent = () => {
+export const ClassroomCapeStudent = ({ headYaw }: { headYaw: number }) => {
   const frame = useCurrentFrame(),
     { fps } = useVideoConfig();
   return (
@@ -10,7 +10,12 @@ export const ClassroomCapeStudent = () => {
       position={[seat.seatOffset, 0, seat.seatSide]}
       rotation={[0, seat.yaw, 0]}
     >
-      <CapeStudent seated seatHeight={seat.seatTop} timeSeconds={frame / fps} />
+      <CapeStudent
+        seated
+        seatHeight={seat.seatTop}
+        timeSeconds={frame / fps}
+        headYaw={headYaw}
+      />
     </group>
   );
 };

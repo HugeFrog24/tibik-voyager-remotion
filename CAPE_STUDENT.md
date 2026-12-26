@@ -1,25 +1,32 @@
-# Caped student · reusable hairless rig
+# Caped student · reusable braided rig
 
 This original procedural model interprets the user's supplied turnaround:
-dark bare oval head, pale collar, orange open cape, gold edge and tassels,
+dark stylized face, pale collar, orange open cape, gold edge and tassels,
 burgundy robe, pale lower hem and trousers, dark mittens and shoes, and five
 pale diamonds down the cape's back. No external mesh, texture or character asset
 was imported. It is an inspired interpretation rather than an exact game asset.
-Hair and facial details are deferred; the head currently remains smooth and bare.
+The two later hair references supply the white bob, pointed fringe, swept crown
+tuft and twin plaits with cyan ties and flared white ends. The plaits were then
+lengthened about 15% with their scalp roots fixed. Facial details remain deferred.
 
 `src/characters/CapeStudent.tsx` wraps a real eighteen-bone Three.js skeleton and
 skinned mesh. The pelvis, spine, chest, neck/head, shoulders, elbows, wrists,
-hips, knees and ankles can be posed independently. `hairAnchor` is an empty child
-of the head at its crown, ready for the later hair pass. Units are metres;
+hips, knees and ankles can be posed independently. `hairAnchor` holds the bob,
+fringe and tuft directly under the head. Fourteen additional braid joints keep
+the plaits attached while their free ends settle back over the shoulders, with
+bounded secondary sway and preserved link lengths. Units are metres;
 local +Z faces forward. Standing origin is the floor. Seated pose follows the
 `seatHeight` prop in that same floor-relative coordinate system.
 
-The public component accepts `seated`, `timeSeconds`, `wave`, `scale` and
-`seatHeight`. The exported factory/pose functions expose the skeleton for future
+The public component accepts `seated`, `timeSeconds`, `wave`, `scale`,
+`seatHeight` and `headYaw`. The exported factory/pose functions expose the skeleton for future
 animations. `CapeStudentRig` provides orbit, seated and wave controls. Pose
 updates overwrite every bone transform, cloth morph and bounding volume from
-rest data, using movie seconds. Torso breathing and small head motion use no
-browser clock or accumulated simulation. The sitting morph folds the lower robe
+rest data, using movie seconds. A shared 4.2-second breathing cycle expands the
+torso and gently lifts/expands the cape, its trim and ornaments. The hands stay
+planted. Hair motion, breathing and head motion use no browser clock or
+accumulated simulation. The cape now drops 0.44m from its collar, about 31% longer
+than its first version. The sitting morph folds the lower robe
 onto the lap and draws the cape's back clear of the chair; the standing pose
 retains its fuller silhouette and pale underskirt.
 
@@ -33,18 +40,28 @@ the desk's inner side, with the table and task lamp retained. Both palms rest on
 the desktop, knees bend over the chair front and shoes hang above the floor.
 The cape and skirt clear the backrest and desk shelf. The stationery packer
 reserves both hand/forearm zones and retains one pupil pencil case.
+The classroom heading is calculated from this chair toward the teacher's desk:
+about 44.4 degrees, with the original small head motion retained. Hair roots
+follow that turn; the braid ends drape toward the shoulders instead of rotating
+through the cape or chair back.
 
 Open [the classroom inspection](http://localhost:3000/HalleClassroomCapeStudent),
 [the reusable rig](http://localhost:3000/CapeStudentRig), or
 [Tibik's existing POV](http://localhost:3000/HalleSchoolClassroomPOVShot).
 The model also appears in the shared full-school classroom.
 
-Local verification is under `outputs/cape-student-review/`: native front/back,
+The initial rig verification is under `outputs/cape-student-review/`: native front/back,
 seated/wave, classroom and POV PNGs, with standalone/main and discontinuous-seek
 hash comparisons. Tests validate normalized skinning, independent articulation,
-an empty hair anchor, actual posed triangles against desk/chair solids at
+head attachment, actual posed triangles against desk/chair solids at
 breathing extremes, stationary tabletop contacts, deterministic posing/bounds,
-and stationery clearance. All 292 tests, lint/types, strict Knip, dependency and
+and stationery clearance. The hair/longer-cape review is under
+`outputs/cape-student-hair-review/`. A spatial triangle sweep checks every one of
+the 270 seated POV frames, plus 85 standing/wave poses, against the actual collar
+and cape triangles with a conservative 1mm separation reserve and the chair
+back. Head attachment, braid length, seek determinism and breathing deformation
+also have regression checks. Native main/standalone and repeated-seek midpoint
+PNGs match byte for byte. All 295 tests, lint/types, strict Knip, dependency and
 publication checks pass. Shot timings and existing composition IDs/defaults
 remain intact. Both main films keep credits hidden while inspections keep their
 labels. This pass creates no replacement MP4.

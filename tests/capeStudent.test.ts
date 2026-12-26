@@ -35,13 +35,14 @@ const inWorld = (v: Vector3) =>
     desk.z - Math.sin(desk.yaw) * v.x + Math.cos(desk.yaw) * v.z,
   ]);
 
-test("the shared cape student has normalized skinning, articulated limbs and an empty future hair anchor", () => {
+test("the shared cape student has normalized skinning, articulated limbs and head-attached hair", () => {
   const r = createCapeStudentRig();
   try {
     assert.ok(r.mesh.isSkinnedMesh);
     assert.equal(r.skeleton.bones.length, 18);
     assert.equal(r.bones.hairAnchor.parent, r.bones.head);
-    assert.equal(r.bones.hairAnchor.children.length, 0);
+    assert.equal(r.hair.root.parent, r.bones.hairAnchor);
+    assert.ok(r.hair.root.getObjectByName("Hair cap attached to head"));
     const weights = r.mesh.geometry.getAttribute("skinWeight"),
       indices = r.mesh.geometry.getAttribute("skinIndex");
     for (let i = 0; i < weights.count; i++) {

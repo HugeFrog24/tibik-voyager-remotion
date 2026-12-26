@@ -15,6 +15,7 @@ import {
   Vector3,
 } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { createCapeStudentHair } from "./capeStudentHair.ts";
 
 export const CAPE_STUDENT = {
   seatHeight: 0.452,
@@ -25,6 +26,8 @@ export const CAPE_STUDENT = {
   palmRadius: 0.025,
   forearmContactRadius: 0.04,
   desktop: 0.764,
+  capeDrop: 0.44,
+  breathSeconds: 4.2,
   colors: {
     cape: "#ed8434",
     lining: "#9b3c30",
@@ -38,8 +41,7 @@ export const CAPE_STUDENT = {
 type Skin = Array<[string, number]>;
 type Point = [number, number, number];
 type Deform = (p: Vector3, index: number) => Vector3;
-/** Local +Z is the face. The reference's dark oval is a bare stylized head,
- * with an explicit crown attachment for the later hair pass. Metre scale. */
+/** Local +Z is the face; head-attached bob and articulated plaits. Metre scale. */
 export const createCapeStudentRig = () => {
   const bones: Record<string, Bone> = {},
     order: Bone[] = [];
@@ -150,8 +152,8 @@ export const createCapeStudentRig = () => {
     undefined,
     (p) => {
       const bulge = Math.max(0, 1 - Math.abs(p.y - 0.735) / 0.215);
-      p.x *= 1 + 0.012 * bulge;
-      p.z *= 1 + 0.025 * bulge;
+      p.x *= 1 + 0.025 * bulge;
+      p.z *= 1 + 0.05 * bulge;
       return p;
     },
   );
@@ -287,25 +289,45 @@ export const createCapeStudentRig = () => {
     const back = seated && Math.cos(a) < 0 ? 1 - 0.46 * v : 1;
     return [
       Math.sin(a) * (0.11 + v * 0.2 + ripple + lift),
-      0.965 - v * 0.335,
+      0.965 - v * CAPE_STUDENT.capeDrop,
       Math.cos(a) * (r + lift) * back,
     ];
+  };
+  const breatheCape: Deform = (p) => {
+    const height = Math.max(
+      0,
+      Math.min(
+        1,
+        (p.y - (0.965 - CAPE_STUDENT.capeDrop)) / CAPE_STUDENT.capeDrop,
+      ),
+    );
+    const profile = 0.85 * Math.sin(Math.PI * height) + 0.15 * height;
+    p.x *= 1 + 0.022 * profile;
+    p.z *= 1 + 0.04 * profile;
+    p.y += 0.003 * profile;
+    return p;
   };
   const cape = (start: number, end: number, lift: number, color: string) => {
     const g = grid(64, 12, (u, v) =>
       capePoint(u, start + v * (end - start), false, lift),
     );
-    add(g, color, clothSkin, (p, i) => {
-      const uv = g.getAttribute("uv");
-      return p.set(
-        ...capePoint(
-          uv.getX(i),
-          start + uv.getY(i) * (end - start),
-          true,
-          lift,
-        ),
-      );
-    });
+    add(
+      g,
+      color,
+      clothSkin,
+      (p, i) => {
+        const uv = g.getAttribute("uv");
+        return p.set(
+          ...capePoint(
+            uv.getX(i),
+            start + uv.getY(i) * (end - start),
+            true,
+            lift,
+          ),
+        );
+      },
+      breatheCape,
+    );
   };
   cape(0, 1, 0, c.cape);
   cape(0.91, 1, 0.0015, c.trim);
@@ -318,8 +340,12 @@ export const createCapeStudentRig = () => {
       anchor[1] - 0.027,
       anchor[2],
     );
-    add(tassel, c.trim, clothSkin, (p) =>
-      p.add(new Vector3(...target).sub(new Vector3(...anchor))),
+    add(
+      tassel,
+      c.trim,
+      clothSkin,
+      (p) => p.add(new Vector3(...target).sub(new Vector3(...anchor))),
+      breatheCape,
     );
   }
   for (let j = 0; j < 5; j++) {
@@ -341,14 +367,18 @@ export const createCapeStudentRig = () => {
     g.setAttribute("uv", new Float32BufferAttribute(uv.flat(), 2));
     g.setIndex([0, 1, 2, 0, 2, 3]);
     g.computeVertexNormals();
-    add(g, c.white, clothSkin, (p, i) =>
-      p.set(...capePoint(uv[i][0], uv[i][1], true, 0.0025)),
+    add(
+      g,
+      c.white,
+      clothSkin,
+      (p, i) => p.set(...capePoint(uv[i][0], uv[i][1], true, 0.0025)),
+      breatheCape,
     );
   }
   const geometry = mergeGeometries(parts, true)!;
   parts.forEach((g) => g.dispose());
   const mesh = new SkinnedMesh(geometry, materials);
-  mesh.name = "Cape student — shared skinned rig (hair deferred)";
+  mesh.name = "Cape student — shared skinned rig with white twin braids";
   mesh.add(bones.pelvis);
   mesh.updateMatrixWorld(true);
   const skeleton = new Skeleton(order);
@@ -356,15 +386,18 @@ export const createCapeStudentRig = () => {
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   const rest = order.map((b) => b.position.clone());
+  const hair = createCapeStudentHair(bones.hairAnchor);
   return {
     mesh,
     skeleton,
     bones,
     rest,
+    hair,
     dispose: () => {
       geometry.dispose();
       palette.forEach((m) => m.dispose());
       skeleton.dispose();
+      hair.dispose();
     },
   };
 };
@@ -378,11 +411,13 @@ export const poseCapeStudent = (
     seconds = 0,
     wave = false,
     seatHeight = CAPE_STUDENT.seatHeight,
+    headYaw = 0,
   }: {
     seated?: boolean;
     seconds?: number;
     wave?: boolean;
     seatHeight?: number;
+    headYaw?: number;
   },
 ) => {
   rig.skeleton.bones.forEach((b, i) => {
@@ -412,12 +447,13 @@ export const poseCapeStudent = (
   }
   b.head.rotation.set(
     0.012 * Math.sin(seconds * 0.8),
-    0.025 * Math.sin(seconds * 0.6),
+    headYaw + 0.025 * Math.sin(seconds * 0.6),
     0,
   );
+  rig.hair.pose(seconds, seated, b.head.quaternion);
   mesh.morphTargetInfluences![0] = seated ? 1 : 0;
   mesh.morphTargetInfluences![1] =
-    (1 - Math.cos((seconds * Math.PI * 2) / 4.2)) / 2;
+    (1 - Math.cos((seconds * Math.PI * 2) / CAPE_STUDENT.breathSeconds)) / 2;
   mesh.updateMatrixWorld(true);
   rig.skeleton.update();
   mesh.computeBoundingSphere();
