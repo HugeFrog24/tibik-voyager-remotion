@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo } from "react";
 import { useThree } from "@react-three/fiber";
-import { useCurrentFrame } from "remotion";
+import { getInputProps, useCurrentFrame } from "remotion";
+import { opticalSurfaceInventory } from "./opticalSurfaceInventory";
 import {
   CubeCamera,
   HalfFloatType,
@@ -139,6 +140,11 @@ export const SceneReflections = ({
       gl.autoClearDepth = oldClearDepth;
       gl.autoClearStencil = oldClearStencil;
     }
+    if (getInputProps().__opticalAudit === true)
+      console.log(
+        "OPTICAL_SURFACE_INVENTORY:" +
+          JSON.stringify({ frame, rows: opticalSurfaceInventory(scene) }),
+      );
   }, [
     resources,
     gl,

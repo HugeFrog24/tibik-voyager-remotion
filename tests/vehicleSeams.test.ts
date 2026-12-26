@@ -102,17 +102,37 @@ for (const spec of PARKING_VEHICLE_SPECS)
           edge = z.clone().sub(a),
           out = edge.clone().cross(normal).normalize();
         if (out.dot(a.clone().lerp(z, 0.5).sub(center)) < 0) out.negate();
-        for (let i = 1; i < 20; i++)
+        // Include submillimetre corner approaches, where UHD can expose a
+        // crack that the coarser 5% edge samples would miss.
+        for (const t of [
+          0.0001,
+          0.001,
+          0.002,
+          0.005,
+          0.01,
+          0.02,
+          0.03,
+          0.04,
+          ...Array.from({ length: 19 }, (_, i) => (i + 1) / 20),
+          0.96,
+          0.97,
+          0.98,
+          0.99,
+          0.995,
+          0.998,
+          0.999,
+          0.9999,
+        ])
           for (const offset of [
             -0.012, -0.004, -0.001, 0, 0.001, 0.004, 0.012,
           ]) {
             const q = a
               .clone()
-              .addScaledVector(edge, i / 20)
+              .addScaledVector(edge, t)
               .addScaledVector(out, offset);
             if (!within(q)) continue;
             row.rays++;
-            if (!hit(q)) row.misses.push(`${pi}/${e}/${i / 20}/${offset}`);
+            if (!hit(q)) row.misses.push(`${pi}/${e}/${t}/${offset}`);
           }
       }
       row.positiveControlRays++;
@@ -134,7 +154,7 @@ for (const spec of PARKING_VEHICLE_SPECS)
       ...Object.values(model.wheel),
     ])
       g?.dispose();
-    assert.ok(row.rays > 3100, "adequate edge sampling");
+    assert.ok(row.rays > 5700, "adequate edge and corner sampling");
     assert.deepEqual(
       row.misses,
       [],

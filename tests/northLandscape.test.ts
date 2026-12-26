@@ -83,10 +83,11 @@ test("lawn infill occupies the intended gardens and infield while retaining rout
   // Refreshed for the enlarged west bed/lawn, connected garden paths,
   // the north path terminating at the newly modeled street sidewalk, and the
   // user's two rectangular western sand borders (original image picks retained).
+  // Am Gastronom's curved mouth/access road now also excludes the old lawn.
   // Route clearance and the requested new lawn area have geometric regressions.
   assert.equal(
     digest(westLandscapeLayout(data).grass),
-    "1ab61e892f7a6c126b0b033ba5ffd2b8744470afeecb52a1a4d60733eba77cdd",
+    "a5de72422b8f6c93a654f064e8b4febab5489867492222f627ff7680fa090ce2",
     "west-lawn triangles changed outside the approved garden revision",
   );
 });
@@ -98,8 +99,13 @@ test("new canopy roots use registered source pixels and source terrain, remain d
     assert.equal(y, terrainSurfaceHeight(data, x, z));
     assert.ok(Math.abs((x + 250) * 5 - t.registration.pixel[0]) < 1e-8);
     assert.ok(Math.abs((z + 250) * 5 - t.registration.pixel[1]) < 1e-8);
-    assert.ok(grassAt(x, z) || northBackgroundPaths().some((p) =>
-      p.kind === "soil" && pointInGroundPolygon(x, z, p.polygon)), t.id);
+    assert.ok(
+      grassAt(x, z) ||
+        northBackgroundPaths().some(
+          (p) => p.kind === "soil" && pointInGroundPolygon(x, z, p.polygon),
+        ),
+      t.id,
+    );
     assert.ok(
       !data.trees.some(
         (p) => Math.hypot(p.position[0] - x, p.position[2] - z) < 3,

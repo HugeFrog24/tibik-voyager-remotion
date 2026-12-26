@@ -29,6 +29,7 @@ import { FordTransit } from "./FordTransit";
 import { NestSwing } from "./NestSwing";
 import { WestYardFixtures } from "./WestYardFixtures";
 import { applyAulaCellarCut } from "./aulaCellarLayout";
+import { applyTransitGlassShadow } from "./transitGlassShadow";
 import {
   WEST_GROUNDS_MATERIALS,
   WEST_SAND_AREAS,
@@ -268,9 +269,9 @@ export const SchoolWestGrounds = ({ data, swingSeconds }: { data: NeighborhoodDa
   return (
     <group name="Registered west forecourt paving and two sand areas">
       <WestLandscape data={data} />
-      <mesh geometry={surfaces.junctions} receiveShadow name="White plus-shaped schoolyard junctions"><meshStandardMaterial vertexColors roughness={.96}/></mesh>
+      <mesh geometry={surfaces.junctions} receiveShadow name="White plus-shaped schoolyard junctions"><meshStandardMaterial vertexColors roughness={.96} customProgramCacheKey={()=>"transit-glass-paving-v1"} onBeforeCompile={shader=>applyTransitGlassShadow(shader,data)}/></mesh>
       <mesh geometry={surfaces.bed} receiveShadow>
-        <meshStandardMaterial vertexColors roughness={1} customProgramCacheKey={()=>"aula-cellar-paving-bed-v1"} onBeforeCompile={shader=>applyAulaCellarCut(shader,data)}/>
+        <meshStandardMaterial vertexColors roughness={1} customProgramCacheKey={()=>"aula-cellar-paving-bed-transit-v2"} onBeforeCompile={shader=>{applyAulaCellarCut(shader,data);applyTransitGlassShadow(shader,data);}}/>
       </mesh>
       {(["slab", "sett", "brick"] as const).map((material) => (
         <mesh key={material} geometry={surfaces[material]} receiveShadow>
@@ -280,8 +281,8 @@ export const SchoolWestGrounds = ({ data, swingSeconds }: { data: NeighborhoodDa
             metalness={0}
             bumpMap={grain}
             bumpScale={material === "slab" ? 0.0015 : 0.003}
-            customProgramCacheKey={()=>"aula-cellar-paving-v1"}
-            onBeforeCompile={shader=>applyAulaCellarCut(shader,data)}
+            customProgramCacheKey={()=>"aula-cellar-paving-transit-v2"}
+            onBeforeCompile={shader=>{applyAulaCellarCut(shader,data);applyTransitGlassShadow(shader,data);}}
           />
         </mesh>
       ))}

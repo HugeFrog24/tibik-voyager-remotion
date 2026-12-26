@@ -19,6 +19,7 @@ import {
 } from "../src/neighborhood/neighborhoodData.ts";
 import { groundSurfaceGeometry } from "../src/neighborhood/groundSurfaceGeometry.ts";
 import { westLandscapeLayout } from "../src/neighborhood/westLandscapeLayout.ts";
+import { plantedTreePose } from "../src/neighborhood/treeRootCorrections.ts";
 import {
   planterPoint,
   WEST_PLANTERS,
@@ -206,7 +207,11 @@ test("lawn geometry follows terrain and is cut away from every path, sandbox and
     }
   assert.ok(layout.trees.length >= 12);
   for (const tree of layout.trees) {
-    assert.ok(layout.isGrass(tree.position[0], tree.position[2]));
+    const root = plantedTreePose(data, {
+      ...tree,
+      id: `west-${tree.id}`,
+    }).position;
+    assert.ok(layout.isGrass(root[0], root[2]));
     assert.ok(tree.height > 3 && tree.height < 35);
     assert.ok(
       Math.abs(tree.position[0] - (tree.aerialPixel[0] - 1250) * 0.2) < 0.001,
@@ -240,7 +245,9 @@ test("rotated paths closely surround both beds without paving through their inte
         assert.ok(
           zones.some(
             (q) =>
-              q.gridYaw !== undefined && Math.abs(Math.sin(2*(q.gridYaw-bed.yaw)))<1e-8 && pointInGroundPolygon(...p, q.polygon),
+              q.gridYaw !== undefined &&
+              Math.abs(Math.sin(2 * (q.gridYaw - bed.yaw))) < 1e-8 &&
+              pointInGroundPolygon(...p, q.polygon),
           ),
           "missing snug rotated border",
         );

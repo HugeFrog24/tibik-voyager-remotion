@@ -44,9 +44,10 @@ if (
 let browser;
 try {
   browser = await openBrowser("chrome", { chromiumOptions: { gl } });
-  const inputProps = args.includes("--audit-geometry")
-    ? { __geometryAudit: true }
-    : {};
+  const inputProps = {
+    ...(args.includes("--audit-geometry") ? { __geometryAudit: true } : {}),
+    ...(args.includes("--audit-optics") ? { __opticalAudit: true } : {}),
+  };
   const dimension = (flag) => (args.includes(flag) ? value(flag) : null);
   const composition = resolveRenderComposition(
     await selectComposition({
@@ -64,10 +65,14 @@ try {
     serveUrl,
     composition,
     inputProps,
-    ...(args.includes("--audit-geometry")
+    ...(args.includes("--audit-geometry") || args.includes("--audit-optics")
       ? {
           onBrowserLog: ({ text }) => {
-            if (text.startsWith("RENDER_GEOMETRY_AUDIT:")) console.log(text);
+            if (
+              text.startsWith("RENDER_GEOMETRY_AUDIT:") ||
+              text.startsWith("OPTICAL_SURFACE_INVENTORY:")
+            )
+              console.log(text);
           },
         }
       : {}),
