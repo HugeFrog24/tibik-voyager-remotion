@@ -13,7 +13,9 @@ export const schoolDrumDance = (seconds: number) => {
   });
   return {
     hipOffset: [0.075 * sway, -0.024 - 0.028 * pulse, 0] as const,
-    hipRoll: 0.1 * sway,
+    // Lean with the lateral weight shift: +Z roll would send the upper body
+    // the other way, cancelling the head tilt and pushing the hem off the knee.
+    hipRoll: -0.1 * sway,
     headNod: 0.23 * pulse,
     headTilt: -0.09 * sway,
   };

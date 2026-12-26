@@ -257,11 +257,14 @@ export const createCapeStudentRig = () => {
   };
   const robe = (u: number, v: number): Point => {
     const a = u * Math.PI * 2,
-      scallop = 0.008 * Math.cos(a * 8) * v ** 3;
+      scallop = 0.008 * Math.cos(a * 8) * v ** 3,
+      // Small lower-skirt ease keeps the bent knee capsules inside the fabric.
+      // The seated lap morph still uses its existing fitted target geometry.
+      ease = 0.006 * v ** 2;
     return [
-      Math.sin(a) * (0.145 + v * 0.075),
+      Math.sin(a) * (0.145 + v * 0.075 + ease),
       0.6 - 0.3 * v + scallop,
-      Math.cos(a) * (0.1 + v * 0.07),
+      Math.cos(a) * (0.1 + v * 0.07 + ease),
     ];
   };
   const foldRobe: Deform = (p, i) => {
