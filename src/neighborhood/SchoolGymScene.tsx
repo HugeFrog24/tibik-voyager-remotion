@@ -2,34 +2,63 @@ import { useSchoolData } from "./useSchoolData";
 import { useLayoutEffect, useMemo } from "react";
 import { useThree } from "@react-three/fiber";
 import { ThreeCanvas } from "@remotion/three";
-import { AbsoluteFill, Interactive, useVideoConfig } from "remotion";
-import { PCFShadowMap } from "three";
+import {
+  AbsoluteFill,
+  Interactive,
+  useVideoConfig,
+  useCurrentFrame,
+} from "remotion";
+import { PCFShadowMap, PerspectiveCamera, Object3D } from "three";
 import type { NeighborhoodData } from "./neighborhoodData";
 import { gymCameras, gymRegistration, gymWorldPoint } from "./schoolGymLayout";
 import { SchoolGymInterior } from "./SchoolGymInterior";
 import { SceneReflections } from "./SceneReflections";
+import { schoolGymShotCamera } from "./schoolGymShotLayout";
+import { SOCIAL_SAFE_FRAME } from "../socialSafeFrame";
+import { useSchoolStoryTime } from "./SchoolStoryTime";
+import { solarLighting } from "./solarLighting";
 
 type GymSceneProps = {
   view: "north" | "south" | "wall" | "map";
   lightsOn: boolean;
   showLegend: boolean;
+  movieShot?: boolean;
 };
 
 const GymCamera = ({
   data,
   view,
+  movieShot,
 }: {
   data: NeighborhoodData;
   view: GymSceneProps["view"];
+  movieShot: boolean;
 }) => {
   const { camera } = useThree();
+  const frame = useCurrentFrame(),
+    { fps, width, height } = useVideoConfig();
   useLayoutEffect(() => {
     const r = gymRegistration(data),
-      c = gymCameras(r, view);
+      c = movieShot ? schoolGymShotCamera(r, frame / fps) : gymCameras(r, view);
     camera.position.copy(gymWorldPoint(r, c.eye));
+    camera.up.set(0, 1, 0);
     camera.lookAt(gymWorldPoint(r, c.target));
+    if (camera instanceof PerspectiveCamera) {
+      camera.fov = c.fov;
+      if (movieShot)
+        camera.setViewOffset(
+          width,
+          height,
+          (0.5 - SOCIAL_SAFE_FRAME.centerX) * width,
+          (0.5 - SOCIAL_SAFE_FRAME.centerY) * height,
+          width,
+          height,
+        );
+      else if (camera.view?.enabled) camera.clearViewOffset();
+      camera.updateProjectionMatrix();
+    }
     camera.updateMatrixWorld();
-  }, [camera, data, view]);
+  }, [camera, data, view, movieShot, frame, fps, width, height]);
   return null;
 };
 
@@ -37,6 +66,7 @@ export const SchoolGymScene = ({
   view,
   lightsOn,
   showLegend,
+  movieShot = false,
 }: GymSceneProps) => {
   const { width, height } = useVideoConfig();
   const data = useSchoolData(
@@ -44,6 +74,17 @@ export const SchoolGymScene = ({
     "Turnhalle data",
   );
   const room = useMemo(() => (data ? gymRegistration(data) : null), [data]);
+  const story = useSchoolStoryTime(),
+    sunTarget = useMemo(() => new Object3D(), []);
+  const sun =
+    movieShot && story && data
+      ? solarLighting(
+          story.instant,
+          data.center.lat,
+          data.center.lon,
+          data.gridNorthConvergenceDegrees,
+        )
+      : null;
   const focus = room
     ? gymWorldPoint(room, [room.width / 2, 2, room.length / 2])
     : null;
@@ -64,16 +105,29 @@ export const SchoolGymScene = ({
             attach="background"
             args={[view === "map" ? "#e7e6df" : "#d5e0dd"]}
           />
-          <GymCamera data={data} view={view} />
+          <GymCamera data={data} view={view} movieShot={movieShot} />
           <ambientLight
             intensity={view === "map" ? 1.0 : 0.35}
             color="#f0f0dc"
           />
-          <hemisphereLight args={["#e4f0f2", "#8a8067", 0.5]} />
+          <hemisphereLight
+            args={["#e4f0f2", "#8a8067", sun?.hemisphereIntensity ?? 0.5]}
+          />
+          {sun ? <primitive object={sunTarget} position={focus} /> : null}
           <directionalLight
-            position={[focus.x + 18, focus.y + 20, focus.z - 8]}
-            target-position={[focus.x, focus.y, focus.z]}
-            intensity={1.1}
+            position={
+              sun
+                ? [
+                    focus.x + sun.direction[0] * 20,
+                    focus.y + sun.direction[1] * 20,
+                    focus.z + sun.direction[2] * 20,
+                  ]
+                : [focus.x + 18, focus.y + 20, focus.z - 8]
+            }
+            {...(sun
+              ? { target: sunTarget }
+              : { "target-position": [focus.x, focus.y, focus.z] })}
+            intensity={sun?.directIntensity ?? 1.1}
             color="#ffefcf"
             castShadow
             shadow-mapSize={[2048, 2048]}
@@ -92,7 +146,13 @@ export const SchoolGymScene = ({
             cutaway={view === "map"}
             lightsOn={lightsOn}
           />
-          <SceneReflections />
+          <SceneReflections
+            probePosition={
+              movieShot
+                ? gymWorldPoint(room, schoolGymShotCamera(room, 0).eye)
+                : undefined
+            }
+          />
         </ThreeCanvas>
       ) : null}
       {showLegend ? (

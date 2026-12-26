@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { schoolAudioGain } from "../src/schoolFilmAudio.ts";
+import { schoolAudioGain, schoolBellEnvelope } from "../src/schoolFilmAudio.ts";
 import { schoolFilmBellEvents } from "../src/neighborhood/schoolFilmSchedule.ts";
 import { SCHOOL_BELL_DURATION_SECONDS } from "../src/neighborhood/schoolBellSchedule.ts";
 
@@ -96,4 +96,38 @@ test("removing the break bell also removes its duck; the two-part afternoon open
     assert.equal(schoolAudioGain(t, 34, morning), 0.32);
   for (const t of [1, 3, 6, 10])
     assert.equal(schoolAudioGain(t, 11, afternoon), 0.32);
+});
+
+test("an assembly ending inside the gym bell fades only its tail, while complete rings keep their original level", () => {
+  const gymEnvelope = schoolBellEnvelope(6);
+  assert.equal(gymEnvelope.fadeOut, 0.25);
+  for (const t of [0, 1, 3, 5.75]) assert.equal(gymEnvelope.gain(t), 1);
+  assert.equal(gymEnvelope.gain(5.875), 0.5);
+  assert.equal(gymEnvelope.gain(6), 0);
+  for (const duration of [SCHOOL_BELL_DURATION_SECONDS, 9, 18]) {
+    const fullEnvelope = schoolBellEnvelope(duration);
+    assert.equal(fullEnvelope.fadeOut, 0);
+    for (const t of [0, 3, 6, 8]) assert.equal(fullEnvelope.gain(t), 1);
+  }
+  const bed = wav("public/audio/school-opening-placeholder.wav"),
+    bell = wav("public/neighborhood/halle-oebisfelder/school-bell.wav");
+  let peak = 0;
+  for (let i = 0; i < 6 * bell.rate; i++) {
+    const t = i / bell.rate,
+      f = (15 + t) * bed.rate,
+      lo = Math.floor(f),
+      blend = f - lo;
+    for (let ch = 0; ch < 2; ch++) {
+      const ambient =
+        bed.sample(lo, ch) * (1 - blend) + bed.sample(lo + 1, ch) * blend;
+      peak = Math.max(
+        peak,
+        Math.abs(
+          bell.sample(i, ch) * gymEnvelope.gain(t) +
+            ambient * schoolAudioGain(15 + t, 21, [15]),
+        ),
+      );
+    }
+  }
+  assert.ok(peak < 0.999, `gym mix peak ${peak}`);
 });

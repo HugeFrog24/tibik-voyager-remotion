@@ -5,8 +5,9 @@ import {
 } from "./SchoolMovieTimeline";
 import { SchoolAulaShot, SchoolAulaBalconyShot } from "./SchoolAulaShot";
 import { SocialSafeArea } from "../SocialSafeArea";
+import { SchoolGymShot } from "./SchoolGymShot";
 
-/** Part 2 opening. Extend with the retained gym/outdoor shots as authored. */
+/** Part 2 opening. Extend with the retained outdoor shots as authored. */
 export const SchoolAfternoonTimeline = ({
   showSafeArea = false,
 }: {
@@ -34,6 +35,13 @@ export const SchoolAfternoonTimeline = ({
           showAttribution={false}
           from={11 * fps}
           durationInFrames={4 * fps}
+        />
+        <SchoolGymShot
+          name="04 · Turnhalle interior pan — seventh lesson at 13:30"
+          showAttribution={false}
+          playBell={false}
+          from={15 * fps}
+          durationInFrames={6 * fps}
         />
       </Track>
       {showSafeArea ? <SocialSafeArea /> : null}

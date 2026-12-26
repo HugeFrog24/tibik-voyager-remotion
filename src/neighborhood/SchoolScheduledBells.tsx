@@ -1,9 +1,27 @@
-import { Html5Audio, Sequence, staticFile, useVideoConfig } from "remotion";
+import {
+  Html5Audio,
+  Sequence,
+  staticFile,
+  useVideoConfig,
+  useCurrentFrame,
+} from "remotion";
 import {
   schoolFilmBellEvents,
   type SchoolFilmPart,
 } from "./schoolFilmSchedule";
 import { SCHOOL_BELL_DURATION_SECONDS } from "./schoolBellSchedule";
+import { schoolBellEnvelope } from "../schoolFilmAudio";
+
+const BellAudio = ({ availableSeconds }: { availableSeconds: number }) => {
+  const frame = useCurrentFrame(),
+    { fps } = useVideoConfig();
+  return (
+    <Html5Audio
+      src={staticFile("neighborhood/halle-oebisfelder/school-bell.wav")}
+      volume={schoolBellEnvelope(availableSeconds).gain(frame / fps)}
+    />
+  );
+};
 
 /** Both the full film and standalone shots use the same event planner. */
 export const SchoolScheduledBells = ({
@@ -26,9 +44,8 @@ export const SchoolScheduledBells = ({
             durationInFrames={Math.ceil(SCHOOL_BELL_DURATION_SECONDS * fps)}
             name={`School bell · ${e.time}`}
           >
-            <Html5Audio
-              src={staticFile("neighborhood/halle-oebisfelder/school-bell.wav")}
-              volume={1}
+            <BellAudio
+              availableSeconds={(durationInFrames - e.frame + offset) / fps}
             />
           </Sequence>
         ))}

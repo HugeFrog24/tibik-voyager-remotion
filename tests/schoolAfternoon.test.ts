@@ -30,6 +30,11 @@ import {
 } from "../src/neighborhood/schoolFilmSchedule.ts";
 import { solarLighting } from "../src/neighborhood/solarLighting.ts";
 import { SOCIAL_SAFE_FRAME as safe } from "../src/socialSafeFrame.ts";
+import {
+  gymRegistration,
+  gymCeilingAt,
+} from "../src/neighborhood/schoolGymLayout.ts";
+import { schoolGymShotCamera } from "../src/neighborhood/schoolGymShotLayout.ts";
 const data: NeighborhoodData = JSON.parse(
   readFileSync("public/neighborhood/halle-oebisfelder/scene.json", "utf8"),
 );
@@ -241,4 +246,81 @@ test("balcony starts continuously after lunch at 13:20, ends at 13:25 and has no
   assert.equal(start.toISOString(), "2026-05-13T11:20:00.000Z");
   assert.equal(end.toISOString(), "2026-05-13T11:25:00.000Z");
   assert.deepEqual(schoolFilmBellEvents(30, 450, 2), []);
+});
+
+test("Turnhalle pan clears fixtures, walls and roof while surveying basket, court and climbing ladder", () => {
+  const gym = gymRegistration(data),
+    c = camera(),
+    first = schoolGymShotCamera(gym, 0),
+    directions: Quaternion[] = [];
+  let courtSeen = false;
+  for (let frame = 0; frame < 180; frame++) {
+    const p = schoolGymShotCamera(gym, frame / 30),
+      [x, y, z] = p.eye;
+    assert.deepEqual(p.eye, first.eye);
+    assert.ok(x > 0.8 && x < gym.width - 0.6 && z > 1 && z < gym.length - 1);
+    assert.ok(y > 1.5 && gymCeilingAt(gym, x) - y > 0.5);
+    // Both baskets project at most 1.22m from the end wall; west equipment
+    // is confined to the opposite side. The operator stays in clear floor space.
+    assert.ok(z > 1.22 + 0.3 && z < gym.length - 1.22 - 0.3);
+    assert.ok(x > 1.2);
+    c.position.set(...p.eye);
+    c.lookAt(new Vector3(...p.target));
+    c.fov = p.fov;
+    c.updateProjectionMatrix();
+    c.updateMatrixWorld();
+    directions.push(c.quaternion.clone());
+    courtSeen ||= safePoint(
+      new Vector3(gym.width / 2, 0.01, gym.length / 2),
+      c,
+    );
+    if (frame < 12)
+      for (const dx of [-0.93, 0.93])
+        for (const h of [3.025, 4.155])
+          assert.ok(
+            safePoint(new Vector3(gym.width / 2 + dx, h, 0.7), c),
+            `basket at ${frame}`,
+          );
+    if (frame >= 165)
+      for (const dz of [-1, 1])
+        for (const h of [0.24, 6.03])
+          assert.ok(
+            safePoint(new Vector3(0.2, h, gym.length / 2 + dz), c),
+            `ladder at ${frame}`,
+          );
+  }
+  assert.ok(courtSeen);
+  assert.ok(directions[0].angleTo(directions.at(-1)!) > Math.PI / 6);
+  for (let i = 1; i < directions.length; i++)
+    assert.ok(directions[i - 1].angleTo(directions[i]) < Math.PI / 300);
+  assert.deepEqual(schoolGymShotCamera(gym, 6), schoolGymShotCamera(gym, 60));
+  const replay = schoolGymShotCamera(gym, 2.5);
+  schoolGymShotCamera(gym, 5.9);
+  assert.deepEqual(schoolGymShotCamera(gym, 2.5), replay);
+});
+
+test("the gym cut begins at 13:30 with exactly one bell, and advances to 14:15", () => {
+  assert.equal(
+    schoolShotTime("gym", 0, 30).toISOString(),
+    "2026-05-13T11:30:00.000Z",
+  );
+  assert.equal(
+    schoolShotTime("gym", 90, 30).toISOString(),
+    "2026-05-13T11:52:30.000Z",
+  );
+  assert.equal(
+    schoolShotTime("gym", 180, 30).toISOString(),
+    "2026-05-13T12:15:00.000Z",
+  );
+  const bells = schoolFilmBellEvents(30, 630, 2);
+  assert.deepEqual(
+    bells.map(({ frame, time }) => [frame, time]),
+    [[450, "13:30"]],
+  );
+  assert.equal(bells[0].instant, schoolShotTime("gym", 0, 30).getTime());
+  assert.equal(
+    bells[0].frame - 15 * 30,
+    0,
+    "standalone bell starts at local frame zero",
+  );
 });

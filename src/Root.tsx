@@ -12,6 +12,7 @@ import { VastSpaceStudyScene, type VastSpaceStudyProps } from "./frog/VastSpaceS
 import { FLIGHT_DURATION } from "./frog/flightPath";
 import { HalleNeighborhoodScene } from "./neighborhood/HalleNeighborhoodScene";
 import { SchoolGymScene } from "./neighborhood/SchoolGymScene";
+import { SchoolGymShot } from "./neighborhood/SchoolGymShot";
 import { ClassroomScene } from "./neighborhood/ClassroomScene";
 import { AulaScene } from "./neighborhood/AulaScene";
 import { SchoolArrivalShot, SchoolEstablishShot, SchoolAfternoonEstablishShot, SchoolMovieTimeline } from "./neighborhood/SchoolMovieTimeline";
@@ -80,12 +81,13 @@ export const RemotionRoot = () => (
         </Folder>
         </Folder>
         <Folder name="Part-2-Afternoon">
-          <Composition id="HalleSchoolMoviePart2" component={SchoolAfternoonTimeline} durationInFrames={450} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: false }} />
-          <Composition id="HalleSchoolMoviePart2SafeArea" component={SchoolAfternoonTimeline} durationInFrames={450} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: true }} />
+          <Composition id="HalleSchoolMoviePart2" component={SchoolAfternoonTimeline} durationInFrames={630} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: false }} />
+          <Composition id="HalleSchoolMoviePart2SafeArea" component={SchoolAfternoonTimeline} durationInFrames={630} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: true }} />
           <Folder name="Shots">
             <Composition id="HalleSchoolAfternoonEstablishShot" component={SchoolAfternoonEstablishShot} durationInFrames={90} fps={30} width={1080} height={1920} defaultProps={{ showAttribution: true }} />
             <Composition id="HalleSchoolAulaShot" component={SchoolAulaShot} durationInFrames={240} fps={30} width={1080} height={1920} defaultProps={{ showAttribution: true }} />
             <Composition id="HalleSchoolAulaBalconyShot" component={SchoolAulaBalconyShot} durationInFrames={120} fps={30} width={1080} height={1920} defaultProps={{ showAttribution: true }} />
+            <Composition id="HalleSchoolGymShot" component={SchoolGymShot} durationInFrames={180} fps={30} width={1080} height={1920} defaultProps={{ showAttribution: true, playBell: true }} />
           </Folder>
         </Folder>
       </Folder>

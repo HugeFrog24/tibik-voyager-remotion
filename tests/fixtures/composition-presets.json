@@ -46,7 +46,7 @@
       "width": 1080,
       "height": 1920,
       "fps": 30,
-      "durationInFrames": 450,
+      "durationInFrames": 630,
       "defaultPropsSha256": "0c5236a7e4ecaf82bc71ad35dea342c5485282c9e025e46dea650d4cc37dafbd"
     },
     {
@@ -54,7 +54,7 @@
       "width": 1080,
       "height": 1920,
       "fps": 30,
-      "durationInFrames": 450,
+      "durationInFrames": 630,
       "defaultPropsSha256": "0e53efe3eda06f5c9e060e0b1b2db15eee214c7fdb62f91172227395c3ec9dd3"
     },
     {
@@ -80,6 +80,14 @@
       "fps": 30,
       "durationInFrames": 120,
       "defaultPropsSha256": "fe0840d49dfddad5c62f7c50659fd5fe6ed7dc473f71b77ee124f2d76ae1ef78"
+    },
+    {
+      "id": "HalleSchoolGymShot",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 180,
+      "defaultPropsSha256": "d75e97a25772a41d0994b4886b2a461e3412646d6d69433378413b8334076a24"
     },
     {
       "id": "HalleNeighborhood",

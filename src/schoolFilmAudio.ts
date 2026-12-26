@@ -8,6 +8,21 @@ export const SCHOOL_PLACEHOLDER_AUDIO = {
   bellDuck: { gain: 0.15, attack: 0.25, release: 0.35 },
 } as const;
 const BELL_DUCK = SCHOOL_PLACEHOLDER_AUDIO.bellDuck;
+/** Only incomplete assemblies ending within a ring need an editorial end fade.
+ * A following shot automatically restores the natural, unretimed bell tail. */
+export const schoolBellEnvelope = (availableSeconds: number) => {
+  const fadeOut =
+    availableSeconds < SCHOOL_BELL_DURATION_SECONDS
+      ? Math.max(0, Math.min(0.25, availableSeconds))
+      : 0;
+  return {
+    fadeOut,
+    gain: (seconds: number) =>
+      fadeOut
+        ? Math.max(0, Math.min(1, (availableSeconds - seconds) / fadeOut))
+        : 1,
+  };
+};
 /** Preserve the original bell level; smoothly make room in the ambience bed. */
 const bellDuckGain = (seconds: number, bells: readonly number[]) =>
   bells.reduce(

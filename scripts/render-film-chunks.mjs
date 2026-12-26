@@ -16,7 +16,10 @@ import {
 } from "./lib/chunk-plan.mjs";
 import { schoolFilmBellEvents } from "../src/neighborhood/schoolFilmSchedule.ts";
 import { SCHOOL_PLACEHOLDER_AUDIO } from "../src/schoolFilmAudio.ts";
-import { schoolBellDuckExpression } from "./lib/school-audio.mjs";
+import {
+  schoolBellDuckExpression,
+  schoolBellEndFilter,
+} from "./lib/school-audio.mjs";
 import { silenceIntervals } from "./lib/silence-intervals.mjs";
 
 const root = resolve(import.meta.dirname, "..");
@@ -350,10 +353,10 @@ const duck = bells.length
 const ambienceFilter = `atrim=duration=${duration},asetpts=PTS-STARTPTS,volume=${a.gain},afade=t=in:st=0:d=${a.fadeIn},afade=t=out:st=${duration - a.fadeOut}:d=${a.fadeOut}${duck}`;
 const audioFilters = [
   `[1:a]${ambienceFilter}[amb]`,
-  ...bells.map(
-    (bell, i) =>
-      `[${i + 2}:a]asetpts=PTS-STARTPTS,adelay=${Math.round((bell.frame / fps) * 1000)}:all=1[bell${i}]`,
-  ),
+  ...bells.map((bell, i) => {
+    const at = bell.frame / fps;
+    return `[${i + 2}:a]asetpts=PTS-STARTPTS${schoolBellEndFilter(at, duration)},adelay=${Math.round(at * 1000)}:all=1[bell${i}]`;
+  }),
 ];
 audioFilters.push(
   `[amb]${bells.map((_, i) => `[bell${i}]`).join("")}amix=inputs=${bells.length + 1}:normalize=0:duration=first:dropout_transition=0[out]`,
