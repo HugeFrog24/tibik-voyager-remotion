@@ -7,9 +7,13 @@ import {
   aulaStageCenter,
   aulaDining,
   aulaAudience,
+  aulaCeilingAt,
   AULA,
 } from "../src/neighborhood/aulaLayout.ts";
-import { schoolAulaShotCamera } from "../src/neighborhood/schoolAulaShotLayout.ts";
+import {
+  schoolAulaShotCamera,
+  schoolAulaBalconyCamera,
+} from "../src/neighborhood/schoolAulaShotLayout.ts";
 import { schoolEstablishCamera } from "../src/neighborhood/schoolArrivalLayout.ts";
 import {
   SCHOOL_NORTH,
@@ -20,7 +24,10 @@ import {
   terrainSurfaceHeight,
   type NeighborhoodData,
 } from "../src/neighborhood/neighborhoodData.ts";
-import { schoolShotTime } from "../src/neighborhood/schoolFilmSchedule.ts";
+import {
+  schoolShotTime,
+  schoolFilmBellEvents,
+} from "../src/neighborhood/schoolFilmSchedule.ts";
 import { solarLighting } from "../src/neighborhood/solarLighting.ts";
 import { SOCIAL_SAFE_FRAME as safe } from "../src/socialSafeFrame.ts";
 const data: NeighborhoodData = JSON.parse(
@@ -172,4 +179,66 @@ test("afternoon establishment uses the opposite school-side sidewalk angle and a
       data.gridNorthConvergenceDegrees,
     ).direction,
   );
+});
+
+test("balcony pan stays on the deck, clears the timber rail and roof, and keeps the full stage in the mobile safe frame", () => {
+  const c = camera(),
+    first = schoolAulaBalconyCamera(r, 0),
+    directions: Quaternion[] = [];
+  for (let frame = 0; frame < 120; frame++) {
+    const p = schoolAulaBalconyCamera(r, frame / 30),
+      [x, y, z] = p.eye;
+    assert.deepEqual(p.eye, first.eye, "operator stays fixed on the balcony");
+    assert.ok(x > 0.3 && x < r.width - 0.3);
+    assert.ok(z > 0.3 && z < AULA.balconyDepth - 0.14 - 0.3);
+    assert.ok(Math.abs(y - r.balcony - 1.62) < 1e-10);
+    assert.ok(aulaCeilingAt(r, x) - y > 0.3);
+    c.position.set(...p.eye);
+    c.lookAt(new Vector3(...p.target));
+    c.fov = p.fov;
+    c.updateProjectionMatrix();
+    c.updateMatrixWorld();
+    directions.push(c.quaternion.clone());
+    for (const stageX of [-AULA.stageWidth / 2, AULA.stageWidth / 2])
+      for (const stageY of [
+        AULA.stageRise,
+        AULA.stageRise + AULA.stageHeight,
+      ]) {
+        const corner = new Vector3(aulaStageCenter(r) + stageX, stageY, 16.75);
+        assert.ok(safePoint(corner, c), `stage clipped at ${frame}`);
+        // Check the whole 28cm-deep rail cap, not just its center plane.
+        for (const railZ of [
+          AULA.balconyDepth - 0.14,
+          AULA.balconyDepth + 0.14,
+        ]) {
+          const rayY = y + ((corner.y - y) * (railZ - z)) / (corner.z - z);
+          assert.ok(
+            rayY > r.balcony + 1.09 + 0.15,
+            `rail occludes stage at ${frame}`,
+          );
+        }
+      }
+  }
+  assert.ok(directions[0].angleTo(directions.at(-1)!) > Math.PI / 60);
+  for (let i = 1; i < directions.length; i++)
+    assert.ok(directions[i - 1].angleTo(directions[i]) < Math.PI / 1800);
+  assert.deepEqual(
+    schoolAulaBalconyCamera(r, 4),
+    schoolAulaBalconyCamera(r, 40),
+  );
+  const replay = schoolAulaBalconyCamera(r, 1.5);
+  schoolAulaBalconyCamera(r, 3.9);
+  assert.deepEqual(schoolAulaBalconyCamera(r, 1.5), replay);
+});
+
+test("balcony starts continuously after lunch at 13:20, ends at 13:25 and has no bell", () => {
+  assert.equal(
+    schoolShotTime("aula", 240, 30).getTime(),
+    schoolShotTime("balcony", 0, 30).getTime(),
+  );
+  const start = schoolShotTime("balcony", 0, 30),
+    end = schoolShotTime("balcony", 120, 30);
+  assert.equal(start.toISOString(), "2026-05-13T11:20:00.000Z");
+  assert.equal(end.toISOString(), "2026-05-13T11:25:00.000Z");
+  assert.deepEqual(schoolFilmBellEvents(30, 450, 2), []);
 });

@@ -30,3 +30,18 @@ export const schoolAulaShotCamera = (r: AulaRegistration, seconds: number) => {
     fov: 84,
   };
 };
+
+/** Standing operator behind the existing north balcony rail, looking over it.
+ * A small angular sweep keeps the stage readable throughout the four-second cut. */
+export const schoolAulaBalconyCamera = (
+  r: AulaRegistration,
+  seconds: number,
+) => {
+  const u = Math.max(0, Math.min(1, seconds / 4)),
+    pan = u * u * u * (u * (u * 6 - 15) + 10);
+  return {
+    eye: [r.width * 0.6, r.balcony + 1.62, 0.76],
+    target: [aulaStageCenter(r) - 0.55 + 1.1 * pan, 2.05, 16.75],
+    fov: 56,
+  } as const;
+};

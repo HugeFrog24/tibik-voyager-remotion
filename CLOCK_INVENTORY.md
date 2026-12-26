@@ -37,10 +37,11 @@ bell starts at that same frame. Part 1 keeps the entire 07:30 recording; the
 aquarium still starts at second 25 / frame 750 and story time 08:15. Part 2
 starts its own timeline at 13:00, with a three-second afternoon establishment
 holding that instant, then the Aula lunch panorama progressing from 13:00 to
-13:20. Its clock and sun share the same story instant. The lunch opening is
+13:20, followed by the balcony shot from 13:20 to 13:25. Clock hands and sun
+share the same story instant throughout. The lunch/balcony opening is
 silent apart from the ambience; the underlying eight-lesson timetable remains
 available to other inspections. The retained allocation is 34 seconds for Part 1
-and 39 for Part 2, of which the first 11 seconds are authored. Each may grow
+and 39 for Part 2, of which the first 15 seconds are authored. Each may grow
 to 60 seconds. Bell events use part-local coordinates to prevent morning events
 from appearing in the afternoon export.
 

@@ -11,7 +11,10 @@ import {
 } from "remotion";
 import { PCFShadowMap, PerspectiveCamera, Object3D } from "three";
 import { aquariumShotCamera } from "./aquariumLayout";
-import { schoolAulaShotCamera } from "./schoolAulaShotLayout";
+import {
+  schoolAulaShotCamera,
+  schoolAulaBalconyCamera,
+} from "./schoolAulaShotLayout";
 import { AquariumFocus } from "./AquariumFocus";
 import { SOCIAL_SAFE_FRAME } from "../socialSafeFrame";
 import { useSchoolStoryTime } from "./SchoolStoryTime";
@@ -37,7 +40,7 @@ const AulaCamera = ({
   data: NeighborhoodData;
   view: AulaView;
   aquariumShot: boolean;
-  aulaShot: boolean;
+  aulaShot: boolean | "balcony";
 }) => {
   const { camera } = useThree();
   const frame = useCurrentFrame(),
@@ -46,9 +49,11 @@ const AulaCamera = ({
     const r = aulaRegistration(data),
       c = aquariumShot
         ? aquariumShotCamera(data, frame / fps)
-        : aulaShot
-          ? schoolAulaShotCamera(r, frame / fps)
-          : aulaCameras(r, view, frame / fps);
+        : aulaShot === "balcony"
+          ? schoolAulaBalconyCamera(r, frame / fps)
+          : aulaShot
+            ? schoolAulaShotCamera(r, frame / fps)
+            : aulaCameras(r, view, frame / fps);
     camera.position.copy(aulaWorldPoint(r, c.eye));
     camera.up.set(0, 1, 0);
     camera.lookAt(aulaWorldPoint(r, c.target));
@@ -91,7 +96,7 @@ export const AulaScene = ({
   showLegend: boolean;
   serviceDoorOpen?: number;
   aquariumShot?: boolean;
-  aulaShot?: boolean;
+  aulaShot?: boolean | "balcony";
   depthOfField?: boolean;
 }) => {
   const { width, height } = useVideoConfig();
@@ -240,9 +245,11 @@ export const AulaScene = ({
                       1.35,
                       WEST_HALL.aquariumZ,
                     ])
-                  : aulaShot
-                    ? aulaWorldPoint(r, [r.width / 2, 1.5, 7.25])
-                    : undefined
+                  : aulaShot === "balcony"
+                    ? aulaWorldPoint(r, schoolAulaBalconyCamera(r, 0).eye)
+                    : aulaShot
+                      ? aulaWorldPoint(r, [r.width / 2, 1.5, 7.25])
+                      : undefined
               }
             />
             {aquariumShot && depthOfField ? (

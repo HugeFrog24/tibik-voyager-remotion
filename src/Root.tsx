@@ -16,7 +16,7 @@ import { ClassroomScene } from "./neighborhood/ClassroomScene";
 import { AulaScene } from "./neighborhood/AulaScene";
 import { SchoolArrivalShot, SchoolEstablishShot, SchoolAfternoonEstablishShot, SchoolMovieTimeline } from "./neighborhood/SchoolMovieTimeline";
 import { SchoolAfternoonTimeline } from "./neighborhood/SchoolAfternoonTimeline";
-import { SchoolAulaShot } from "./neighborhood/SchoolAulaShot";
+import { SchoolAulaShot, SchoolAulaBalconyShot } from "./neighborhood/SchoolAulaShot";
 import { SchoolFloorScene } from "./neighborhood/SchoolFloorScene";
 
 type OutputSettings = Pick<
@@ -80,11 +80,12 @@ export const RemotionRoot = () => (
         </Folder>
         </Folder>
         <Folder name="Part-2-Afternoon">
-          <Composition id="HalleSchoolMoviePart2" component={SchoolAfternoonTimeline} durationInFrames={330} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: false }} />
-          <Composition id="HalleSchoolMoviePart2SafeArea" component={SchoolAfternoonTimeline} durationInFrames={330} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: true }} />
+          <Composition id="HalleSchoolMoviePart2" component={SchoolAfternoonTimeline} durationInFrames={450} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: false }} />
+          <Composition id="HalleSchoolMoviePart2SafeArea" component={SchoolAfternoonTimeline} durationInFrames={450} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: true }} />
           <Folder name="Shots">
             <Composition id="HalleSchoolAfternoonEstablishShot" component={SchoolAfternoonEstablishShot} durationInFrames={90} fps={30} width={1080} height={1920} defaultProps={{ showAttribution: true }} />
             <Composition id="HalleSchoolAulaShot" component={SchoolAulaShot} durationInFrames={240} fps={30} width={1080} height={1920} defaultProps={{ showAttribution: true }} />
+            <Composition id="HalleSchoolAulaBalconyShot" component={SchoolAulaBalconyShot} durationInFrames={120} fps={30} width={1080} height={1920} defaultProps={{ showAttribution: true }} />
           </Folder>
         </Folder>
       </Folder>

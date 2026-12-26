@@ -86,7 +86,7 @@ test("each part has its own bell coordinates; the aquarium and lunch do not ring
     schoolFilmBellEvents(30, 1020).map((e) => [e.frame, e.time]),
     [[480, "07:30"]],
   );
-  assert.deepEqual(schoolFilmBellEvents(30, 330, 2), []);
+  assert.deepEqual(schoolFilmBellEvents(30, 450, 2), []);
   assert.deepEqual(
     schoolFilmBellEvents(30, 1170, 2).map((e) => [e.frame, e.time]),
     [[450, "13:30"]],

@@ -4,7 +4,7 @@ The film now has two separate timelines at 1080 × 1920, 30 fps, with a budget
 of up to 60 seconds per part. Exactly 60 seconds remains an optional editorial
 target once more shots are authored. Part 1 keeps the original 34-second morning
 edit as `HalleSchoolMovie`; Part 2 is `HalleSchoolMoviePart2`, currently an
-11-second afternoon opening. Composition durations follow the completed shots.
+15-second afternoon opening. Composition durations follow the completed shots.
 Each timeline has its own safe-area companion and six-second export chunk cache.
 
 | Shot                                     | Proposed seconds | State                                                                                                                  |
@@ -16,14 +16,14 @@ Each timeline has its own safe-area companion and six-second export chunk cache.
 | Aquarium and braille board               |                9 | Built: fixed-position handheld optical zoom, fish macro hold, then focus pull/pan to R/S/T letter detail                |
 | Afternoon north entrance establishment   |                3 | Built: northeast school-side sidewalk angle at 13:00; starts Part 2                                                     |
 | Aula dining / performance-stage panorama  |                8 | Built: east cross-aisle operator pans from dining across the audience to the stage                                      |
-| Aula balcony facing performer            |                4 | Planned; retained as its own idea                                                                                      |
+| Aula balcony facing performer            |                4 | Built: standing on the north balcony, gently panning over the rail toward the full stage at 13:20–13:25                  |
 | Turnhalle interior pan                   |                6 | Planned                                                                                                                |
 | Frog riding the courtyard swing          |                8 | Planned; requires a separate checked swing/contact animation                                                           |
 | South courtyard crane                    |                5 | Planned                                                                                                                |
 | Sportplatz pan                           |                5 | Planned                                                                                                                |
 
 Part 1 ends on the aquarium's Braille detail at story time 08:20. Part 2 restarts
-at 13:00 and retains Aula balcony, Turnhalle, swing, south courtyard and Sportplatz
+at 13:00 and retains Turnhalle, swing, south courtyard and Sportplatz
 as planned additions. Their present allocations bring Part 2 to 39 seconds,
 leaving 21 seconds within its budget. Part 1 has 26 seconds of available capacity
 while its existing shots remain unchanged. Every earlier shot idea is retained.
@@ -35,7 +35,7 @@ are `HalleSchoolEstablishShot`, `HalleSchoolArrivalShot`,
 `HalleSchoolClassroomEastDoorShot`, `HalleSchoolClassroomPOVShot` and
 `HalleSchoolAquariumShot`; double-click their
 clips to open them. The afternoon shots are `HalleSchoolAfternoonEstablishShot`
-and `HalleSchoolAulaShot`; their distinct connections open the correct clock and
+and `HalleSchoolAulaShot`, followed by `HalleSchoolAulaBalconyShot`; their distinct connections open the correct clock and
 camera in Studio. Generated terrain, vegetation and character joints are one
 procedural template per shot, rather than individually editable timeline clips.
 
@@ -250,13 +250,26 @@ arbitrary seeks independent of the previous view. Clocks and exterior/interior
 daylight use the same `SchoolStoryTime` mapping. Undated inspections retain
 their earlier camera and lighting defaults.
 
-The present Part 2 is 330 frames / 11 seconds, without the still-planned balcony,
-gym and outdoor shots. `HalleSchoolMoviePart2SafeArea` shows the editing margins.
+The balcony cut follows at second 11 / frame 330 for four seconds. The fixed
+operator stands 1.62m above the existing balcony deck, behind the timber rail,
+and pans about four degrees toward the stage through a 56-degree vertical field
+of view. The whole proscenium stays within the portrait reaction margins; the
+handrail provides foreground context below it. The eye and view rays clear the
+rail cap, slab, side walls and sloping roof. Its reflection probe is fixed at
+the balcony viewpoint, so seeking does not inherit the previous floor-level
+camera. The shared clock/daylight mapping advances continuously from 13:20 to
+13:25, without a bell.
+
+The present Part 2 is 450 frames / 15 seconds, without the still-planned gym
+and outdoor shots. `HalleSchoolMoviePart2SafeArea` shows the editing margins.
 Each new shot also has its own connected standalone inspection. Camera tests
 check operator/furniture clearance, stair/stage portrait framing and smooth
 angular motion. Native main/standalone and discontinuous-seek PNG comparisons
 match byte for byte; the morning classroom/aquarium stills retain their previous
-hashes. Current evidence is under `outputs/school-parts-review/`.
+hashes. The opening review is under `outputs/school-parts-review/`; balcony
+start/middle/end and main/standalone comparisons are under
+`outputs/school-balcony-review/`. All 278 code tests, lint/types, strict Knip,
+dependency and publication checks pass for the balcony addition.
 
 ## Incremental export and quality review
 
