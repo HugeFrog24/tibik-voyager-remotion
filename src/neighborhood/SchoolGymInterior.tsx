@@ -272,12 +272,24 @@ const WallSkin = ({
       d.u + d.width / 2,
       d.height,
     ]);
-    if (wall === "west")
+    if (wall === "west") {
       gaps.push([
         r.length * G.westLadderFraction - 0.96,
         r.length * G.westLadderFraction + 0.96,
         panelHeight,
       ]);
+      // The opened protective leaves expose white plaster, not an aperture.
+      // Overlap the adjoining timber behind its face to keep the backing sealed.
+      add(
+        r.length * G.westLadderFraction,
+        panelHeight / 2,
+        -0.07,
+        1.96,
+        panelHeight,
+        0.14,
+        G.colors.plaster,
+      );
+    }
     const pitch = 0.48;
     for (let x = 0; x < f.span; x += pitch) {
       const right = Math.min(f.span, x + pitch),
