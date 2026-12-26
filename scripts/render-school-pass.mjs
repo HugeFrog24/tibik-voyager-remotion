@@ -6,6 +6,10 @@ import {
   renderMedia,
 } from "@remotion/renderer";
 import { captureExitCode } from "./lib/capture-retry.mjs";
+import {
+  requestedResolution,
+  resolveRenderComposition,
+} from "./lib/render-resolution.mjs";
 // One process/browser per editorial range. This uses the same documented API as
 // native review captures, avoiding the CLI setup hang on the large school bundle.
 const args = process.argv.slice(2),
@@ -40,17 +44,33 @@ if (
 let browser;
 try {
   browser = await openBrowser("chrome", { chromiumOptions: { gl } });
-  const composition = await selectComposition({
-    serveUrl,
-    id,
-    puppeteerInstance: browser,
-    timeoutInMilliseconds: 180000,
-  });
+  const inputProps = args.includes("--audit-geometry")
+    ? { __geometryAudit: true }
+    : {};
+  const dimension = (flag) => (args.includes(flag) ? value(flag) : null);
+  const composition = resolveRenderComposition(
+    await selectComposition({
+      serveUrl,
+      id,
+      puppeteerInstance: browser,
+      timeoutInMilliseconds: 180000,
+      inputProps,
+    }),
+    requestedResolution(dimension("--width"), dimension("--height")),
+  );
   if (last >= composition.durationInFrames)
     throw Error("Capture exceeds composition");
   const shared = {
     serveUrl,
     composition,
+    inputProps,
+    ...(args.includes("--audit-geometry")
+      ? {
+          onBrowserLog: ({ text }) => {
+            if (text.startsWith("RENDER_GEOMETRY_AUDIT:")) console.log(text);
+          },
+        }
+      : {}),
     puppeteerInstance: browser,
     concurrency,
     timeoutInMilliseconds: 180000,

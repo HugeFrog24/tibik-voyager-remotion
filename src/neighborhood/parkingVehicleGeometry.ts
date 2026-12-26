@@ -401,6 +401,39 @@ export const parkingVehicleGeometry = (s: ParkingVehicleSpec) => {
     panes.push(win);
     add(p, "rubber", vehicleWindowGasket(win, 0.01));
   }
+  // Solid cowl/rear-deck bulkheads join the crowned lower body to the glazing.
+  // The straight glass base and curved deck previously left exposed strips
+  // beyond the slim seal. These vertical metal faces do not cover the cabin.
+  for (const z of [cowl, tail]) {
+    const points = [
+      ...Array.from({ length: 9 }, (_, i) => {
+        const t = -1 + i / 4;
+        return [
+          t * (widthAt(z) - 0.025),
+          beltAt(z) + 0.055 * (1 - t * t) + 0.0003,
+        ];
+      }),
+      ...[-1, 1].flatMap((side) => [
+        [side * (W / 2 - 0.025), belt],
+        [side * (widthAt(z) - 0.025), beltAt(z) - 0.003],
+        [side * sideX(belt + 0.02), belt + 0.0203],
+      ]),
+    ].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cross = (a: number[], b: number[], c: number[]) =>
+      (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+    const chain = (list: number[][]) => {
+      const hull: number[][] = [];
+      for (const point of list) {
+        while (hull.length > 1 && cross(hull.at(-2)!, hull.at(-1)!, point) <= 0)
+          hull.pop();
+        hull.push(point);
+      }
+      return hull.slice(0, -1);
+    };
+    const hull = [...chain(points), ...chain([...points].reverse())];
+    if (z < 0) hull.reverse();
+    add(p, "paint", glazingPanelGeometry(hull.map(([x, y]) => [x, y, z])));
+  }
   for (let i = 0; i < 10; i++) {
     const z0 = rf + ((rr - rf) * i) / 10,
       z1 = rf + ((rr - rf) * (i + 1)) / 10;

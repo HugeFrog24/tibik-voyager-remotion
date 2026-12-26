@@ -19,6 +19,10 @@ import {
 import { normalizeCapturedFrames } from "./lib/frame-sequence.mjs";
 import { retryCapture } from "./lib/capture-retry.mjs";
 import {
+  requestedResolution,
+  resolveRenderComposition,
+} from "./lib/render-resolution.mjs";
+import {
   schoolFilmBellEvents,
   schoolFilmShot,
   schoolFilmRenderCuts,
@@ -52,6 +56,7 @@ const composition = value("--composition");
 const output = value("--output");
 const seed = value("--seed");
 const changedText = value("--changed");
+const resolution = requestedResolution(value("--width"), value("--height"));
 const gl = value("--gl") ?? "angle";
 if (
   !["angle", "vulkan", "egl", "swangle", "swiftshader", "angle-egl"].includes(
@@ -61,7 +66,7 @@ if (
   throw new Error("Unsupported --gl renderer");
 if (!composition || !output) {
   throw new Error(
-    "Usage: node scripts/render-film-chunks.mjs --composition FrogVoyagerPortraitMotionBlur --output renders/movie.mp4 [--seconds 15] [--changed 0,2|none] [--capture-frames] [--seed renders/previous.mp4] [--gl angle|vulkan]",
+    "Usage: node scripts/render-film-chunks.mjs --composition FrogVoyagerPortraitMotionBlur --output renders/movie.mp4 [--seconds 15] [--changed 0,2|none] [--capture-frames] [--seed renders/previous.mp4] [--gl angle|vulkan] [--width 2160 --height 3840]",
   );
 }
 const compositions = new Set([
@@ -81,7 +86,13 @@ const captureFrames = args.includes("--capture-frames");
 const concurrency = Number(value("--concurrency") ?? 2);
 if (!Number.isInteger(concurrency) || concurrency < 1)
   throw new Error("Invalid concurrency");
-const cache = join(root, "renders", "chunks", composition);
+const cache = join(
+  root,
+  "renders",
+  "chunks",
+  composition,
+  ...(resolution ? [`${resolution.width}x${resolution.height}`] : []),
+);
 mkdirSync(cache, { recursive: true });
 mkdirSync(dirname(destination), { recursive: true });
 
@@ -110,12 +121,15 @@ const browser = await openBrowser("chrome", {
 });
 let metadata;
 try {
-  metadata = await selectComposition({
-    serveUrl: bundle,
-    id: composition,
-    puppeteerInstance: browser,
-    timeoutInMilliseconds: 180000,
-  });
+  metadata = resolveRenderComposition(
+    await selectComposition({
+      serveUrl: bundle,
+      id: composition,
+      puppeteerInstance: browser,
+      timeoutInMilliseconds: 180000,
+    }),
+    resolution,
+  );
 } finally {
   await browser.close({ silent: true });
 }
@@ -291,6 +305,9 @@ for (const part of plan) {
             String(concurrency),
             "--gl",
             gl,
+            ...(resolution
+              ? ["--width", String(width), "--height", String(height)]
+              : []),
             ...(sequence ? ["--sequence"] : []),
           ];
           retryCapture(
@@ -318,6 +335,7 @@ for (const part of plan) {
               ? ["--sequence", "--image-format=png"]
               : ["--codec=h264", "--crf=18"]),
             `--gl=${gl}`,
+            ...(resolution ? [`--width=${width}`, `--height=${height}`] : []),
             "--muted",
             `--concurrency=${concurrency}`,
             "--timeout=120000",

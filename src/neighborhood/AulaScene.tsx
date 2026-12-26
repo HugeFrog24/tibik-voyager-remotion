@@ -1,4 +1,5 @@
 import { useSchoolData } from "./useSchoolData";
+import { RenderGeometryAudit } from "./RenderGeometryAudit";
 import { aulaCameras } from "./aulaCameras";
 import { useLayoutEffect, useMemo } from "react";
 import { useThree } from "@react-three/fiber";
@@ -268,6 +269,7 @@ export const AulaScene = ({
             {aquariumShot && depthOfField ? (
               <AquariumFocus data={data} />
             ) : null}
+            <RenderGeometryAudit />
           </SchoolFoliageProvider>
         </ThreeCanvas>
       ) : null}

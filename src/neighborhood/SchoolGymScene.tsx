@@ -1,4 +1,5 @@
 import { useSchoolData } from "./useSchoolData";
+import { RenderGeometryAudit } from "./RenderGeometryAudit";
 import { useLayoutEffect, useMemo } from "react";
 import { useThree } from "@react-three/fiber";
 import { ThreeCanvas } from "@remotion/three";
@@ -174,6 +175,7 @@ export const SchoolGymScene = ({
                 : undefined
             }
           />
+          <RenderGeometryAudit />
         </ThreeCanvas>
       ) : null}
       {showLegend ? (

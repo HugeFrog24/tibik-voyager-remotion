@@ -2,8 +2,8 @@ import { Vector2, Vector3 } from "three";
 import { glazingPanelGeometry } from "./glazingGeometry.ts";
 type Point = [number, number, number];
 
-/** Flush, constant-width mitred band outside a planar pane. Unlike a spline
- * tube this cannot bow across glass corners or form a round raised bead. */
+/** Flush mitred band with a 0.3mm glass grip; its outer width stays unchanged.
+ * The small inward lap seals Float32 edge ties without a bowed/round bead. */
 export const vehicleWindowGasket = (
   pane: Point[],
   width = 0.008,
@@ -57,5 +57,15 @@ export const vehicleWindowGasket = (
       .addScaledVector(v, p.y)
       .addScaledVector(normal, lift)
       .toArray() as Point;
-  return glazingPanelGeometry(outer.map(world), [points.map(world)]);
+  const inner = points.map((p, i) => {
+    const a = edges[(i + points.length - 1) % points.length],
+      b = edges[i],
+      grip = a
+        .clone()
+        .add(b)
+        .multiplyScalar(-0.0003 / (1 + a.dot(b)));
+    if (grip.length() > 0.0006) grip.setLength(0.0006);
+    return p.clone().add(grip);
+  });
+  return glazingPanelGeometry(outer.map(world), [inner.map(world)]);
 };

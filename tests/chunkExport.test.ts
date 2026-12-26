@@ -20,6 +20,44 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { schoolAudioGain } from "../src/schoolFilmAudio.ts";
+import {
+  requestedResolution,
+  resolveRenderComposition,
+} from "../scripts/lib/render-resolution.mjs";
+
+test("native UHD output preserves framing, metadata and separate cache signatures", () => {
+  const base = {
+    width: 1080,
+    height: 1920,
+    fps: 30,
+    durationInFrames: 2565,
+    props: { showSafeArea: false },
+  };
+  assert.equal(resolveRenderComposition(base, null), base);
+  assert.equal(requestedResolution(null, null), null);
+  const uhd = resolveRenderComposition(
+    base,
+    requestedResolution("2160", "3840"),
+  );
+  assert.deepEqual(uhd, { ...base, width: 2160, height: 3840 });
+  assert.equal(uhd.props, base.props);
+  assert.equal(base.width, 1080);
+  assert.notEqual(
+    chunkSignature(base, { first: 0, last: 179 }),
+    chunkSignature(uhd, { first: 0, last: 179 }),
+  );
+  for (const pair of [
+    [null, "3840"],
+    ["2160", null],
+    ["2161", "3840"],
+    ["0", "0"],
+    ["NaN", "3840"],
+  ] as const)
+    assert.throws(() => requestedResolution(...pair));
+  assert.throws(() =>
+    resolveRenderComposition(base, requestedResolution("3840", "2160")),
+  );
+});
 
 test("15-second school export has three contiguous chunks and a partial final chunk; Voyager retains ten", () => {
   const p = planChunks({ durationInFrames: 480, fps: 30, seconds: 15 });
@@ -80,8 +118,8 @@ test("six-second chunks isolate every school shot while preserving all frames an
   assert.deepEqual(
     cuts,
     [
-      0, 45, 345, 435, 705, 975, 1035, 1275, 1395, 1575, 1815, 1935, 2085,
-      2235, 2415,
+      0, 45, 345, 435, 705, 975, 1035, 1275, 1395, 1575, 1815, 1935, 2085, 2235,
+      2415,
     ],
   );
   assert.deepEqual(splitChunkAtCuts({ first: 2160, last: 2339 }, cuts), [

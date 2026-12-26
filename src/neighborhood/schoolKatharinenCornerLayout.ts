@@ -12,15 +12,16 @@ export const schoolKatharinenDeparturePlan = (data: NeighborhoodData) => {
   let plan = plans.get(data);
   if (!plan) {
     const k = katharinenLayout(data),
-      // Same northbound axis and .475s cadence, with enough unseen continuation
-      // to avoid decelerating before the new five-second cut. Preserve the old
-      // 1.7/(2.85-.57) m/s cruise speed from the original C2 walk profile.
-      [ax, az] = k.world(0.5, 5.2),
-      [bx, bz] = k.world(0.5 + (1.7 / (2.85 - 0.57)) * (6.65 - 1.15), 5.2);
+      // Preroll the walk so the first frame is already at cruise speed, with
+      // its first on-screen root at the previous starting position. Continue
+      // beyond the cut; preserve the northbound speed and .475s cadence.
+      speed = 1.7 / (2.85 - 0.57),
+      [sx, sz] = k.world(0.5 - speed * 0.575, 5.2),
+      [bx, bz] = k.world(0.5 - speed * 0.575 + speed * (8.55 - 1.15), 5.2);
     plan = planPlushWalk(
-      new LineCurve3(new Vector3(ax, 0, az), new Vector3(bx, 0, bz)),
+      new LineCurve3(new Vector3(sx, 0, sz), new Vector3(bx, 0, bz)),
       (x, z) => terrainSurfaceHeight(data, x, z) + 0.003,
-      { scale: 0.27, start: 0.1, end: 6.75, steps: 14 },
+      { scale: 0.27, start: -1.15, end: 7.4, steps: 18 },
     );
     plans.set(data, plan);
   }

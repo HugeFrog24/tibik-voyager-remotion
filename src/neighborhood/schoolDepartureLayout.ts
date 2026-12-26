@@ -16,10 +16,15 @@ export const schoolDeparturePlan = (data: NeighborhoodData) => {
   let plan = plans.get(data);
   if (!plan) {
     const arrival = schoolArrivalLayout(data).path;
+    const from = arrival.getPointAt(1),
+      originalEnd = arrival.getPointAt(0.35);
+    // Continue the route beyond the six-second cut. Preserve the old cruise
+    // speed and .4625s step cadence; the deceleration/final plants stay unseen.
+    const to = from.clone().lerp(originalEnd, (7.4 - 1.15) / (5.55 - 1.11));
     plan = planPlushWalk(
-      new LineCurve3(arrival.getPointAt(1), arrival.getPointAt(0.35)),
+      new LineCurve3(from, to),
       (x, z) => terrainSurfaceHeight(data, x, z) + 0.003,
-      { scale: 0.27, start: 0.15, end: 5.7, steps: 12 },
+      { scale: 0.27, start: 0.15, end: 7.55, steps: 16 },
     );
     plans.set(data, plan);
   }

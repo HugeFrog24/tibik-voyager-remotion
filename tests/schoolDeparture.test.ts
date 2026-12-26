@@ -20,7 +20,8 @@ import {
   schoolDepartureCamera,
 } from "../src/neighborhood/schoolDepartureLayout.ts";
 import { schoolKatharinenDeparturePlan } from "../src/neighborhood/schoolKatharinenCornerLayout.ts";
-import { plushWalkPose } from "../src/frog/plushWalk.ts";
+import { plushWalkPose, plushWalkRoot } from "../src/frog/plushWalk.ts";
+import { schoolArrivalLayout } from "../src/neighborhood/schoolArrivalLayout.ts";
 import { plushFootPoints } from "../src/frog/plushFinGeometry.ts";
 import { FROG_ANATOMY, solveTwoBone } from "../src/frog/rigMath.ts";
 import {
@@ -191,9 +192,41 @@ test("the broad fins stay on the west entrance paving and settle onto its terrai
     plan.path.getPointAt(1).distanceTo(destination) <
       plan.path.getPointAt(0).distanceTo(destination),
   );
-  assert.ok(plan.path.getLength() > 3.5 && plan.path.getLength() < 3.9);
+  const visibleTravel = plushWalkRoot(
+    plan.path,
+    plan.settings,
+    6,
+  ).position.distanceTo(plan.path.getPointAt(0));
+  assert.ok(visibleTravel > 4.2 && visibleTravel < 4.7);
+  assert.ok(
+    plan.path.getLength() > visibleTravel,
+    "unseen continuation beyond cut",
+  );
   assert.ok(maxSwing > 0.07 && support > 100);
   console.log("Departure foot clearance:", { minClearance, maxSwing, support });
+});
+
+test("departure stays at cruise speed through the cut; Katharinen begins and ends already walking", () => {
+  const a = schoolArrivalLayout(data).path;
+  const originalSpeed =
+    a.getPointAt(1).distanceTo(a.getPointAt(0.35)) / (5.55 - 1.11);
+  for (const [p, first, last, expected] of [
+    [plan, 4.2, 6, originalSpeed],
+    [schoolKatharinenDeparturePlan(data), 0, 5, 1.7 / (2.85 - 0.57)],
+  ] as const) {
+    for (let f = Math.round(first * 60); f <= last * 60; f++) {
+      const t = f / 60;
+      const speed =
+        plushWalkRoot(p.path, p.settings, t + 0.0005).position.distanceTo(
+          plushWalkRoot(p.path, p.settings, t).position,
+        ) / 0.0005;
+      assert.ok(
+        Math.abs(speed - expected) < 1e-8,
+        `stopped/slowed at ${t}s: ${speed}`,
+      );
+      assert.equal(plushWalkPose(p, t).moving, 1, "gait must stay active");
+    }
+  }
 });
 
 test("walker and rising camera clear beds, source buildings, fences and all live tree producers", () => {

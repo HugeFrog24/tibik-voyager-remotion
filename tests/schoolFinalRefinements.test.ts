@@ -84,17 +84,17 @@ test("crane crosses faint world-space wisps, then clears them at lower altitude;
 test("outro shifts Tibik left and closer without changing northbound speed, direction or cadence", () => {
   const p = schoolKatharinenDeparturePlan(data),
     k = katharinenLayout(data),
-    a = k.world(6, 5.2),
-    b = k.world(6 + p.path.getLength(), 5.2),
+    a = k.world(6 - (1.7 / (2.85 - 0.57)) * 0.575, 5.2),
+    b = k.world(6 - (1.7 / (2.85 - 0.57)) * 0.575 + p.path.getLength(), 5.2),
     oldPath = new LineCurve3(
       new Vector3(a[0], 0, a[1]),
       new Vector3(b[0], 0, b[1]),
     );
   assert.deepEqual(p.settings, {
     scale: 0.27,
-    start: 0.1,
-    end: 6.75,
-    steps: 14,
+    start: -1.15,
+    end: 7.4,
+    steps: 18,
   });
   assert.ok(
     Math.abs((p.settings.end - p.settings.start) / p.settings.steps - 0.475) <

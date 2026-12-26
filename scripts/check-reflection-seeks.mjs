@@ -9,6 +9,10 @@ import {
 } from "@remotion/renderer";
 import { schoolFilmShot } from "../src/neighborhood/schoolFilmSchedule.ts";
 import { captureExitCode, retryCapture } from "./lib/capture-retry.mjs";
+import {
+  requestedResolution,
+  resolveRenderComposition,
+} from "./lib/render-resolution.mjs";
 
 // Opt-in GPU regression: the same entrance frames must survive a substantially
 // different seek history. A unit mock cannot detect stale cubemap depth.
@@ -18,6 +22,10 @@ const value = (flag, fallback) => {
   return i < 0 ? fallback : args[i + 1];
 };
 const gl = value("--gl", "angle"),
+  resolution = requestedResolution(
+    value("--width", null),
+    value("--height", null),
+  ),
   out = resolve(value("--output", "outputs/school-reflection-seek")),
   worker = value("--worker", null),
   suppliedBundle = value(
@@ -55,12 +63,15 @@ if (worker) {
   let browser;
   try {
     browser = await openBrowser("chrome", { chromiumOptions: { gl } });
-    const composition = await selectComposition({
-      serveUrl,
-      id: "HalleSchoolMovieFull",
-      puppeteerInstance: browser,
-      timeoutInMilliseconds: 180000,
-    });
+    const composition = resolveRenderComposition(
+      await selectComposition({
+        serveUrl,
+        id: "HalleSchoolMovieFull",
+        puppeteerInstance: browser,
+        timeoutInMilliseconds: 180000,
+      }),
+      resolution,
+    );
     if (composition.fps !== 30 || composition.durationInFrames <= end)
       throw Error("Unexpected school timeline");
     await renderFrames({
@@ -99,6 +110,14 @@ if (worker) {
             out,
             "--gl",
             gl,
+            ...(resolution
+              ? [
+                  "--width",
+                  String(resolution.width),
+                  "--height",
+                  String(resolution.height),
+                ]
+              : []),
           ],
           { stdio: "inherit", windowsHide: true },
         ).status,
@@ -127,6 +146,7 @@ if (worker) {
     JSON.stringify(
       {
         gl,
+        resolution,
         plans,
         frames,
         passed,

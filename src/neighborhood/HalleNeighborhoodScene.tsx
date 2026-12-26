@@ -1,4 +1,5 @@
 import { ClassroomLanding } from "./ClassroomLanding";
+import { RenderGeometryAudit } from "./RenderGeometryAudit";
 import { useSchoolStoryTime } from "./SchoolStoryTime";
 import { westGroundHallCamera } from "./westGroundHallCamera";
 import { aulaCameras } from "./aulaCameras";
@@ -988,6 +989,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
               linearCapture={Boolean(props.arrivalShot)}
             />
             {props.arrivalShot ? <SchoolArrivalClouds sun={sun} /> : null}
+            <RenderGeometryAudit />
           </SchoolFoliageProvider>
         </ThreeCanvas>
       ) : null}
