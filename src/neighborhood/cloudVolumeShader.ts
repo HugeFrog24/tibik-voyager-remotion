@@ -16,7 +16,7 @@ import {
 import type { Sky } from "three/addons/objects/Sky.js";
 
 /** WebGL2 volume texture; own generated density, no remote textures/history. */
-export const addCloudVolume = (sky: Sky) => {
+export const addCloudVolume = (sky: Sky, distantCloudBank = false) => {
   const texture = new Data3DTexture(
     cloudDensityField(),
     C.size,
@@ -41,13 +41,15 @@ export const addCloudVolume = (sky: Sky) => {
   });
   sky.material.fragmentShader = sky.material.fragmentShader.replace(
     "void main() {",
-    `${cloudVolumeGLSL}\nvoid main() {`,
+    `${cloudVolumeGLSL}${distantCloudBank ? distantCloudBankGLSL() : ""}\nvoid main() {`,
   );
   // The sky writes far depth after opaque geometry. Cloud radiance therefore
   // appears behind roofs/walls and through real glazing, without alpha-box sorting.
   sky.material.fragmentShader = sky.material.fragmentShader.replace(
     "gl_FragColor = vec4( texColor, 1.0 );",
-    "texColor = schoolCloudVolume(texColor, cameraPosition, direction, vSunDirection);\n gl_FragColor = vec4( texColor, 1.0 );",
+    distantCloudBank
+      ? "texColor = schoolCloudVolume(texColor, cameraPosition, direction, vSunDirection);\n texColor = schoolDistantCloudVolume(texColor, cameraPosition, direction, vSunDirection);\n gl_FragColor = vec4( texColor, 1.0 );"
+      : "texColor = schoolCloudVolume(texColor, cameraPosition, direction, vSunDirection);\n gl_FragColor = vec4( texColor, 1.0 );",
   );
   sky.renderOrder = 999;
 };
@@ -112,3 +114,21 @@ vec3 schoolCloudVolume(vec3 background,vec3 origin,vec3 ray,vec3 sun){
   return mix(background,radiance+transmission*background,${C.maxOpacity.toFixed(6)});
 }
 `;
+
+/** A world-fixed, ground-hugging distant mist bank, outside the 500m survey.
+ * It supplements the high cumulus only in the departure view. The density floor
+ * is real participating mist, not a camera-following cloud or a diagnostic mask. */
+const distantCloudBankGLSL = () =>
+  cloudVolumeGLSL
+    .slice(cloudVolumeGLSL.indexOf("float schoolCloudDensity"))
+    .replaceAll("schoolCloud", "schoolDistantCloud")
+    .replaceAll((C.base + C.depth).toFixed(1), "165.0")
+    .replaceAll(C.base.toFixed(1), "5.0")
+    .replaceAll(C.depth.toFixed(1), "160.0")
+    .replaceAll(C.maxDistance.toFixed(1), "18000.0")
+    .replaceAll(C.maxOpacity.toFixed(6), "0.320000")
+    .replace("abs(ray.y)<0.001", "abs(ray.y)<0.00001")
+    .replace("float begin=max(0.0,min(hit.x,hit.y));", "float begin=max(600.0,min(hit.x,hit.y));")
+    .replace(/return (textureLod[^\n;]+);/, (_line, density: string) =>
+      `return max(${density},0.03*smoothstep(0.0,0.08,h)*(1.0-smoothstep(0.85,1.0,h)));`,
+    );

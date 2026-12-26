@@ -8,7 +8,7 @@ import {
 } from "./cloudVolumeShader.ts";
 
 /** r187 WebGL scattering shader, with one shared radiance/night treatment for all captures. */
-export const createAtmosphereSky = (clouds = true) => {
+export const createAtmosphereSky = (clouds = true, distantCloudBank = false) => {
   const sky = new Sky();
   sky.name = "Frame-derived Rayleigh and Mie atmosphere";
   sky.scale.setScalar(450000);
@@ -58,7 +58,7 @@ export const createAtmosphereSky = (clouds = true) => {
   material.uniforms.mieDirectionalG.value = 0.8;
   // Disable the addon's projected 2D cloud pattern; use our 3D density volume.
   material.uniforms.cloudCoverage.value = 0;
-  addCloudVolume(sky);
+  addCloudVolume(sky, distantCloudBank);
   updateCloudVolume(sky, 0, 1, clouds);
   return sky;
 };

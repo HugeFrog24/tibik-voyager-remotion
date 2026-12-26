@@ -765,6 +765,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
             {sun ? (
               <AstronomicalLighting
                 state={sun}
+                distantCloudBank={Boolean(props.departureShot)}
                 cloudSeconds={
                   story ? story.animationOffset + frame / fps : undefined
                 }

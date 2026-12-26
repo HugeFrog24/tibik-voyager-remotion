@@ -145,3 +145,34 @@ building-aware indirect light were added. Existing orthophoto shadows remain
 baked into the terrain. A future shared sky/material change must rebuild all
 picture chunks by omitting `--changed`. The exporter does not infer source-file
 dependencies for manually selected chunk reuse.
+# Departure horizon coverage, December26
+
+The final87s review distinguishes geometric line-of-sight sky from sky transmitted
+or reflected by modeled glazing. The all-frame270x480 geometric mask initially
+flagged tiny clear paths in the departure windows. An entire180-frame native
+recheck retained those paths; an optical pass preserving IOR, roughness,
+transmission, tint and local cubemaps reduced the actual gap to20frames.
+
+The departure shot now supplements the original high cumulus with a fixed
+distant mist bank, beginning600m away, beyond the500m survey. It occupies scene
+Y5–165m, integrates to18km, and has maximum opacity0.32. A smooth, low-density
+interior floor represents participating mist, with the original3D field adding
+clumps and wind. It neither tracks the camera nor occupies the school yard.
+Only departureShot enables it; the original high-cloud shader template and
+density-field source are byte-identical in other shots. Heights/weather are
+interpreted, not observations of the historical site.
+
+The optical departure test passes all180frames. In the combined2610-frame
+diagnostic,1469frames have sky contribution and each has cloud contribution;
+the minimum sampled cloud share is25%. Opaque/no-sky frames are not required to
+show clouds. Three matching no-cloud optical controls with sky correctly fail;
+one control without sky is correctly not applicable. Original geometric flags
+remain in the evidence directory. These tests use unchanged pixel thresholds,
+not an exception for small sky areas.
+
+The diagnostic uses Vulkan, isolated sky radiance and black opaque surfaces;
+natural film/native replay checks use ANGLE. This measures geometric/optical
+cloud support, not guaranteed recognition of a cloud in every subpixel reflection.
+Natural frames are reviewed separately. Evidence is under
+outputs/school-revisions-review/cloud-optical87 and cloud-bank-default-proof.json.
+

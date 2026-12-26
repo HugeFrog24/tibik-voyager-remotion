@@ -17,15 +17,17 @@ export const AtmosphericSky = ({
   state,
   cloudSeconds,
   environment = true,
+  distantCloudBank = false,
 }: {
   state: AtmosphereState;
   cloudSeconds?: number;
   environment?: boolean;
+  distantCloudBank?: boolean;
 }) => {
   const { gl, scene } = useThree();
   const resources = useMemo(() => {
-    const visible = createAtmosphereSky(),
-      capture = environment ? createAtmosphereSky() : null;
+    const visible = createAtmosphereSky(true, distantCloudBank),
+      capture = environment ? createAtmosphereSky(true, distantCloudBank) : null;
     const skyScene = new Scene();
     if (capture) skyScene.add(capture);
     return {
@@ -35,7 +37,7 @@ export const AtmosphericSky = ({
       pmrem: environment ? new PMREMGenerator(gl) : null,
       filtered: null as ReturnType<PMREMGenerator["fromScene"]> | null,
     };
-  }, [gl, environment]);
+  }, [gl, environment, distantCloudBank]);
   useLayoutEffect(() => {
     if (!environment) return;
     const previous = {
