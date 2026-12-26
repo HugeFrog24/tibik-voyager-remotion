@@ -1,7 +1,6 @@
 import { useMemo } from "react";
-import { useCurrentFrame, useVideoConfig } from "remotion";
-import { PlushFrogRig } from "../frog/PlushFrogRig";
-import { planPlushWalk, plushWalkPose } from "../frog/plushWalk";
+import { PlushWalkingFrog } from "../frog/PlushWalkingFrog";
+import { planPlushWalk } from "../frog/plushWalk";
 import type { NeighborhoodData } from "./neighborhoodData";
 import {
   arrivalWalkSettings,
@@ -17,8 +16,6 @@ export const SchoolArrivalFrog = ({
   data: NeighborhoodData;
   settings: SchoolArrivalSettings;
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
   const plan = useMemo(() => {
     const layout = schoolArrivalLayout(data);
     return planPlushWalk(
@@ -27,20 +24,5 @@ export const SchoolArrivalFrog = ({
       arrivalWalkSettings(settings.frogScale),
     );
   }, [data, settings.frogScale]);
-  const pose = plushWalkPose(plan, frame / fps);
-  return (
-    <group
-      name="Voyager plush frog — grounded courtyard walk"
-      position={pose.position}
-      quaternion={pose.rotation}
-      scale={pose.scale}
-    >
-      <PlushFrogRig
-        timeSeconds={frame / fps}
-        targets={pose.targets}
-        footRotations={pose.footRotations}
-        settling={false}
-      />
-    </group>
-  );
+  return <PlushWalkingFrog plan={plan} />;
 };

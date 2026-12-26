@@ -9,6 +9,7 @@ import { SchoolGymShot } from "./SchoolGymShot";
 import { SchoolSwingShot } from "./SchoolSwingShot";
 import { SchoolCourtyardFlybyShot } from "./SchoolCourtyardFlybyShot";
 import { SchoolSportsShot } from "./SchoolSportsShot";
+import { SchoolDepartureShot } from "./SchoolDepartureShot";
 import { SchoolDrumShot } from "./SchoolDrumShot";
 
 /** Part 2: the authored afternoon school, courtyard and sports-field scenes. */
@@ -71,6 +72,12 @@ export const SchoolAfternoonTimeline = ({
           showAttribution={false}
           from={38 * fps}
           durationInFrames={5 * fps}
+        />
+        <SchoolDepartureShot
+          name="09 · West courtyard departure — 15:40"
+          showAttribution={false}
+          from={43 * fps}
+          durationInFrames={6 * fps}
         />
       </Track>
       {showSafeArea ? <SocialSafeArea /> : null}

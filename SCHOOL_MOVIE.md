@@ -15,7 +15,7 @@ The film now has two separate timelines at 1080 × 1920, 30 fps, with a budget
 of up to 60 seconds per part. Exactly 60 seconds remains an optional editorial
 target once more shots are authored. Part 1 keeps the original 34-second morning
 edit as `HalleSchoolMovie`; Part 2 is `HalleSchoolMoviePart2`, currently a
-43-second afternoon assembly. Composition durations follow the completed shots.
+49-second afternoon assembly. Composition durations follow the completed shots.
 Each timeline has its own safe-area companion and six-second export chunk cache.
 
 | Shot                                     | Proposed seconds | State                                                                                                                  |
@@ -33,11 +33,12 @@ Each timeline has its own safe-area companion and six-second export chunk cache.
 | Courtyard hand drum / Clawd dance         |                4 | Built: north-facing sandbox camera, caped student playing an hourglass hand drum, with the fan bench and Aula terrace visible |
 | South courtyard crane                    |                5 | Built: straight eastbound flight, facing east at an oblique ground angle, 15:25–15:30                                                                                                                |
 | Sportplatz pan                           |                5 | Built: elevated southeast operator pans from the goals/table tennis to the courts and northern track, 15:30–15:35 |
+| West courtyard departure                 |                6 | Built: Tibik walks past the raised beds toward Katharinen; camera retreats and rises, starting at 15:40 |
 
 Part 1 ends on the aquarium's Braille detail at story time 08:20. Part 2 restarts
 at 13:00, includes the swing at 15:10, hand drum at 15:20 and five-second south
-courtyard flyby at 15:25, followed by the Sportplatz at 15:30. Part 2 runs 43 seconds,
-leaving 17 seconds within its budget. Part 1 has 26 seconds of available capacity
+courtyard flyby at 15:25, the Sportplatz at 15:30 and the west courtyard departure
+at 15:40. Part 2 runs 49 seconds, leaving 11 seconds within its budget. Part 1 has 26 seconds of available capacity
 while its duration remains 34 seconds. Every earlier shot idea is retained.
 The two parts live under `Halle/Movie/Part-1-Morning` and `Part-2-Afternoon`;
 existing composition IDs remain registered once. Scene timing and individual
@@ -49,7 +50,8 @@ are `HalleSchoolEstablishShot`, `HalleSchoolArrivalShot`,
 clips to open them. The afternoon shots are `HalleSchoolAfternoonEstablishShot`
 and `HalleSchoolAulaShot`, followed by `HalleSchoolAulaBalconyShot`,
 `HalleSchoolGymShot`, `HalleSchoolSwingShot`, `HalleSchoolDrumShot`,
-`HalleSchoolCourtyardFlybyShot` and `HalleSchoolSportsShot`; their distinct connections open the correct clock and
+`HalleSchoolCourtyardFlybyShot`, `HalleSchoolSportsShot` and
+`HalleSchoolDepartureShot`; their distinct connections open the correct clock and
 camera in Studio. Generated terrain, vegetation and character joints are one
 procedural template per shot, rather than individually editable timeline clips.
 
@@ -149,8 +151,10 @@ claim about a particular pupil's real timetable.
 | Aula balcony                          | 13:20–13:25 |
 | Turnhalle, seventh lesson             | 13:30–14:15 |
 | Swing after the eighth lesson         | 15:10–15:20 |
-| South courtyard                       | 15:20–15:25 |
-| Sports field                          | 15:25–15:30 |
+| Courtyard hand drum                    | 15:20–15:21 |
+| South courtyard                       | 15:25–15:30 |
+| Sports field                          | 15:30–15:35 |
+| West courtyard departure              | 15:40–15:41 |
 
 `schoolFilmSchedule.ts` maps frames proportionally to these intervals. Missing
 hours are skipped at cuts. Sun/sky, analog hands, digital scene time and bell
@@ -294,7 +298,7 @@ the chunk export share the envelope; the source WAV is unchanged. This follows
 Remotion's [frame-derived numeric volume guidance](https://www.remotion.dev/docs/html5-audio#volume).
 
 The earlier drum-pass Part 2 was 990 frames / 33 seconds; the courtyard and
-Sportplatz passes extend it to 1,290 frames / 43 seconds.
+Sportplatz/departure passes extend it to 1,470 frames / 49 seconds.
 `HalleSchoolMoviePart2SafeArea` shows the editing margins.
 Each new shot also has its own connected standalone inspection. Camera tests
 check operator/furniture clearance, stair/stage portrait framing and smooth
@@ -402,7 +406,7 @@ continuous soundtrack mux, avoiding independently encoded audio joins. The
 chunks cover frames 0–179, 180–359 and 360–449. Omit `--seconds` for the whole
 current 34-second assembly (six chunks; the last ends at frame 1019).
 Use `--composition HalleSchoolMoviePart2` for the separate afternoon timeline;
-its current 1,290 frames use eight chunks and a separate cache. Its independent
+its current 1,470 frames use nine chunks and a separate cache. Its independent
 event planner starts at 13:00 and does not inherit the morning bell.
 
 ```sh
@@ -678,8 +682,8 @@ oblique pitch, terrain clearance, framing and scheduled lighting.
 
 The existing complete MP4s and their full-cloud QA report predate these authoring
 changes; this pass updates Studio and native PNG reviews. For the next incremental
-export, rebuild Part 1 chunks 4/5 and Part 2 chunks 0/1/2/5/6/7 (Aula occupant,
-extended courtyard/sports chunk and new final chunk), retaining the Vulkan/capture settings.
+export, rebuild Part 1 chunks 4/5 and Part 2 chunks 0/1/2/5/6/7/8 (Aula occupant,
+extended courtyard/sports/departure chunks and new final chunk), retaining the Vulkan/capture settings.
 The earlier full-export report remains historical evidence for those exact files.
 
 ## Sportplatz pan — 38–43 seconds / 15:30–15:35
@@ -694,7 +698,7 @@ joining the preceding shot's endpoint exactly. This cut adds no bell.
 
 `HalleSchoolSportsShot` is the connected 150-frame inspection, with its source
 credits enabled; Part 2 hides those credits. All original shot ideas are now
-authored, with 17 seconds available in Part 2's 60-second budget.
+authored, with 11 seconds available after the departure in Part 2's 60-second budget.
 Native 1080 × 1920 start/middle/end previews are under
 `outputs/school-sports-shot-review/`; the midpoint matches Part 2 frame 1215
 byte for byte. Across all 150 frames, complete goal frames stay inside the
@@ -705,3 +709,35 @@ hide the requested subjects. These are authoring/frame checks, not a fresh
 full-movie temporal or audio QA run. Existing MP4s have not been replaced.
 All 329 Node tests pass, together with lint/TypeScript, strict production Knip,
 dependency boundaries, publication checks and `git diff --check`.
+
+## Departure — 43–49 seconds / 15:40–15:41
+
+The closing shot uses the user's confirmed west courtyard route, passing the
+raised brick beds toward the Katharinen frontage. It covers a 3.05m excerpt of
+the retained paved garden link. A three-quarter frontal camera retreats from
+4.8m to 12.5m and rises from 2.4m to 10m, opening the courtyard view. Its corridor
+and sightline were revised after native previews caught a low western tree crown.
+Trees and paving retain their positions. The shared story clock advances from
+15:40 to 15:41; sunlight uses that same instant. No departure bell is added.
+
+`PlushWalkingFrog` shares the rendered Voyager rig between arrival and departure.
+The existing immutable world-space foot-anchor planner supplies ten alternating
+steps, terrain-aware broad fins, reachable legs and opposed hanging arms.
+The native arrival reference is byte-identical before/after that small extraction.
+Departure inspection frame90 also matches Part2 frame1380 byte for byte.
+The connected `HalleSchoolDepartureShot` inspection keeps its credits, while the
+main film hides them.
+
+Tests measure the rendered IK endpoints and fin orientations at 60fps, recording
+437 repeated stance comparisons and maximum slip of 7.38e-15m (numerical noise).
+Full fin-support samples stay on paving and above the terrain; peak swing
+clearance is 9.2cm. Conservative checks reserve at least 37cm beyond the actor's
+planter envelope, 1.29m beyond the camera's padded crown envelope, and 3.26m beyond
+the actor's padded trunk envelope. All180 camera frames retain the full padded
+actor volume in the reaction-safe rectangle and avoid source-building occlusion.
+Native start/middle/end images and hashes live under
+`outputs/school-departure-shot-review/`. These are authoring/frame reviews;
+existing complete MP4s have not been re-exported or given new temporal/audio QA.
+All 334 Node tests and lint/TypeScript, strict production Knip, dependency,
+publication and whitespace checks pass. Studio was refreshed after authoring;
+its live 1,470-frame timeline has no error overlay and is parked at frame1380.

@@ -136,6 +136,16 @@ const SCHOOL_FILM_SCHEDULE = [
     end: "15:35",
     activity: "Afternoon sports field",
   },
+  {
+    id: "departure",
+    part: 2,
+    bells: false,
+    at: 43,
+    seconds: 6,
+    begin: "15:40",
+    end: "15:41",
+    activity: "Departure through the west courtyard garden toward Katharinen",
+  },
 ] as const;
 export type SchoolFilmShot = (typeof SCHOOL_FILM_SCHEDULE)[number]["id"];
 export const schoolFilmShot = (id: SchoolFilmShot) =>

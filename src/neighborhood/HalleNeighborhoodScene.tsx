@@ -149,6 +149,8 @@ import { AWO_BUILDING_IDS, UTILITY_SHED_ID } from "./awoLayout";
 import { UtilityShed } from "./UtilityShed";
 
 import { SchoolArrivalFrog } from "./SchoolArrivalFrog";
+import { PlushWalkingFrog } from "../frog/PlushWalkingFrog";
+import { schoolDepartureCamera, schoolDeparturePlan } from "./schoolDepartureLayout";
 import { schoolSwingCamera } from "./schoolSwingMotion";
 import { schoolSportsShotCamera } from "./schoolSportsShotLayout";
 import { schoolCourtyardShotCamera } from "./schoolCourtyardShotLayout";
@@ -169,6 +171,7 @@ export type HalleNeighborhoodProps = {
   drumShot?: boolean;
   courtyardShot?: boolean;
   sportsShot?: boolean;
+  departureShot?: boolean;
   establishShot?: boolean | "afternoon";
   socialSafeFrame?: boolean;
   showAttribution?: boolean;
@@ -526,12 +529,15 @@ const Camera = (props: HalleNeighborhoodProps & { data: NeighborhoodData }) => {
         );
       else if (camera.view?.enabled) camera.clearViewOffset();
     }
-    if (props.courtyardShot || props.sportsShot) {
-      const view = props.sportsShot
-        ? schoolSportsShotCamera(props.data, frame / fps)
-        : schoolCourtyardShotCamera(props.data, frame / fps);
+    if (props.courtyardShot || props.sportsShot || props.departureShot) {
+      const view = props.departureShot
+        ? schoolDepartureCamera(props.data, frame / fps)
+        : props.sportsShot
+          ? schoolSportsShotCamera(props.data, frame / fps)
+          : schoolCourtyardShotCamera(props.data, frame / fps);
       if (camera instanceof PerspectiveCamera) {
         camera.fov = view.fov;
+        if ("near" in view && typeof view.near === "number") camera.near = view.near;
         camera.updateProjectionMatrix();
       }
       camera.position.copy(view.eye);
@@ -636,6 +642,7 @@ const Camera = (props: HalleNeighborhoodProps & { data: NeighborhoodData }) => {
     props.drumShot,
     props.courtyardShot,
     props.sportsShot,
+    props.departureShot,
     props.establishShot,
     props.socialSafeFrame,
     width,
@@ -748,6 +755,9 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
             )}
             <SurveyGeometry {...assets} />
             {props.drumShot ? <SchoolCourtyardDrummer data={assets.data} /> : null}
+            {props.departureShot ? (
+              <PlushWalkingFrog plan={schoolDeparturePlan(assets.data)} />
+            ) : null}
             {props.arrivalShot ? (
               <SchoolArrivalFrog
                 data={assets.data}
