@@ -44,3 +44,8 @@ and tabletop contact, stationery clearance, eye separation and face-on framing
 across all 270 POV frames. All 292 repository tests, lint/types, strict Knip,
 dependency and publication checks pass. No MP4 export was requested for this
 addition; saved movie files retain their earlier content.
+
+The courtyard drum shot uses the standing model farther back on the right,
+scaled to 1.35. Fixed beat events launch 0.46-second ballistic hops, with one
+quarter-turn per hop and no rotation during planted intervals. Terrain contact
+is fitted to the rotated footprint; classroom seating is unchanged.

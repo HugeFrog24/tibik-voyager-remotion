@@ -1,0 +1,322 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { PerspectiveCamera, Vector3 } from "three";
+import {
+  createCapeStudentRig,
+  poseCapeStudent,
+} from "../src/characters/capeStudentRig.ts";
+import {
+  courtyardDrumPose,
+  COURTYARD_DRUM as drum,
+  courtyardDrumRadius,
+  courtyardDrumHeadGeometry,
+} from "../src/characters/courtyardDrum.ts";
+import { schoolDrumLayout } from "../src/neighborhood/schoolDrumLayout.ts";
+import {
+  SCHOOL_DRUM_HITS,
+  SCHOOL_DRUM_SOUND,
+  schoolDrumDance,
+  schoolDrumVolume,
+} from "../src/schoolDrumBeats.ts";
+import {
+  terrainSurfaceHeight,
+  type NeighborhoodData,
+} from "../src/neighborhood/neighborhoodData.ts";
+import {
+  westPavingZones,
+  pointInGroundPolygon,
+} from "../src/neighborhood/schoolWestGroundsLayout.ts";
+import {
+  FAN_BENCH,
+  fanBenchLayout,
+} from "../src/neighborhood/fanBenchLayout.ts";
+import {
+  westPanels,
+  westPanelPoint,
+  aulaTerraceLayout,
+  AULA_TERRACE_FLOOR,
+} from "../src/neighborhood/schoolWestLayout.ts";
+import { SOCIAL_SAFE_FRAME as safe } from "../src/socialSafeFrame.ts";
+import {
+  schoolFilmShot,
+  schoolShotTime,
+  schoolFilmBellEvents,
+} from "../src/neighborhood/schoolFilmSchedule.ts";
+
+const data: NeighborhoodData = JSON.parse(
+  readFileSync("public/neighborhood/halle-oebisfelder/scene.json", "utf8"),
+);
+
+test("the standing white underskirt overlaps the burgundy hem instead of floating below it", () => {
+  const rig = createCapeStudentRig();
+  try {
+    poseCapeStudent(rig, {});
+    const g = rig.mesh.geometry,
+      index = g.index!,
+      skin = g.attributes.skinIndex;
+    const white: number[] = [],
+      robe: number[] = [];
+    for (const group of g.groups) {
+      const color =
+        rig.mesh.material[group.materialIndex!].color.getHexString();
+      for (let i = group.start; i < group.start + group.count; i++) {
+        const n = index.getX(i),
+          p = rig.mesh.getVertexPosition(n, new Vector3());
+        if (skin.getX(n) !== 0 || p.y > 0.4) continue;
+        if (color === "eee5d8") white.push(p.y);
+        if (color === "793047") robe.push(p.y);
+      }
+    }
+    assert.ok(white.length && robe.length);
+    assert.ok(
+      Math.max(...white) > Math.min(...robe) + 0.006,
+      "underskirt must tuck inside the robe",
+    );
+    assert.ok(
+      Math.min(...white) > Math.min(...robe) - 0.025,
+      "white trim hangs too far below the robe",
+    );
+  } finally {
+    rig.dispose();
+  }
+});
+const localToDrum = (p: Vector3, pose: ReturnType<typeof courtyardDrumPose>) =>
+  p
+    .sub(pose.carryPosition)
+    .applyQuaternion(pose.carryRotation.clone().invert());
+
+test("the actual striking glove touches the drumhead on every boom; support palm and planted feet never drift", () => {
+  const headGeometry = courtyardDrumHeadGeometry();
+  headGeometry.computeBoundingBox();
+  const headOffset = drum.length / 2 + headGeometry.boundingBox!.max.y;
+  headGeometry.dispose();
+  assert.ok(
+    courtyardDrumRadius(0) < drum.radius * 0.75,
+    "keep the narrower hourglass waist",
+  );
+  assert.equal(courtyardDrumRadius(drum.length / 2), drum.radius);
+  assert.equal(courtyardDrumRadius(-drum.length / 2), drum.radius);
+  const rig = createCapeStudentRig(),
+    g = rig.mesh.geometry,
+    skin = g.attributes.skinIndex;
+  const handIds = rig.skeleton.bones.indexOf(rig.bones.rightHand);
+  const ids = Array.from({ length: skin.count }, (_, i) => i).filter(
+    (i) => skin.getX(i) === handIds,
+  );
+  try {
+    for (let frame = 0; frame < 120; frame++) {
+      const t = frame / 30,
+        pose = courtyardDrumPose(t);
+      poseCapeStudent(rig, {
+        seconds: t,
+        hands: pose.hands,
+        dance: pose.dance,
+      });
+      for (const side of ["left", "right"] as const) {
+        const actual = new Vector3(0, -0.035, 0).applyMatrix4(
+          rig.bones[`${side}Hand`].matrixWorld,
+        );
+        assert.ok(
+          actual.distanceTo(new Vector3(...pose.hands[side]!.center)) < 1e-10,
+          "unreachable hand",
+        );
+      }
+      let headGap = Infinity;
+      for (const id of ids) {
+        const p = localToDrum(
+          rig.mesh.getVertexPosition(id, new Vector3()),
+          pose,
+        ).sub(drum.center.clone().addScaledVector(drum.axis, headOffset));
+        headGap = Math.min(headGap, p.dot(drum.axis));
+      }
+      assert.ok(headGap >= -1e-7, `glove inside drumhead ${frame}`);
+      if (SCHOOL_DRUM_HITS.some((hit) => Math.abs(hit - t) < 1e-8))
+        assert.ok(headGap < 0.0001, `missed hit ${frame}`);
+      for (const [side, s] of [
+        ["left", -1],
+        ["right", 1],
+      ] as const) {
+        const foot = rig.bones[`${side}Foot`].getWorldPosition(new Vector3());
+        assert.ok(
+          foot.distanceTo(new Vector3(s * 0.085, 0.07, 0)) < 1e-10,
+          `foot sliding ${frame}`,
+        );
+      }
+      // Test deformed/skinned vertices, including sleeves, robe and cape, against the barrel.
+      for (let i = 0; i < skin.count; i++) {
+        const p = localToDrum(
+            rig.mesh.getVertexPosition(i, new Vector3()),
+            pose,
+          ).sub(drum.center),
+          along = p.dot(drum.axis);
+        if (Math.abs(along) >= drum.length / 2 - 0.014) continue;
+        const radius = p.addScaledVector(drum.axis, -along).length();
+        for (const band of [-0.14, 0, 0.14]) {
+          if (Math.abs(along - band) >= 0.0125) continue;
+          const u = (along - band + 0.0125) / 0.025;
+          const bandRadius =
+            courtyardDrumRadius(band - 0.0125) * (1 - u) +
+            courtyardDrumRadius(band + 0.0125) * u +
+            0.006;
+          assert.ok(
+            radius >= bandRadius - 0.0001,
+            `body clips gold band ${frame}`,
+          );
+        }
+        assert.ok(
+          radius >= courtyardDrumRadius(along) - 0.001,
+          `body clips drum ${frame}/${rig.skeleton.bones[skin.getX(i)].name}`,
+        );
+      }
+    }
+  } finally {
+    rig.dispose();
+  }
+});
+
+test("hip sway and head accents peak at the same six impacts, and posing can seek backwards", () => {
+  for (const [i, t] of SCHOOL_DRUM_HITS.entries()) {
+    const p = courtyardDrumPose(t),
+      d = schoolDrumDance(t);
+    assert.ok(p.lift < 1e-10);
+    assert.ok(d.headNod > 0.094 && d.hipOffset[1] < -0.031);
+    assert.equal(Math.sign(d.hipOffset[0]), i % 2 ? -1 : 1);
+    assert.ok(d.headNod > schoolDrumDance(t + 0.22).headNod);
+  }
+  const r = createCapeStudentRig();
+  const snapshot = (t: number) => {
+    const p = courtyardDrumPose(t);
+    poseCapeStudent(r, { seconds: t, hands: p.hands, dance: p.dance });
+    return r.skeleton.bones.flatMap((b) => b.matrixWorld.elements);
+  };
+  try {
+    const before = snapshot(0.9333333333333);
+    snapshot(3.9);
+    snapshot(0);
+    assert.deepEqual(snapshot(0.9333333333333), before);
+  } finally {
+    r.dispose();
+  }
+});
+
+test("the north-facing sandbox camera includes the performer, distant right-hand Clawd, fan bench and Aula terrace", () => {
+  const panel = westPanels(data).find((p) => p.source.profile === "aula")!,
+    terrace = aulaTerraceLayout(panel, data),
+    bench = fanBenchLayout(data);
+  const c = new PerspectiveCamera(54, 1080 / 1920, 0.025, 3000);
+  c.setViewOffset(
+    1080,
+    1920,
+    (0.5 - safe.centerX) * 1080,
+    (0.5 - safe.centerY) * 1920,
+    1080,
+    1920,
+  );
+  const screen = (p: Vector3) => {
+    const v = p.clone().project(c);
+    return { x: (1 + v.x) / 2, y: (1 - v.y) / 2, z: v.z };
+  };
+  const inside = (p: Vector3) => {
+    const s = screen(p);
+    assert.ok(
+      s.x > safe.left &&
+        s.x < safe.right &&
+        s.y > safe.top &&
+        s.y < safe.bottom &&
+        s.z < 1,
+      JSON.stringify(s),
+    );
+  };
+  for (let f = 0; f < 120; f++) {
+    const p = schoolDrumLayout(data, f / 30);
+    c.position.copy(p.eye);
+    c.lookAt(p.target);
+    c.updateMatrixWorld();
+    assert.ok(
+      p.eye.z > 38 && p.target.z < 12,
+      "camera must face north from the sandbox",
+    );
+    assert.ok(
+      westPavingZones().some((z) =>
+        pointInGroundPolygon(p.position.x, p.position.z, z.polygon),
+      ),
+    );
+    assert.ok(
+      westPavingZones().some((z) =>
+        pointInGroundPolygon(p.clawdPosition.x, p.clawdPosition.z, z.polygon),
+      ),
+    );
+    for (const y of [0, 1.4])
+      for (const x of [-0.45, 0.45])
+        inside(p.position.clone().add(new Vector3(x, y, 0)));
+    for (const x of [-0.55, 0.55])
+      for (const y of [0, 0.82])
+        inside(p.clawdPosition.clone().add(new Vector3(x, y, 0)));
+    assert.ok(
+      screen(p.clawdPosition).x > screen(p.position).x + 0.12,
+      "Clawd should be on the right",
+    );
+    assert.ok(
+      p.eye.distanceTo(p.clawdPosition) > p.eye.distanceTo(p.position) + 6,
+    );
+    inside(
+      new Vector3(FAN_BENCH.center[0], bench.base + 1, FAN_BENCH.center[1]),
+    );
+    for (const box of terrace.boxes.filter(
+      (b) => b.position[1] > AULA_TERRACE_FLOOR - 0.3,
+    ))
+      inside(westPanelPoint(panel, ...box.position));
+    assert.ok(p.clawdHop >= 0 && p.clawdHop < 0.27);
+    assert.ok(
+      p.clawdPosition.y -
+        terrainSurfaceHeight(data, p.clawdPosition.x, p.clawdPosition.z) >=
+        0.003,
+    );
+  }
+});
+
+test("drum audio is onset-aligned, has safe levels and uses the same schedule in both exports", () => {
+  const b = readFileSync(`public/${SCHOOL_DRUM_SOUND.file}`);
+  let at = 12,
+    fmt = 0,
+    start = 0,
+    size = 0;
+  while (at < b.length) {
+    const n = b.readUInt32LE(at + 4),
+      id = b.toString("ascii", at, at + 4);
+    if (id === "fmt ") fmt = at + 8;
+    if (id === "data") {
+      start = at + 8;
+      size = n;
+      break;
+    }
+    at += 8 + n + (n % 2);
+  }
+  const rate = b.readUInt32LE(fmt + 4),
+    channels = b.readUInt16LE(fmt + 2);
+  assert.equal(b.readUInt16LE(fmt + 14), 16);
+  assert.ok(
+    Math.abs(size / (rate * channels * 2) - SCHOOL_DRUM_SOUND.seconds) <
+      1 / rate,
+  );
+  let onset = Infinity,
+    peak = 0;
+  for (let i = 0; i < size / 2; i++) {
+    const value = Math.abs(b.readInt16LE(start + i * 2));
+    peak = Math.max(peak, value / 32768);
+    if (value > 100) onset = Math.min(onset, i / channels / rate);
+  }
+  assert.ok(onset < 0.006 && peak > 0.3 && peak < 0.95);
+  assert.equal(schoolDrumVolume(0.4, 0.4), 0);
+  assert.equal(schoolFilmShot("drum").at, 29);
+  assert.equal(schoolFilmShot("drum").seconds, 4);
+  assert.equal(
+    schoolShotTime("drum", 0, 30).toISOString(),
+    "2026-05-13T13:20:00.000Z",
+  );
+  assert.deepEqual(
+    schoolFilmBellEvents(30, 990, 2).map((e) => e.frame),
+    [450],
+  );
+});

@@ -8,6 +8,7 @@ import {
 } from "../src/characters/capeStudentRig.ts";
 import { readFileSync } from "node:fs";
 import { classroomCapeStudentHeadYaw } from "../src/neighborhood/classroomCapeStudentLayout.ts";
+import { courtyardDrumPose } from "../src/characters/courtyardDrum.ts";
 import {
   classroomRegistration,
   classroomDesks,
@@ -166,6 +167,12 @@ test("hair triangles retain clearance from the collar, longer cape and seated ch
       seated: false,
       seconds: f / 10,
       wave: f % 2 === 0,
+    })),
+    ...Array.from({ length: 120 }, (_, f) => ({
+      seated: false,
+      seconds: f / 30,
+      hands: courtyardDrumPose(f / 30).hands,
+      dance: courtyardDrumPose(f / 30).dance,
     })),
   ];
   try {

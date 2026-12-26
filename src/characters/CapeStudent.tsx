@@ -3,6 +3,8 @@ import {
   CAPE_STUDENT,
   createCapeStudentRig,
   poseCapeStudent,
+  type CapeStudentHands,
+  type CapeStudentDance,
 } from "./capeStudentRig";
 
 /** Shared reference-inspired model with head-attached bob and twin plaits. */
@@ -13,6 +15,8 @@ export const CapeStudent = ({
   scale = 1,
   seatHeight = CAPE_STUDENT.seatHeight,
   headYaw = 0,
+  hands,
+  dance,
 }: {
   seated?: boolean;
   timeSeconds?: number;
@@ -20,6 +24,8 @@ export const CapeStudent = ({
   scale?: number;
   seatHeight?: number;
   headYaw?: number;
+  hands?: CapeStudentHands;
+  dance?: CapeStudentDance;
 }) => {
   const rig = useMemo(createCapeStudentRig, []);
   useLayoutEffect(() => {
@@ -29,8 +35,10 @@ export const CapeStudent = ({
       wave,
       seatHeight,
       headYaw,
+      hands,
+      dance,
     });
-  }, [rig, seated, timeSeconds, wave, seatHeight, headYaw]);
+  }, [rig, seated, timeSeconds, wave, seatHeight, headYaw, hands, dance]);
   useEffect(() => () => rig.dispose(), [rig]);
   return <primitive object={rig.mesh} scale={scale} />;
 };

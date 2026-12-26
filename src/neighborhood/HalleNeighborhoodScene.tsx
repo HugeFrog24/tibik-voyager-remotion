@@ -150,6 +150,8 @@ import { UtilityShed } from "./UtilityShed";
 
 import { SchoolArrivalFrog } from "./SchoolArrivalFrog";
 import { schoolSwingCamera } from "./schoolSwingMotion";
+import { schoolDrumLayout } from "./schoolDrumLayout";
+import { SchoolCourtyardDrummer } from "./SchoolCourtyardDrummer";
 import { SOCIAL_SAFE_FRAME } from "../socialSafeFrame";
 import {
   schoolArrivalCamera,
@@ -162,6 +164,7 @@ const ASSETS = "neighborhood/halle-oebisfelder/";
 export type HalleNeighborhoodProps = {
   arrivalShot?: SchoolArrivalSettings;
   swingShot?: boolean;
+  drumShot?: boolean;
   establishShot?: boolean | "afternoon";
   socialSafeFrame?: boolean;
   showAttribution?: boolean;
@@ -519,6 +522,14 @@ const Camera = (props: HalleNeighborhoodProps & { data: NeighborhoodData }) => {
         );
       else if (camera.view?.enabled) camera.clearViewOffset();
     }
+    if (props.drumShot) {
+      const view = schoolDrumLayout(props.data, frame / fps);
+      camera.position.copy(view.eye);
+      camera.up.set(0, 1, 0);
+      camera.lookAt(view.target);
+      camera.updateMatrixWorld();
+      return;
+    }
     if (props.swingShot) {
       const view = schoolSwingCamera(props.data, frame / fps);
       camera.position.copy(view.eye);
@@ -600,6 +611,7 @@ const Camera = (props: HalleNeighborhoodProps & { data: NeighborhoodData }) => {
     fps,
     props.arrivalShot,
     props.swingShot,
+    props.drumShot,
     props.establishShot,
     props.socialSafeFrame,
     width,
@@ -657,7 +669,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
           camera={{
             fov: props.hallway ? 64 : (props.fieldOfView ?? 40),
             near:
-              props.arrivalShot || props.swingShot ||
+              props.arrivalShot || props.swingShot || props.drumShot ||
               props.classroomView?.length ||
               props.aulaView ||
               props.westGroundView
@@ -709,6 +721,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
               </>
             )}
             <SurveyGeometry {...assets} />
+            {props.drumShot ? <SchoolCourtyardDrummer data={assets.data} /> : null}
             {props.arrivalShot ? (
               <SchoolArrivalFrog
                 data={assets.data}

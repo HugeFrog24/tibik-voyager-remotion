@@ -3,6 +3,16 @@ import {
   schoolBellEnvelope,
 } from "../../src/schoolFilmAudio.ts";
 import { SCHOOL_BELL_DURATION_SECONDS } from "../../src/neighborhood/schoolBellSchedule.ts";
+import { SCHOOL_DRUM_SOUND } from "../../src/schoolDrumBeats.ts";
+
+export const schoolDrumMixFilters = (hits, duration, inputStart = 0) =>
+  hits.map((at, i) => {
+    const available = duration - at,
+      fade =
+        available < SCHOOL_DRUM_SOUND.seconds ? Math.min(0.1, available) : 0;
+    const end = fade ? `,afade=t=out:st=${available - fade}:d=${fade}` : "";
+    return `[${inputStart + i}:a]asetpts=PTS-STARTPTS,volume=${SCHOOL_DRUM_SOUND.gain}${end},adelay=${Math.round(at * 1000)}:all=1[drum${i}]`;
+  });
 
 /** Local audio time, before the ring is delayed to its timeline position. */
 export const schoolBellEndFilter = (at, duration) => {

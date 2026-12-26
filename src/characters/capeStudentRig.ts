@@ -13,9 +13,28 @@ import {
   TorusGeometry,
   Uint16BufferAttribute,
   Vector3,
+  Quaternion,
 } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { createCapeStudentHair } from "./capeStudentHair.ts";
+import { solveTwoBone, type Point3 } from "../frog/rigMath.ts";
+
+export type CapeStudentHands = Partial<
+  Record<
+    "left" | "right",
+    {
+      center: Point3;
+      rotation: readonly [number, number, number, number];
+      bendHint: Point3;
+    }
+  >
+>;
+export type CapeStudentDance = {
+  hipOffset: Point3;
+  hipRoll: number;
+  headNod: number;
+  headTilt: number;
+};
 
 export const CAPE_STUDENT = {
   seatHeight: 0.452,
@@ -263,7 +282,8 @@ export const createCapeStudentRig = () => {
     const p = robe(u, 0.92 + v * 0.08);
     p[0] *= 0.97;
     p[2] *= 0.97;
-    p[1] -= 0.045;
+    // Tuck the underskirt into the robe instead of leaving a floating white band.
+    p[1] -= 0.012;
     return p;
   });
   add(hemGeometry, c.white, rigid("pelvis"), (p, i) => {
@@ -412,12 +432,16 @@ export const poseCapeStudent = (
     wave = false,
     seatHeight = CAPE_STUDENT.seatHeight,
     headYaw = 0,
+    hands,
+    dance,
   }: {
     seated?: boolean;
     seconds?: number;
     wave?: boolean;
     seatHeight?: number;
     headYaw?: number;
+    hands?: CapeStudentHands;
+    dance?: CapeStudentDance;
   },
 ) => {
   rig.skeleton.bones.forEach((b, i) => {
@@ -426,6 +450,41 @@ export const poseCapeStudent = (
     b.scale.set(1, 1, 1);
   });
   const { bones: b, mesh } = rig;
+  if (dance && !seated) {
+    b.pelvis.position.add(new Vector3(...dance.hipOffset));
+    b.pelvis.rotation.z = dance.hipRoll;
+    mesh.updateMatrixWorld(true);
+    for (const [side, s] of [
+      ["left", -1],
+      ["right", 1],
+    ] as const) {
+      const thigh = b[`${side}Thigh`],
+        calf = b[`${side}Calf`],
+        foot = b[`${side}Foot`];
+      const root = mesh.worldToLocal(thigh.getWorldPosition(new Vector3()));
+      const solved = solveTwoBone(
+        root.toArray() as Point3,
+        [s * 0.085, 0.07, 0],
+        0.25,
+        0.23,
+        [s * 0.085, 0.3, 0.2],
+      );
+      const down = new Vector3(0, -1, 0);
+      const qa = new Quaternion().setFromUnitVectors(
+        down,
+        new Vector3(...solved.joint).sub(root).normalize(),
+      );
+      const qb = new Quaternion().setFromUnitVectors(
+        down,
+        new Vector3(...solved.end)
+          .sub(new Vector3(...solved.joint))
+          .normalize(),
+      );
+      thigh.quaternion.copy(b.pelvis.quaternion.clone().invert().multiply(qa));
+      calf.quaternion.copy(qa.clone().invert().multiply(qb));
+      foot.quaternion.copy(qb.clone().invert());
+    }
+  }
   if (seated) b.pelvis.position.y = seatHeight + CAPE_STUDENT.thighRadius;
   for (const side of ["left", "right"]) {
     if (seated) {
@@ -445,10 +504,51 @@ export const poseCapeStudent = (
     b.leftUpperArm.rotation.set(0, 0, -2.05);
     b.leftForearm.rotation.set(0, 0, -0.65 + 0.22 * Math.sin(seconds * 4));
   }
+  if (hands) {
+    mesh.updateMatrixWorld(true);
+    for (const side of ["left", "right"] as const) {
+      const target = hands[side];
+      if (!target) continue;
+      const upper = b[`${side}UpperArm`],
+        forearm = b[`${side}Forearm`],
+        hand = b[`${side}Hand`];
+      const root = mesh.worldToLocal(upper.getWorldPosition(new Vector3()));
+      const orientation = new Quaternion(...target.rotation);
+      // The glove's rendered center is 35 mm below the wrist bone in bind space.
+      const wrist = new Vector3(...target.center).sub(
+        new Vector3(0, -0.035, 0).applyQuaternion(orientation),
+      );
+      const solved = solveTwoBone(
+        root.toArray() as Point3,
+        wrist.toArray() as Point3,
+        CAPE_STUDENT.upperArm,
+        CAPE_STUDENT.forearm,
+        target.bendHint,
+      );
+      const down = new Vector3(0, -1, 0);
+      const qa = new Quaternion().setFromUnitVectors(
+        down,
+        new Vector3(...solved.joint).sub(root).normalize(),
+      );
+      const qb = new Quaternion().setFromUnitVectors(
+        down,
+        new Vector3(...solved.end)
+          .sub(new Vector3(...solved.joint))
+          .normalize(),
+      );
+      const parent = mesh
+        .getWorldQuaternion(new Quaternion())
+        .invert()
+        .multiply(upper.parent!.getWorldQuaternion(new Quaternion()));
+      upper.quaternion.copy(parent.invert().multiply(qa));
+      forearm.quaternion.copy(qa.clone().invert().multiply(qb));
+      hand.quaternion.copy(qb.clone().invert().multiply(orientation));
+    }
+  }
   b.head.rotation.set(
-    0.012 * Math.sin(seconds * 0.8),
+    0.012 * Math.sin(seconds * 0.8) + (dance?.headNod ?? 0),
     headYaw + 0.025 * Math.sin(seconds * 0.6),
-    0,
+    dance?.headTilt ?? 0,
   );
   rig.hair.pose(seconds, seated, b.head.quaternion);
   mesh.morphTargetInfluences![0] = seated ? 1 : 0;

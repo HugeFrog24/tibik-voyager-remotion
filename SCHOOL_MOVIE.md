@@ -15,7 +15,7 @@ The film now has two separate timelines at 1080 × 1920, 30 fps, with a budget
 of up to 60 seconds per part. Exactly 60 seconds remains an optional editorial
 target once more shots are authored. Part 1 keeps the original 34-second morning
 edit as `HalleSchoolMovie`; Part 2 is `HalleSchoolMoviePart2`, currently a
-29-second afternoon assembly. Composition durations follow the completed shots.
+33-second afternoon assembly. Composition durations follow the completed shots.
 Each timeline has its own safe-area companion and six-second export chunk cache.
 
 | Shot                                     | Proposed seconds | State                                                                                                                  |
@@ -30,13 +30,14 @@ Each timeline has its own safe-area companion and six-second export chunk cache.
 | Aula balcony facing performer            |                4 | Built: standing on the north balcony, gently panning over the rail toward the full stage at 13:20–13:25                  |
 | Turnhalle interior pan                   |                6 | Built: southeast operator pans from the north basket/court to west climbing fixtures, starting at 13:30                  |
 | Frog riding the courtyard swing          |                8 | Built: closer frontal nest-swing shot at 15:10, with checked seat, feet, palm and suspension contacts                                                           |
+| Courtyard hand drum / Clawd dance         |                4 | Built: north-facing sandbox camera, caped student playing an hourglass hand drum, with the fan bench and Aula terrace visible |
 | South courtyard crane                    |                5 | Planned                                                                                                                |
 | Sportplatz pan                           |                5 | Planned                                                                                                                |
 
 Part 1 ends on the aquarium's Braille detail at story time 08:20. Part 2 restarts
-at 13:00, includes the swing at 15:10, and retains south courtyard and Sportplatz
-as planned additions. Their present allocations bring Part 2 to 39 seconds,
-leaving 21 seconds within its budget. Part 1 has 26 seconds of available capacity
+at 13:00, includes the swing at 15:10 and hand drum at 15:20, and retains south courtyard and Sportplatz
+as planned additions. Their present allocations bring Part 2 to 43 seconds,
+leaving 17 seconds within its budget. Part 1 has 26 seconds of available capacity
 while its existing shots remain unchanged. Every earlier shot idea is retained.
 The two parts live under `Halle/Movie/Part-1-Morning` and `Part-2-Afternoon`;
 existing composition IDs remain registered once. Scene timing and individual
@@ -47,7 +48,7 @@ are `HalleSchoolEstablishShot`, `HalleSchoolArrivalShot`,
 `HalleSchoolAquariumShot`; double-click their
 clips to open them. The afternoon shots are `HalleSchoolAfternoonEstablishShot`
 and `HalleSchoolAulaShot`, followed by `HalleSchoolAulaBalconyShot`,
-`HalleSchoolGymShot` and `HalleSchoolSwingShot`; their distinct connections open the correct clock and
+`HalleSchoolGymShot`, `HalleSchoolSwingShot` and `HalleSchoolDrumShot`; their distinct connections open the correct clock and
 camera in Studio. Generated terrain, vegetation and character joints are one
 procedural template per shot, rather than individually editable timeline clips.
 
@@ -285,13 +286,13 @@ in the existing gym model, so no additional clock or scoreboard is invented.
 Part 2's master audio starts the 13:30 bell once, exactly at the gym cut. The
 standalone shot starts that same recording at local frame zero; its local bell
 is disabled inside the main timeline. The supplied 8.012-second recording stays
-at its original speed and level. The 29-second assembly retains the full natural
+at its original speed and level. The current assembly retains the full natural
 tail across the gym/swing cut. The standalone six-second gym inspection still
 uses a 0.25-second fade to avoid cutting off its local recording. Studio and
 the chunk export share the envelope; the source WAV is unchanged. This follows
 Remotion's [frame-derived numeric volume guidance](https://www.remotion.dev/docs/html5-audio#volume).
 
-The present Part 2 is 870 frames / 29 seconds, through the courtyard swing.
+The present Part 2 is 990 frames / 33 seconds, through the courtyard drum shot.
 The south courtyard flyby and Sportplatz pan remain planned. `HalleSchoolMoviePart2SafeArea` shows the editing margins.
 Each new shot also has its own connected standalone inspection. Camera tests
 check operator/furniture clearance, stair/stage portrait framing and smooth
@@ -339,6 +340,45 @@ pendulum velocity, schedule/bell events and portrait reserves. Native start,
 turns, middle and end frames plus main/standalone and out-of-order replay
 comparisons are kept locally in `outputs/school-swing-review/`. This pass does
 not export a new Part 2 MP4.
+
+## Courtyard hand drum and background Clawd
+
+The four-second `HalleSchoolDrumShot` follows the swing at Part 2 second 29
+(frame 870), progressing from 15:20 to 15:21. The camera stands near the sandbox,
+looking north over the paved courtyard. The fan bench and Aula's exterior
+terrace/balcony remain in the portrait reserves, alongside the full performer.
+The later courtyard and sports allocations now begin at movie seconds 33 and
+38, at story times 15:25 and 15:30 respectively. No bell is added here.
+
+The shared caped student carries a blue and gold hourglass drum diagonally.
+Both end diameters remain 290 mm; the blue center radius is 27% smaller, with
+fitted gold bands, lacing and stave seams. One palm supports the barrel while
+the other hits the near drumhead, following six explicit impact timestamps.
+The standing white underskirt now overlaps beneath the burgundy hem rather
+than hanging as a separate band; the seated fold remains connected.
+
+Those same six timestamps drive the hip sway, hip roll, head nod/tilt and sound.
+The drum follows the upper body, hand IK retains contacts, and two-bone leg IK
+keeps the feet planted while the hips move. All 120 frames check actual skinned
+glove/body buffers against the drum, along with foot anchors, reach, replay and
+framing. The hair/collar/cape triangle checks include every dancing frame.
+Clawd is farther back on the right, hopping ballistically and turning a quarter
+turn during each hop, with rotation held during ground contact.
+
+One original Sound-generated palm impact is onset-trimmed and reused for all
+six booms. Audio onset is within 6 ms of the authored impact; the final tail
+fades if the current timeline ends during its decay. Studio and the chunk
+exporter share event times, gain and end-fade parameters. A four-second PCM
+render through the production FFmpeg filters matches the independent numeric
+volume reference within 0.00000003 full scale, with a peak below 0.331. Audio has
+been checked programmatically; no listening assessment is claimed.
+
+Native final main/standalone and repeated-seek PNGs match byte for byte; the
+classroom reference frame retains its earlier hash. The 33-second PCM mix peaks
+at 0.98891 without clipping and has no interior silent 10 ms windows. All 305
+regression tests pass, together with lint/types, strict Knip, dependency and
+publication checks. Native review files and audio reports are local to
+`outputs/school-drum-review/`. No new full-film MP4 is exported in this pass.
 
 ## Incremental export and quality review
 
@@ -526,3 +566,11 @@ the teacher has none and instead has a blue 21.5 × 30.4 cm Klassenbuch with bla
 identification fields. The brailler's emerged paper is a thin backward-curled
 surface with raised-dot samples following its curve. The emerged sheet rises
 only 5.5cm and bends 17cm backward, ending almost horizontal within the desk.
+
+## Separate atmosphere pass reminder
+
+Research the Remotion and Three.js documentation before a dedicated cloud pass.
+Add deterministic large fluffy cloud formations, with at least one formation
+visible in every film shot. Use translucent, gas-like volume and soft edges
+rather than solid balloon shapes. Keep this separate from the current character
+and courtyard shot work.

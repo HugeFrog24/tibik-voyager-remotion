@@ -45,14 +45,14 @@ six movie seconds. The existing gym has no physical clock or scoreboard timer;
 its sunlight consumes the same story instant. The lunch/balcony opening is
 silent apart from the ambience; the underlying eight-lesson timetable remains
 available to other inspections. The retained allocation is 34 seconds for Part 1
-and 39 for Part 2, of which the first 29 seconds are authored. Each may grow
+and 43 for Part 2, of which the first 33 seconds are authored. Each may grow
 to 60 seconds. Bell events use part-local coordinates to prevent morning events
 from appearing in the afternoon export.
 
 The courtyard swing follows at movie second 21 / frame 630, beginning at 15:10
 and progressing to 15:20 over eight movie seconds. Its light and any visible
 time-aware props share the scheduled instant. The shot has no added physical
-clock and triggers no bell. The current 29-second assembly retains the full
+clock and triggers no bell. The current 33-second assembly retains the full
 8.012-second 13:30 bell recording across the gym/outdoor cut. The standalone
 six-second gym inspection retains its 0.25-second end fade. Main playback uses
 only the master bell event, avoiding doubling.
@@ -62,3 +62,9 @@ civil time. Existing undated inspections retain their original lighting and
 use a seekable 07:20 clock fallback. Explicit inspection `movieClock` settings
 override this fallback. Future time-telling props must consume the shared scene
 instant / `useSchoolClockTime`, rather than hardcoding pointer angles or text.
+
+The courtyard hand-drum shot begins at movie second 29 / frame 870, at 15:20,
+and advances to 15:21 over four seconds. The drum impacts and hip/head dance
+accents share movie-time events; the sunlight still uses the shared civil clock.
+The later planned courtyard and sports shots move to seconds 33 and 38, starting
+at 15:25 and 15:30. Drum playback adds no school-bell event.

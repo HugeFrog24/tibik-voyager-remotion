@@ -65,3 +65,10 @@ PNGs match byte for byte. All 295 tests, lint/types, strict Knip, dependency and
 publication checks pass. Shot timings and existing composition IDs/defaults
 remain intact. Both main films keep credits hidden while inspections keep their
 labels. This pass creates no replacement MP4.
+
+The courtyard hand-drum variant adds optional explicit palm targets/orientations
+and beat-driven hip/head accents. It uses arm IK plus planted-foot leg IK while
+the instrument follows the upper body. Classroom and standing defaults retain
+their original poses. The standing white underskirt is tucked into the burgundy
+hem with overlap; it no longer has the former 2 cm gap. The drum is a separate
+reusable blue/gold hourglass model, with the original end diameters preserved.

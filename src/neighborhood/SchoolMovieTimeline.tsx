@@ -4,6 +4,7 @@ import {
   type SchoolFilmPart,
 } from "./schoolFilmSchedule";
 import { SchoolClassroomPOVShot } from "./SchoolClassroomPOVShot";
+import { SchoolDrumAudio } from "./SchoolDrumAudio";
 import { SchoolAquariumShot } from "./SchoolAquariumShot";
 import { SchoolScheduledBells } from "./SchoolScheduledBells";
 import { SchoolClassroomDoorShot } from "./SchoolClassroomDoorShot";
@@ -163,6 +164,9 @@ export const SchoolFilmAudio = ({ part = 1 }: { part?: SchoolFilmPart }) => {
       </Track>
       <Track name="School bells — authored lesson signals">
         <SchoolScheduledBells part={part} />
+      </Track>
+      <Track name="Courtyard hand drum — strike-synchronized booms">
+        <SchoolDrumAudio part={part} />
       </Track>
     </>
   );

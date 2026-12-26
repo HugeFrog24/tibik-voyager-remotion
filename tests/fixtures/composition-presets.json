@@ -46,7 +46,7 @@
       "width": 1080,
       "height": 1920,
       "fps": 30,
-      "durationInFrames": 870,
+      "durationInFrames": 990,
       "defaultPropsSha256": "0c5236a7e4ecaf82bc71ad35dea342c5485282c9e025e46dea650d4cc37dafbd"
     },
     {
@@ -54,7 +54,7 @@
       "width": 1080,
       "height": 1920,
       "fps": 30,
-      "durationInFrames": 870,
+      "durationInFrames": 990,
       "defaultPropsSha256": "0e53efe3eda06f5c9e060e0b1b2db15eee214c7fdb62f91172227395c3ec9dd3"
     },
     {
@@ -96,6 +96,14 @@
       "height": 1920,
       "fps": 30,
       "durationInFrames": 240
+    },
+    {
+      "id": "HalleSchoolDrumShot",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 120,
+      "defaultPropsSha256": "4844ad7cf54e63a33fdb155806c736ef1829d50359078a3f1c09bb1e6b7e1645"
     },
     {
       "id": "HalleNeighborhood",

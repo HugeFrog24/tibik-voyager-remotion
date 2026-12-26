@@ -14,11 +14,16 @@ import {
   chunkSignature,
   concatEntry,
 } from "./lib/chunk-plan.mjs";
-import { schoolFilmBellEvents } from "../src/neighborhood/schoolFilmSchedule.ts";
+import {
+  schoolFilmBellEvents,
+  schoolFilmShot,
+} from "../src/neighborhood/schoolFilmSchedule.ts";
+import { SCHOOL_DRUM_HITS, SCHOOL_DRUM_SOUND } from "../src/schoolDrumBeats.ts";
 import { SCHOOL_PLACEHOLDER_AUDIO } from "../src/schoolFilmAudio.ts";
 import {
   schoolBellDuckExpression,
   schoolBellEndFilter,
+  schoolDrumMixFilters,
 } from "./lib/school-audio.mjs";
 import { silenceIntervals } from "./lib/silence-intervals.mjs";
 
@@ -343,6 +348,12 @@ if (audioDuration + 1 / fps < duration)
     "Continuous soundtrack is shorter than this export; extend it before exporting.",
   );
 const bells = school ? schoolFilmBellEvents(fps, frameCount, schoolPart) : [];
+const drumHits =
+  school && schoolPart === 2
+    ? SCHOOL_DRUM_HITS.map((t) => t + schoolFilmShot("drum").at).filter(
+        (t) => t < duration,
+      )
+    : [];
 const bellFile = join(
   root,
   "public/neighborhood/halle-oebisfelder/school-bell.wav",
@@ -357,9 +368,10 @@ const audioFilters = [
     const at = bell.frame / fps;
     return `[${i + 2}:a]asetpts=PTS-STARTPTS${schoolBellEndFilter(at, duration)},adelay=${Math.round(at * 1000)}:all=1[bell${i}]`;
   }),
+  ...schoolDrumMixFilters(drumHits, duration, bells.length + 2),
 ];
 audioFilters.push(
-  `[amb]${bells.map((_, i) => `[bell${i}]`).join("")}amix=inputs=${bells.length + 1}:normalize=0:duration=first:dropout_transition=0[out]`,
+  `[amb]${bells.map((_, i) => `[bell${i}]`).join("")}${drumHits.map((_, i) => `[drum${i}]`).join("")}amix=inputs=${bells.length + drumHits.length + 1}:normalize=0:duration=first:dropout_transition=0[out]`,
 );
 run("ffmpeg", [
   "-hide_banner",
@@ -371,17 +383,21 @@ run("ffmpeg", [
   "-i",
   audio,
   ...bells.flatMap(() => ["-i", bellFile]),
+  ...drumHits.flatMap(() => [
+    "-i",
+    join(root, "public", SCHOOL_DRUM_SOUND.file),
+  ]),
   "-map",
   "0:v:0",
   "-map",
-  bells.length ? "[out]" : "1:a:0",
+  bells.length || drumHits.length ? "[out]" : "1:a:0",
   "-c:v",
   "copy",
   "-c:a",
   "aac",
   "-b:a",
   "320k",
-  ...(bells.length
+  ...(bells.length || drumHits.length
     ? ["-filter_complex", audioFilters.join(";")]
     : ["-af", ambienceFilter]),
   "-t",
@@ -393,6 +409,7 @@ run("ffmpeg", [
 report.audio = {
   ...a,
   bells: bells.map(({ frame, time }) => ({ frame, time })),
+  drumHits,
 };
 if (!valid(destination, frameCount))
   throw new Error("Incorrect final movie frame count");

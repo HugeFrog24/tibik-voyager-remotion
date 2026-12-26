@@ -44,6 +44,7 @@ test("story time progresses proportionally inside shots, jumps only at cuts and 
     "balcony",
     "gym",
     "swing",
+    "drum",
     "courtyard",
     "sports",
   ] as const) {
@@ -67,7 +68,7 @@ test("story time progresses proportionally inside shots, jumps only at cuts and 
     end = finish;
     movieEnd += shot.seconds;
   }
-  assert.equal(movieEnd, 39);
+  assert.equal(movieEnd, 43);
   assert.equal(schoolFilmShot("aula").seconds, 8);
   assert.equal(schoolFilmShot("balcony").seconds, 4);
   assert.equal(schoolFilmShot("aquarium").seconds, 9);

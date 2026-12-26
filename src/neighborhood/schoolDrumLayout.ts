@@ -1,0 +1,45 @@
+import { Vector3 } from "three";
+import { SCHOOL_DRUM_HITS } from "../schoolDrumBeats.ts";
+import {
+  terrainSurfaceHeight,
+  type NeighborhoodData,
+} from "./neighborhoodData.ts";
+
+export const schoolDrumLayout = (data: NeighborhoodData, seconds: number) => {
+  const position = new Vector3(
+    -24.4,
+    terrainSurfaceHeight(data, -24.4, 32.1) + 0.004,
+    32.1,
+  );
+  const t = Math.max(0, Math.min(4, seconds));
+  const hit = SCHOOL_DRUM_HITS.filter((h) => h <= t).at(-1);
+  const index = hit === undefined ? 0 : SCHOOL_DRUM_HITS.indexOf(hit) + 1;
+  const u = hit === undefined ? 0 : Math.min(1, (t - hit) / 0.46);
+  const ease = u ** 3 * (10 - 15 * u + 6 * u * u);
+  const clawdYaw = hit === undefined ? 0 : ((index - 1 + ease) * Math.PI) / 2;
+  const clawdHop = 0.5 * 9.81 * 0.46 ** 2 * u * (1 - u);
+  const clawdPosition = new Vector3(-20, 0, 24.5);
+  let base = -Infinity;
+  for (const x of [-0.28, 0.28])
+    for (const z of [-0.11, 0.11]) {
+      const p = new Vector3(x * 1.35, 0, z * 1.35)
+        .applyAxisAngle(new Vector3(0, 1, 0), clawdYaw)
+        .add(clawdPosition);
+      base = Math.max(base, terrainSurfaceHeight(data, p.x, p.z) + 0.004);
+    }
+  clawdPosition.y = base + clawdHop;
+  return {
+    position,
+    clawdPosition,
+    clawdYaw,
+    clawdHop,
+    yaw: -0.18,
+    eye: new Vector3(
+      -25.7 + 0.025 * t,
+      terrainSurfaceHeight(data, -25.7, 38.6) + 1.65,
+      38.6,
+    ),
+    target: new Vector3(-19.4, position.y + 0.85, 10.5),
+    fov: 54,
+  };
+};
