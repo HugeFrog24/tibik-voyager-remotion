@@ -149,6 +149,7 @@ import { AWO_BUILDING_IDS, UTILITY_SHED_ID } from "./awoLayout";
 import { UtilityShed } from "./UtilityShed";
 
 import { SchoolArrivalFrog } from "./SchoolArrivalFrog";
+import { schoolSwingCamera } from "./schoolSwingMotion";
 import { SOCIAL_SAFE_FRAME } from "../socialSafeFrame";
 import {
   schoolArrivalCamera,
@@ -160,6 +161,7 @@ const ASSETS = "neighborhood/halle-oebisfelder/";
 
 export type HalleNeighborhoodProps = {
   arrivalShot?: SchoolArrivalSettings;
+  swingShot?: boolean;
   establishShot?: boolean | "afternoon";
   socialSafeFrame?: boolean;
   showAttribution?: boolean;
@@ -517,6 +519,14 @@ const Camera = (props: HalleNeighborhoodProps & { data: NeighborhoodData }) => {
         );
       else if (camera.view?.enabled) camera.clearViewOffset();
     }
+    if (props.swingShot) {
+      const view = schoolSwingCamera(props.data, frame / fps);
+      camera.position.copy(view.eye);
+      camera.up.set(0, 1, 0);
+      camera.lookAt(view.target);
+      camera.updateMatrixWorld();
+      return;
+    }
     if (props.establishShot) {
       const view = schoolEstablishCamera(props.data, frame / fps, props.establishShot === "afternoon");
       camera.position.copy(view.eye);
@@ -589,6 +599,7 @@ const Camera = (props: HalleNeighborhoodProps & { data: NeighborhoodData }) => {
     frame,
     fps,
     props.arrivalShot,
+    props.swingShot,
     props.establishShot,
     props.socialSafeFrame,
     width,
@@ -646,7 +657,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
           camera={{
             fov: props.hallway ? 64 : (props.fieldOfView ?? 40),
             near:
-              props.arrivalShot ||
+              props.arrivalShot || props.swingShot ||
               props.classroomView?.length ||
               props.aulaView ||
               props.westGroundView
@@ -773,7 +784,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
             />
             <SchoolSouthFacades data={assets.data} />
             <SchoolWestFacades data={assets.data} />
-            <SchoolWestGrounds data={assets.data} />
+            <SchoolWestGrounds data={assets.data} swingSeconds={props.swingShot ? frame / fps : undefined} />
             <SchoolCirculation data={assets.data} />
             {props.showTrees ? <PerimeterPlanting data={assets.data} /> : null}
             {props.showTrees ? (

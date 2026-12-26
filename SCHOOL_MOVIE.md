@@ -14,8 +14,8 @@ debug labels retain their existing settings, guarded by a regression check.
 The film now has two separate timelines at 1080 × 1920, 30 fps, with a budget
 of up to 60 seconds per part. Exactly 60 seconds remains an optional editorial
 target once more shots are authored. Part 1 keeps the original 34-second morning
-edit as `HalleSchoolMovie`; Part 2 is `HalleSchoolMoviePart2`, currently an
-21-second afternoon opening. Composition durations follow the completed shots.
+edit as `HalleSchoolMovie`; Part 2 is `HalleSchoolMoviePart2`, currently a
+29-second afternoon assembly. Composition durations follow the completed shots.
 Each timeline has its own safe-area companion and six-second export chunk cache.
 
 | Shot                                     | Proposed seconds | State                                                                                                                  |
@@ -29,12 +29,12 @@ Each timeline has its own safe-area companion and six-second export chunk cache.
 | Aula dining / performance-stage panorama  |                8 | Built: east cross-aisle operator pans from dining across the audience to the stage                                      |
 | Aula balcony facing performer            |                4 | Built: standing on the north balcony, gently panning over the rail toward the full stage at 13:20–13:25                  |
 | Turnhalle interior pan                   |                6 | Built: southeast operator pans from the north basket/court to west climbing fixtures, starting at 13:30                  |
-| Frog riding the courtyard swing          |                8 | Planned; requires a separate checked swing/contact animation                                                           |
+| Frog riding the courtyard swing          |                8 | Built: closer frontal nest-swing shot at 15:10, with checked seat, feet, palm and suspension contacts                                                           |
 | South courtyard crane                    |                5 | Planned                                                                                                                |
 | Sportplatz pan                           |                5 | Planned                                                                                                                |
 
 Part 1 ends on the aquarium's Braille detail at story time 08:20. Part 2 restarts
-at 13:00 and retains swing, south courtyard and Sportplatz
+at 13:00, includes the swing at 15:10, and retains south courtyard and Sportplatz
 as planned additions. Their present allocations bring Part 2 to 39 seconds,
 leaving 21 seconds within its budget. Part 1 has 26 seconds of available capacity
 while its existing shots remain unchanged. Every earlier shot idea is retained.
@@ -46,8 +46,8 @@ are `HalleSchoolEstablishShot`, `HalleSchoolArrivalShot`,
 `HalleSchoolClassroomEastDoorShot`, `HalleSchoolClassroomPOVShot` and
 `HalleSchoolAquariumShot`; double-click their
 clips to open them. The afternoon shots are `HalleSchoolAfternoonEstablishShot`
-and `HalleSchoolAulaShot`, followed by `HalleSchoolAulaBalconyShot` and
-`HalleSchoolGymShot`; their distinct connections open the correct clock and
+and `HalleSchoolAulaShot`, followed by `HalleSchoolAulaBalconyShot`,
+`HalleSchoolGymShot` and `HalleSchoolSwingShot`; their distinct connections open the correct clock and
 camera in Studio. Generated terrain, vegetation and character joints are one
 procedural template per shot, rather than individually editable timeline clips.
 
@@ -285,14 +285,14 @@ in the existing gym model, so no additional clock or scoreboard is invented.
 Part 2's master audio starts the 13:30 bell once, exactly at the gym cut. The
 standalone shot starts that same recording at local frame zero; its local bell
 is disabled inside the main timeline. The supplied 8.012-second recording stays
-at its original speed and level. While this incomplete assembly ends six seconds
-into the ring, the last 0.25 seconds fade out smoothly. Appending a following
-shot restores the full natural tail across the cut automatically. Studio and
+at its original speed and level. The 29-second assembly retains the full natural
+tail across the gym/swing cut. The standalone six-second gym inspection still
+uses a 0.25-second fade to avoid cutting off its local recording. Studio and
 the chunk export share the envelope; the source WAV is unchanged. This follows
 Remotion's [frame-derived numeric volume guidance](https://www.remotion.dev/docs/html5-audio#volume).
 
-The present Part 2 is 630 frames / 21 seconds, without the still-planned
-outdoor shots. `HalleSchoolMoviePart2SafeArea` shows the editing margins.
+The present Part 2 is 870 frames / 29 seconds, through the courtyard swing.
+The south courtyard flyby and Sportplatz pan remain planned. `HalleSchoolMoviePart2SafeArea` shows the editing margins.
 Each new shot also has its own connected standalone inspection. Camera tests
 check operator/furniture clearance, stair/stage portrait framing and smooth
 angular motion. Native main/standalone and discontinuous-seek PNG comparisons
@@ -307,6 +307,38 @@ checks pass. The 21-second PCM mix has one 13:30 bell, no interior silent 10ms
 windows or clipping, and matches an independent numeric-envelope reference.
 Audio is verified programmatically without an auditioning claim. No new Part 2
 MP4 is exported in this pass.
+
+## Courtyard swing at 15:10
+
+The eight-second `SchoolSwingShot` follows the Turnhalle at Part 2 second 21
+(frame 630). Its shared story clock advances from 15:10 to 15:20 on 13 May 2026;
+all time-aware props and astronomical sunlight receive that same instant. Wind,
+Tibik and the camera use movie seconds. No new bell is triggered at this cut.
+The original nest swing, sand, timber A-frame and bench remain registered in
+place; ordinary inspections retain the stationary empty swing.
+
+The basket, slings, chains and rider share one east–west suspension transform
+around the fixed north–south top pivots. A nonlinear damped pendulum is solved
+at a fixed 240 Hz and interpolated without playback history. A small pumping
+term, body lean, existing head movement and blinks avoid a rigid repeated pose.
+The closer camera looks mainly into Tibik's face, with a slow 25 cm approach.
+
+The shared plush rig has optional seated thigh pads, forward knee bend hints
+and explicit palm orientations. Standing, walking and Voyager defaults retain
+their original geometry. Both palms remain at fixed material points on the red
+side ropes. Their actual bevel buffers fit outside the rope cylinders with a
+1 mm surface clearance; IK anchor drift is below numerical tolerance across
+all 240 frames. Torso/thigh and foot buffers stay above the concave basket's
+support surface; feet remain fixed in basket coordinates. Limb buffer checks
+cover the net, wood frame, ropes and terrain, while suspension endpoints retain
+length and join position. These checks cover geometric contact; they are not
+a claim of a cloth or load-certified playground simulation.
+
+`tests/schoolSwing.test.ts` checks every output frame, arbitrary seeks, smooth
+pendulum velocity, schedule/bell events and portrait reserves. Native start,
+turns, middle and end frames plus main/standalone and out-of-order replay
+comparisons are kept locally in `outputs/school-swing-review/`. This pass does
+not export a new Part 2 MP4.
 
 ## Incremental export and quality review
 

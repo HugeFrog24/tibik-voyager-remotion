@@ -45,15 +45,17 @@ six movie seconds. The existing gym has no physical clock or scoreboard timer;
 its sunlight consumes the same story instant. The lunch/balcony opening is
 silent apart from the ambience; the underlying eight-lesson timetable remains
 available to other inspections. The retained allocation is 34 seconds for Part 1
-and 39 for Part 2, of which the first 21 seconds are authored. Each may grow
+and 39 for Part 2, of which the first 29 seconds are authored. Each may grow
 to 60 seconds. Bell events use part-local coordinates to prevent morning events
 from appearing in the afternoon export.
 
-The current 21-second assembly ends within the 8.012-second gym recording. A
-shared 0.25-second end fade avoids an abrupt cutoff without retiming the bell;
-when following shots extend the timeline, its full tail continues across the
-gym/outdoor cut. The standalone gym shot has the same local fade. Main playback
-disables the shot-local bell and uses only the master event, avoiding doubling.
+The courtyard swing follows at movie second 21 / frame 630, beginning at 15:10
+and progressing to 15:20 over eight movie seconds. Its light and any visible
+time-aware props share the scheduled instant. The shot has no added physical
+clock and triggers no bell. The current 29-second assembly retains the full
+8.012-second 13:30 bell recording across the gym/outdoor cut. The standalone
+six-second gym inspection retains its 0.25-second end fade. Main playback uses
+only the master bell event, avoiding doubling.
 
 Walking, camera motion and wind use movie seconds rather than the accelerated
 civil time. Existing undated inspections retain their original lighting and

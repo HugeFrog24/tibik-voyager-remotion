@@ -11,7 +11,6 @@ import {
   QuadraticBezierCurve3,
   Quaternion,
   SphereGeometry,
-  TubeGeometry,
   BufferGeometry,
   Float32BufferAttribute,
   Vector3,
@@ -20,24 +19,24 @@ import { FROG_COLORS, fleeceTexture } from "./fleece";
 import { plushFinGeometry, plushFinShape } from "./plushFinGeometry";
 import { blinkAmount } from "./blink";
 import { headRotationAt } from "./headMotion";
-import {
-  FROG_ANATOMY,
-  type Point3,
-  solveTwoBone,
-  springOffset,
-} from "./rigMath";
+import { plushLimbGeometry } from "./plushLimbGeometry";
+import { seatedThigh, softenFleeceGeometry } from "./plushSeated";
+import { type Point3, springOffset } from "./rigMath";
 
-export type FrogPose = "rest" | "wave" | "reach" | "spread";
-export type FrogTargets = Partial<{
-  leftHand: Point3;
-  rightHand: Point3;
-  leftAnkle: Point3;
-  rightAnkle: Point3;
-}>;
+import {
+  computeFrogJoints,
+  type FrogPose,
+  type FrogTargets,
+} from "./plushPose";
+export type { FrogPose } from "./plushPose";
 export type PlushFrogRigProps = {
   pose?: FrogPose;
   timeSeconds?: number;
   targets?: FrogTargets;
+  seated?: boolean;
+  handRotations?: Partial<
+    Record<"left" | "right", readonly [number, number, number, number]>
+  >;
   /** Optional local foot orientations for grounded locomotion; Voyager defaults stay intact. */
   footRotations?: Partial<
     Record<"left" | "right", readonly [number, number, number, number]>
@@ -45,96 +44,6 @@ export type PlushFrogRigProps = {
   settling?: boolean;
   showRibbon?: boolean;
   scale?: number;
-};
-
-const mix = (a: Point3, b: Point3, weight: number): Point3 => [
-  a[0] + (b[0] - a[0]) * weight,
-  a[1] + (b[1] - a[1]) * weight,
-  a[2] + (b[2] - a[2]) * weight,
-];
-/** Joint positions in frog-local units. Hand and ankle targets may be edited
- * per shot; the solver preserves upper/lower limb lengths. */
-const computeFrogJoints = (
-  pose: FrogPose,
-  timeSeconds: number,
-  targets: FrogTargets = {},
-) => {
-  const t = Math.max(0, timeSeconds);
-  const wave = pose === "wave" ? smoothstep(0.65, 1.6, t) : 0;
-  const spread = pose === "spread";
-  const waveInertia =
-    pose === "wave" && t > 0.65
-      ? springOffset(t - 0.65, 0.13, 30, 0.65, 0.3)
-      : 0;
-  const reach = pose === "reach" ? smoothstep(0.25, 1.1, t) : 0;
-  const handLeft =
-    targets.leftHand ??
-    (spread
-      ? ([-2.12, 0.85, 0.2] as Point3)
-      : mix(
-          mix([-1.13, 0.05, 0.72], [-0.52, 0.93, 1.04], reach),
-          [-1.25, 2.03 + 0.15 * Math.sin(t * 5) + waveInertia, 0.53],
-          wave,
-        ));
-  const handRight =
-    targets.rightHand ??
-    (spread
-      ? ([2.12, 0.85, 0.2] as Point3)
-      : mix([1.13, 0.05, 0.72], [0.52, 0.93, 1.04], reach));
-  const leftShoulder: Point3 = [-FROG_ANATOMY.shoulderX, 1.28, 0.02];
-  const rightShoulder: Point3 = [FROG_ANATOMY.shoulderX, 1.28, 0.02];
-  const leftHip: Point3 = [-FROG_ANATOMY.hipX, -0.63, 0.01];
-  const rightHip: Point3 = [FROG_ANATOMY.hipX, -0.63, 0.01];
-  const leftAnkle =
-    targets.leftAnkle ??
-    (spread
-      ? ([-1.4, -1.95, 0.25] as Point3)
-      : ([-0.93, -1.97, 0.35] as Point3));
-  const rightAnkle =
-    targets.rightAnkle ??
-    (spread ? ([1.4, -1.95, 0.25] as Point3) : ([0.93, -1.97, 0.35] as Point3));
-  return {
-    leftArm: {
-      root: leftShoulder,
-      ...solveTwoBone(
-        leftShoulder,
-        handLeft,
-        FROG_ANATOMY.arm.upper,
-        FROG_ANATOMY.arm.forearm,
-        [-1.48, 0.68, 0.19],
-      ),
-    },
-    rightArm: {
-      root: rightShoulder,
-      ...solveTwoBone(
-        rightShoulder,
-        handRight,
-        FROG_ANATOMY.arm.upper,
-        FROG_ANATOMY.arm.forearm,
-        [1.48, 0.68, 0.19],
-      ),
-    },
-    leftLeg: {
-      root: leftHip,
-      ...solveTwoBone(
-        leftHip,
-        leftAnkle,
-        FROG_ANATOMY.leg.thigh,
-        FROG_ANATOMY.leg.shin,
-        [-1.46, -1.08, 0.07],
-      ),
-    },
-    rightLeg: {
-      root: rightHip,
-      ...solveTwoBone(
-        rightHip,
-        rightAnkle,
-        FROG_ANATOMY.leg.thigh,
-        FROG_ANATOMY.leg.shin,
-        [1.46, -1.08, 0.07],
-      ),
-    },
-  };
 };
 
 const FurTufts = ({
@@ -246,24 +155,7 @@ const Fleece = ({
       half ? Math.PI : Math.PI * 2,
     );
     if (softShape) {
-      const points = shape.attributes.position;
-      for (let i = 0; i < points.count; i++) {
-        const x = points.getX(i);
-        const y = points.getY(i);
-        const z = points.getZ(i);
-        const wobble =
-          1 +
-          0.025 * Math.sin(6.5 * x + 3 * y) +
-          0.018 * Math.sin(11 * y - 4 * z);
-        points.setXYZ(
-          i,
-          x * wobble,
-          y * (1 + 0.015 * Math.sin(5 * x)),
-          z * wobble,
-        );
-      }
-      points.needsUpdate = true;
-      shape.computeVertexNormals();
+      softenFleeceGeometry(shape);
     }
     return shape;
   }, [softShape, half]);
@@ -328,36 +220,10 @@ const CurvedLimb = ({
   radius: number;
   seed: number;
 }) => {
-  const curve = useMemo(
-    () =>
-      new CatmullRomCurve3([
-        new Vector3(...root),
-        new Vector3(...joint),
-        new Vector3(...end),
-      ]),
-    [root, joint, end],
+  const geometry = useMemo(
+    () => plushLimbGeometry(root, joint, end, radius),
+    [root, joint, end, radius],
   );
-  const geometry = useMemo(() => {
-    const segments = 42;
-    const sides = 16;
-    const tube = new TubeGeometry(curve, segments, radius, sides, false);
-    const positions = tube.attributes.position;
-    const point = new Vector3();
-    for (let ring = 0; ring <= segments; ring++) {
-      const t = ring / segments;
-      const center = curve.getPointAt(t);
-      const taper = 1 - 0.63 * smoothstep(0.48, 1, t);
-      for (let side = 0; side <= sides; side++) {
-        const index = ring * (sides + 1) + side;
-        point.fromBufferAttribute(positions, index);
-        point.sub(center).multiplyScalar(taper).add(center);
-        positions.setXYZ(index, point.x, point.y, point.z);
-      }
-    }
-    positions.needsUpdate = true;
-    tube.computeVertexNormals();
-    return tube;
-  }, [curve, radius]);
   useEffect(() => () => geometry.dispose(), [geometry]);
   const texture = useMemo(() => fleeceTexture(FROG_COLORS.olive, seed), [seed]);
   return (
@@ -858,11 +724,13 @@ export const PlushFrogRig = ({
   timeSeconds = 0,
   targets,
   footRotations,
+  handRotations,
+  seated = false,
   settling = true,
   showRibbon = true,
   scale = 1,
 }: PlushFrogRigProps) => {
-  const joints = computeFrogJoints(pose, timeSeconds, targets);
+  const joints = computeFrogJoints(pose, timeSeconds, targets, seated);
   const squash = settling
     ? springOffset(Math.max(0, timeSeconds), 0.025, 210, 1.7, 0.42)
     : 0;
@@ -876,8 +744,10 @@ export const PlushFrogRig = ({
             <Fleece
               color={FROG_COLORS.olive}
               seed={41}
-              position={[side * 0.79, -0.93, 0.01]}
-              scale={[0.55, 0.64, 0.48]}
+              position={
+                seated ? seatedThigh(side).position : [side * 0.79, -0.93, 0.01]
+              }
+              scale={seated ? seatedThigh(side).scale : [0.55, 0.64, 0.48]}
               softShape
               fur
             />
@@ -903,7 +773,10 @@ export const PlushFrogRig = ({
           </group>
         );
       })}
-      <PlushFrogArms arms={{ left: joints.leftArm, right: joints.rightArm }} />
+      <PlushFrogArms
+        arms={{ left: joints.leftArm, right: joints.rightArm }}
+        handRotations={handRotations}
+      />
       <Head timeSeconds={timeSeconds} />
       {showRibbon ? <Ribbon /> : null}
     </group>

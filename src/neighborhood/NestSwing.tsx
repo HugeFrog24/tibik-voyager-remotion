@@ -1,4 +1,6 @@
 import { useEffect, useMemo } from "react";
+import { SchoolSwingRider } from "./SchoolSwingRider";
+import { schoolSwingPendulum } from "./schoolSwingMotion";
 import {
   CatmullRomCurve3,
   DataTexture,
@@ -98,10 +100,12 @@ export const NestSwing = ({
   data,
   wood,
   grain,
+  riderSeconds,
 }: {
   data: NeighborhoodData;
   wood: DataTexture;
   grain: DataTexture;
+  riderSeconds?: number;
 }) => {
   const model = useMemo(() => nestSwingLayout(data), [data]);
   const bench = useMemo(() => nestSwingBench(data), [data]);
@@ -147,28 +151,44 @@ export const NestSwing = ({
       {[...model.wood, ...model.edging].map((b, i) => (
         <Bar key={i} {...b} wood={wood} />
       ))}
-      {model.red.map((b, i) => (
-        <Bar key={i} {...b} />
-      ))}
-      {model.chains.map((b, i) => (
-        <Bar key={i} {...b} />
-      ))}
-      <group position={[C.center[0], 0, C.center[1]]}>
-        <mesh
-          position={[0, model.base + C.seatHeight, 0]}
-          rotation={[Math.PI / 2, 0, 0]}
-          castShadow
-          receiveShadow
-        >
-          <torusGeometry args={[C.basketRadius, 0.047, 12, 64]} />
-          <meshStandardMaterial
-            color={C.colors.blue}
-            roughness={0.9}
-            bumpMap={grain}
-            bumpScale={0.003}
-          />
-        </mesh>
-        <Web height={model.base + C.seatHeight} />
+      <group
+        position={[C.center[0], model.beamY - 0.1, C.center[1]]}
+        rotation={[
+          0,
+          0,
+          riderSeconds === undefined
+            ? 0
+            : schoolSwingPendulum(riderSeconds).angle,
+        ]}
+      >
+        <group position={[-C.center[0], -(model.beamY - 0.1), -C.center[1]]}>
+          {model.red.map((b, i) => (
+            <Bar key={i} {...b} />
+          ))}
+          {model.chains.map((b, i) => (
+            <Bar key={i} {...b} />
+          ))}
+          <group position={[C.center[0], 0, C.center[1]]}>
+            <mesh
+              position={[0, model.base + C.seatHeight, 0]}
+              rotation={[Math.PI / 2, 0, 0]}
+              castShadow
+              receiveShadow
+            >
+              <torusGeometry args={[C.basketRadius, 0.047, 12, 64]} />
+              <meshStandardMaterial
+                color={C.colors.blue}
+                roughness={0.9}
+                bumpMap={grain}
+                bumpScale={0.003}
+              />
+            </mesh>
+            <Web height={model.base + C.seatHeight} />
+            {riderSeconds === undefined ? null : (
+              <SchoolSwingRider data={data} seconds={riderSeconds} />
+            )}
+          </group>
+        </group>
       </group>
       {[-1, 1].map((s) => (
         <mesh

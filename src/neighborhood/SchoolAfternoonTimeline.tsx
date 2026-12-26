@@ -6,6 +6,7 @@ import {
 import { SchoolAulaShot, SchoolAulaBalconyShot } from "./SchoolAulaShot";
 import { SocialSafeArea } from "../SocialSafeArea";
 import { SchoolGymShot } from "./SchoolGymShot";
+import { SchoolSwingShot } from "./SchoolSwingShot";
 
 /** Part 2 opening. Extend with the retained outdoor shots as authored. */
 export const SchoolAfternoonTimeline = ({
@@ -42,6 +43,12 @@ export const SchoolAfternoonTimeline = ({
           playBell={false}
           from={15 * fps}
           durationInFrames={6 * fps}
+        />
+        <SchoolSwingShot
+          name="05 · Courtyard nest swing — 15:10"
+          showAttribution={false}
+          from={21 * fps}
+          durationInFrames={8 * fps}
         />
       </Track>
       {showSafeArea ? <SocialSafeArea /> : null}

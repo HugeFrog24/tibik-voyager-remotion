@@ -212,7 +212,7 @@ const ShadeSail = ({ data }: { data: NeighborhoodData }) => {
   );
 };
 
-export const SchoolWestGrounds = ({ data }: { data: NeighborhoodData }) => {
+export const SchoolWestGrounds = ({ data, swingSeconds }: { data: NeighborhoodData; swingSeconds?: number }) => {
   const surfaces = useMemo(() => {
     const zones = westPavingZones();
     const paving = (material: "slab" | "sett" | "brick") =>
@@ -312,7 +312,7 @@ export const SchoolWestGrounds = ({ data }: { data: NeighborhoodData }) => {
       <SchoolPlayground data={data} wood={wood} />
       <FordTransit data={data} />
       <WestYardFixtures data={data} />
-      <NestSwing data={data} wood={wood} grain={grain} />
+      <NestSwing data={data} wood={wood} grain={grain} riderSeconds={swingSeconds} />
     </group>
   );
 };
