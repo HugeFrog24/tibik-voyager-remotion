@@ -1,103 +1,142 @@
-/** GPU regression: arrival glazing must agree after a prior frame and a fresh
- * seek. One native channel level is reserved for floating-point GPU rounding. */
 import { createHash } from "node:crypto";
-import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import {
   openBrowser,
   renderFrames,
-  renderStill,
   selectComposition,
 } from "@remotion/renderer";
-const root = resolve(import.meta.dirname, ".."),
-  serveUrl = resolve(
-    root,
-    process.argv[2] ?? "renders/chunks/HalleSchoolMovie/bundle",
+import { schoolFilmShot } from "../src/neighborhood/schoolFilmSchedule.ts";
+import { captureExitCode, retryCapture } from "./lib/capture-retry.mjs";
+
+// Opt-in GPU regression: the same entrance frames must survive a substantially
+// different seek history. A unit mock cannot detect stale cubemap depth.
+const args = process.argv.slice(2);
+const value = (flag, fallback) => {
+  const i = args.indexOf(flag);
+  return i < 0 ? fallback : args[i + 1];
+};
+const gl = value("--gl", "angle"),
+  out = resolve(value("--output", "outputs/school-reflection-seek")),
+  worker = value("--worker", null),
+  suppliedBundle = value(
+    "--bundle",
+    args[0] && !args[0].startsWith("--") ? args[0] : null,
   ),
-  output = join(root, "outputs", "reflection-seek-regression"),
-  sequence = join(output, "sequence"),
-  frame = 359;
-mkdirSync(sequence, { recursive: true });
-const options = { serveUrl, timeoutInMilliseconds: 180000 };
-let browser;
-try {
-  browser = await openBrowser("chrome", { chromiumOptions: { gl: "vulkan" } });
-  const composition = await selectComposition({
-    ...options,
-    id: "HalleSchoolMovie",
-    puppeteerInstance: browser,
-  });
-  await renderFrames({
-    ...options,
-    composition,
-    puppeteerInstance: browser,
-    outputDir: sequence,
-    imageFormat: "png",
-    frameRange: [frame - 1, frame],
-    concurrency: 1,
-    onFrameUpdate: () => {},
-  });
-} finally {
-  await browser?.close({ silent: true });
-}
-const fresh = join(output, "fresh.png");
-try {
-  browser = await openBrowser("chrome", { chromiumOptions: { gl: "vulkan" } });
-  const composition = await selectComposition({
-    ...options,
-    id: "HalleSchoolMovie",
-    puppeteerInstance: browser,
-  });
-  await renderStill({
-    ...options,
-    composition,
-    puppeteerInstance: browser,
-    frame,
-    output: fresh,
-  });
-} finally {
-  await browser?.close({ silent: true });
-}
-const continued = join(
-  sequence,
-  readdirSync(sequence).find(
-    (f) => Number(f.match(/(\d+)\.png$/)?.[1]) === frame,
-  ),
-);
-const decode = (file) => {
-  const result = spawnSync(
-    "ffmpeg",
-    ["-v", "error", "-i", file, "-pix_fmt", "rgb24", "-f", "rawvideo", "-"],
-    { maxBuffer: 32 * 1024 * 1024 },
+  arrival = schoolFilmShot("arrival"),
+  end = Math.round((arrival.at + arrival.seconds) * 30) - 1,
+  first = end - 29,
+  start = Math.round(arrival.at * 30),
+  plans = {
+    continuous: Array.from({ length: 30 }, (_, i) => first + i),
+    sparse: [start, start + 30, start + 150, first - 1, first, end],
+  };
+if (!["angle", "vulkan"].includes(gl)) throw Error("Use angle or vulkan");
+mkdirSync(out, { recursive: true });
+const serveUrl = suppliedBundle
+  ? resolve(suppliedBundle)
+  : resolve(out, "bundle");
+if (!suppliedBundle) {
+  const bundled = spawnSync(
+    process.execPath,
+    [
+      resolve("node_modules/@remotion/cli/remotion-cli.js"),
+      "bundle",
+      "src/index.ts",
+      `--out-dir=${serveUrl}`,
+    ],
+    { stdio: "inherit", windowsHide: true },
   );
-  if (result.status !== 0) throw new Error(result.stderr.toString());
-  return result.stdout;
-};
-const a = decode(continued),
-  b = decode(fresh);
-if (a.length !== b.length || a.length !== 1080 * 1920 * 3)
-  throw new Error("Incorrect native frame size");
-let maximum = 0,
-  changed = 0,
-  overOne = 0;
-for (let i = 0; i < a.length; i++) {
-  const delta = Math.abs(a[i] - b[i]);
-  maximum = Math.max(maximum, delta);
-  if (delta) changed++;
-  if (delta > 1) overOne++;
+  if (bundled.status !== 0) throw Error("Reflection regression bundle failed");
 }
-const report = {
-  frame,
-  continued,
-  fresh,
-  maximumChannelDifference: maximum,
-  changedChannels: changed,
-  channelsOverOneLevel: overOne,
-  hash: [a, b].map((data) => createHash("sha256").update(data).digest("hex")),
-  passed: overOne === 0,
-};
-writeFileSync(join(output, "report.json"), JSON.stringify(report, null, 2));
-console.log(JSON.stringify(report, null, 2));
-if (!report.passed)
-  throw new Error("Glazing depends on preceding render frames");
+if (worker) {
+  if (!Object.hasOwn(plans, worker)) throw Error("Unknown reflection plan");
+  let browser;
+  try {
+    browser = await openBrowser("chrome", { chromiumOptions: { gl } });
+    const composition = await selectComposition({
+      serveUrl,
+      id: "HalleSchoolMovieFull",
+      puppeteerInstance: browser,
+      timeoutInMilliseconds: 180000,
+    });
+    if (composition.fps !== 30 || composition.durationInFrames <= end)
+      throw Error("Unexpected school timeline");
+    await renderFrames({
+      serveUrl,
+      composition,
+      puppeteerInstance: browser,
+      frames: plans[worker],
+      outputDir: resolve(out, worker),
+      imageFormat: "png",
+      concurrency: 1,
+      timeoutInMilliseconds: 180000,
+      onFrameUpdate: (count, frame) => {
+        if (count === 1 || count === plans[worker].length)
+          console.log(worker, count, frame);
+      },
+    });
+  } catch (error) {
+    console.error(error);
+    process.exitCode = captureExitCode(error);
+  } finally {
+    await browser?.close({ silent: true }).catch(() => {});
+  }
+} else {
+  for (const mode of Object.keys(plans))
+    retryCapture(
+      () =>
+        spawnSync(
+          process.execPath,
+          [
+            process.argv[1],
+            "--worker",
+            mode,
+            "--bundle",
+            serveUrl,
+            "--output",
+            out,
+            "--gl",
+            gl,
+          ],
+          { stdio: "inherit", windowsHide: true },
+        ).status,
+      (attempt) => console.log(`Fresh reflection capture retry ${attempt}/3`),
+    );
+  const hash = (mode, frame) => {
+    const dir = resolve(out, mode),
+      file = readdirSync(dir).find(
+        (p) =>
+          p.endsWith(".png") &&
+          Number(p.slice(0, -4).split("-").at(-1)) === frame,
+      );
+    if (!file) throw Error(`Missing ${mode} frame ${frame}`);
+    return createHash("sha256")
+      .update(readFileSync(resolve(dir, file)))
+      .digest("hex");
+  };
+  const frames = [first, end].map((frame) => ({
+    frame,
+    continuous: hash("continuous", frame),
+    sparse: hash("sparse", frame),
+  }));
+  const passed = frames.every((r) => r.continuous === r.sparse);
+  writeFileSync(
+    resolve(out, "proof.json"),
+    JSON.stringify(
+      {
+        gl,
+        plans,
+        frames,
+        passed,
+        method:
+          "Bundled-browser native PNG equality after continuous versus sparse frame requests; detects the arrival composer's stale reflection color/depth buffers.",
+      },
+      null,
+      2,
+    ),
+  );
+  console.log(JSON.stringify({ passed, frames }, null, 2));
+  if (!passed) throw Error("School reflections depend on frame seek history");
+}

@@ -923,10 +923,17 @@ aperiodic clipped relief; see `SCHOOL_SAND_INVENTORY.md` and `CROW.md`.
 
 Fresh-seek comparison found that the arrival volume composer's tone-mapping
 state could change the glazing cubemap. Arrival reflection capture now explicitly
-uses linear HDR and restores renderer state afterward. The GPU regression
-`node scripts/check-reflection-seeks.mjs` compares a continued render with a
-fresh native frame, reserving one channel level for GPU rounding. Other scene
-reflection modes retain their defaults.
+uses linear HDR and restores renderer state afterward. A later long/sparse-seek
+comparison also exposed stale cube-face depth when the volume composer disabled
+the renderer's automatic clearing. The arrival capture now forces fresh color,
+depth and stencil buffers for every cube face, restoring all four clearing flags
+afterward. See the [Three.js renderer clearing contract](https://threejs.org/docs/pages/WebGLRenderer.html#autoClear).
+`npm run test:school-reflections` compares native frames360/389 after30 continuous
+requests and a substantially different sparse history; both PNGs must be
+byte-identical. The pre-fix comparison differed by up to67 channel levels;
+the clearing fix passes with identical SHA256 values. The test accepts an existing
+bundle path and `--gl angle` or `--gl vulkan`. Other reflection modes retain
+their defaults.
 
 Both main films use only the supplied music. The approved short Part 1 release
 and separate Part 2 section pickup are implemented as reproducible prepared
@@ -1033,8 +1040,8 @@ so deceleration begins after the cut. Native posed sole/fixture checks span the
 whole visible5s. Its camera ease spans5s; the original supplied soundtrack runs
 through87s and fades over85–87s. Standalone corner inspection also lasts5s.
 
-The dining lens now leans beside Tibik's cheek, with30–35cm clearance to the
-posed head surface. Original angular pan directions/timing and84-degree lens are
+The dining lens now sits beside Tibik, with87–90cm clearance to the
+posed head surface after the user's pull-back correction. Original angular pan directions/timing and84-degree lens are
 frozen against the previous-commit fixture. The meal remains visible as the pan
 clears his face; the final stage is inside the viewport and its performer remains
 inside reaction margins. The closest curtain edge sits closer to the frame edge
@@ -1064,3 +1071,11 @@ position; the actual posed head surface stays about0.87–0.90m from the lens.
 Rice is cream/beige and the sauce is tomato red for separation from the white
 plate and golden Schnitzel. The circular Medi mobil pavilion is now modeled;
 see MEDI_MOBIL.md for its source survey and alignment evidence.
+
+The December26 verification also encountered host Node/V8 optimizer instability:
+one parallel Node24 run reported a dining-palm assertion that passed on a focused
+rerun, while a Node22 control terminated inside V8's native stack-frame machinery.
+`npm run test:reference` runs the same unmodified geometry checks with `--jitless`;
+all388 pass. No collision tolerance or pose was changed to obtain that result.
+The separate GPU reflection check uses Remotion's bundled browser and compares
+actual native PNGs, rather than mocking the renderer.

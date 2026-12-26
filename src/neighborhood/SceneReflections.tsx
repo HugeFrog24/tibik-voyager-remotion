@@ -91,14 +91,27 @@ export const SceneReflections = ({
         .add(eye.clone().sub(nearest).normalize().multiplyScalar(0.8));
     const oldTarget = gl.getRenderTarget(),
       oldShadowUpdate = gl.shadowMap.autoUpdate,
-      oldToneMapping = gl.toneMapping;
+      oldToneMapping = gl.toneMapping,
+      oldAutoClear = gl.autoClear,
+      oldClearColor = gl.autoClearColor,
+      oldClearDepth = gl.autoClearDepth,
+      oldClearStencil = gl.autoClearStencil;
     try {
       hidden.forEach(({ mesh }) => {
         mesh.visible = false;
       });
       // Capture linear HDR radiance, regardless of whether a postprocessing
       // composer has already disabled the main renderer's tone mapping.
-      if (linearCapture) gl.toneMapping = NoToneMapping;
+      if (linearCapture) {
+        gl.toneMapping = NoToneMapping;
+        // EffectComposer disables automatic clearing on the shared renderer.
+        // Each cube face needs fresh color/depth: otherwise the previous probe
+        // position leaves stale depth and geometry in subsequent captures.
+        gl.autoClear = true;
+        gl.autoClearColor = true;
+        gl.autoClearDepth = true;
+        gl.autoClearStencil = true;
+      }
       gl.shadowMap.autoUpdate = false;
       gl.shadowMap.needsUpdate = true;
       resources.probe.update(gl, scene);
@@ -121,6 +134,10 @@ export const SceneReflections = ({
       gl.shadowMap.autoUpdate = oldShadowUpdate;
       gl.setRenderTarget(oldTarget);
       gl.toneMapping = oldToneMapping;
+      gl.autoClear = oldAutoClear;
+      gl.autoClearColor = oldClearColor;
+      gl.autoClearDepth = oldClearDepth;
+      gl.autoClearStencil = oldClearStencil;
     }
   }, [
     resources,
