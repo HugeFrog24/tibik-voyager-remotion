@@ -72,3 +72,12 @@ the instrument follows the upper body. Classroom and standing defaults retain
 their original poses. The standing white underskirt is tucked into the burgundy
 hem with overlap; it no longer has the former 2 cm gap. The drum is a separate
 reusable blue/gold hourglass model, with the original end diameters preserved.
+
+The current drum performance uses continuous beat-phase head rocking rather than
+brief isolated nods. A hugging support pose turns the glove inward at the waist,
+with the elbow and wrist spanning more than 31 degrees around the barrel axis.
+Both IK targets and bend hints follow the carried instrument. Regression checks
+cover all output poses for sleeve/body/barrel clearance, exact palm attachment,
+planted feet and striking contacts; the separate skirt triangle sweep includes
+intermediate poses between output frames. Hair and collar checks retain their
+existing separation reserve. The default classroom poses are unchanged.

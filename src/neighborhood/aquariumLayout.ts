@@ -116,7 +116,8 @@ export const aquariumShotCamera = (data: NeighborhoodData, seconds: number) => {
       (Math.tan((14 * Math.PI) / 360) / Math.tan((116 * Math.PI) / 360)) **
         zoom *
       (Math.tan((18 * Math.PI) / 360) / Math.tan((14 * Math.PI) / 360)) ** pan,
-    fov = (Math.atan(lens) * 360) / Math.PI,
+    // Ten percent less macro magnification; preserve the wide opening and hand motion.
+    fov = (Math.atan(lens / 0.9 ** zoom) * 360) / Math.PI,
     steadiness = 0.2 + (0.8 * lens) / Math.tan((116 * Math.PI) / 360);
   target.y += 0.06 * pan; // Include the print labels above the raised-dot cells.
   return {

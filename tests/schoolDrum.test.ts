@@ -122,6 +122,34 @@ test("the actual striking glove touches the drumhead on every boom; support palm
           "unreachable hand",
         );
       }
+      // A hug bends around the circumference; a straight palm-on-top pose fails this.
+      const elbow = localToDrum(
+          rig.bones.leftForearm.getWorldPosition(new Vector3()),
+          pose,
+        ).sub(drum.center),
+        wrist = localToDrum(
+          rig.bones.leftHand.getWorldPosition(new Vector3()),
+          pose,
+        ).sub(drum.center),
+        radial = (p: Vector3) =>
+          p.clone().addScaledVector(drum.axis, -p.dot(drum.axis)).normalize();
+      assert.ok(
+        radial(elbow).angleTo(radial(wrist)) > 0.55,
+        `support forearm must wrap around the barrel ${frame}`,
+      );
+      assert.ok(
+        rig.bones.leftForearm.getWorldPosition(new Vector3()).y <
+          rig.bones.leftUpperArm.getWorldPosition(new Vector3()).y,
+        "keep the hugging elbow below the shoulder",
+      );
+      const supportPalm = localToDrum(
+        new Vector3(0, -0.035, 0).applyMatrix4(rig.bones.leftHand.matrixWorld),
+        pose,
+      );
+      assert.ok(
+        supportPalm.distanceTo(pose.cradle) < 1e-10,
+        "support palm must stay attached to the carried drum",
+      );
       let headGap = Infinity;
       for (const id of ids) {
         const p = localToDrum(
@@ -180,11 +208,11 @@ test("hip sway and head accents peak at the same six impacts, and posing can see
     const p = courtyardDrumPose(t),
       d = schoolDrumDance(t);
     assert.ok(p.lift < 1e-10);
-    assert.ok(d.headNod > 0.229 && d.headNod < 0.231);
+    assert.ok(d.headNod > 0.299 && d.headNod < 0.301);
     assert.ok(d.hipOffset[1] < -0.051 && d.hipOffset[1] > -0.053);
     assert.ok(Math.abs(d.hipOffset[0]) > 0.074);
     assert.ok(Math.abs(d.hipRoll) > 0.099);
-    assert.ok(Math.abs(d.headTilt) > 0.089);
+    assert.ok(Math.abs(d.headTilt) > 0.179);
     assert.equal(Math.sign(d.hipOffset[0]), i % 2 ? -1 : 1);
     assert.ok(d.headNod > schoolDrumDance(t + 0.22).headNod);
   }
@@ -252,11 +280,13 @@ test("the north-facing sandbox camera includes the performer, distant right-hand
   };
   for (let f = 0; f < 120; f++) {
     const p = schoolDrumLayout(data, f / 30);
+    c.fov = p.fov;
+    c.updateProjectionMatrix();
     c.position.copy(p.eye);
     c.lookAt(p.target);
     c.updateMatrixWorld();
     assert.ok(
-      p.eye.z > 38 && p.target.z < 12,
+      p.eye.z > 35.8 && p.target.z < 12,
       "camera must face north from the sandbox",
     );
     assert.ok(
@@ -341,4 +371,36 @@ test("drum audio is onset-aligned, has safe levels and uses the same schedule in
     schoolFilmBellEvents(30, 990, 2).map((e) => e.frame),
     [450],
   );
+});
+
+test("the drum camera dollies in smoothly, with partial optical compensation and a visible subject scale increase", () => {
+  const first = schoolDrumLayout(data, 0),
+    last = schoolDrumLayout(data, 4),
+    anchor = first.position.clone().add(new Vector3(0, 0.9, 0));
+  const forward = first.target.clone().sub(first.eye).normalize(),
+    depth = (p: typeof first) => anchor.clone().sub(p.eye).dot(forward);
+  assert.ok(
+    last.eye.distanceTo(first.eye) > 2.4 &&
+      last.eye.distanceTo(first.eye) < 3.0,
+  );
+  assert.ok(Math.abs(depth(last) / depth(first) - 0.6) < 0.001);
+  const relativeScale =
+    ((Math.tan((first.fov * Math.PI) / 360) /
+      Math.tan((last.fov * Math.PI) / 360)) *
+      depth(first)) /
+    depth(last);
+  assert.ok(relativeScale > 1.52 && relativeScale < 1.54);
+  let previous = first;
+  for (let f = 1; f <= 120; f++) {
+    const p = schoolDrumLayout(data, f / 30);
+    assert.ok(p.eye.distanceTo(previous.eye) < 0.045);
+    assert.ok(p.fov >= previous.fov && p.fov - previous.fov < 0.11);
+    assert.ok(p.eye.y - terrainSurfaceHeight(data, p.eye.x, p.eye.z) > 1.4);
+    assert.ok(p.eye.distanceTo(anchor) > 3.5);
+    assert.ok(p.target.clone().sub(p.eye).normalize().dot(forward) > 0.9995);
+    previous = p;
+  }
+  assert.deepEqual(schoolDrumLayout(data, 5), last);
+  schoolDrumLayout(data, 3.8);
+  assert.deepEqual(schoolDrumLayout(data, 0), first);
 });

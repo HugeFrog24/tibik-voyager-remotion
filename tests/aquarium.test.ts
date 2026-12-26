@@ -223,8 +223,19 @@ test("fixed-position handheld macro zoom frames the opening pair, tracked fish a
   }
   for (const f of [269, 0, 163, 40])
     assert.deepEqual(aquariumShotCamera(data, f / 30), poses[f]);
-  assert.ok(Math.abs(poses[75].fov - 14) < 1e-10);
-  assert.ok(Math.abs(poses[240].fov - 18) < 1e-10);
+  assert.equal(poses[0].fov, 116);
+  for (const [frame, oldFov] of [
+    [75, 14],
+    [240, 18],
+  ]) {
+    const magnificationRatio =
+      Math.tan((oldFov * Math.PI) / 360) /
+      Math.tan((poses[frame].fov * Math.PI) / 360);
+    assert.ok(
+      Math.abs(magnificationRatio - 0.9) < 1e-10,
+      "both close-ups should be ten percent wider optically",
+    );
+  }
 });
 
 test("lens focus holds the near fish, pulls smoothly in scene metres, then holds the farther board", () => {

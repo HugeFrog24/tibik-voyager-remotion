@@ -119,6 +119,8 @@ test("the head visibly leans on alternate booms in the final portrait camera", (
         .makeRotationY(layout.yaw)
         .setPosition(layout.position);
       const head = world.clone().multiply(rig.bones.head.matrixWorld);
+      camera.fov = layout.fov;
+      camera.updateProjectionMatrix();
       camera.position.copy(layout.eye);
       camera.lookAt(layout.target);
       camera.updateMatrixWorld();
@@ -127,12 +129,33 @@ test("the head visibly leans on alternate booms in the final portrait camera", (
       return Math.atan2((b.x - a.x) * 1080, (b.y - a.y) * 1920);
     });
     lean.forEach((v, i) => {
-      assert.ok(Math.abs(v) > 0.13, `head stayed upright at boom ${i}: ${v}`);
+      assert.ok(Math.abs(v) > 0.24, `head stayed upright at boom ${i}: ${v}`);
       if (i) assert.ok(v * lean[i - 1] < 0, "head lean must alternate");
     });
     console.log(
       "Screen head lean degrees:",
       lean.map((v) => ((v * 180) / Math.PI).toFixed(2)).join(", "),
+    );
+  } finally {
+    rig.dispose();
+  }
+});
+
+test("the drummer head keeps rocking between impacts instead of remaining upright", () => {
+  const rig = createCapeStudentRig();
+  try {
+    let movingFrames = 0;
+    for (let f = 1; f < 120; f++) {
+      const p = courtyardDrumPose(f / 30);
+      poseCapeStudent(rig, { seconds: f / 30, hands: p.hands, dance: p.dance });
+      const up = new Vector3(0, 1, 0).transformDirection(
+        rig.bones.head.matrixWorld,
+      );
+      if (up.angleTo(new Vector3(0, 1, 0)) > 0.12) movingFrames++;
+    }
+    assert.ok(
+      movingFrames > 100,
+      `head substantially inclined in only ${movingFrames} frames`,
     );
   } finally {
     rig.dispose();

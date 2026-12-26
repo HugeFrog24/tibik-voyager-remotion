@@ -99,15 +99,49 @@ Frames 29, 0 and 13 replayed byte-identically on fresh pages for clear, cloud an
 opacity modes. This establishes backend-local seek determinism and smooth drift,
 not hardware-independent pixel identity or a complete re-export flicker audit.
 Full-scene morning, classroom and Aula PNGs also match their corresponding
-Part 1 / Part 2 timeline frames byte for byte on fresh pages. All 319 code tests,
-lint/types, strict production Knip, dependency and publication checks pass.
+Part 1 / Part 2 timeline frames byte for byte on fresh pages. Those original
+sampled checks preceded the complete exports described below.
+
+Both parts have now been regenerated at 1080×1920 / 30fps, with 1,020 morning
+frames and 990 afternoon frames. The exporter accepts `--gl vulkan`, selecting
+the RTX 4090 Laptop GPU here. The earlier ANGLE benchmark above used Intel UHD;
+it is historical evidence for that backend, not an RTX performance measurement.
+Backend selection is included in cache validation. See the supported
+[Remotion Chromium flags](https://www.remotion.dev/docs/chromium-flags) and
+[GPU rendering guidance](https://www.remotion.dev/docs/gpu).
+
+The export visibility audit checks every frame at 270×480 with each actual
+camera and geometry, including interior window apertures. The sky shader encodes
+above-horizon visibility and integrated cloud opacity. Transmitting glass is
+discarded only in this diagnostic, preserving the raw code through tinted panes;
+all natural movie frames retain their glass. Unlike the earlier sampled sweep,
+this audit includes even single-pixel sky apertures, without an area exception.
+
+| Part | Frames checked | Frames with sky | Frames missing clouds | Minimum cloud share of sky pixels |
+| --- | ---: | ---: | ---: | ---: |
+| 1 — morning | 1,020 | 360 | 0 | 68.5% |
+| 2 — afternoon | 990 | 630 | 0 | 23.9% |
+
+A cloud pixel means encoded opacity greater than 6/255, approximately 2.35%.
+These are raster visibility measurements at audit resolution, not a guarantee
+about every full-resolution subpixel or subjective cloud readability. Native
+movie images were also reviewed. New shots, crops or cloud settings need a new
+coverage sweep; the field still does not chase the camera.
+
+Review files and native PNGs are under `outputs/school-cloud-export-review/`,
+including `cloud-coverage.json`, both movie quality reports, exact-camera
+candidate reviews, fresh-page replays and independent audio comparisons. Every
+native decoded frame has a checksum and regular timestamp. The report distinguishes
+optical-flow candidates from confirmed flashes, and records two swing replays'
+39/51-pixel, at-most-one-channel-level GPU rounding differences. All 321 code tests,
+eight Python detector controls, lint/types, strict production Knip, dependency
+and publication checks pass.
 
 This is a local atmospheric volume rendered as a sky background, suitable for
 the present below-cloud school cameras. It does not support flying through a
 cloud or interleaving nearby geometry inside one. No moving cloud shadow maps,
 god rays, foreground volumetric fog, multiple-scattering simulation or
 building-aware indirect light were added. Existing orthophoto shadows remain
-baked into the terrain. The existing MP4 exports have not been regenerated for
-this pass; the next export should rebuild all picture chunks by omitting --changed, since
-the sky is a shared rendering change. The exporter does not infer source-file
+baked into the terrain. A future shared sky/material change must rebuild all
+picture chunks by omitting `--changed`. The exporter does not infer source-file
 dependencies for manually selected chunk reuse.

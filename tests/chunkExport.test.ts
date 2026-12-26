@@ -43,6 +43,11 @@ test("explicit edits invalidate only requested chunks, with size/fps/range/setti
   assert.notEqual(hash, chunkSignature({ ...settings, width: 648 }, chunk));
   assert.notEqual(hash, chunkSignature({ ...settings, crf: 20 }, chunk));
   assert.equal(hash, chunkSignature(settings, { ...chunk }));
+  assert.notEqual(
+    chunkSignature({ ...settings, gl: "angle" }, chunk),
+    chunkSignature({ ...settings, gl: "vulkan" }, chunk),
+    "different GPU backends must not reuse cached pictures",
+  );
   assert.equal(
     concatEntry("renders/teacher's shot.mp4"),
     "file 'renders/teacher'\\''s shot.mp4'",

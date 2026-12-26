@@ -39,18 +39,36 @@ export const schoolDrumLayout = (data: NeighborhoodData, seconds: number) => {
   const finish = groundAtYaw(hit === undefined ? 0 : (index * Math.PI) / 2);
   const base = start + (finish - start) * u;
   clawdPosition.y = base + clawdHop;
+  const eye = new Vector3(
+    -25.7,
+    terrainSurfaceHeight(data, -25.7, 38.6) + 1.65,
+    38.6,
+  );
+  const target = new Vector3(-19.4, position.y + 0.85, 10.5);
+  const forward = target.clone().sub(eye).normalize();
+  const anchor = position.clone().add(new Vector3(0, 0.9, 0));
+  const depth = anchor.sub(eye).dot(forward);
+  const progress = (t / 4) ** 3 * (10 - 15 * (t / 4) + 6 * (t / 4) ** 2);
+  // Dolly along the optical axis. Approach 40%, but reduce focal length only
+  // 8%: the student grows about 53% while the courtyard perspective recedes.
+  const travel = forward.multiplyScalar(depth * 0.4 * progress);
+  eye.add(travel);
+  target.add(travel);
+  // Reframe slightly downward so the larger full-body figure clears reaction panels.
+  target.y -= 0.6 * progress;
+  const fov =
+    (2 *
+      Math.atan(Math.tan((27 * Math.PI) / 180) / (1 - 0.08 * progress)) *
+      180) /
+    Math.PI;
   return {
     position,
     clawdPosition,
     clawdYaw,
     clawdHop,
     yaw: -0.18,
-    eye: new Vector3(
-      -25.7 + 0.025 * t,
-      terrainSurfaceHeight(data, -25.7, 38.6) + 1.65,
-      38.6,
-    ),
-    target: new Vector3(-19.4, position.y + 0.85, 10.5),
-    fov: 54,
+    eye,
+    target,
+    fov,
   };
 };

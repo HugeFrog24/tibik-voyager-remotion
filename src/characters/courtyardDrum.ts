@@ -4,7 +4,7 @@ import { SCHOOL_DRUM_HITS, schoolDrumDance } from "../schoolDrumBeats.ts";
 
 /** Large hand drum, held diagonally across the left side of the torso. */
 export const COURTYARD_DRUM = {
-  center: new Vector3(-0.16, 0.65, 0.34),
+  center: new Vector3(-0.16, 0.65, 0.32),
   axis: new Vector3(0.91, 0.4, 0.1).normalize(),
   radius: 0.145,
   length: 0.56,
@@ -51,8 +51,9 @@ export const courtyardDrumPose = (seconds: number) => {
   const strike = head.clone().addScaledVector(c.axis, 0.025 + lift);
   const supportNormal = new Vector3(-0.4, 0.91, 0)
     .normalize()
-    .applyAxisAngle(c.axis, -0.6);
-  const supportAlong = -0.14;
+    .applyAxisAngle(c.axis, 0.25);
+  // Cradle the waist from the outside, with the forearm wrapping across the barrel.
+  const supportAlong = 0;
   const slope = (c.radius * 0.27 * 8 * supportAlong) / c.length ** 2;
   const surfaceNormal = supportNormal
     .clone()
@@ -68,13 +69,13 @@ export const courtyardDrumPose = (seconds: number) => {
         2 +
         0.006,
     )
-    .addScaledVector(surfaceNormal, 0.025);
+    .addScaledVector(surfaceNormal, 0.027);
   const hands: CapeStudentHands = {
     left: handPose(
       cradle,
       surfaceNormal.clone().negate(),
-      c.axis,
-      [-0.4, 0.95, 0.15],
+      supportNormal.clone().cross(c.axis),
+      [-0.45, 0.86, 0.2],
     ),
     right: handPose(
       strike,
@@ -95,6 +96,10 @@ export const courtyardDrumPose = (seconds: number) => {
     .sub(pivot.clone().applyQuaternion(carryRotation));
   for (const hand of Object.values(hands)) {
     hand.center = new Vector3(...hand.center)
+      .applyQuaternion(carryRotation)
+      .add(carryPosition)
+      .toArray() as [number, number, number];
+    hand.bendHint = new Vector3(...hand.bendHint)
       .applyQuaternion(carryRotation)
       .add(carryPosition)
       .toArray() as [number, number, number];

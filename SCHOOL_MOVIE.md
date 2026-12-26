@@ -400,7 +400,7 @@ continuous soundtrack mux, avoiding independently encoded audio joins. The
 chunks cover frames 0–179, 180–359 and 360–449. Omit `--seconds` for the whole
 current 34-second assembly (six chunks; the last ends at frame 1019).
 Use `--composition HalleSchoolMoviePart2` for the separate afternoon timeline;
-its current 330 frames use two chunks and a separate cache. Its independent
+its current 990 frames use six chunks and a separate cache. Its independent
 event planner starts at 13:00 and does not inherit the morning bell.
 
 ```sh
@@ -582,4 +582,47 @@ sky-visible shots, including through classroom, Aula and Turnhalle windows.
 The user's clarified scope excludes downward aerials without sky and fully
 occluded interior views. Motion is frame-derived; lighting follows the schedule.
 The research note records native visibility/replay evidence, rendering cost and
-limits. Existing exported MP4s predate this pass and have not been overwritten.
+limits. Both updated native exports are available as
+`renders/school-movie-part1-clouds.mp4` (34 seconds) and
+`renders/school-movie-part2-clouds.mp4` (33 seconds).
+
+The aquarium macro magnification is 10% lower, retaining its opening framing,
+fixed eye, focus pull and handheld angles. The drum camera approaches 40% of
+its initial subject depth while reducing focal length by only 8%, so the student
+grows about 53% in frame. A small downward reframe keeps the feet above the
+reaction-panel margin. The continuous beat phase drives an 8–17 degree head nod
+and alternating roll; the projected head leans about 17–18 degrees on impacts.
+The supporting elbow bends around the barrel, the palm faces inward and the wrist
+runs around its circumference. Drum, hand targets and elbow hints travel together
+with the hip sway. The striking glove still contacts the head on all six booms.
+
+The chunk exporter accepts the supported Remotion backend option `--gl vulkan`.
+It selected the NVIDIA RTX 4090 Laptop GPU on this machine; the default ANGLE
+backend selected Intel UHD. Backend choice is part of the picture-cache signature;
+retain the same option when reusing chunks. This does not guarantee the same
+GPU selection or identical pixels on another machine. For example:
+
+```sh
+npm run render:chunks -- --composition HalleSchoolMoviePart2 --capture-frames --gl vulkan --output renders/school-movie-part2-clouds.mp4
+# After a change confined to the drum shot, rebuild its two overlapping chunks:
+npm run render:chunks -- --composition HalleSchoolMoviePart2 --capture-frames --gl vulkan --changed 4,5 --output renders/school-movie-part2-clouds.mp4
+```
+
+The full export review lives under `outputs/school-cloud-export-review/`.
+All 2,010 native decoded frame hashes and timestamps are checked, with no adjacent
+duplicates or irregular presentation intervals. Audio is compared sample by sample
+with an independent ambience/bell/drum reference; neither part has an interior
+silent 10ms window or clipping. Audio review is numerical, not a listening review.
+Every frame also receives a separate 270×480 sky-aperture/opacity diagnostic:
+all 360 sky-visible Part 1 frames and 630 Part 2 frames contain cloud opacity.
+Natural exports keep the actual glass materials.
+
+The unchanged strict optical-flow screen retains 65 Part 1 candidates. Exact
+roof-plane reprojection clears the three roof-edge candidates. Exact fixed-eye
+camera homographies clear the static aquarium zoom/pan residuals; two remaining
+residuals follow a fish tail turning toward the camera, confirmed in adjacent
+native frames and 30fps video samples. This is documented candidate review, not
+a mathematical proof of zero perceptual flicker. Fresh-page boundary replays are
+also compared: two swing frames differ in 39 and 51 pixels by at most one 8-bit channel
+level; the affected drum boundary frames reproduce exactly. The report retains
+this small backend rounding difference instead of claiming universal byte identity.

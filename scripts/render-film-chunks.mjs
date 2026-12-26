@@ -39,9 +39,12 @@ const composition = value("--composition");
 const output = value("--output");
 const seed = value("--seed");
 const changedText = value("--changed");
+const gl = value("--gl") ?? "angle";
+if (!["angle", "vulkan", "egl", "swangle", "swiftshader", "angle-egl"].includes(gl))
+  throw new Error("Unsupported --gl renderer");
 if (!composition || !output) {
   throw new Error(
-    "Usage: node scripts/render-film-chunks.mjs --composition FrogVoyagerPortraitMotionBlur --output renders/movie.mp4 [--seconds 15] [--changed 0,2|none] [--capture-frames] [--seed renders/previous.mp4]",
+    "Usage: node scripts/render-film-chunks.mjs --composition FrogVoyagerPortraitMotionBlur --output renders/movie.mp4 [--seconds 15] [--changed 0,2|none] [--capture-frames] [--seed renders/previous.mp4] [--gl angle|vulkan]",
   );
 }
 const compositions = new Set([
@@ -85,7 +88,7 @@ run(process.execPath, [
   "--log=error",
 ]);
 const browser = await openBrowser("chrome", {
-  chromiumOptions: { gl: "angle" },
+  chromiumOptions: { gl },
 });
 let metadata;
 try {
@@ -113,7 +116,7 @@ const settings = {
   fps,
   codec: "h264",
   crf: 18,
-  gl: "angle",
+  gl,
   captureFrames,
   props: metadata.props,
 };
@@ -246,6 +249,7 @@ for (const part of plan) {
         ...(captureFrames
           ? ["--sequence", "--image-format=png"]
           : ["--codec=h264", "--crf=18"]),
+        `--gl=${gl}`,
         "--muted",
         `--concurrency=${concurrency}`,
         "--timeout=120000",

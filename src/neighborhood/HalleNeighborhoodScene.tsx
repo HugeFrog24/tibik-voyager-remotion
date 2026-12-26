@@ -524,6 +524,10 @@ const Camera = (props: HalleNeighborhoodProps & { data: NeighborhoodData }) => {
     }
     if (props.drumShot) {
       const view = schoolDrumLayout(props.data, frame / fps);
+      if (camera instanceof PerspectiveCamera) {
+        camera.fov = view.fov;
+        camera.updateProjectionMatrix();
+      }
       camera.position.copy(view.eye);
       camera.up.set(0, 1, 0);
       camera.lookAt(view.target);
