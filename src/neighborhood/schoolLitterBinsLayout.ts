@@ -3,16 +3,17 @@ import {
   type NeighborhoodData,
 } from "./neighborhoodData.ts";
 import { NEST_SWING_BENCH } from "./nestSwingLayout.ts";
+import { WEST_YARD_LANTERN } from "./westYardFixtureLayout.ts";
 
 /** User's seven aerial markers, registered to the retained DOP20 plan. */
 const SCHOOL_LITTER_BIN_LOCATIONS = [
   {
     marker: 1,
     zone: "west van-side corner",
-    center: [-8.5, 18.45],
+    center: [WEST_YARD_LANTERN.center[0], WEST_YARD_LANTERN.center[1] + .9],
     rotationY: -Math.PI / 2,
     annotationPoint: [287, 559],
-    note: "Outside the west end of the south block, clear of the parked van",
+    note: "User correction: aligned with the lantern, south/right of it, outside the Transit's parking approach",
   },
   {
     marker: 2,

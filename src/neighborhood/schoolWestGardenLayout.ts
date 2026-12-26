@@ -4,6 +4,7 @@ import {
 } from "./neighborhoodData.ts";
 import type { GroundPoint } from "./sceneTypes.ts";
 import type { FacadeBox } from "./sceneTypes.ts";
+import { groundNoise } from "./groundSurfaceGeometry.ts";
 
 export const WEST_PLANTERS = [
   {
@@ -34,7 +35,9 @@ export const WEST_HEDGE = {
  * Registered from the north-up aerial annotation; edges and 0.6 m height are estimates.
  */
 const MARKED_FLOWER_BED = {
-  polygon: [[-25.05, -2.95], [-22.35, -5.0], [-22.15, .7], [-25.05, .7]] as GroundPoint[],
+  // User's larger departure-view mark: span the garden pocket east-west,
+  // retaining the terrace-side edge and the north/south limits.
+  polygon: [[-33.0, -2.95], [-22.35, -5.0], [-22.15, .7], [-33.0, .7]] as GroundPoint[],
   height: .6,
 };
 
@@ -61,6 +64,37 @@ export const markedFlowerBedLayout = (data: NeighborhoodData) => {
     }
   }
   return {polygon,soil,center,base,top,boxes};
+};
+
+/** Individually seeded plants, with staggered blooms and no repeating rows. */
+export const markedFlowerBedPlanting = (bed: ReturnType<typeof markedFlowerBedLayout>) => {
+  type Plant = {position:[number,number,number];scale:[number,number,number];color:string};
+  const leaves:Plant[]=[],flowers:Plant[]=[];
+  const greens=["#4b6039","#657747","#3f5b38","#78854f","#596d48"];
+  const colors=["#d7b85b","#c47d9d","#9475b4","#e4d8bd","#ae636e","#a6c1d0","#c58b56"];
+  const minX=Math.min(...bed.soil.map(p=>p[0])),maxX=Math.max(...bed.soil.map(p=>p[0]));
+  const minZ=Math.min(...bed.soil.map(p=>p[1])),maxZ=Math.max(...bed.soil.map(p=>p[1]));
+  const inside=(x:number,z:number,radius:number)=>bed.soil.every((a,i)=>{
+    const b=bed.soil[(i+1)%bed.soil.length],dx=b[0]-a[0],dz=b[1]-a[1];
+    return dx*(z-a[1])-dz*(x-a[0])>radius*Math.hypot(dx,dz);
+  });
+  for(let ix=0,x=minX+.22;x<maxX-.18;ix++,x+=.47)
+    for(let iz=0,z=minZ+.22;z<maxZ-.18;iz++,z+=.47){
+      const random=(salt:number)=>groundNoise(ix*4.79+salt*13.17,iz*9.53-salt*7.31);
+      const px=x+(random(1)-.5)*.32,pz=z+(random(2)-.5)*.32;
+      if(!inside(px,pz,.24))continue;
+      const height=.10+random(3)*.28,spread=.14+random(4)*.11;
+      leaves.push({position:[px,bed.top+.025+height*.4,pz],scale:[spread,height,spread*(.7+random(5)*.5)],color:greens[Math.floor(random(6)*greens.length)]});
+      if(random(7)<.18)continue;
+      const headY=bed.top+.11+height*(.8+random(8)*.5),size=.045+random(9)*.055;
+      const color=colors[Math.floor(random(10)*colors.length)],petals=2+Math.floor(random(11)*3);
+      leaves.push({position:[px,bed.top+.06+(headY-bed.top)*.45,pz],scale:[.014,(headY-bed.top)*.5,.014],color:"#4e683e"});
+      for(let i=0;i<petals;i++){
+        const angle=i*Math.PI*2/petals+random(12)*6.28,rad=size*.55;
+        flowers.push({position:[px+Math.cos(angle)*rad,headY+(random(13+i)-.5)*.025,pz+Math.sin(angle)*rad],scale:[size,.024+random(17+i)*.035,size*(.75+random(23+i)*.5)],color});
+      }
+    }
+  return {leaves,flowers};
 };
 
 export const planterPoint = (

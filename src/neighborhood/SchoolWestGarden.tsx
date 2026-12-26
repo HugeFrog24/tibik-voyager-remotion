@@ -12,8 +12,8 @@ import {
   WEST_HEDGE,
   westGardenPlanters,
   markedFlowerBedLayout,
+  markedFlowerBedPlanting,
 } from "./schoolWestGardenLayout";
-import { pointInGroundPolygon } from "./schoolWestGroundsLayout";
 
 type Leaf = {
   position: [number, number, number];
@@ -86,13 +86,8 @@ export const SchoolWestGarden = ({ data }: { data: NeighborhoodData }) => {
           });
       }
     }
-    const soilXs=marked.soil.map(p=>p[0]),soilZs=marked.soil.map(p=>p[1]);
-    for(let x=Math.min(...soilXs)+.12;x<Math.max(...soilXs)-.12;x+=.48)for(let z=Math.min(...soilZs)+.12;z<Math.max(...soilZs)-.12;z+=.48){
-      if(!pointInGroundPolygon(x,z,marked.soil))continue;
-      const n=groundNoise(x,z),height=.12+n*.14;
-      leaves.push({position:[x,marked.top+.025,z],scale:[.19,height,.17],color:n>.5?"#687344":"#4b6039"});
-      if(n>.38)flowers.push({position:[x,marked.top+.14+height*.35,z],scale:[.055,.035,.055],color:n>.73?"#c89bad":"#decda4"});
-    }
+    const planting=markedFlowerBedPlanting(marked);
+    leaves.push(...planting.leaves);flowers.push(...planting.flowers);
     const h = WEST_HEDGE,
       dx = h.end[0] - h.start[0],
       dz = h.end[1] - h.start[1],

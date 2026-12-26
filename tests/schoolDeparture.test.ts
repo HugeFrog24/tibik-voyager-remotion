@@ -6,6 +6,8 @@ import {
   BufferGeometry,
   DoubleSide,
   Float32BufferAttribute,
+  Frustum,
+  Matrix4,
   Mesh,
   MeshBasicMaterial,
   PerspectiveCamera,
@@ -17,6 +19,7 @@ import {
   schoolDeparturePlan,
   schoolDepartureCamera,
 } from "../src/neighborhood/schoolDepartureLayout.ts";
+import { schoolKatharinenDeparturePlan } from "../src/neighborhood/schoolKatharinenCornerLayout.ts";
 import { plushWalkPose } from "../src/frog/plushWalk.ts";
 import { plushFootPoints } from "../src/frog/plushFinGeometry.ts";
 import { FROG_ANATOMY, solveTwoBone } from "../src/frog/rigMath.ts";
@@ -42,6 +45,10 @@ import {
 } from "../src/neighborhood/neighborhoodData.ts";
 import { SOCIAL_SAFE_FRAME as safe } from "../src/socialSafeFrame.ts";
 import { treeInventory } from "./helpers/treeInventory.ts";
+import {
+  TRANSIT_DIMENSIONS,
+  TRANSIT_PARKING,
+} from "../src/neighborhood/fordTransitLayout.ts";
 
 const data: NeighborhoodData = JSON.parse(
   readFileSync("public/neighborhood/halle-oebisfelder/scene.json", "utf8"),
@@ -55,85 +62,103 @@ const world = (p: Vector3, pose: ReturnType<typeof plushWalkPose>) =>
     .applyQuaternion(pose.rotation)
     .add(pose.position);
 
-test("departure's actual IK soles stay fixed through moving stance, at 60fps and after seeks", () => {
-  const previous = new Map<string, { points: Vector3[]; body: Vector3 }>(),
-    sole = plushFootPoints(1, 0).filter((_, i) => i % 37 === 0);
-  const neutralInverse = new Quaternion().setFromAxisAngle(
-    new Vector3(1, 0, 0),
-    Math.PI / 2,
-  );
-  let compared = 0,
-    bodyTravel = 0,
-    maxSlide = 0;
-  for (let f = 0; f <= 360; f++) {
-    const pose = plushWalkPose(plan, f / 60);
-    assert.ok(
-      pose.legReach < FROG_ANATOMY.leg.thigh + FROG_ANATOMY.leg.shin - 0.025,
-      `unreachable leg at ${f}`,
+for (const { plan, seconds, steps, label } of [
+  {
+    plan: schoolDeparturePlan(data),
+    seconds: 6,
+    steps: 12,
+    label: "west entrance",
+  },
+  {
+    plan: schoolKatharinenDeparturePlan(data),
+    seconds: 3,
+    steps: 6,
+    label: "Zerbster frontage",
+  },
+])
+  test(`${label} actual IK soles stay fixed through moving stance, at 60fps and after seeks`, () => {
+    const previous = new Map<string, { points: Vector3[]; body: Vector3 }>(),
+      sole = plushFootPoints(1, 0).filter((_, i) => i % 37 === 0);
+    const neutralInverse = new Quaternion().setFromAxisAngle(
+      new Vector3(1, 0, 0),
+      Math.PI / 2,
     );
-    for (const [i, name] of sides.entries()) {
-      const foot = pose.feet[name],
-        sign = i === 0 ? -1 : 1;
-      const ik = solveTwoBone(
-        [sign * 0.56, -0.63, 0.01],
-        pose.targets[name === "left" ? "leftAnkle" : "rightAnkle"],
-        0.88,
-        0.86,
-        [sign * 1.46, -1.08, 0.07],
-      );
-      const ankle = world(new Vector3(...ik.end), pose);
+    let compared = 0,
+      bodyTravel = 0,
+      maxSlide = 0;
+    for (let f = 0; f <= seconds * 60; f++) {
+      const pose = plushWalkPose(plan, f / 60);
       assert.ok(
-        ankle.distanceTo(foot.ankle) < 1e-10,
-        "rendered IK end must reach its anchor",
+        pose.legReach < FROG_ANATOMY.leg.thigh + FROG_ANATOMY.leg.shin - 0.025,
+        `unreachable leg at ${f}`,
       );
-      if (!foot.planted) continue;
-      const orientation = pose.rotation
-        .clone()
-        .multiply(new Quaternion(...pose.footRotations[name]))
-        .multiply(neutralInverse);
-      const points = sole.map((p) =>
-        p
+      for (const [i, name] of sides.entries()) {
+        const foot = pose.feet[name],
+          sign = i === 0 ? -1 : 1;
+        const ik = solveTwoBone(
+          [sign * 0.56, -0.63, 0.01],
+          pose.targets[name === "left" ? "leftAnkle" : "rightAnkle"],
+          0.88,
+          0.86,
+          [sign * 1.46, -1.08, 0.07],
+        );
+        const ankle = world(new Vector3(...ik.end), pose);
+        assert.ok(
+          ankle.distanceTo(foot.ankle) < 1e-10,
+          "rendered IK end must reach its anchor",
+        );
+        if (!foot.planted) continue;
+        const orientation = pose.rotation
           .clone()
-          .multiplyScalar(pose.scale)
-          .applyQuaternion(orientation)
-          .add(ankle),
-      );
-      const key = `${name}-${foot.plant}`,
-        old = previous.get(key);
-      if (old) {
-        compared++;
-        bodyTravel = Math.max(bodyTravel, old.body.distanceTo(pose.position));
-        points.forEach((p, i) => {
-          maxSlide = Math.max(maxSlide, p.distanceTo(old.points[i]));
-        });
-      } else previous.set(key, { points, body: pose.position.clone() });
+          .multiply(new Quaternion(...pose.footRotations[name]))
+          .multiply(neutralInverse);
+        const points = sole.map((p) =>
+          p
+            .clone()
+            .multiplyScalar(pose.scale)
+            .applyQuaternion(orientation)
+            .add(ankle),
+        );
+        const key = `${name}-${foot.plant}`,
+          old = previous.get(key);
+        if (old) {
+          compared++;
+          bodyTravel = Math.max(bodyTravel, old.body.distanceTo(pose.position));
+          points.forEach((p, i) => {
+            maxSlide = Math.max(maxSlide, p.distanceTo(old.points[i]));
+          });
+        } else previous.set(key, { points, body: pose.position.clone() });
+      }
     }
-  }
-  assert.ok(
-    compared > 400 && bodyTravel > 0.15,
-    "test advancing body during support, not a stationary frog",
-  );
-  assert.equal(previous.size, 12, "both initial supports and all ten steps");
-  assert.ok(maxSlide < 1e-9, `sole slip ${maxSlide}m`);
-  const expected = JSON.stringify(plushWalkPose(plan, 2.4));
-  for (const t of [5.9, 0.2, 4, 0, 6]) plushWalkPose(plan, t);
-  assert.equal(JSON.stringify(plushWalkPose(plan, 2.4)), expected);
-  for (const fps of [24, 30, 60])
-    assert.equal(
-      JSON.stringify(plushWalkPose(plan, (2.4 * fps) / fps)),
-      expected,
+    assert.ok(
+      compared > seconds * 60 && bodyTravel > 0.15,
+      "test advancing body during support, not a stationary frog",
     );
-  console.log("Departure stance:", { compared, bodyTravel, maxSlide });
-});
+    assert.equal(
+      previous.size,
+      steps + 2,
+      "both initial supports and every alternating step",
+    );
+    assert.ok(maxSlide < 1e-9, `sole slip ${maxSlide}m`);
+    const expected = JSON.stringify(plushWalkPose(plan, 2.4));
+    for (const t of [5.9, 0.2, 4, 0, 6]) plushWalkPose(plan, t);
+    assert.equal(JSON.stringify(plushWalkPose(plan, 2.4)), expected);
+    for (const fps of [24, 30, 60])
+      assert.equal(
+        JSON.stringify(plushWalkPose(plan, (2.4 * fps) / fps)),
+        expected,
+      );
+    console.log("Departure stance:", { compared, bodyTravel, maxSlide });
+  });
 
-test("the broad fins stay on the retained garden paving and settle onto its terrain", () => {
+test("the broad fins stay on the west entrance paving and settle onto its terrain", () => {
   // Broad-phase cull only; membership still tests the actual retained paving polygons.
   const zones = westPavingZones().filter(
     (z) =>
-      Math.max(...z.polygon.map((p) => p[0])) > -34 &&
-      Math.min(...z.polygon.map((p) => p[0])) < -29 &&
-      Math.max(...z.polygon.map((p) => p[1])) > -10 &&
-      Math.min(...z.polygon.map((p) => p[1])) < -5,
+      Math.max(...z.polygon.map((p) => p[0])) > -8 &&
+      Math.min(...z.polygon.map((p) => p[0])) < -1 &&
+      Math.max(...z.polygon.map((p) => p[1])) > 10 &&
+      Math.min(...z.polygon.map((p) => p[1])) < 16,
   );
   let minClearance = Infinity,
     maxSwing = 0,
@@ -166,7 +191,7 @@ test("the broad fins stay on the retained garden paving and settle onto its terr
     plan.path.getPointAt(1).distanceTo(destination) <
       plan.path.getPointAt(0).distanceTo(destination),
   );
-  assert.ok(plan.path.getLength() > 3 && plan.path.getLength() < 3.2);
+  assert.ok(plan.path.getLength() > 3.5 && plan.path.getLength() < 3.9);
   assert.ok(maxSwing > 0.07 && support > 100);
   console.log("Departure foot clearance:", { minClearance, maxSwing, support });
 });
@@ -175,9 +200,13 @@ test("walker and rising camera clear beds, source buildings, fences and all live
   const beds = westGardenPlanters(data),
     marked = markedFlowerBedLayout(data),
     trees = Object.values(treeInventory(data)).flat();
-  const buildingBounds = data.buildings.map((b) =>
-    new Box3().setFromArray([...b.walls, ...b.roofs]),
-  );
+  // Whole-building AABBs incorrectly include the school courtyard/entrance recess.
+  const buildingBounds = data.buildings.flatMap((b) => {
+    const vertices = [...b.walls, ...b.roofs];
+    return Array.from({ length: vertices.length / 9 }, (_, i) =>
+      new Box3().setFromArray(vertices.slice(i * 9, i * 9 + 9)),
+    );
+  });
   const fences = perimeterFenceRoutes(data).routes.flatMap((r) =>
     r.points.slice(0, -1).map((a, i) => [a, r.points[i + 1]]),
   );
@@ -250,7 +279,7 @@ test("walker and rising camera clear beds, source buildings, fences and all live
       }
     }
     assert.ok(
-      view.eye.y - terrainSurfaceHeight(data, view.eye.x, view.eye.z) > 2,
+      view.eye.y - terrainSurfaceHeight(data, view.eye.x, view.eye.z) > 1.6,
     );
   }
   console.log("Departure collision reserves:", {
@@ -346,7 +375,7 @@ test("the pullback rises smoothly, keeps Tibik reaction-safe and preserves an un
       start = schoolDepartureCamera(data, 0);
     assert.ok(end.eye.y - start.eye.y > 7);
     assert.ok(
-      end.eye.distanceTo(end.target) > start.eye.distanceTo(start.target) * 2.5,
+      end.eye.distanceTo(end.target) > start.eye.distanceTo(start.target) * 2.1,
     );
     console.log("Departure minimum projected silhouette:", minimumHeight, "px");
   } finally {
@@ -355,7 +384,7 @@ test("the pullback rises smoothly, keeps Tibik reaction-safe and preserves an un
   }
 });
 
-test("the departure extends Part 2 to 49 seconds, starts at 15:40 and adds no bell", () => {
+test("the departure ends at 49 seconds, starts at 15:40 and adds no bell", () => {
   const shot = schoolFilmShot("departure"),
     sports = schoolFilmShot("sports");
   assert.equal(shot.at, sports.at + sports.seconds);
@@ -370,7 +399,7 @@ test("the departure extends Part 2 to 49 seconds, starts at 15:40 and adds no be
     "2026-05-13T13:41:00.000Z",
   );
   assert.deepEqual(
-    schoolFilmBellEvents(30, 1470, 2).map((e) => e.frame),
+    schoolFilmBellEvents(30, 1560, 2).map((e) => e.frame),
     [450],
   );
   const sun = [0, 90, 179].map((f) =>
@@ -385,5 +414,70 @@ test("the departure extends Part 2 to 49 seconds, starts at 15:40 and adds no be
   assert.ok(
     new Vector3(...sun[0].direction).angleTo(new Vector3(...sun[2].direction)) <
       0.01,
+  );
+});
+
+test("the revised departure excludes the marked bed and reveals the parked Transit", () => {
+  const camera = new PerspectiveCamera(64, 1080 / 1920, 0.15, 3000);
+  camera.setViewOffset(
+    1080,
+    1920,
+    (0.5 - safe.centerX) * 1080,
+    (0.5 - safe.centerY) * 1920,
+    1080,
+    1920,
+  );
+  const bed = markedFlowerBedLayout(data);
+  const bedBounds = new Box3().setFromPoints(
+    bed.polygon.flatMap(([x, z]) => [
+      new Vector3(x, bed.base, z),
+      new Vector3(x, bed.top + 0.7, z),
+    ]),
+  );
+  const [vx, vz] = TRANSIT_PARKING.center;
+  let visibleVanFrames = 0;
+  for (let f = 0; f < 180; f++) {
+    const view = schoolDepartureCamera(data, f / 30),
+      pose = plushWalkPose(plan, f / 30);
+    camera.position.copy(view.eye);
+    camera.near = view.near;
+    camera.fov = view.fov;
+    camera.updateProjectionMatrix();
+    camera.lookAt(view.target);
+    camera.updateMatrixWorld();
+    const frustum = new Frustum().setFromProjectionMatrix(
+      new Matrix4().multiplyMatrices(
+        camera.projectionMatrix,
+        camera.matrixWorldInverse,
+      ),
+    );
+    assert.equal(
+      frustum.intersectsBox(bedBounds),
+      false,
+      `bed visible at ${f}`,
+    );
+    // The Transit is parked east-west; use its full body and mirror envelope.
+    const bounds = new Box3(
+      new Vector3(
+        vx - TRANSIT_DIMENSIONS.length / 2,
+        8,
+        vz - TRANSIT_DIMENSIONS.widthWithMirrors / 2,
+      ),
+      new Vector3(
+        vx + TRANSIT_DIMENSIONS.length / 2,
+        11,
+        vz + TRANSIT_DIMENSIONS.widthWithMirrors / 2,
+      ),
+    );
+    assert.ok(
+      bounds.distanceToPoint(pose.position) > 0.6,
+      `walker/van collision at ${f}`,
+    );
+    const p = new Vector3(vx, 9.5, vz).project(camera);
+    if (Math.abs(p.x) < 1 && Math.abs(p.y) < 1 && p.z < 1) visibleVanFrames++;
+  }
+  assert.ok(
+    visibleVanFrames > 120,
+    "van must be visibly established before the cut",
   );
 });

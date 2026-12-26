@@ -10,10 +10,10 @@ const Inner = ({ showAttribution = true }: { showAttribution?: boolean }) => (
       showAttribution={showAttribution}
       azimuth={0}
       altitude={12}
-      distance={25}
+      distance={35}
       orbit={false}
-      focusX={-31.4}
-      focusZ={-7.5}
+      focusX={-9}
+      focusZ={13}
       targetHeight={9.1}
       fieldOfView={64}
       showTrees

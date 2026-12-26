@@ -23,5 +23,5 @@ test("junctions are white plus shapes and stop at boundary ends",()=>{
   assert.equal(pointInGroundPolygon(-1,0,corner),false);
   assert.equal(pointInGroundPolygon(0,-1,corner),false);
   const junctions=westPavingZones().filter(p=>p.role==="junction");
-  assert.equal(junctions.length,15); assert.ok(junctions.every(p=>p.color===SCHOOL_PATH_THEME.junction));
+  assert.equal(junctions.length,16); assert.ok(junctions.every(p=>p.color===SCHOOL_PATH_THEME.junction));
 });

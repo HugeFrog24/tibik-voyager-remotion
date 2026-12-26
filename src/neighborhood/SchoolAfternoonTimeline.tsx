@@ -10,6 +10,7 @@ import { SchoolSwingShot } from "./SchoolSwingShot";
 import { SchoolCourtyardFlybyShot } from "./SchoolCourtyardFlybyShot";
 import { SchoolSportsShot } from "./SchoolSportsShot";
 import { SchoolDepartureShot } from "./SchoolDepartureShot";
+import { SchoolKatharinenCornerShot } from "./SchoolKatharinenCornerShot";
 import { SchoolDrumShot } from "./SchoolDrumShot";
 
 /** Part 2: the authored afternoon school, courtyard and sports-field scenes. */
@@ -78,6 +79,12 @@ export const SchoolAfternoonTimeline = ({
           showAttribution={false}
           from={43 * fps}
           durationInFrames={6 * fps}
+        />
+        <SchoolKatharinenCornerShot
+          name="10 · Katharinen southeast corner — 15:41"
+          showAttribution={false}
+          from={49 * fps}
+          durationInFrames={3 * fps}
         />
       </Track>
       {showSafeArea ? <SocialSafeArea /> : null}

@@ -29,7 +29,8 @@ import {
   westPanelPoint,
   westPanels,
 } from "../src/neighborhood/schoolWestLayout.ts";
-import { WEST_HEDGE, westGardenPlanters } from "../src/neighborhood/schoolWestGardenLayout.ts";
+import { WEST_HEDGE, westGardenPlanters, markedFlowerBedLayout } from "../src/neighborhood/schoolWestGardenLayout.ts";
+import { westLandscapeLayout } from "../src/neighborhood/westLandscapeLayout.ts";
 
 const data: NeighborhoodData = JSON.parse(
   readFileSync(
@@ -208,4 +209,21 @@ test("the added garden routes connect while raised planting and hedge stay clear
   }
   for (const bed of beds) for (const box of [...bed.bricks, ...bed.backing, ...bed.caps])
     assert.ok(box.scale.every(size => size > 0) && box.position.every(Number.isFinite), "invalid planter brick or coping");
+});
+
+test("the widened flower-bed lawn keeps the approach clear and the former garden gap has continuous paving", () => {
+  const bed = markedFlowerBedLayout(data), lawn = westLandscapeLayout(data), zones = westPavingZones();
+  assert.ok(Math.max(...bed.polygon.map(p=>p[0]))-Math.min(...bed.polygon.map(p=>p[0]))>10);
+  for (const x of [-32.8,-30,-28,-26.5,-25.6]) for(const z of [1.8,2.4,3.2]) {
+    assert.ok(lawn.isGrass(x,z),"south lawn did not widen with the bed");
+    assert.equal(zones.some(p=>pointInGroundPolygon(x,z,p.polygon)),false,"paving covers widened lawn");
+  }
+  for(let i=0;i<80;i++)for(const offset of [-.22,0,.22]){
+    const u=(i+.5)/80, x=-34.15+1.4*u,z=-8.535+.425*u+offset;
+    assert.ok(zones.some(p=>pointInGroundPolygon(x,z,p.polygon)),`unconnected garden path at ${x},${z}`);
+  }
+  for(const z of [-9,-7,-5,-3.1,-1.7,.3,2.9]) for(const x of [-34.5,-34,-33.5])
+    assert.ok(zones.some(p=>pointInGroundPolygon(x,z,p.polygon)),"rerouted bed-side path loses width");
+  for(const x of [-34.7,-34,-33.3,-32.4])for(const z of [-9,-8.5,-7.6])
+    assert.equal(zones.filter(p=>pointInGroundPolygon(x,z,p.polygon)).length,1,"aligned junction contains overlapping paving");
 });

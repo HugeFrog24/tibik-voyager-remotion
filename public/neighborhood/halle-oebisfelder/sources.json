@@ -875,5 +875,27 @@
       "bytes": 56520,
       "sha256": "d5926865cb032b85350667cd856d991290bea01651d105d2ab2c2386b1ae12f9"
     }
+  },
+  "katharinenCornerStreet": {
+    "reviewedAt": "2026-12-26",
+    "sourcePanoramas": [
+      "77AQWYjegGo53H94QucQRw",
+      "7QF5xx3dRvMcYF-VfND0tA"
+    ],
+    "captureDate": "2022-07",
+    "sourceUrl": "https://www.google.com/maps/@51.4745134,11.9171498,3a,75y,299.58h,97.12t/data=!3m4!1e1!3m2!1s77AQWYjegGo53H94QucQRw!2e0",
+    "alignment": "Retained DOP20 and OSM Zerbster/Oebisfelder axes; school-side join fitted to existing entrance sidewalk",
+    "observed": [
+      "Unmarked asphalt junction",
+      "Curved kerb around east planted island",
+      "Grey block-paved frontage",
+      "Two existing apron covers retained without duplication"
+    ],
+    "estimated": [
+      "Road edges under trees",
+      "Kerb height and module lengths",
+      "Block dimensions and joint widths"
+    ],
+    "scope": "Southern frontage and junction exposed by the three-second corner movie shot; source terrain/facades remain unchanged"
   }
 }

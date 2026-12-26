@@ -3,6 +3,7 @@ import { groundRectangle } from "./sceneGeometry.ts";
 import { TABLE_TENNIS_PAD } from "./schoolPlaygroundLayout.ts";
 import { planterPoint, WEST_PLANTERS } from "./schoolWestGardenLayout.ts";
 import { APRON_SHRUB_BED } from "./apronGardenLayout.ts";
+import { groundPolygonRemainder, subtractGroundPolygon } from "./groundPolygonDifference.ts";
 import {
   pathJunctionPolygon,
   SCHOOL_PATH_THEME,
@@ -167,7 +168,7 @@ export const westPavingZones = (): PavingZone[] => {
   add(-20, bed.minX, 24, bed.maxZ, "slab");
   add(bed.maxX, -3, 24, bed.maxZ, "slab");
   add(-20, -3, bed.maxZ, 27.8, "slab");
-  add(-26.8, -16.0, 3.8, 6.0, "slab");
+  add(-34.75, -16.0, 3.8, 6.0, "slab");
   // Gray apron between the former separate entrance arms, as marked by the user.
   add(-20.0, -8.4, 6.0, 11.5, "sett");
   // The Aula corner north of Z 6 is dirt around the fan bench and reserved bed.
@@ -184,8 +185,11 @@ export const westPavingZones = (): PavingZone[] => {
   add(-48.5, -47.2, -11.9, -1.3, "sett");
   // User-confirmed ground-level paved table-tennis platform inside the loop.
   zones.push({ polygon: TABLE_TENNIS_PAD, material: "slab", role: "pad" });
-  add(-60.3, -26.8, 0, 1.4, "sett");
-  add(-26.8, -25.3, -19.0, 3.8, "sett");
+  add(-60.3, -34.75, 0, 1.4, "sett");
+  // Carry the 1.5m path around the wider flower bed, giving its south lawn the
+  // same extra east-west span. Keep the two original planter loops in place;
+  // their southern link now passes along the enlarged bed's northern side.
+  add(-26.8, -25.3, -19.0, -5.0, "sett");
   // The paths hug each rotated brick bed rather than leaving rectangular lawn pockets.
   for (const bed of WEST_PLANTERS) {
     const l = bed.length / 2 + 0.1,
@@ -222,10 +226,10 @@ export const westPavingZones = (): PavingZone[] => {
   link([-33.0, -11.55], [-33.5, -19.2], 1.0);
   link([-33.5, -19.2], [-26.0, -19.2], 1.0);
   // User-marked north garden access, joining the north approach to the bed paths.
-  link([-29.8, -38.8], [-34.0, -15.0], 1.3);
+  link([-30.45, -35.1], [-34.0, -15.0], 1.3);
   link([-33.0, -8.6], [-30.0, -6.5], 0.85);
   link([-27.05, -4.75], [-26.0, -4.75], 0.85);
-  link([-29.0, -4.65], [-34.0, 0.7], 0.85);
+  link([-29.0, -4.65], [-34.0, -4.0], 0.85);
   zones.push({
     polygon: [
       [-47.2, -13.2],
@@ -235,7 +239,7 @@ export const westPavingZones = (): PavingZone[] => {
     ],
     material: "sett",
   });
-  return zones.flatMap((zone, index): PavingZone[] => {
+  const paved = zones.flatMap((zone, index): PavingZone[] => {
     if (zone.role === "junction") return [zone];
     if (zone.role === "path" || (index >= gardenStart && zone.role !== "pad"))
       return themePathStrip(zone.polygon).map((p) => ({ ...p, role: "path" }));
@@ -260,6 +264,25 @@ export const westPavingZones = (): PavingZone[] => {
       },
     ];
   });
+  // Subtract retained paving before rendering each new link, so its ends cannot
+  // add coplanar faces across the existing planter loops.
+  const appendLink = (outline: GroundPoint[]) => {
+    const additions = themePathStrip(outline).flatMap(patch =>
+      groundPolygonRemainder([patch.polygon],paved.map(p=>p.polygon)).map(polygon=>({...patch,polygon,role:"path" as const})),
+    );
+    paved.push(...additions);
+  };
+  // Latest marked strip: carry the west side of the enlarged bed north to the
+  // lower garden approach. Clip against the existing planter loops as well.
+  appendLink(rectangle(-34.75,-33.25,-9.5,3.8));
+  // A square-laid pale junction replaces the crooked/protruding approach caps.
+  // Cut all branches back to this single pad; each interior point has one face.
+  const junction = rectangle(-35,-32.2,-9.2,-7.4);
+  return [
+    ...paved.flatMap(patch=>subtractGroundPolygon(patch.polygon,junction).map(polygon=>({...patch,polygon}))),
+    {polygon:junction,material:"slab" as const,color:SCHOOL_PATH_THEME.junction,
+      pitch:[.45,.45] as const,gap:.006,gridYaw:0,gridOrigin:[-35,-9.2] as GroundPoint,role:"junction" as const},
+  ];
 };
 
 export const pointInGroundPolygon = (

@@ -7,7 +7,7 @@ import { pointInGroundPolygon, WEST_SAND_AREAS, westPavingZones } from "../src/n
 import { CLIMBING_FRAME, climbingFrameLayout, TABLE_TENNIS, TABLE_TENNIS_PAD, tableTennisLayout, northwestTennisBenchesLayout, type PlayPoint } from "../src/neighborhood/schoolPlaygroundLayout.ts";
 import {BALANCE_PLAYGROUND,balancePlaygroundLayout,balancePlaygroundPoint,balanceSurfacePolygon} from "../src/neighborhood/balancePlaygroundLayout.ts";
 import { PLAY_HILLS, playHillRise, playHillsGeometry } from "../src/neighborhood/playHillsLayout.ts";
-import { markedFlowerBedLayout } from "../src/neighborhood/schoolWestGardenLayout.ts";
+import { markedFlowerBedLayout, markedFlowerBedPlanting } from "../src/neighborhood/schoolWestGardenLayout.ts";
 import { schoolCirculationLayout } from "../src/neighborhood/schoolCirculationLayout.ts";
 import { groundSurfaceGeometry } from "../src/neighborhood/groundSurfaceGeometry.ts";
 import { perimeterPlantingLayout } from "../src/neighborhood/perimeterPlantingLayout.ts";
@@ -43,6 +43,11 @@ test("marked play paths join the frontage and south return without covering the 
 
 test("the marked raised flower bed stays north of the existing tree and outside the school",()=>{
   const bed=markedFlowerBedLayout(data);
+  const planting=markedFlowerBedPlanting(bed);
+  assert.deepEqual(markedFlowerBedPlanting(bed),planting,"flowers vary between frame/chunk renders");
+  assert.ok(new Set(planting.flowers.map(p=>p.color)).size>=6,"flower palette repeats too narrowly");
+  assert.ok(Math.max(...planting.flowers.map(p=>p.position[1]))-Math.min(...planting.flowers.map(p=>p.position[1]))>.25,"flower heights look uniform");
+  for(const p of [...planting.leaves,...planting.flowers])assert.ok(pointInGroundPolygon(p.position[0],p.position[2],bed.soil),"plant leaves the inset soil");
   assert.ok(bed.top-terrainSurfaceHeight(data,...bed.center)>.59);
   assert.ok(bed.boxes.length>250&&bed.boxes.every(b=>b.position.every(Number.isFinite)&&b.scale.every(s=>s>0)));
   for(const p of bed.soil)assert.ok(pointInGroundPolygon(...p,bed.polygon));

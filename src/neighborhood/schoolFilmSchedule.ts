@@ -144,7 +144,17 @@ const SCHOOL_FILM_SCHEDULE = [
     seconds: 6,
     begin: "15:40",
     end: "15:41",
-    activity: "Departure through the west courtyard garden toward Katharinen",
+    activity: "West entrance departure / Transit and courtyard reveal",
+  },
+  {
+    id: "katharinen-corner",
+    part: 2,
+    bells: false,
+    at: 49,
+    seconds: 3,
+    begin: "15:41",
+    end: "15:42",
+    activity: "Katharinen southeast corner / homeward cut",
   },
 ] as const;
 export type SchoolFilmShot = (typeof SCHOOL_FILM_SCHEDULE)[number]["id"];

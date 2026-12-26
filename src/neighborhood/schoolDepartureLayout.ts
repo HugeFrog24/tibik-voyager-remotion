@@ -8,27 +8,25 @@ import {
   terrainSurfaceHeight,
   type NeighborhoodData,
 } from "./neighborhoodData.ts";
+import { schoolArrivalLayout } from "./schoolArrivalLayout.ts";
 
 const plans = new WeakMap<NeighborhoodData, PlushWalkPlan>();
-/** A short excerpt of the user's daily exit route, on the retained garden link.
- * It passes between the raised beds toward the northwest/Katharinen frontage. */
+/** Step away from the actual west entrance along its existing paved apron. */
 export const schoolDeparturePlan = (data: NeighborhoodData) => {
   let plan = plans.get(data);
   if (!plan) {
+    const arrival = schoolArrivalLayout(data).path;
     plan = planPlushWalk(
-      new LineCurve3(
-        new Vector3(-30.1, 0, -6.57),
-        new Vector3(-32.6, 0, -8.32),
-      ),
+      new LineCurve3(arrival.getPointAt(1), arrival.getPointAt(0.35)),
       (x, z) => terrainSurfaceHeight(data, x, z) + 0.003,
-      { scale: 0.27, start: 0.15, end: 5.7, steps: 10 },
+      { scale: 0.27, start: 0.15, end: 5.7, steps: 12 },
     );
     plans.set(data, plan);
   }
   return plan;
 };
 
-/** Frontal retreat/crane: the school and garden open up behind the walking frog. */
+/** Lead the exit with the Transit visible, then gently reveal the courtyard. */
 export const schoolDepartureCamera = (
   data: NeighborhoodData,
   seconds: number,
@@ -38,11 +36,22 @@ export const schoolDepartureCamera = (
   const u = Math.max(0, Math.min(1, seconds / 6)),
     ease = u ** 3 * (10 - 15 * u + 6 * u * u);
   const floor = plan.ground(root.position.x, root.position.z);
-  // Lead from NNW so the camera-to-actor sightline clears the low western crown.
-  const retreat = new Vector3(-0.3, 0, -1).normalize();
-  const eye = root.position.clone().addScaledVector(retreat, 4.8 + 7.7 * ease);
-  eye.y = floor + 2.4 + 7.6 * ease;
-  const target = root.position.clone().setY(floor + 0.85 + 4.15 * ease);
+  const forward = new Vector3(Math.sin(root.yaw), 0, Math.cos(root.yaw));
+  const south = new Vector3(forward.z, 0, -forward.x);
+  const v = Math.max(0, Math.min(1, (seconds - 0.8) / 5.2)),
+    lift = v ** 3 * (10 - 15 * v + 6 * v * v);
+  const eye = root.position
+    .clone()
+    .addScaledVector(forward, 8 + 10 * ease)
+    .addScaledVector(south, 2.2);
+  eye.y =
+    plan.ground(plan.path.getPointAt(0).x, plan.path.getPointAt(0).z) +
+    1.9 +
+    8.1 * lift;
+  const target = root.position
+    .clone()
+    .addScaledVector(south, 1.3 - 0.5 * ease)
+    .setY(floor + 0.85 + 1.6 * lift);
   return {
     eye,
     target,

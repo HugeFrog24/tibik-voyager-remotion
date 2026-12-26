@@ -33,12 +33,13 @@ Each timeline has its own safe-area companion and six-second export chunk cache.
 | Courtyard hand drum / Clawd dance         |                4 | Built: north-facing sandbox camera, caped student playing an hourglass hand drum, with the fan bench and Aula terrace visible |
 | South courtyard crane                    |                5 | Built: straight eastbound flight, facing east at an oblique ground angle, 15:25–15:30                                                                                                                |
 | Sportplatz pan                           |                5 | Built: elevated southeast operator pans from the goals/table tennis to the courts and northern track, 15:30–15:35 |
-| West courtyard departure                 |                6 | Built: Tibik walks past the raised beds toward Katharinen; camera retreats and rises, starting at 15:40 |
+| West courtyard departure                 |                6 | Built: Tibik leaves the west entrance while the camera backs out beside the Transit and rises, 15:40–15:41 |
+| Katharinen southeast corner               |                3 | Built: Tibik walks away along the Zerbster frontage sidewalk, 15:41–15:42 |
 
 Part 1 ends on the aquarium's Braille detail at story time 08:20. Part 2 restarts
 at 13:00, includes the swing at 15:10, hand drum at 15:20 and five-second south
 courtyard flyby at 15:25, the Sportplatz at 15:30 and the west courtyard departure
-at 15:40. Part 2 runs 49 seconds, leaving 11 seconds within its budget. Part 1 has 26 seconds of available capacity
+at 15:40, then the Katharinen corner at 15:41. Part 2 runs 52 seconds, leaving 8 seconds within its budget. Part 1 has 26 seconds of available capacity
 while its duration remains 34 seconds. Every earlier shot idea is retained.
 The two parts live under `Halle/Movie/Part-1-Morning` and `Part-2-Afternoon`;
 existing composition IDs remain registered once. Scene timing and individual
@@ -51,7 +52,7 @@ clips to open them. The afternoon shots are `HalleSchoolAfternoonEstablishShot`
 and `HalleSchoolAulaShot`, followed by `HalleSchoolAulaBalconyShot`,
 `HalleSchoolGymShot`, `HalleSchoolSwingShot`, `HalleSchoolDrumShot`,
 `HalleSchoolCourtyardFlybyShot`, `HalleSchoolSportsShot` and
-`HalleSchoolDepartureShot`; their distinct connections open the correct clock and
+`HalleSchoolDepartureShot` and `HalleSchoolKatharinenCornerShot`; their distinct connections open the correct clock and
 camera in Studio. Generated terrain, vegetation and character joints are one
 procedural template per shot, rather than individually editable timeline clips.
 
@@ -698,7 +699,7 @@ joining the preceding shot's endpoint exactly. This cut adds no bell.
 
 `HalleSchoolSportsShot` is the connected 150-frame inspection, with its source
 credits enabled; Part 2 hides those credits. All original shot ideas are now
-authored, with 11 seconds available after the departure in Part 2's 60-second budget.
+authored, with 8 seconds available after the Katharinen cut in Part 2's 60-second budget.
 Native 1080 × 1920 start/middle/end previews are under
 `outputs/school-sports-shot-review/`; the midpoint matches Part 2 frame 1215
 byte for byte. Across all 150 frames, complete goal frames stay inside the
@@ -712,32 +713,94 @@ dependency boundaries, publication checks and `git diff --check`.
 
 ## Departure — 43–49 seconds / 15:40–15:41
 
-The closing shot uses the user's confirmed west courtyard route, passing the
-raised brick beds toward the Katharinen frontage. It covers a 3.05m excerpt of
-the retained paved garden link. A three-quarter frontal camera retreats from
-4.8m to 12.5m and rises from 2.4m to 10m, opening the courtyard view. Its corridor
-and sightline were revised after native previews caught a low western tree crown.
-Trees and paving retain their positions. The shared story clock advances from
-15:40 to 15:41; sunlight uses that same instant. No departure bell is added.
+Tibik leaves the actual west entrance on its white, red-edged apron. The camera
+backs westward, retaining the red Transit to the right, then rises gently to
+reveal the forecourt and courtyard roofs. The enlarged planting bed stays outside
+the frustum in every frame. The walk starts 1.7m outside the closed entrance;
+there is no implied passage through closed glazing. The shared clock advances
+from 15:40 to 15:41 and drives the sunlight. No departure bell is added.
 
-`PlushWalkingFrog` shares the rendered Voyager rig between arrival and departure.
-The existing immutable world-space foot-anchor planner supplies ten alternating
-steps, terrain-aware broad fins, reachable legs and opposed hanging arms.
-The native arrival reference is byte-identical before/after that small extraction.
-Departure inspection frame90 also matches Part2 frame1380 byte for byte.
-The connected `HalleSchoolDepartureShot` inspection keeps its credits, while the
-main film hides them.
+The shared `PlushWalkingFrog` uses twelve alternating anchored steps over a
+3.65m excerpt of the arrival path, reversed. Actual IK endpoints and fin
+orientations are tested at 60fps, including seeks. Across 434 repeated stance
+comparisons, the maximum planted-sole displacement is 2.67e-15m (numerical noise).
+The minimum projected padded silhouette is 151px at native 1080 × 1920;
+all 180 frames keep it inside the shared reaction-safe rectangle. Camera/source
+triangle checks exclude the open courtyards from whole-building bounding boxes.
+The camera clears the padded tree-crown envelope by at least 4.42m.
 
-Tests measure the rendered IK endpoints and fin orientations at 60fps, recording
-437 repeated stance comparisons and maximum slip of 7.38e-15m (numerical noise).
-Full fin-support samples stay on paving and above the terrain; peak swing
-clearance is 9.2cm. Conservative checks reserve at least 37cm beyond the actor's
-planter envelope, 1.29m beyond the camera's padded crown envelope, and 3.26m beyond
-the actor's padded trunk envelope. All180 camera frames retain the full padded
-actor volume in the reaction-safe rectangle and avoid source-building occlusion.
-Native start/middle/end images and hashes live under
-`outputs/school-departure-shot-review/`. These are authoring/frame reviews;
-existing complete MP4s have not been re-exported or given new temporal/audio QA.
-All 334 Node tests and lint/TypeScript, strict production Knip, dependency,
-publication and whitespace checks pass. Studio was refreshed after authoring;
-its live 1,470-frame timeline has no error overlay and is parked at frame1380.
+The bin formerly beside the Transit now shares the lantern's X coordinate and
+stands 0.9m south/right of it. It clears the mirrored van width plus a 0.5m
+parking-approach reserve. Its source annotation remains recorded separately.
+
+## Katharinen corner — 49–52 seconds / 15:41–15:42
+
+A three-second southeast corner cut shows the existing sixteen-pair frontage,
+three electrical service doors, construction skip and two existing apron covers.
+Tibik walks north along the frontage footway with his back to the camera. Six
+anchored steps advance him 1.7m; 216 repeated stance comparisons measure a
+maximum sole displacement of 1.01e-14m. Full fin samples stay on the apron,
+above its source terrain and clear of the covers/container. The clock joins
+15:41 continuously and reaches 15:42 without another bell.
+
+`KatharinenStreet` adds the previously satellite-only Zerbster/Oebisfelder asphalt
+junction, grey block sidewalk and curved kerb around the planted corner.
+Retained OSM/DOP20 registration and navigated July 2022 Street View inform its
+alignment; tree-hidden edges, paving modules and kerb heights remain estimates.
+The new sidewalk joins the existing school sidewalk. The old western approach
+now ends at the sidewalk instead of projecting into the carriageway. New lawn
+cutouts and the shared tree-planting catalogue exclude the road/paving. The
+observed two frontage covers are reused, with no duplicate lids.
+
+The connected `HalleSchoolKatharinenCornerShot` inspection lasts 90 frames and
+keeps its source labels. Both main part timelines hide all shot attributions.
+Native authoring images are under `outputs/school-updated-export-review/`.
+
+## Revised west garden
+
+The marked raised bed is now approximately 10.85m wide east-west, with its south
+lawn widened accordingly. Its plants use stable seeded jitter, varied ellipsoid
+forms, heights and seven bloom colors. The garden approach, east-side strip and
+planter route connect through one aligned pale junction pad, with old faces
+clipped out beneath it to avoid coplanar overlap. Geometry regressions sample
+route continuity, soil limits, flower variation and absence of duplicate faces.
+
+## Current exports and verification — 26 December 2026
+
+The updated chunked exports are `renders/school-movie-part1.mp4` (34s, 1,020
+frames) and `renders/school-movie-part2.mp4` (52s, 1,560 frames), both native
+1080 × 1920 at 30fps, Vulkan, H.264 CRF18, with one continuous AAC audio mix.
+Part 1 rebuilt outdoor chunks 0–2; Part 2 rebuilt 0 and 3–8. Unchanged interior
+and aquarium chunks were retained. All output and QA files remain ignored.
+
+Every decoded frame has native checksum and timestamp checks. Both films have
+zero duplicate frames, zero motion-spike candidates and maximum frame-interval
+error below 0.000000667 seconds. Part 2 has zero generic flicker candidates.
+Part 1's 43 raw warnings comprise five moving roof-edge cases and 38 aquarium
+zoom cases. Exact source-plane/camera reprojection clears those roof cases and
+all 268 interior aquarium triplets with unchanged RGB thresholds. Injected
+local/global flash controls still trigger. No unresolved flicker candidate remains.
+
+Fresh, descending-order renders checked 58 native frames: starts, ends, both
+sides of every shot/chunk join and the new shot midpoints. 56 are byte-identical;
+the two swing frames differ only by one channel level in a few pixels, quantified
+in the review report. This confirms retained chunks and fresh seeks agree within
+that small GPU rounding variation.
+
+Both audio tracks have exactly the intended 48kHz sample count, no interior
+silent 10ms window, no extra end padding and no clipped peak. Correlation with an
+independently assembled reference is 0.999921 for Part 1 and 0.999907 for Part 2;
+maximum boundary sample-step residual is 0.001477. The sole bells remain at 16s
+in Part 1 and 15s in Part 2, with no aquarium or departure bell.
+
+342 Node tests, eight Python detector controls, lint/TypeScript, strict production
+Knip, dependency boundaries, publication checks and whitespace checks pass.
+`outputs/school-updated-export-review/review.md` and `review.json` contain hashes,
+per-join audio measurements, native replay differences and detector limitations.
+This is a numerical/frame review, not a proof against every perceptual subpixel
+shimmer. Foot contacts are independently checked from actual IK/fin geometry.
+
+Export SHA-256 values:
+
+- Part 1: `41ba2012696a408f356cc2bddea837d2a18c0abd023ef168ec38222197f3d485`
+- Part 2: `e3702435fd904312a6af7ba9dd9fa60acc119c57e94754899a0ff137aaa3a07c`

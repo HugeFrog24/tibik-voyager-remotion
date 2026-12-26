@@ -79,10 +79,13 @@ test("lawn infill occupies the intended gardens and infield while retaining rout
       `lawn on retained hard/play geometry ${x},${z}`,
     );
   assert.ok(layout.lawns.filter((p) => p.scope === "campus").length > 100);
+  // Refreshed for the enlarged west bed/lawn, connected garden paths,
+  // and the north path terminating at the newly modeled street sidewalk.
+  // Route clearance and the requested new lawn area have geometric regressions.
   assert.equal(
     digest(westLandscapeLayout(data).grass),
-    "839ef450010ad08580e4e72cc5d6f0d26360c5c8b6e1792b4f73fc4d1170ba26",
-    "previous west-lawn triangles changed during shared clipping extraction",
+    "dfdab652316cc49aea9d726bf7ea07cfa1c755b8beb4a68c56ed496a2f7d780f",
+    "west-lawn triangles changed outside the approved garden revision",
   );
 });
 

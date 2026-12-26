@@ -1,3 +1,4 @@
+import { katharinenStreetLayout } from "./katharinenStreetLayout.ts";
 import type { NeighborhoodData } from "./neighborhoodData.ts";
 import type { GroundPoint } from "./sceneTypes.ts";
 import { westPavingZones, WEST_SAND_AREAS } from "./schoolWestGroundsLayout.ts";
@@ -66,6 +67,7 @@ export const northLandscapeExclusions = (
   const e = ENTRANCE_PAVING,
     n = NORTH_SIDE_ACCESS,
     b = NORTH_BIKE_PARKING;
+  const street=katharinenStreetLayout(data);
   const polygons: GroundPoint[][] = [
     ...westPavingZones().map((p) => p.polygon),
     ...c.patches.map((p) => p.polygon),
@@ -236,5 +238,8 @@ export const northLandscapeExclusions = (
       )
         polygons.push(p);
     }
+  // Apply the long frontage road after the finer campus cuts to avoid
+  // repeatedly splitting its long triangulation edges through every lawn.
+  polygons.push(street.road,street.parking,...street.walks);
   return polygons;
 };

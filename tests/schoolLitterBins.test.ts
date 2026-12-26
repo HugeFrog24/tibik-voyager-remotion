@@ -24,6 +24,7 @@ import {
   TRANSIT_PARKING,
 } from "../src/neighborhood/fordTransitLayout.ts";
 import { perimeterFenceRoutes } from "../src/neighborhood/perimeterFenceLayout.ts";
+import { WEST_YARD_LANTERN } from "../src/neighborhood/westYardFixtureLayout.ts";
 const data: NeighborhoodData = JSON.parse(
   readFileSync("public/neighborhood/halle-oebisfelder/scene.json", "utf8"),
 );
@@ -115,6 +116,10 @@ test("south bins clear all three entrance openings; van and south-bench access s
       assert.ok(Math.abs(along - e.center) > e.width / 2 + radius + 0.2);
   }
   const vanBin = bins[0];
+  assert.equal(vanBin.position[0], WEST_YARD_LANTERN.center[0]);
+  assert.ok(vanBin.position[2] - WEST_YARD_LANTERN.center[1] > .7);
+  assert.ok(vanBin.position[2] - radius > TRANSIT_PARKING.center[1] + TRANSIT_DIMENSIONS.widthWithMirrors / 2 + .5,
+    "bin must clear the full mirrored van width plus a 50cm parking-approach reserve");
   assert.ok(
     vanBin.position[0] + radius <
       TRANSIT_PARKING.center[0] - TRANSIT_DIMENSIONS.length / 2 - 0.5,

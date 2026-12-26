@@ -116,6 +116,7 @@ import {
   type ClassroomView,
 } from "./classroomLayout";
 import { ZerbsterSouthFacade } from "./ZerbsterSouthFacade";
+import { KatharinenStreet } from "./KatharinenStreet";
 import { KatharinenFacade } from "./KatharinenFacade";
 import { KatharinenAttachedFacade } from "./KatharinenAttachedFacade";
 import { KatharinenRearFacade } from "./KatharinenRearFacade";
@@ -150,6 +151,7 @@ import { UtilityShed } from "./UtilityShed";
 
 import { SchoolArrivalFrog } from "./SchoolArrivalFrog";
 import { PlushWalkingFrog } from "../frog/PlushWalkingFrog";
+import { schoolKatharinenCornerCamera, schoolKatharinenDeparturePlan } from "./schoolKatharinenCornerLayout";
 import { schoolDepartureCamera, schoolDeparturePlan } from "./schoolDepartureLayout";
 import { schoolSwingCamera } from "./schoolSwingMotion";
 import { schoolSportsShotCamera } from "./schoolSportsShotLayout";
@@ -172,6 +174,7 @@ export type HalleNeighborhoodProps = {
   courtyardShot?: boolean;
   sportsShot?: boolean;
   departureShot?: boolean;
+  katharinenCornerShot?: boolean;
   establishShot?: boolean | "afternoon";
   socialSafeFrame?: boolean;
   showAttribution?: boolean;
@@ -529,8 +532,10 @@ const Camera = (props: HalleNeighborhoodProps & { data: NeighborhoodData }) => {
         );
       else if (camera.view?.enabled) camera.clearViewOffset();
     }
-    if (props.courtyardShot || props.sportsShot || props.departureShot) {
-      const view = props.departureShot
+    if (props.courtyardShot || props.sportsShot || props.departureShot || props.katharinenCornerShot) {
+      const view = props.katharinenCornerShot
+        ? schoolKatharinenCornerCamera(props.data, frame / fps)
+        : props.departureShot
         ? schoolDepartureCamera(props.data, frame / fps)
         : props.sportsShot
           ? schoolSportsShotCamera(props.data, frame / fps)
@@ -643,6 +648,7 @@ const Camera = (props: HalleNeighborhoodProps & { data: NeighborhoodData }) => {
     props.courtyardShot,
     props.sportsShot,
     props.departureShot,
+    props.katharinenCornerShot,
     props.establishShot,
     props.socialSafeFrame,
     width,
@@ -755,6 +761,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
             )}
             <SurveyGeometry {...assets} />
             {props.drumShot ? <SchoolCourtyardDrummer data={assets.data} /> : null}
+            {props.katharinenCornerShot ? <PlushWalkingFrog plan={schoolKatharinenDeparturePlan(assets.data)} /> : null}
             {props.departureShot ? (
               <PlushWalkingFrog plan={schoolDeparturePlan(assets.data)} />
             ) : null}
@@ -773,6 +780,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
             <ZscherbenerEastStreet data={assets.data} />
             <ZscherbenerStreetSigns data={assets.data} />
             <ZerbsterSouthFacade data={assets.data} />
+            <KatharinenStreet data={assets.data} />
             <KatharinenFacade data={assets.data} />
             <KatharinenAttachedFacade
               data={assets.data}
