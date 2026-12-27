@@ -7,6 +7,7 @@ import {
   PCFShadowMap,
 } from "three";
 import { SceneReflections } from "../../src/neighborhood/SceneReflections";
+import { ARCHITECTURAL_OPTICAL_LAYERS } from "../../src/neighborhood/ArchitecturalLightTransport";
 const Fixture = () => {
   const frame = useCurrentFrame();
   return (
@@ -51,10 +52,13 @@ const Fixture = () => {
         <meshStandardMaterial color="white" roughness={1} />
       </mesh>
       <group name="Architectural wall test">
-        {(frame === 2
+        {(frame === 2 || frame === 3
           ? [
               [-2, 2],
-              ...Array.from({ length: 9 }, (_, j) => [0, 1.2 + j * 0.4]),
+              ...Array.from(
+                { length: frame === 2 ? ARCHITECTURAL_OPTICAL_LAYERS + 1 : 9 },
+                (_, j) => [0, 1.2 + j * 0.2],
+              ),
             ]
           : [
               [-2, 2],
@@ -104,7 +108,7 @@ const Root = () => (
   <Composition
     id="ArchitecturalOpticsFixture"
     component={Fixture}
-    durationInFrames={5}
+    durationInFrames={6}
     fps={30}
     width={640}
     height={480}

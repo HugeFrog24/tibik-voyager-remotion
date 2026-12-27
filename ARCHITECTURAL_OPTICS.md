@@ -12,12 +12,12 @@ in SCHOOL_MOVIE_UHD_REVIEW_2026-12-27.md. That frozen export and its caches rema
   materials. Existing opaque stationary casters use explicit two-sided shadow
   depth. Unnamed fixtures are included; characters, foliage and alpha masks keep
   their existing policies. `Street` is not classified as `tree`.
-- Use eight depth-ordered, deterministic direct-sun transmission layers. Each
+- Use sixteen depth-ordered, deterministic direct-sun transmission layers. Each
   interface event applies linear RGB Fresnel/Beer–Lambert attenuation. Closed
   pane volumes contribute their entry surface once; open sheets work from either
   direction. Per-instance tint is retained. Ordinary opaque PCF shadows remain.
 - Compare depths before interpolating transmitted energy. The receiver uses the
-  actual sun projection and normal/depth bias. A ninth peel detects insufficient
+  actual sun projection and normal/depth bias. A seventeenth peel detects insufficient
   layer capacity; an overflow rejects the export instead of silently truncating.
 - Keep opaque mirrors and reflective metal present in local cubemap captures.
   Capture materials use the sky environment rather than the previous local probe,
@@ -29,7 +29,7 @@ in SCHOOL_MOVIE_UHD_REVIEW_2026-12-27.md. That frozen export and its caches rema
   was identical, while a later React update had removed the receiver shader hook.
 
 The mode requires WebGL2 and `EXT_color_buffer_float`. Two float texture arrays
-store the layers at 1024²; this adds roughly 160 MiB of color attachments plus
+store the layers at 1024²; this adds roughly 288 MiB of color attachments plus
 depth attachments. Multi-material transmissive draws must first be split; they
 are rejected explicitly. Vehicle glazing retains the separately verified fleet
 policy. Opacity-based aquarium overlays and effects are not silently reclassified
@@ -51,6 +51,16 @@ RGB (12,31,56)/(2,16,51), against clear (61,61,61); the opaque control is black.
 Repeating the baseline and changing seek history preserve the PNG pixels. The
 ninth-layer control is detected and its capture rejected. Unit tests also cover
 independent CPU ray intersections, topology and React hook replacement.
+
+The first production optical export exposed a capacity limit that the sparse
+pilot views had missed: the aquarium's light frustum includes stacked building
+window instances, with a few pixels requiring more than eight interfaces. The
+guard rejected that capture. Capacity was raised to sixteen without changing
+attenuation, geometry or visible materials. All 270 aquarium frames then passed
+the capacity guard at the same 1024² light-map resolution. The fixture now also
+includes a supported nine-pane case and a rejected seventeen-pane case. The
+eight-layer measurements in the original release proof are historical pilot
+results, rather than evidence for the expanded production capacity.
 
 Shader compile/link errors now reject a captured pass even when image files were
 produced. The mode has a distinct chunk cache/signature and rejects old-mode seed

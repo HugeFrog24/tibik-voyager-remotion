@@ -72,7 +72,7 @@ test("inline React material updates cannot remove or recursively duplicate the o
     assert.equal(shader.fragmentShader, "base|original|optics");
     assert.equal(
       material.customProgramCacheKey(),
-      `authored-${frame % 2}:architectural-optics-eight-array-layers-v2`,
+      `authored-${frame % 2}:architectural-optics-sixteen-array-layers-v3`,
     );
   }
   assert.equal(originalCalls, 10);

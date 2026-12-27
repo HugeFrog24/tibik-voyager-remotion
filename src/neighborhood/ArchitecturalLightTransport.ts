@@ -30,7 +30,7 @@ import {
   type OpticalMaterialHook,
 } from "./architecturalOptics";
 
-export const ARCHITECTURAL_OPTICAL_LAYERS = 8;
+export const ARCHITECTURAL_OPTICAL_LAYERS = 16;
 const MAP_SIZE = 1024;
 const fragment = `
   #include <color_pars_fragment>
@@ -130,7 +130,7 @@ const patchReceiver = (
 };
 
 /** Opt-in pilot: deterministic thin-pane direct-sun attenuation, with ordinary
- * opaque shadow mapping retained. Eight depth-ordered transmissive layers; no
+ * opaque shadow mapping retained. Sixteen depth-ordered transmissive layers; no
  * alpha hashing, accumulated samples, indirect GI or refractive caustics. */
 export const useArchitecturalLightTransport = (
   enabled: boolean,
@@ -148,7 +148,7 @@ export const useArchitecturalLightTransport = (
       );
     // Ping-pong arrays avoid framebuffer feedback. RGB carries linear energy;
     // float32 alpha carries unfiltered depth, retaining submillimetre ordering.
-    // The ninth peel is a diagnostic guard, not silently discarded geometry.
+    // The extra peel is a diagnostic guard, not silently discarded geometry.
     const targets = Array.from({ length: 2 }, () => {
       const target = new WebGLArrayRenderTarget(
         MAP_SIZE,

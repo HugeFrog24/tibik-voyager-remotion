@@ -60,7 +60,7 @@ export const reapplyOpticalReceiver = (
     patch(shader);
   };
   const patchedKey = () =>
-    signature + ":architectural-optics-eight-array-layers-v2";
+    signature + ":architectural-optics-sixteen-array-layers-v3";
   hooks.set(material, { compile, key, patchedCompile, patchedKey });
   material.onBeforeCompile = patchedCompile;
   material.customProgramCacheKey = patchedKey;

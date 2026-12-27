@@ -1,0 +1,290 @@
+{
+  "capacity": 16,
+  "colorAttachmentMiB": 288,
+  "aquariumFrames": 270,
+  "aquariumOverflowTexels": 0,
+  "fixtureSamples": [
+    {
+      "frame": 0,
+      "clear": [
+        61,
+        61,
+        61
+      ],
+      "single": [
+        12,
+        31,
+        56
+      ],
+      "stack": [
+        2,
+        16,
+        51
+      ],
+      "opaque": [
+        0,
+        0,
+        0
+      ],
+      "abovePane": [
+        61,
+        61,
+        61
+      ]
+    },
+    {
+      "frame": 1,
+      "clear": [
+        61,
+        61,
+        61
+      ],
+      "single": [
+        12,
+        31,
+        56
+      ],
+      "stack": [
+        2,
+        16,
+        51
+      ],
+      "opaque": [
+        0,
+        0,
+        0
+      ],
+      "abovePane": [
+        61,
+        61,
+        61
+      ]
+    },
+    {
+      "frame": 3,
+      "clear": [
+        61,
+        61,
+        61
+      ],
+      "single": [
+        12,
+        31,
+        56
+      ],
+      "stack": [
+        0,
+        0,
+        28
+      ],
+      "opaque": [
+        0,
+        0,
+        0
+      ],
+      "abovePane": [
+        61,
+        61,
+        61
+      ]
+    },
+    {
+      "frame": 4,
+      "clear": [
+        57,
+        57,
+        57
+      ],
+      "single": [
+        57,
+        57,
+        57
+      ],
+      "stack": [
+        57,
+        57,
+        57
+      ],
+      "opaque": [
+        57,
+        57,
+        57
+      ],
+      "abovePane": [
+        57,
+        57,
+        57
+      ]
+    },
+    {
+      "frame": 5,
+      "clear": [
+        61,
+        61,
+        61
+      ],
+      "single": [
+        12,
+        31,
+        56
+      ],
+      "stack": [
+        2,
+        16,
+        51
+      ],
+      "opaque": [
+        0,
+        0,
+        0
+      ],
+      "abovePane": [
+        61,
+        61,
+        61
+      ]
+    }
+  ],
+  "seventeenthLayerRejected": true,
+  "sameStateFrame0And5Identical": true,
+  "freshSunIdentical": true,
+  "nativeCompatibility": {
+    "method": "Native 2160x3840 pixel comparison after increasing supported optical layers from eight to sixteen. Completed old chunks had zero overflow on every captured frame. Extra layers must remain identity energy.",
+    "frames": [
+      {
+        "frame": 0,
+        "maxError": 0,
+        "meanError": 0.0,
+        "pixelsDifferent": 0,
+        "identical": true
+      },
+      {
+        "frame": 22,
+        "maxError": 0,
+        "meanError": 0.0,
+        "pixelsDifferent": 0,
+        "identical": true
+      },
+      {
+        "frame": 44,
+        "maxError": 0,
+        "meanError": 0.0,
+        "pixelsDifferent": 0,
+        "identical": true
+      },
+      {
+        "frame": 45,
+        "maxError": 0,
+        "meanError": 0.0,
+        "pixelsDifferent": 0,
+        "identical": true
+      },
+      {
+        "frame": 77,
+        "maxError": 0,
+        "meanError": 0.0,
+        "pixelsDifferent": 0,
+        "identical": true
+      },
+      {
+        "frame": 179,
+        "maxError": 0,
+        "meanError": 0.0,
+        "pixelsDifferent": 0,
+        "identical": true
+      },
+      {
+        "frame": 180,
+        "maxError": 0,
+        "meanError": 0.0,
+        "pixelsDifferent": 0,
+        "identical": true
+      },
+      {
+        "frame": 235,
+        "maxError": 0,
+        "meanError": 0.0,
+        "pixelsDifferent": 0,
+        "identical": true
+      },
+      {
+        "frame": 315,
+        "maxError": 0,
+        "meanError": 0.0,
+        "pixelsDifferent": 0,
+        "identical": true
+      },
+      {
+        "frame": 344,
+        "maxError": 0,
+        "meanError": 0.0,
+        "pixelsDifferent": 0,
+        "identical": true
+      },
+      {
+        "frame": 345,
+        "maxError": 0,
+        "meanError": 0.0,
+        "pixelsDifferent": 0,
+        "identical": true
+      },
+      {
+        "frame": 359,
+        "maxError": 0,
+        "meanError": 0.0,
+        "pixelsDifferent": 0,
+        "identical": true
+      },
+      {
+        "frame": 360,
+        "maxError": 0,
+        "meanError": 0.0,
+        "pixelsDifferent": 0,
+        "identical": true
+      },
+      {
+        "frame": 374,
+        "maxError": 0,
+        "meanError": 0.0,
+        "pixelsDifferent": 0,
+        "identical": true
+      },
+      {
+        "frame": 420,
+        "maxError": 0,
+        "meanError": 0.0,
+        "pixelsDifferent": 0,
+        "identical": true
+      },
+      {
+        "frame": 435,
+        "maxError": 0,
+        "meanError": 0.0,
+        "pixelsDifferent": 0,
+        "identical": true
+      },
+      {
+        "frame": 480,
+        "maxError": 0,
+        "meanError": 0.0,
+        "pixelsDifferent": 0,
+        "identical": true
+      },
+      {
+        "frame": 539,
+        "maxError": 0,
+        "meanError": 0.0,
+        "pixelsDifferent": 0,
+        "identical": true
+      }
+    ]
+  },
+  "testsPassed": 423,
+  "testsFailed": 0,
+  "lintPassed": true,
+  "sourceSha256": {
+    "src/neighborhood/ArchitecturalLightTransport.ts": "be82d7932ea33c33a7dbe0ee32e2a5f0477cbeade980ef19febb60d885f1ee89",
+    "src/neighborhood/architecturalOptics.ts": "4069d3a9785d4916f948814792b1b95b2e833487cf43173b52bc157cc2fe71b5",
+    "tests/fixtures/ArchitecturalOpticsScene.tsx": "bccb64d87d29d0879861da860c7cc68192ad6a898183ce42ccbf756d88f469d5"
+  }
+}
