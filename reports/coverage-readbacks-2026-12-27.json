@@ -1,0 +1,1482 @@
+{
+  "date": "2026-12-27",
+  "baseRevision": "02ff222",
+  "purpose": "Flag visible orthophoto-backed surfaces for human omission review. No blanket geometry-failure decision from red alone.",
+  "proxies": [
+    {
+      "file": "outputs/coverage-readback/control.mp4",
+      "sha256": "5baa787e0fd4f90528c88887a22717e026c4cbaaa4d7fca7d289239ec54c9ee8",
+      "width": 360,
+      "height": 640,
+      "fps": 6,
+      "frames": 513,
+      "seconds": 85.5,
+      "audio": false
+    },
+    {
+      "file": "outputs/coverage-readback/red.mp4",
+      "sha256": "6be35b6d22df120dcf44b101d3b15d38179fc3d2d2e95462d43db87b4535b2e4",
+      "width": 360,
+      "height": 640,
+      "fps": 6,
+      "frames": 513,
+      "seconds": 85.5,
+      "audio": false
+    }
+  ],
+  "reviewPage": "outputs/coverage-readback/review.html",
+  "rawReadbacks": "outputs/coverage-readback/readbacks.json",
+  "rawReadbacksSha256": "23d97fdb47e05391d15588aabda0fcb93f977b7a7ab358db5766c7fa04d7ba48",
+  "captureRenderProgramSha256": "1fef6f87456cf39aad6767e3fd86ed4c4cd0167056ebb0a7f6a9db0b8a1196a4",
+  "captureToolSnapshot": "outputs/coverage-readback/renderer-at-capture.mjs",
+  "captureToolSha256": "a922c9b4d332461f92ac83456f239bb2622ce367524ccb501e419dfae6bb1237",
+  "capturedPassSignature": "685acb546dfb92f5da5cb0b9be940a31ae619be1d7796a24eef9c793505c77ef",
+  "sampling": {
+    "originalFps": 30,
+    "stride": 5,
+    "framesRead": 513,
+    "worldPairsRendered": 279,
+    "isolatedInteriorPairsIdentical": 234,
+    "method": "Every fifth original frame. GPU paired control/red PNGs for all nine world shots. Six isolated interior scenes have no orthophoto in their render graph and use identical exact downscaled production frames."
+  },
+  "diagnosticSettings": {
+    "orthophotoMarker": "Solid red1x1DataTexture; same terrain/context-roof material and clipping",
+    "dynamicReflections": false,
+    "shadowMaps": false,
+    "camerasGeometryCloudsAndTimingRetained": true,
+    "normalModeDefaultOff": true
+  },
+  "detection": {
+    "losslessPngPixelsRead": 1026,
+    "framesWithMarkers": 277,
+    "reviewRegions": 59,
+    "allRegionsJudged": true,
+    "thresholds": {
+      "minimumRed": 55,
+      "redDominance": 24,
+      "newDominance": 18,
+      "minimumPixelDelta": 16
+    },
+    "singlePixelsRetained": true,
+    "regionMeaning": "Peak screen-zone review group, not a count of physical holes"
+  },
+  "judgmentCounts": {
+    "low": 28,
+    "medium": 23,
+    "very-low": 8
+  },
+  "regions": [
+    {
+      "id": "establish-0-1",
+      "shot": "establish",
+      "frame": 0,
+      "seconds": 0.0,
+      "peakPixels": 60,
+      "box": [
+        0,
+        160,
+        120,
+        160
+      ],
+      "samples": 9,
+      "crop": "regions/establish-0-1.png",
+      "controlFrame": "control/0000.png",
+      "markedFrame": "red/0000.png",
+      "judgment": {
+        "classification": "background-source-terrain",
+        "priority": "low",
+        "reason": "Small source-terrain glimpses in the distant tree/entrance approach, not the mural or window panel.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "establish-0-2",
+      "shot": "establish",
+      "frame": 30,
+      "seconds": 1.0,
+      "peakPixels": 136,
+      "box": [
+        0,
+        320,
+        120,
+        160
+      ],
+      "samples": 9,
+      "crop": "regions/establish-0-2.png",
+      "controlFrame": "control/0006.png",
+      "markedFrame": "red/0006.png",
+      "judgment": {
+        "classification": "narrow-source-edge",
+        "priority": "low",
+        "reason": "Thin exposed source along the forecourt/bike-pad edge; the adjoining modeled pavers and grass remain distinct.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "establish-1-2",
+      "shot": "establish",
+      "frame": 5,
+      "seconds": 0.16666666666666666,
+      "peakPixels": 730,
+      "box": [
+        120,
+        320,
+        120,
+        160
+      ],
+      "samples": 9,
+      "crop": "regions/establish-1-2.png",
+      "controlFrame": "control/0001.png",
+      "markedFrame": "red/0001.png",
+      "judgment": {
+        "classification": "facade-setback-source-terrain",
+        "priority": "medium",
+        "reason": "Connected dark setback behind the lavender strip uses the source base. The normal view reads as shaded ground, but it is not separately surfaced.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "establish-2-2",
+      "shot": "establish",
+      "frame": 40,
+      "seconds": 1.3333333333333333,
+      "peakPixels": 3590,
+      "box": [
+        240,
+        320,
+        120,
+        160
+      ],
+      "samples": 9,
+      "crop": "regions/establish-2-2.png",
+      "controlFrame": "control/0008.png",
+      "markedFrame": "red/0008.png",
+      "judgment": {
+        "classification": "facade-setback-source-terrain",
+        "priority": "medium",
+        "reason": "Broad source-backed ground against the right facade behind the planting strip; a real coverage omission, not an empty physical void.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "arrival-0-0",
+      "shot": "arrival",
+      "frame": 45,
+      "seconds": 1.5,
+      "peakPixels": 4539,
+      "box": [
+        0,
+        0,
+        120,
+        160
+      ],
+      "samples": 46,
+      "crop": "regions/arrival-0-0.png",
+      "controlFrame": "control/0009.png",
+      "markedFrame": "red/0009.png",
+      "judgment": {
+        "classification": "distant-context",
+        "priority": "low",
+        "reason": "Background apartment roof and surrounding verges beyond the school are imagery-backed context.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "arrival-0-1",
+      "shot": "arrival",
+      "frame": 50,
+      "seconds": 1.6666666666666667,
+      "peakPixels": 1681,
+      "box": [
+        0,
+        160,
+        120,
+        160
+      ],
+      "samples": 46,
+      "crop": "regions/arrival-0-1.png",
+      "controlFrame": "control/0010.png",
+      "markedFrame": "red/0010.png",
+      "judgment": {
+        "classification": "campus-setback-and-context",
+        "priority": "medium",
+        "reason": "Source remains beside the Aula terrace and west building setback, with additional more distant approach verges. Actual paths/parking remain modeled.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "arrival-0-2",
+      "shot": "arrival",
+      "frame": 45,
+      "seconds": 1.5,
+      "peakPixels": 1309,
+      "box": [
+        0,
+        320,
+        120,
+        160
+      ],
+      "samples": 40,
+      "crop": "regions/arrival-0-2.png",
+      "controlFrame": "control/0009.png",
+      "markedFrame": "red/0009.png",
+      "judgment": {
+        "classification": "perimeter-source-terrain",
+        "priority": "low",
+        "reason": "Exposed source strip beside the southern perimeter path and small setback near the school corner.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "arrival-0-3",
+      "shot": "arrival",
+      "frame": 80,
+      "seconds": 2.6666666666666665,
+      "peakPixels": 1616,
+      "box": [
+        0,
+        480,
+        120,
+        160
+      ],
+      "samples": 13,
+      "crop": "regions/arrival-0-3.png",
+      "controlFrame": "control/0016.png",
+      "markedFrame": "red/0016.png",
+      "judgment": {
+        "classification": "southern-access-source-strip",
+        "priority": "medium",
+        "reason": "Source surface remains around the containers and southern access verge; the modeled containers and neighboring access surface are unaffected.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "arrival-1-0",
+      "shot": "arrival",
+      "frame": 45,
+      "seconds": 1.5,
+      "peakPixels": 3133,
+      "box": [
+        120,
+        0,
+        120,
+        160
+      ],
+      "samples": 50,
+      "crop": "regions/arrival-1-0.png",
+      "controlFrame": "control/0009.png",
+      "markedFrame": "red/0009.png",
+      "judgment": {
+        "classification": "distant-context",
+        "priority": "low",
+        "reason": "Source imagery beyond the northern sports boundary and neighboring block; the track and courts retain modeled surfaces.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "arrival-1-1",
+      "shot": "arrival",
+      "frame": 80,
+      "seconds": 2.6666666666666665,
+      "peakPixels": 1980,
+      "box": [
+        120,
+        160,
+        120,
+        160
+      ],
+      "samples": 30,
+      "crop": "regions/arrival-1-1.png",
+      "controlFrame": "control/0016.png",
+      "markedFrame": "red/0016.png",
+      "judgment": {
+        "classification": "inner-courtyard-source-terrain",
+        "priority": "medium",
+        "reason": "Open inner courtyards and a small service setback still show the source base, visible during the high descent. Existing tree/grass islands do not cover the whole court.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "arrival-1-2",
+      "shot": "arrival",
+      "frame": 45,
+      "seconds": 1.5,
+      "peakPixels": 231,
+      "box": [
+        120,
+        320,
+        120,
+        160
+      ],
+      "samples": 12,
+      "crop": "regions/arrival-1-2.png",
+      "controlFrame": "control/0009.png",
+      "markedFrame": "red/0009.png",
+      "judgment": {
+        "classification": "narrow-perimeter-source-edge",
+        "priority": "low",
+        "reason": "A small edge strip near the eastern boundary is marked; the sandboxes, central paving and lawn panels remain modeled.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "arrival-1-3",
+      "shot": "arrival",
+      "frame": 75,
+      "seconds": 2.5,
+      "peakPixels": 3397,
+      "box": [
+        120,
+        480,
+        120,
+        160
+      ],
+      "samples": 10,
+      "crop": "regions/arrival-1-3.png",
+      "controlFrame": "control/0015.png",
+      "markedFrame": "red/0015.png",
+      "judgment": {
+        "classification": "southern-access-source-strip",
+        "priority": "medium",
+        "reason": "The south road/access apron has an imagery-backed edge alongside the modeled carriageway; no physical terrain void.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "arrival-2-0",
+      "shot": "arrival",
+      "frame": 45,
+      "seconds": 1.5,
+      "peakPixels": 3980,
+      "box": [
+        240,
+        0,
+        120,
+        160
+      ],
+      "samples": 50,
+      "crop": "regions/arrival-2-0.png",
+      "controlFrame": "control/0009.png",
+      "markedFrame": "red/0009.png",
+      "judgment": {
+        "classification": "distant-context",
+        "priority": "low",
+        "reason": "Northern/eastern neighborhood context and roofs outside the detailed school grounds retain imagery.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "arrival-2-1",
+      "shot": "arrival",
+      "frame": 45,
+      "seconds": 1.5,
+      "peakPixels": 3662,
+      "box": [
+        240,
+        160,
+        120,
+        160
+      ],
+      "samples": 42,
+      "crop": "regions/arrival-2-1.png",
+      "controlFrame": "control/0009.png",
+      "markedFrame": "red/0009.png",
+      "judgment": {
+        "classification": "street-frontage-context",
+        "priority": "low",
+        "reason": "Imagery-backed residential frontage/side-road mouths east of the school; the main modeled street remains gray in the marker pass.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "arrival-2-2",
+      "shot": "arrival",
+      "frame": 45,
+      "seconds": 1.5,
+      "peakPixels": 5381,
+      "box": [
+        240,
+        320,
+        120,
+        160
+      ],
+      "samples": 35,
+      "crop": "regions/arrival-2-2.png",
+      "controlFrame": "control/0009.png",
+      "markedFrame": "red/0009.png",
+      "judgment": {
+        "classification": "mixed-perimeter-and-context",
+        "priority": "medium",
+        "reason": "Includes the narrow eastern campus verge plus residential context across the modeled street; multiple physical surfaces share this screen zone.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "arrival-2-3",
+      "shot": "arrival",
+      "frame": 45,
+      "seconds": 1.5,
+      "peakPixels": 10035,
+      "box": [
+        240,
+        480,
+        120,
+        160
+      ],
+      "samples": 15,
+      "crop": "regions/arrival-2-3.png",
+      "controlFrame": "control/0009.png",
+      "markedFrame": "red/0009.png",
+      "judgment": {
+        "classification": "street-frontage-context",
+        "priority": "low",
+        "reason": "Large southern/eastern side-road and frontage context, partly veiled by clouds; not the corrected main asphalt square.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "afternoon-establish-0-2",
+      "shot": "afternoon-establish",
+      "frame": 1025,
+      "seconds": 34.166666666666664,
+      "peakPixels": 164,
+      "box": [
+        0,
+        320,
+        120,
+        160
+      ],
+      "samples": 12,
+      "crop": "regions/afternoon-establish-0-2.png",
+      "controlFrame": "control/0205.png",
+      "markedFrame": "red/0205.png",
+      "judgment": {
+        "classification": "narrow-source-edge",
+        "priority": "low",
+        "reason": "A small wedge at the pad/facade boundary remains source-backed; the newly filled rectangular verge itself stays green.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "afternoon-establish-1-1",
+      "shot": "afternoon-establish",
+      "frame": 975,
+      "seconds": 32.5,
+      "peakPixels": 37,
+      "box": [
+        120,
+        160,
+        120,
+        160
+      ],
+      "samples": 12,
+      "crop": "regions/afternoon-establish-1-1.png",
+      "controlFrame": "control/0195.png",
+      "markedFrame": "red/0195.png",
+      "judgment": {
+        "classification": "glazing-background-source",
+        "priority": "low",
+        "reason": "Tiny source-colored glimpse beyond/through the upper entrance-side geometry; not evidence of a missing window pane.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "afternoon-establish-1-2",
+      "shot": "afternoon-establish",
+      "frame": 1010,
+      "seconds": 33.666666666666664,
+      "peakPixels": 177,
+      "box": [
+        120,
+        320,
+        120,
+        160
+      ],
+      "samples": 12,
+      "crop": "regions/afternoon-establish-1-2.png",
+      "controlFrame": "control/0202.png",
+      "markedFrame": "red/0202.png",
+      "judgment": {
+        "classification": "narrow-source-edge",
+        "priority": "low",
+        "reason": "Slender edge at the bike-pad/lawn boundary; no broad gray rectangle remains in the requested infill.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "afternoon-establish-1-3",
+      "shot": "afternoon-establish",
+      "frame": 1015,
+      "seconds": 33.833333333333336,
+      "peakPixels": 1,
+      "box": [
+        120,
+        480,
+        120,
+        160
+      ],
+      "samples": 2,
+      "crop": "regions/afternoon-establish-1-3.png",
+      "controlFrame": "control/0203.png",
+      "markedFrame": "red/0203.png",
+      "judgment": {
+        "classification": "resolution-edge-candidate",
+        "priority": "very-low",
+        "reason": "One marked pixel at the distant grass/paving boundary in two samples. Insufficient evidence of a substantial hole at this resolution.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "afternoon-establish-2-1",
+      "shot": "afternoon-establish",
+      "frame": 980,
+      "seconds": 32.666666666666664,
+      "peakPixels": 278,
+      "box": [
+        240,
+        160,
+        120,
+        160
+      ],
+      "samples": 12,
+      "crop": "regions/afternoon-establish-2-1.png",
+      "controlFrame": "control/0196.png",
+      "markedFrame": "red/0196.png",
+      "judgment": {
+        "classification": "background-source-terrain",
+        "priority": "low",
+        "reason": "Distant strip behind the stairs and foliage retains source imagery.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "afternoon-establish-2-2",
+      "shot": "afternoon-establish",
+      "frame": 1030,
+      "seconds": 34.333333333333336,
+      "peakPixels": 851,
+      "box": [
+        240,
+        320,
+        120,
+        160
+      ],
+      "samples": 12,
+      "crop": "regions/afternoon-establish-2-2.png",
+      "controlFrame": "control/0206.png",
+      "markedFrame": "red/0206.png",
+      "judgment": {
+        "classification": "forecourt-source-patch",
+        "priority": "medium",
+        "reason": "A visible source-backed patch remains to the right of the bike pad around the yellow rock and approach. The main slab path is modeled.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "afternoon-establish-2-3",
+      "shot": "afternoon-establish",
+      "frame": 1030,
+      "seconds": 34.333333333333336,
+      "peakPixels": 10,
+      "box": [
+        240,
+        480,
+        120,
+        160
+      ],
+      "samples": 2,
+      "crop": "regions/afternoon-establish-2-3.png",
+      "controlFrame": "control/0206.png",
+      "markedFrame": "red/0206.png",
+      "judgment": {
+        "classification": "resolution-edge-candidate",
+        "priority": "very-low",
+        "reason": "Ten-pixel boundary trace near the sidewalk/grass edge; no large exposed surface in the paired crop.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "swing-0-0",
+      "shot": "swing",
+      "frame": 1800,
+      "seconds": 60.0,
+      "peakPixels": 469,
+      "box": [
+        0,
+        0,
+        120,
+        160
+      ],
+      "samples": 48,
+      "crop": "regions/swing-0-0.png",
+      "controlFrame": "control/0360.png",
+      "markedFrame": "red/0360.png",
+      "judgment": {
+        "classification": "outside-fence-context",
+        "priority": "low",
+        "reason": "Source pavement/ground across the fence behind the swing, beneath the background building. The swing sandbox is not marked.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "swing-0-1",
+      "shot": "swing",
+      "frame": 1575,
+      "seconds": 52.5,
+      "peakPixels": 1531,
+      "box": [
+        0,
+        160,
+        120,
+        160
+      ],
+      "samples": 48,
+      "crop": "regions/swing-0-1.png",
+      "controlFrame": "control/0315.png",
+      "markedFrame": "red/0315.png",
+      "judgment": {
+        "classification": "outside-fence-context",
+        "priority": "low",
+        "reason": "Source strip behind the left swing support and boundary fence. The sand surface and wooden border remain fully modeled in this crop.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "swing-1-0",
+      "shot": "swing",
+      "frame": 1795,
+      "seconds": 59.833333333333336,
+      "peakPixels": 54,
+      "box": [
+        120,
+        0,
+        120,
+        160
+      ],
+      "samples": 48,
+      "crop": "regions/swing-1-0.png",
+      "controlFrame": "control/0359.png",
+      "markedFrame": "red/0359.png",
+      "judgment": {
+        "classification": "foliage-obscured-context",
+        "priority": "very-low",
+        "reason": "Small background-source fragments through the upper foliage, not a hole in the swing apparatus.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "swing-2-0",
+      "shot": "swing",
+      "frame": 1665,
+      "seconds": 55.5,
+      "peakPixels": 26,
+      "box": [
+        240,
+        0,
+        120,
+        160
+      ],
+      "samples": 48,
+      "crop": "regions/swing-2-0.png",
+      "controlFrame": "control/0333.png",
+      "markedFrame": "red/0333.png",
+      "judgment": {
+        "classification": "foliage-obscured-context",
+        "priority": "very-low",
+        "reason": "Small background glimpses behind the right foliage and fence.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "swing-2-3",
+      "shot": "swing",
+      "frame": 1785,
+      "seconds": 59.5,
+      "peakPixels": 2,
+      "box": [
+        240,
+        480,
+        120,
+        160
+      ],
+      "samples": 4,
+      "crop": "regions/swing-2-3.png",
+      "controlFrame": "control/0357.png",
+      "markedFrame": "red/0357.png",
+      "judgment": {
+        "classification": "resolution-edge-candidate",
+        "priority": "very-low",
+        "reason": "Two-pixel fleck among grass/border edges; no broad sandbox leak is shown.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "drum-0-1",
+      "shot": "drum",
+      "frame": 1825,
+      "seconds": 60.833333333333336,
+      "peakPixels": 25,
+      "box": [
+        0,
+        160,
+        120,
+        160
+      ],
+      "samples": 24,
+      "crop": "regions/drum-0-1.png",
+      "controlFrame": "control/0365.png",
+      "markedFrame": "red/0365.png",
+      "judgment": {
+        "classification": "background-source-edge",
+        "priority": "low",
+        "reason": "Tiny source-backed background fragments beside the tree/raised-bed approach. Foreground drum, student and courtyard pavers are unchanged.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "drum-1-1",
+      "shot": "drum",
+      "frame": 1895,
+      "seconds": 63.166666666666664,
+      "peakPixels": 34,
+      "box": [
+        120,
+        160,
+        120,
+        160
+      ],
+      "samples": 24,
+      "crop": "regions/drum-1-1.png",
+      "controlFrame": "control/0379.png",
+      "markedFrame": "red/0379.png",
+      "judgment": {
+        "classification": "glazing-background-source",
+        "priority": "low",
+        "reason": "Small red trace in the distant Aula/glazing background; not a new patch on the performer or paved foreground.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "drum-2-1",
+      "shot": "drum",
+      "frame": 1815,
+      "seconds": 60.5,
+      "peakPixels": 167,
+      "box": [
+        240,
+        160,
+        120,
+        160
+      ],
+      "samples": 24,
+      "crop": "regions/drum-2-1.png",
+      "controlFrame": "control/0363.png",
+      "markedFrame": "red/0363.png",
+      "judgment": {
+        "classification": "facade-foot-source-edge",
+        "priority": "low",
+        "reason": "Slender source-backed strip at the distant wall/bench base. The large paved performance area is modeled.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "courtyard-0-0",
+      "shot": "courtyard",
+      "frame": 1975,
+      "seconds": 65.83333333333333,
+      "peakPixels": 925,
+      "box": [
+        0,
+        0,
+        120,
+        160
+      ],
+      "samples": 30,
+      "crop": "regions/courtyard-0-0.png",
+      "controlFrame": "control/0395.png",
+      "markedFrame": "red/0395.png",
+      "judgment": {
+        "classification": "inner-courtyard-source-terrain",
+        "priority": "medium",
+        "reason": "Source remains on the open inner-courtyard floor and is also seen beyond the glazing; source roof geometry itself is not a hole.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "courtyard-0-1",
+      "shot": "courtyard",
+      "frame": 1995,
+      "seconds": 66.5,
+      "peakPixels": 2205,
+      "box": [
+        0,
+        160,
+        120,
+        160
+      ],
+      "samples": 30,
+      "crop": "regions/courtyard-0-1.png",
+      "controlFrame": "control/0399.png",
+      "markedFrame": "red/0399.png",
+      "judgment": {
+        "classification": "inner-courtyard-source-terrain",
+        "priority": "medium",
+        "reason": "Broad courtyard floors are still imagery-backed around the modeled grass/tree islands, visible between the teaching blocks.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "courtyard-0-2",
+      "shot": "courtyard",
+      "frame": 2015,
+      "seconds": 67.16666666666667,
+      "peakPixels": 1155,
+      "box": [
+        0,
+        320,
+        120,
+        160
+      ],
+      "samples": 28,
+      "crop": "regions/courtyard-0-2.png",
+      "controlFrame": "control/0403.png",
+      "markedFrame": "red/0403.png",
+      "judgment": {
+        "classification": "facade-apron-source-strip",
+        "priority": "medium",
+        "reason": "A narrow continuous source-backed band follows the school facade beside the modeled slab walkway.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "courtyard-0-3",
+      "shot": "courtyard",
+      "frame": 2045,
+      "seconds": 68.16666666666667,
+      "peakPixels": 2107,
+      "box": [
+        0,
+        480,
+        120,
+        160
+      ],
+      "samples": 22,
+      "crop": "regions/courtyard-0-3.png",
+      "controlFrame": "control/0409.png",
+      "markedFrame": "red/0409.png",
+      "judgment": {
+        "classification": "facade-apron-source-strip",
+        "priority": "medium",
+        "reason": "Continuation of the facade-foot band along the long teaching wing; the adjacent patterned pavers stay gray.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "courtyard-1-0",
+      "shot": "courtyard",
+      "frame": 2080,
+      "seconds": 69.33333333333333,
+      "peakPixels": 1918,
+      "box": [
+        120,
+        0,
+        120,
+        160
+      ],
+      "samples": 30,
+      "crop": "regions/courtyard-1-0.png",
+      "controlFrame": "control/0416.png",
+      "markedFrame": "red/0416.png",
+      "judgment": {
+        "classification": "boundary-and-street-context",
+        "priority": "low",
+        "reason": "Includes a small source-backed verge near the track corner and residential street frontage beyond it.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "courtyard-1-1",
+      "shot": "courtyard",
+      "frame": 2080,
+      "seconds": 69.33333333333333,
+      "peakPixels": 1920,
+      "box": [
+        120,
+        160,
+        120,
+        160
+      ],
+      "samples": 30,
+      "crop": "regions/courtyard-1-1.png",
+      "controlFrame": "control/0416.png",
+      "markedFrame": "red/0416.png",
+      "judgment": {
+        "classification": "sports-ground-source-patch",
+        "priority": "medium",
+        "reason": "A source-backed corner/goal approach remains beside the modeled track and dark sports patch; not a missing goal or court mesh.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "courtyard-1-2",
+      "shot": "courtyard",
+      "frame": 2020,
+      "seconds": 67.33333333333333,
+      "peakPixels": 2293,
+      "box": [
+        120,
+        320,
+        120,
+        160
+      ],
+      "samples": 27,
+      "crop": "regions/courtyard-1-2.png",
+      "controlFrame": "control/0404.png",
+      "markedFrame": "red/0404.png",
+      "judgment": {
+        "classification": "tree-ground-islands-source",
+        "priority": "medium",
+        "reason": "Several round source-backed islands beneath trees are visible. The crop does not establish whether these are intended soil openings or omitted turf; keep for layout/reference review.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "courtyard-1-3",
+      "shot": "courtyard",
+      "frame": 2045,
+      "seconds": 68.16666666666667,
+      "peakPixels": 3224,
+      "box": [
+        120,
+        480,
+        120,
+        160
+      ],
+      "samples": 22,
+      "crop": "regions/courtyard-1-3.png",
+      "controlFrame": "control/0409.png",
+      "markedFrame": "red/0409.png",
+      "judgment": {
+        "classification": "tree-ground-islands-source",
+        "priority": "medium",
+        "reason": "Additional rounded source-backed ground patches among the tree-lined yard. They are surface-coverage findings, not empty holes through the DGM.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "courtyard-2-0",
+      "shot": "courtyard",
+      "frame": 1935,
+      "seconds": 64.5,
+      "peakPixels": 6107,
+      "box": [
+        240,
+        0,
+        120,
+        160
+      ],
+      "samples": 30,
+      "crop": "regions/courtyard-2-0.png",
+      "controlFrame": "control/0387.png",
+      "markedFrame": "red/0387.png",
+      "judgment": {
+        "classification": "residential-frontage-context",
+        "priority": "low",
+        "reason": "Wide source-backed residential frontage/side-road context beyond the modeled main street and apartment block.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "courtyard-2-1",
+      "shot": "courtyard",
+      "frame": 1935,
+      "seconds": 64.5,
+      "peakPixels": 4916,
+      "box": [
+        240,
+        160,
+        120,
+        160
+      ],
+      "samples": 30,
+      "crop": "regions/courtyard-2-1.png",
+      "controlFrame": "control/0387.png",
+      "markedFrame": "red/0387.png",
+      "judgment": {
+        "classification": "eastern-perimeter-source-strip",
+        "priority": "medium",
+        "reason": "Source-backed strip between the modeled school frontage walk/fence and the main road, with small interrupted gaps through the trees.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "courtyard-2-2",
+      "shot": "courtyard",
+      "frame": 1950,
+      "seconds": 65.0,
+      "peakPixels": 4896,
+      "box": [
+        240,
+        320,
+        120,
+        160
+      ],
+      "samples": 30,
+      "crop": "regions/courtyard-2-2.png",
+      "controlFrame": "control/0390.png",
+      "markedFrame": "red/0390.png",
+      "judgment": {
+        "classification": "eastern-perimeter-source-strip",
+        "priority": "medium",
+        "reason": "Continuation alongside the sandboxes; the sand surface, equipment and main street have their own modeled materials.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "courtyard-2-3",
+      "shot": "courtyard",
+      "frame": 1970,
+      "seconds": 65.66666666666667,
+      "peakPixels": 5433,
+      "box": [
+        240,
+        480,
+        120,
+        160
+      ],
+      "samples": 30,
+      "crop": "regions/courtyard-2-3.png",
+      "controlFrame": "control/0394.png",
+      "markedFrame": "red/0394.png",
+      "judgment": {
+        "classification": "eastern-perimeter-source-strip",
+        "priority": "medium",
+        "reason": "The narrow eastern boundary strip stays source-backed beneath the fence/foliage. The sandbox border itself is not leaking in this marker pass.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "sports-0-1",
+      "shot": "sports",
+      "frame": 2225,
+      "seconds": 74.16666666666667,
+      "peakPixels": 612,
+      "box": [
+        0,
+        160,
+        120,
+        160
+      ],
+      "samples": 30,
+      "crop": "regions/sports-0-1.png",
+      "controlFrame": "control/0445.png",
+      "markedFrame": "red/0445.png",
+      "judgment": {
+        "classification": "sports-boundary-and-paving-joints",
+        "priority": "medium",
+        "reason": "Source appears at the far field/goal-side boundary and in small paving joints. The geometry generator intentionally separates tiles by its configured gap; those fine joint flags do not mean the whole pale path is unmodeled.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "sports-1-1",
+      "shot": "sports",
+      "frame": 2110,
+      "seconds": 70.33333333333333,
+      "peakPixels": 2806,
+      "box": [
+        120,
+        160,
+        120,
+        160
+      ],
+      "samples": 30,
+      "crop": "regions/sports-1-1.png",
+      "controlFrame": "control/0422.png",
+      "markedFrame": "red/0422.png",
+      "judgment": {
+        "classification": "sports-approach-source-patch",
+        "priority": "medium",
+        "reason": "A broad gray source-backed apron begins beyond the foreground modeled slabs, with additional strips beside the track.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "sports-1-2",
+      "shot": "sports",
+      "frame": 2165,
+      "seconds": 72.16666666666667,
+      "peakPixels": 2160,
+      "box": [
+        120,
+        320,
+        120,
+        160
+      ],
+      "samples": 24,
+      "crop": "regions/sports-1-2.png",
+      "controlFrame": "control/0433.png",
+      "markedFrame": "red/0433.png",
+      "judgment": {
+        "classification": "sports-approach-source-patch",
+        "priority": "medium",
+        "reason": "The near approach pad beyond the brick edge is imagery-backed. The slabs in front of it are modeled.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "sports-2-1",
+      "shot": "sports",
+      "frame": 2135,
+      "seconds": 71.16666666666667,
+      "peakPixels": 4456,
+      "box": [
+        240,
+        160,
+        120,
+        160
+      ],
+      "samples": 30,
+      "crop": "regions/sports-2-1.png",
+      "controlFrame": "control/0427.png",
+      "markedFrame": "red/0427.png",
+      "judgment": {
+        "classification": "sports-boundary-source-terrain",
+        "priority": "medium",
+        "reason": "Source remains at the corner/goal approach between track segments and the treeline. The track surfaces and goal meshes are present.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "sports-2-2",
+      "shot": "sports",
+      "frame": 2210,
+      "seconds": 73.66666666666667,
+      "peakPixels": 8590,
+      "box": [
+        240,
+        320,
+        120,
+        160
+      ],
+      "samples": 22,
+      "crop": "regions/sports-2-2.png",
+      "controlFrame": "control/0442.png",
+      "markedFrame": "red/0442.png",
+      "judgment": {
+        "classification": "sports-approach-source-patch",
+        "priority": "medium",
+        "reason": "Continuation of the broad source-backed approach/apron. Normal appearance is gray and easy to confuse with paving; the marker confirms imagery use, not a physical terrain void.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "departure-0-0",
+      "shot": "departure",
+      "frame": 2325,
+      "seconds": 77.5,
+      "peakPixels": 89,
+      "box": [
+        0,
+        0,
+        120,
+        160
+      ],
+      "samples": 14,
+      "crop": "regions/departure-0-0.png",
+      "controlFrame": "control/0465.png",
+      "markedFrame": "red/0465.png",
+      "judgment": {
+        "classification": "glazing-background-source",
+        "priority": "low",
+        "reason": "Source imagery glimpsed through the far window band/inner court. The facade and window frames remain modeled.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "departure-0-1",
+      "shot": "departure",
+      "frame": 2320,
+      "seconds": 77.33333333333333,
+      "peakPixels": 897,
+      "box": [
+        0,
+        160,
+        120,
+        160
+      ],
+      "samples": 36,
+      "crop": "regions/departure-0-1.png",
+      "controlFrame": "control/0464.png",
+      "markedFrame": "red/0464.png",
+      "judgment": {
+        "classification": "glazing-background-source",
+        "priority": "low",
+        "reason": "Red is behind the entrance-side glazing; the foreground paving is unchanged. This does not establish a pane or frame leak.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "departure-1-0",
+      "shot": "departure",
+      "frame": 2375,
+      "seconds": 79.16666666666667,
+      "peakPixels": 440,
+      "box": [
+        120,
+        0,
+        120,
+        160
+      ],
+      "samples": 18,
+      "crop": "regions/departure-1-0.png",
+      "controlFrame": "control/0475.png",
+      "markedFrame": "red/0475.png",
+      "judgment": {
+        "classification": "roofline-background-source",
+        "priority": "low",
+        "reason": "Small source-backed background/inner-court glimpses above and through the connector window band; no missing roof plane demonstrated.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "departure-1-1",
+      "shot": "departure",
+      "frame": 2340,
+      "seconds": 78.0,
+      "peakPixels": 1222,
+      "box": [
+        120,
+        160,
+        120,
+        160
+      ],
+      "samples": 36,
+      "crop": "regions/departure-1-1.png",
+      "controlFrame": "control/0468.png",
+      "markedFrame": "red/0468.png",
+      "judgment": {
+        "classification": "glazing-background-source",
+        "priority": "low",
+        "reason": "The source courtyard/backdrop is visible through several glazed entrance/window paths. Distinguish the background surface from the existing glass geometry.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "departure-2-0",
+      "shot": "departure",
+      "frame": 2320,
+      "seconds": 77.33333333333333,
+      "peakPixels": 45,
+      "box": [
+        240,
+        0,
+        120,
+        160
+      ],
+      "samples": 12,
+      "crop": "regions/departure-2-0.png",
+      "controlFrame": "control/0464.png",
+      "markedFrame": "red/0464.png",
+      "judgment": {
+        "classification": "glazing-background-source",
+        "priority": "very-low",
+        "reason": "Tiny source-colored glimpse beyond the connector windows/roof edge. No broad facade hole in the control.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "departure-2-1",
+      "shot": "departure",
+      "frame": 2325,
+      "seconds": 77.5,
+      "peakPixels": 389,
+      "box": [
+        240,
+        160,
+        120,
+        160
+      ],
+      "samples": 36,
+      "crop": "regions/departure-2-1.png",
+      "controlFrame": "control/0465.png",
+      "markedFrame": "red/0465.png",
+      "judgment": {
+        "classification": "glazing-background-source",
+        "priority": "low",
+        "reason": "Source-colored glazing/background glimpses beside and beyond the Transit; its red body is not itself a coverage marker. The modeled asphalt/paving remains present.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "departure-2-2",
+      "shot": "departure",
+      "frame": 2395,
+      "seconds": 79.83333333333333,
+      "peakPixels": 6,
+      "box": [
+        240,
+        320,
+        120,
+        160
+      ],
+      "samples": 7,
+      "crop": "regions/departure-2-2.png",
+      "controlFrame": "control/0479.png",
+      "markedFrame": "red/0479.png",
+      "judgment": {
+        "classification": "paving-joint-edge-candidate",
+        "priority": "very-low",
+        "reason": "Six-pixel trace at paving/grass joints. No large missing patch on the departure forecourt is shown.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "katharinen-corner-0-2",
+      "shot": "katharinen-corner",
+      "frame": 2560,
+      "seconds": 85.33333333333333,
+      "peakPixels": 2528,
+      "box": [
+        0,
+        320,
+        120,
+        160
+      ],
+      "samples": 30,
+      "crop": "regions/katharinen-corner-0-2.png",
+      "controlFrame": "control/0512.png",
+      "markedFrame": "red/0512.png",
+      "judgment": {
+        "classification": "intentional-paver-joints",
+        "priority": "low",
+        "reason": "The fine peppered pattern follows 5mm gaps between modeled 20x10cm pavers. KatharinenStreet uses gap=.005 and groundSurfaceGeometry emits separated tile polygons; the source base acts as the joint floor. This is not an unmapped whole pavement.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "katharinen-corner-1-2",
+      "shot": "katharinen-corner",
+      "frame": 2560,
+      "seconds": 85.33333333333333,
+      "peakPixels": 1935,
+      "box": [
+        120,
+        320,
+        120,
+        160
+      ],
+      "samples": 30,
+      "crop": "regions/katharinen-corner-1-2.png",
+      "controlFrame": "control/0512.png",
+      "markedFrame": "red/0512.png",
+      "judgment": {
+        "classification": "intentional-paver-joints",
+        "priority": "low",
+        "reason": "Same modeled paver field and deliberately open 5mm joints, verified against the actual geometry generator. A separate mortar/soil backing would remove source dependence, but is a future material refinement.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "katharinen-corner-2-1",
+      "shot": "katharinen-corner",
+      "frame": 2445,
+      "seconds": 81.5,
+      "peakPixels": 2,
+      "box": [
+        240,
+        160,
+        120,
+        160
+      ],
+      "samples": 2,
+      "crop": "regions/katharinen-corner-2-1.png",
+      "controlFrame": "control/0489.png",
+      "markedFrame": "red/0489.png",
+      "judgment": {
+        "classification": "glazing-edge-candidate",
+        "priority": "very-low",
+        "reason": "Two marked pixels in the distant window area. Insufficient evidence of a meaningful hole at this resolution.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    },
+    {
+      "id": "katharinen-corner-2-2",
+      "shot": "katharinen-corner",
+      "frame": 2530,
+      "seconds": 84.33333333333333,
+      "peakPixels": 1657,
+      "box": [
+        240,
+        320,
+        120,
+        160
+      ],
+      "samples": 30,
+      "crop": "regions/katharinen-corner-2-2.png",
+      "controlFrame": "control/0506.png",
+      "markedFrame": "red/0506.png",
+      "judgment": {
+        "classification": "paver-joints-and-outer-edge",
+        "priority": "low",
+        "reason": "Mostly the same source-backed paver joints around the bin, plus an outer frontage edge. The asphalt road itself stays modeled gray; do not treat the whole walk as absent.",
+        "review": "Paired lossless peak crop inspected with whole-shot context; representative samples, not every frame manually."
+      }
+    }
+  ],
+  "conclusion": {
+    "coverageComplete": false,
+    "confirmedRemainingSourceAreas": [
+      "Facade setbacks and some forecourt edges",
+      "Open inner-courtyard ground and some views through glazing",
+      "Eastern campus perimeter strips and sports approach/goal-side patches",
+      "Round tree-ground islands, whose intended soil/turf treatment needs reference/layout review"
+    ],
+    "intentionalOrLowSignificance": [
+      "Distant imagery-textured context geometry",
+      "Katharinen modeled pavers with5mm open joints exposing the source base, verified in KatharinenStreet.tsx and groundSurfaceGeometry.ts",
+      "Small boundary/antialiasing traces"
+    ],
+    "physicalTerrainVoidProved": false,
+    "additionalGeometryChangesOrMovieRendersApplied": false
+  },
+  "normalExports": [
+    {
+      "quality": "4k",
+      "sha256": "dd9aef8cedf85e132008352a28d4944973681a426663edd5b438f4eb87a5b7db",
+      "unchangedByAudit": true
+    },
+    {
+      "quality": "1080",
+      "sha256": "403fc1099b146b30dcf98ebdc2320d5a84af77e3b944e17184bbdbb995c92f47",
+      "unchangedByAudit": true
+    }
+  ],
+  "defaultOffNativeProof": {
+    "frame": 990,
+    "dimensions": [
+      1080,
+      1920
+    ],
+    "maximumDifference": 0,
+    "identical": true,
+    "meaning": "The new diagnostic flag, when absent, retains normal production pixels exactly at this native regression sample."
+  },
+  "tests": {
+    "releasePass": 425,
+    "pythonPass": 11,
+    "pixelDetectorCasesPass": 3,
+    "eslintExitCode": 0,
+    "typeScriptExitCode": 0,
+    "knipExitCode": 0,
+    "knipProductionExitCode": 0,
+    "dependencyCruiserExitCode": 0,
+    "npmSecurityVulnerabilities": 0
+  },
+  "captureRecovery": {
+    "invalidBrowserCapturesAccepted": false,
+    "chromiumTransportRetries": "Fresh browsers; completed signature-matched passes reused",
+    "react520": "Initial drum startup stopped the job. Independent fresh same-frame capture had no exception; the resumed complete control/red drum passes succeeded. Not suppressed as a successful capture."
+  },
+  "limitations": "6fps sampling of the exact 30fps cameras/animation. Both diagnostic passes disable shadows and dynamic reflections; geometry, clipping, clouds and timing are retained. Red marks only the source orthophoto on terrain and context roofs. Not a complete geometry or 30fps coverage proof. All mask pixels, including single pixels, are retained. Screen-zone peaks group manual review; they are not distinct physical holes. Low-resolution/tone-mapped sampling can miss subpixel or very faint surfaces. Manual judgments inspect representative peak crops and whole-shot context; they do not certify every frame. This audit detects source imagery, not all absent architectural detail, physical gaps or alignment errors."
+}

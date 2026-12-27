@@ -161,6 +161,7 @@ if (process.argv.includes("--one")) {
     "src/covers/SchoolCoverAssets.tsx",
     "src/covers/SchoolCovers.tsx",
     "src/covers/SchoolCoverHybrids.tsx",
+    "src/neighborhood/northLandscapeLayout.ts",
     "scripts/prepare-school-cover-map.mjs",
     "scripts/render-school-covers.mjs",
     "scripts/lib/file-hash.mjs",

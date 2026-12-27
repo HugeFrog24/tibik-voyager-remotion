@@ -13,6 +13,8 @@ All seven designs are retained at their native resolution:
 [manifest.json](manifest.json) records each PNG's SHA-256, the selected composition,
 render settings and reproduction inputs. Option 06 uses a separately frozen stage
 moment with its free hand lower, separating the glove and braid in the silhouette.
+All seven designs were refreshed after filling the North entrance bicycle-verge
+grass gap. Their layouts, Tibik size and stage poses remain as designed.
 
 Regenerate with `npm run covers:render`, check with `npm run covers:review`, then
 retain the verified outputs with `npm run covers:archive`. The archive command

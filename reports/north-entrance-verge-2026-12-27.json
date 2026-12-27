@@ -1,0 +1,438 @@
+{
+  "date": "2026-12-27",
+  "baseRevision": "02ff222",
+  "scope": "Fill the exposed orthophoto-backed rectangular verge beside the North entrance bike pad; refresh only affected movie chunks and all seven retained cover variants. No editorial/pose/music changes.",
+  "diagnosis": {
+    "surface": "Exposed orthophoto-textured DGM base, not modeled paving and not a physical terrain void",
+    "localBounds": {
+      "innerX": 3.7185,
+      "outerX": 6.45,
+      "frontZ": -3.4,
+      "backZ": 3.19
+    },
+    "cameraRayWorldXZ": [
+      [
+        13.908282,
+        -30.619302
+      ],
+      [
+        13.688388,
+        -31.089787
+      ],
+      [
+        13.472351,
+        -31.561244
+      ],
+      [
+        13.744861,
+        -32.128794
+      ]
+    ],
+    "turf": "Existing NorthLandscape material on real terrain triangles at 2.5mm; subtract reserved surfaces and prior turf"
+  },
+  "nativeStillProof": {
+    "frame": 990,
+    "dimensions": [
+      2160,
+      3840
+    ],
+    "changedPixelsOverTwo": 46343,
+    "changedPixelBounds": [
+      0,
+      2116,
+      848,
+      2218
+    ],
+    "markedPointChanges": [
+      {
+        "previewPixel": [
+          100,
+          725
+        ],
+        "nativePixel": [
+          300,
+          2175
+        ],
+        "maximumRgbChange": 22,
+        "meanRgbChange": 11.149659863945578
+      },
+      {
+        "previewPixel": [
+          140,
+          725
+        ],
+        "nativePixel": [
+          420,
+          2175
+        ],
+        "maximumRgbChange": 23,
+        "meanRgbChange": 10.0
+      },
+      {
+        "previewPixel": [
+          180,
+          725
+        ],
+        "nativePixel": [
+          540,
+          2175
+        ],
+        "maximumRgbChange": 46,
+        "meanRgbChange": 22.979591836734695
+      },
+      {
+        "previewPixel": [
+          205,
+          730
+        ],
+        "nativePixel": [
+          615,
+          2190
+        ],
+        "maximumRgbChange": 34,
+        "meanRgbChange": 12.850340136054422
+      }
+    ],
+    "method": "Native PNG before/after comparison at the same actual movie frame, before video encoding. Geometry tests independently check coverage, terrain offsets and exclusions."
+  },
+  "regressions": {
+    "passed": 425,
+    "failed": 0,
+    "skipped": 0,
+    "focusedCoverageTestsPassed": 7,
+    "staticExitCodes": {
+      "typeScript": 0,
+      "knip": 0,
+      "eslint": 0,
+      "tests": 0,
+      "dependencies": 0,
+      "knipProduction": 0,
+      "python": 0
+    },
+    "pythonTestsPassed": 11,
+    "npmVulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "jscpdExitCode": 0
+  },
+  "exports": [
+    {
+      "quality": "4k",
+      "files": [
+        "renders/school-movie-full-4k.mp4",
+        "renders/school-movie-full-4k-optics.mp4"
+      ],
+      "sha256": "dd9aef8cedf85e132008352a28d4944973681a426663edd5b438f4eb87a5b7db",
+      "width": 2160,
+      "height": 3840,
+      "seconds": 85.5,
+      "frames": 2565,
+      "fps": 30,
+      "refreshedChunks": [
+        0,
+        1,
+        5
+      ],
+      "unchangedChunks": 12,
+      "unchangedChunkBytesVerified": true,
+      "nativeReplay": {
+        "width": 2160,
+        "height": 3840,
+        "samples": 8,
+        "identical": 8,
+        "maximumDifference": 0,
+        "frames": [
+          {
+            "frame": 0,
+            "identical": true,
+            "maxDifference": 0,
+            "meanDifference": 0.0,
+            "pixelsOverTwo": 0
+          },
+          {
+            "frame": 44,
+            "identical": true,
+            "maxDifference": 0,
+            "meanDifference": 0.0,
+            "pixelsOverTwo": 0
+          },
+          {
+            "frame": 179,
+            "identical": true,
+            "maxDifference": 0,
+            "meanDifference": 0.0,
+            "pixelsOverTwo": 0
+          },
+          {
+            "frame": 180,
+            "identical": true,
+            "maxDifference": 0,
+            "meanDifference": 0.0,
+            "pixelsOverTwo": 0
+          },
+          {
+            "frame": 344,
+            "identical": true,
+            "maxDifference": 0,
+            "meanDifference": 0.0,
+            "pixelsOverTwo": 0
+          },
+          {
+            "frame": 975,
+            "identical": true,
+            "maxDifference": 0,
+            "meanDifference": 0.0,
+            "pixelsOverTwo": 0
+          },
+          {
+            "frame": 990,
+            "identical": true,
+            "maxDifference": 0,
+            "meanDifference": 0.0,
+            "pixelsOverTwo": 0
+          },
+          {
+            "frame": 1034,
+            "identical": true,
+            "maxDifference": 0,
+            "meanDifference": 0.0,
+            "pixelsOverTwo": 0
+          }
+        ],
+        "method": "Fresh bundled-browser sparse captures by shot compared against the actual refreshed native production PNGs. Main-view geometry/camera/optics audit enabled in fresh capture."
+      },
+      "audioIdenticalToPrevious": true,
+      "decodedAudioSha256": "51fe4a90df27f02ce04c4b0d29a83aeb8fbe075261084a0fd3f5e15be2c1b7df",
+      "audioGaps": [],
+      "maximumPtsErrorSeconds": 6.666666773000318e-07,
+      "refreshedFramesScreened": 540,
+      "duplicateFrames": [],
+      "motionSpikeCandidates": [],
+      "flickerCandidates": [
+        77,
+        91,
+        92,
+        115,
+        119,
+        123,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265
+      ],
+      "newFlickerCandidates": []
+    },
+    {
+      "quality": "1080",
+      "files": [
+        "renders/school-movie-full.mp4",
+        "renders/school-movie-full-1080p-optics.mp4"
+      ],
+      "sha256": "403fc1099b146b30dcf98ebdc2320d5a84af77e3b944e17184bbdbb995c92f47",
+      "width": 1080,
+      "height": 1920,
+      "seconds": 85.5,
+      "frames": 2565,
+      "fps": 30,
+      "refreshedChunks": [
+        0,
+        1,
+        5
+      ],
+      "unchangedChunks": 12,
+      "unchangedChunkBytesVerified": true,
+      "nativeReplay": {
+        "width": 1080,
+        "height": 1920,
+        "samples": 8,
+        "identical": 8,
+        "maximumDifference": 0,
+        "frames": [
+          {
+            "frame": 0,
+            "identical": true,
+            "maxDifference": 0,
+            "meanDifference": 0.0,
+            "pixelsOverTwo": 0
+          },
+          {
+            "frame": 44,
+            "identical": true,
+            "maxDifference": 0,
+            "meanDifference": 0.0,
+            "pixelsOverTwo": 0
+          },
+          {
+            "frame": 179,
+            "identical": true,
+            "maxDifference": 0,
+            "meanDifference": 0.0,
+            "pixelsOverTwo": 0
+          },
+          {
+            "frame": 180,
+            "identical": true,
+            "maxDifference": 0,
+            "meanDifference": 0.0,
+            "pixelsOverTwo": 0
+          },
+          {
+            "frame": 344,
+            "identical": true,
+            "maxDifference": 0,
+            "meanDifference": 0.0,
+            "pixelsOverTwo": 0
+          },
+          {
+            "frame": 975,
+            "identical": true,
+            "maxDifference": 0,
+            "meanDifference": 0.0,
+            "pixelsOverTwo": 0
+          },
+          {
+            "frame": 990,
+            "identical": true,
+            "maxDifference": 0,
+            "meanDifference": 0.0,
+            "pixelsOverTwo": 0
+          },
+          {
+            "frame": 1034,
+            "identical": true,
+            "maxDifference": 0,
+            "meanDifference": 0.0,
+            "pixelsOverTwo": 0
+          }
+        ],
+        "method": "Fresh bundled-browser sparse captures by shot compared against the actual refreshed native production PNGs. Main-view geometry/camera/optics audit enabled in fresh capture."
+      },
+      "audioIdenticalToPrevious": true,
+      "decodedAudioSha256": "51fe4a90df27f02ce04c4b0d29a83aeb8fbe075261084a0fd3f5e15be2c1b7df",
+      "audioGaps": [],
+      "maximumPtsErrorSeconds": 6.666666773000318e-07,
+      "refreshedFramesScreened": 540,
+      "duplicateFrames": [],
+      "motionSpikeCandidates": [],
+      "flickerCandidates": [
+        77,
+        91,
+        92,
+        115,
+        119,
+        123,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265
+      ],
+      "newFlickerCandidates": []
+    }
+  ],
+  "covers": {
+    "selected": {
+      "option": "06",
+      "id": "HalleSchoolCoverYellowCollage",
+      "file": "public/school-covers/06-yellow-collage.png",
+      "sha256": "b7e6d4fbf885032dcd7d1cb075aa4d84f1799f3624c6e0f3e207515ce8da7910"
+    },
+    "outputs": [
+      {
+        "id": "HalleSchoolCoverFacade",
+        "file": "public/school-covers/01-facade.png",
+        "sha256": "c5f652a1faa8266c6a4b35f007952ab74ec896a4f829b60cb41fd35b3fbd658e"
+      },
+      {
+        "id": "HalleSchoolCoverMap",
+        "file": "public/school-covers/02-map.png",
+        "sha256": "17fce81f135cda687799dab83eca558d61d472f3a9557fded7301a54366ec4c7"
+      },
+      {
+        "id": "HalleSchoolCoverPortrait",
+        "file": "public/school-covers/03-portrait.png",
+        "sha256": "240e5c0000f863baa2b0cff3587de4910af2895ff89a611f44d5ba6334912222"
+      },
+      {
+        "id": "HalleSchoolCoverCollage",
+        "file": "public/school-covers/04-collage.png",
+        "sha256": "742f3b27c67d4389d5f9464b5aad45a4627135b5701e63d2fe0f808d65cac40c"
+      },
+      {
+        "id": "HalleSchoolCoverRemix",
+        "file": "public/school-covers/05-remix.png",
+        "sha256": "84423f1320a711be281c3ed527a74e9a5373a5ed30b4baf91eadeb1698bdf8dd"
+      },
+      {
+        "id": "HalleSchoolCoverYellowCollage",
+        "file": "public/school-covers/06-yellow-collage.png",
+        "sha256": "b7e6d4fbf885032dcd7d1cb075aa4d84f1799f3624c6e0f3e207515ce8da7910"
+      },
+      {
+        "id": "HalleSchoolCoverPhotoPrints",
+        "file": "public/school-covers/07-photo-prints.png",
+        "sha256": "feb5b6b8fd18db74bf8e58ad33533e62da47f9fd1af92d71f0c4af8ff6d3f996"
+      }
+    ],
+    "allSevenFreshlyRegenerated": true,
+    "freshReplayIdentical": true,
+    "visuallyReviewedWidths": [
+      1080,
+      180
+    ],
+    "minimumContrast": 9.796759772586794,
+    "minimumCapHeightAt180px": 12.166666666666666,
+    "observation": "Stairs, mural and performer remain readable; selected06 retains the lowered free hand with braid separation and original Tibik placement. Map variant has identical bytes because its inputs are unaffected."
+  },
+  "previousDeliveries": "renders/archive/pre-north-verge-2026-12-27/",
+  "limitations": "Temporal/flow flags are candidates, not an absolute proof of no flicker. Current flags match previously manually assessed fast crow/cloud movement; no new flags. The optional red readback audit is recorded separately.",
+  "diagnosticDefaultOffProof": {
+    "frame": 990,
+    "dimensions": [
+      1080,
+      1920
+    ],
+    "maximumDifference": 0,
+    "identical": true,
+    "meaning": "The new diagnostic flag, when absent, retains normal production pixels exactly at this native regression sample."
+  },
+  "optionalCoverageAudit": "reports/coverage-readbacks-2026-12-27.json",
+  "broadMaintainabilityAudits": {
+    "jscpd": {
+      "exitCode": 0,
+      "strictCandidates": 862,
+      "weakCandidates": 857,
+      "normalizedCandidates": 6471,
+      "note": "Candidates retained for review; not a zero-duplication proof."
+    },
+    "allRulesSonarJS": {
+      "exitCode": 1,
+      "findings": 3758,
+      "note": "Broad all-rule maintainability inventory includes existing header/test/style/geometry candidates. Standard ESLint is clean."
+    },
+    "pmdCpd": {
+      "rerun": "not completed",
+      "reason": "OptionalPMD7.30.0 prerequisite unavailable; previous historical inventory remains."
+    }
+  }
+}

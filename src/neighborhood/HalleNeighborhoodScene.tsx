@@ -11,6 +11,7 @@ import {
   cancelRender,
   continueRender,
   delayRender,
+  getInputProps,
   Interactive,
   staticFile,
   useCurrentFrame,
@@ -18,6 +19,7 @@ import {
 } from "remotion";
 import {
   BufferGeometry,
+  DataTexture,
   DoubleSide,
   Float32BufferAttribute,
   PCFShadowMap,
@@ -214,7 +216,7 @@ export type HalleNeighborhoodProps = {
   schoolClosureDates?: string[];
 };
 
-const useNeighborhood = () => {
+const useNeighborhood = (coverageAudit: "control" | "red" | undefined) => {
   const [handle] = useState(() =>
     delayRender("Loading local Halle survey data"),
   );
@@ -233,7 +235,19 @@ const useNeighborhood = () => {
           throw new Error(`Neighborhood data: HTTP ${response.status}`);
         return response.json() as Promise<NeighborhoodData>;
       }),
-      new TextureLoader().loadAsync(staticFile(ASSETS + "orthophoto.jpg")),
+      coverageAudit === "red"
+        ? Promise.resolve().then(() => {
+            // Only the source orthophoto is marked. All modeled materials,
+            // clipping shaders and real red props retain their original data.
+            const marker = new DataTexture(
+              new Uint8Array([255, 0, 0, 255]),
+              1,
+              1,
+            );
+            marker.needsUpdate = true;
+            return marker;
+          })
+        : new TextureLoader().loadAsync(staticFile(ASSETS + "orthophoto.jpg")),
       new TextureLoader().loadAsync(staticFile(ASSETS + "mural-stitched.png")),
       new TextureLoader().loadAsync(
         staticFile(ASSETS + "textures/zebra-crossing-sign.png"),
@@ -255,7 +269,7 @@ const useNeighborhood = () => {
       active = false;
       loaded.forEach((t) => t.dispose());
     };
-  }, []);
+  }, [coverageAudit]);
   useLayoutEffect(() => {
     if (assets) continueRender(handle);
   }, [assets, handle]);
@@ -697,6 +711,11 @@ const Camera = (props: HalleNeighborhoodProps & { data: NeighborhoodData }) => {
 };
 
 export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
+  const requestedAudit = getInputProps().__aerialCoverageAudit;
+  const coverageAudit =
+    requestedAudit === "control" || requestedAudit === "red"
+      ? requestedAudit
+      : undefined;
   const { width, height, fps } = useVideoConfig();
   const frame = useCurrentFrame();
   const story = useSchoolStoryTime();
@@ -704,7 +723,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
     ? movieTimeAtFrame(props.movieClock, frame, fps)
     : (story?.instant ?? null);
   const movieTimestamp = movieTime?.getTime();
-  const assets = useNeighborhood();
+  const assets = useNeighborhood(coverageAudit);
   const sun = useMemo(
     () =>
       movieTimestamp !== undefined && assets
@@ -744,7 +763,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
                   : 1,
             far: 3000,
           }}
-          shadows={{ type: PCFShadowMap }}
+          shadows={coverageAudit ? false : { type: PCFShadowMap }}
           onCreated={({ gl }) => {
             gl.localClippingEnabled = true;
           }}
@@ -984,10 +1003,12 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
                 </mesh>
               </group>
             ) : null}
-            <SceneReflections
-              lightingKey={sun?.key}
-              linearCapture={Boolean(props.arrivalShot)}
-            />
+            {!coverageAudit ? (
+              <SceneReflections
+                lightingKey={sun?.key}
+                linearCapture={Boolean(props.arrivalShot)}
+              />
+            ) : null}
             {props.arrivalShot ? <SchoolArrivalClouds sun={sun} /> : null}
             <RenderGeometryAudit />
           </SchoolFoliageProvider>

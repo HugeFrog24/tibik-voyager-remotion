@@ -16,7 +16,7 @@ import { westLandscapeLayout } from "./westLandscapeLayout.ts";
 import { perimeterPlantingLayout } from "./perimeterPlantingLayout.ts";
 import type { GroundPoint } from "./sceneTypes.ts";
 import { northParkingGroundLayout } from "./northParkingLayout.ts";
-import { SCHOOL_NORTH, ENTRANCE_PAVING } from "./schoolNorthLayout.ts";
+import { SCHOOL_NORTH, ENTRANCE_PAVING, NORTH_BIKE_PARKING } from "./schoolNorthLayout.ts";
 import { NORTH_BACKGROUND_REGION, northBackgroundLayout } from "./northBackgroundLayout.ts";
 
 /** Close the user-identified bare verge against the modeled sidewalk. Retain the
@@ -166,6 +166,27 @@ export const northLandscapeLayout = (data: NeighborhoodData) => {
       polygon,
     })),
   );
+  // Close the satellite-backed rectangle between the eastern bike pad's back
+  // edge, the portal side and the north wall. Reuse this layer's existing turf;
+  // subtract its current coverage as well as paving to avoid coplanar overlap.
+  const inner = SCHOOL_NORTH.portalWidth / 2,
+    outer = NORTH_BIKE_PARKING.centersX[1] + NORTH_BIKE_PARKING.padHalfWidth,
+    c = Math.cos(SCHOOL_NORTH.yaw),
+    s = Math.sin(SCHOOL_NORTH.yaw);
+  const verge: GroundPoint[] = [
+    [inner, NORTH_BIKE_PARKING.padBackZ],
+    [outer, NORTH_BIKE_PARKING.padBackZ],
+    [outer, SCHOOL_NORTH.wallZ],
+    [inner, SCHOOL_NORTH.wallZ],
+  ].map(([x, z]) => [
+    SCHOOL_NORTH.origin[0] + c * x + s * z,
+    SCHOOL_NORTH.origin[2] - s * x + c * z,
+  ]);
+  lawns.push(...groundPolygonRemainder(
+    [verge], [...obstacles, ...parking, ...lawns.map((p) => p.polygon)],
+  ).map((polygon) => ({
+    id: "north-entrance-bike-verge-infill", scope: "campus", polygon,
+  })));
   lawns.push(...northBackgroundLayout(data).lawns.map((polygon) => ({
     id: "northern-background-lawn", scope: "context", polygon,
   })));

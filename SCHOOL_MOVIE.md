@@ -5,12 +5,25 @@ Both validated exports are **85.5 seconds**, 30 fps, with 2565 frames:
 - [Portrait UHD, 2160 × 3840](renders/school-movie-full-4k.mp4)
 - [Native 1080p, 1080 × 1920](renders/school-movie-full.mp4)
 
+The latest delivery also fills the exposed satellite-backed rectangle between
+the North entrance bike pad and the facade with existing terrain-following grass.
+Only chunks 0, 1 and 5 were refreshed at each resolution; the other twelve retain
+their validated bytes. Eight fresh native replay samples per resolution match
+the production PNGs exactly. The soundtrack is unchanged, with regular video
+timestamps and no new temporal-screen flags. All seven cover variants were also
+regenerated, retaining selected option 06. See the
+[verge fix and refresh evidence](reports/north-entrance-verge-2026-12-27.json).
+The previous deliveries are archived in `renders/archive/pre-north-verge-2026-12-27/`.
+The separate [red/control pixel audit](COVERAGE_READBACK_AUDIT.md) identifies
+remaining imagery-backed surfaces and intentional paving joints. Its findings
+are individually reviewed; it does not certify complete neighborhood coverage.
+
 Both include shared Clawd squash/stretch with adequate scaled-foot clearance,
 architectural/stationary optics, continuous departure/outro walking, sealed
 fleet joins and the corrected Am Gastronom road surface. Their native replay,
 reflection, temporal, focus, geometry and soundtrack checks passed. The previous
 canonical deliveries are preserved in `renders/archive/pre-optics-2026-12-27/`.
-See [the current review](SCHOOL_MOVIE_OPTICAL_REVIEW_2026-12-27.md),
+See [the preceding optical review](SCHOOL_MOVIE_OPTICAL_REVIEW_2026-12-27.md),
 [the machine-readable evidence](reports/school-optics-export-2026-12-27.json),
 [CLAWD_BOUNCE.md](CLAWD_BOUNCE.md) and
 [ARCHITECTURAL_OPTICS.md](ARCHITECTURAL_OPTICS.md), including the
