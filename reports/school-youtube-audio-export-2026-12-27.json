@@ -1,20 +1,27 @@
 {
   "date": "2026-12-27",
-  "kind": "YouTube-only replacement soundtrack; existing encoded video reused",
+  "kind": "YouTube-only replacement soundtrack from supplied WAV; existing encoded video reused",
   "composition": "HalleSchoolMovieFull",
   "imageVariant": "architectural-optics-v1",
   "sourceAudio": {
-    "file": ".private/audio/school-theme-youtube.mp3",
-    "sha256": "cb54b4fff1b3c94c5dd451b3511befe58cf81f4a93d3d5f9d41e2cb067e9a785",
+    "file": ".private/audio/school-theme-youtube.wav",
+    "sha256": "49d2cc49a774993b1dca2bae12d18c435516924f12674ae3a356af4bafc4ca37",
     "originalReference": "public/audio/school-theme.mp3",
-    "originalReferenceSha256": "40d8f57839367cd0574778dd2174433cfbe2bb473af7340240bbf624dcab860a"
+    "originalReferenceSha256": "40d8f57839367cd0574778dd2174433cfbe2bb473af7340240bbf624dcab860a",
+    "format": {
+      "codec": "pcm_s16le",
+      "sampleRate": 44100,
+      "channels": 2,
+      "bitsPerSample": 16,
+      "durationSeconds": 195.878753
+    }
   },
   "mix": {
     "sourceStartSeconds": 0,
     "durationSeconds": 85.5,
     "sampleRate": 48000,
     "channels": 2,
-    "gainDb": -2.65,
+    "gainDb": -2.34,
     "fadeInSeconds": 0.05,
     "outroFadeStartSeconds": 82.5,
     "outroFadeSeconds": 3.0,
@@ -25,7 +32,7 @@
     "otherTracksAndSfx": "Not mapped into either new delivery; retained project configuration unchanged",
     "singleContinuousAacEncode": true,
     "audioBitrate": "320k",
-    "audioSha256": "2648d68190c1e95d0a400d2bf0144c3c033503c55efb5c05ec88ee05c99cae0d"
+    "audioSha256": "74aec19b45d84d614c9a0b7ac676a0c41f7a3f782efc0e0111580834ad5d74e3"
   },
   "loudness": {
     "originalFilm": {
@@ -35,52 +42,41 @@
       "input_thresh": -25.44
     },
     "replacementBeforeGain": {
-      "input_i": -12.78,
-      "input_tp": 0.65,
+      "input_i": -12.79,
+      "input_tp": 0.34,
       "input_lra": 11.7,
       "input_thresh": -23.44
     },
     "replacementFinal": {
-      "input_i": -15.47,
-      "input_tp": -1.56,
+      "input_i": -15.16,
+      "input_tp": -1.64,
       "input_lra": 11.6,
-      "input_thresh": -26.13
+      "input_thresh": -25.82
     }
   },
   "audioChecks": {
     "decodedSamplesPerChannel": 4104000,
     "finiteSamples": true,
     "clippedSamples": 0,
-    "last20msRmsDbfs": -111.6466546112606,
+    "last20msRmsDbfs": -111.33519756568334,
     "quietThresholdDbfs": -65,
     "internalQuietSpansToReview": [
       {
-        "startSeconds": 15.09,
-        "endSeconds": 15.15
-      },
-      {
         "startSeconds": 15.58,
-        "endSeconds": 15.66
+        "endSeconds": 15.63
       }
     ],
     "note": "Quiet passages are reviewed against the supplied source; they are not automatically export gaps.",
     "quietSpansReviewedAgainstSource": [
       {
-        "startSeconds": 15.09,
-        "endSeconds": 15.15,
-        "expectedSourceRmsDbfs": -66.56307447250546,
-        "encodedRmsDbfs": -66.57166841796473,
-        "classification": "quiet passage already in the supplied music"
-      },
-      {
         "startSeconds": 15.58,
-        "endSeconds": 15.66,
-        "expectedSourceRmsDbfs": -65.80438856706084,
-        "encodedRmsDbfs": -65.81147433207342,
-        "classification": "quiet passage already in the supplied music"
+        "endSeconds": 15.63,
+        "expectedSourceRmsDbfs": -65.6719559093142,
+        "encodedRmsDbfs": -65.68639136528233,
+        "classification": "Quiet passage present in supplied WAV; not an export gap"
       }
     ],
-    "decodedWaveformCorrelationWithExpectedMix": 0.9983985646587129,
+    "decodedWaveformCorrelationWithExpectedMix": 0.9983079685487908,
     "unexpectedAudioGaps": 0
   },
   "acousticComparison": {
@@ -92,8 +88,8 @@
       "interpretationLimit": "Acoustic measurements are not a listening-based mood or instrumentation assessment."
     },
     "replacementSource": {
-      "medianPowerSpectralCentroidHz": 536.22,
-      "energyAbove4kHzFraction": 0.02072,
+      "medianPowerSpectralCentroidHz": 536.25,
+      "energyAbove4kHzFraction": 0.02069,
       "rmsP10Dbfs": -31.92,
       "rmsP90Dbfs": -8.64,
       "interpretationLimit": "Acoustic measurements are not a listening-based mood or instrumentation assessment."
@@ -115,8 +111,8 @@
   "deliveries": [
     {
       "file": "renders/school-movie-full-youtube.mp4",
-      "bytes": 69517871,
-      "sha256": "52865a6d27b4ca4429462ca5efd4aa68e71d5bf81ab6227e6f2d786b9b58c22a",
+      "bytes": 69518072,
+      "sha256": "babb1ff326bd67e99c061b2be5e05223eaa1d081505b1b794b036caf5cd13c85",
       "sourceVideo": "renders/school-movie-full.mp4",
       "sourceVideoSha256": "b93253f0cf96b40a5608f32285d69e013d099be1ebff3f3755ff235b9036e7bb",
       "sourceMasterUnchanged": true,
@@ -130,12 +126,13 @@
       "audioPacketsIdenticalToContinuousMix": true,
       "audioPacketCount": 4009,
       "internalAudioTimestampGaps": [],
-      "fullDecodeErrors": []
+      "fullDecodeErrors": [],
+      "stagedFile": "outputs/youtube-audio-wav-export/school-movie-full-youtube.mp4"
     },
     {
       "file": "renders/school-movie-full-youtube-4k.mp4",
-      "bytes": 272802331,
-      "sha256": "6fd729955e8e0841d74e7d6bc938719d6bb8256fc67acb395cbf15502289ca4b",
+      "bytes": 272802532,
+      "sha256": "4d5fd3e31afc8d18db636ca1e8b3ab306ef52a736b4d7857ae5c7e00f5e82e47",
       "sourceVideo": "renders/school-movie-full-4k.mp4",
       "sourceVideoSha256": "2c723e2025573e1263b285fe4f15772dbf08d0cec53de289f87f74c2f0f99abd",
       "sourceMasterUnchanged": true,
@@ -149,7 +146,8 @@
       "audioPacketsIdenticalToContinuousMix": true,
       "audioPacketCount": 4009,
       "internalAudioTimestampGaps": [],
-      "fullDecodeErrors": []
+      "fullDecodeErrors": [],
+      "stagedFile": "outputs/youtube-audio-wav-export/school-movie-full-youtube-4k.mp4"
     }
   ],
   "commands": [
@@ -174,7 +172,7 @@
       "error",
       "-n",
       "-i",
-      "{project}\\.private\\audio\\school-theme-youtube.mp3",
+      "{project}\\.private\\audio\\school-theme-youtube.wav",
       "-map",
       "0:a:0",
       "-af",
@@ -185,14 +183,14 @@
       "2",
       "-c:a",
       "pcm_f32le",
-      "{project}\\outputs\\youtube-audio-export\\replacement-trim-fade.wav"
+      "{project}\\outputs\\youtube-audio-wav-export\\replacement-trim-fade.wav"
     ],
     [
       "ffmpeg",
       "-hide_banner",
       "-nostats",
       "-i",
-      "{project}\\outputs\\youtube-audio-export\\replacement-trim-fade.wav",
+      "{project}\\outputs\\youtube-audio-wav-export\\replacement-trim-fade.wav",
       "-map",
       "0:a:0",
       "-af",
@@ -208,9 +206,9 @@
       "error",
       "-n",
       "-i",
-      "{project}\\outputs\\youtube-audio-export\\replacement-trim-fade.wav",
+      "{project}\\outputs\\youtube-audio-wav-export\\replacement-trim-fade.wav",
       "-af",
-      "volume=-2.650000dB",
+      "volume=-2.340000dB",
       "-ar",
       "48000",
       "-ac",
@@ -225,14 +223,14 @@
       "-1",
       "-movflags",
       "+faststart",
-      "{project}\\outputs\\youtube-audio-export\\youtube-continuous.m4a"
+      "{project}\\outputs\\youtube-audio-wav-export\\youtube-continuous.m4a"
     ],
     [
       "ffmpeg",
       "-hide_banner",
       "-nostats",
       "-i",
-      "{project}\\outputs\\youtube-audio-export\\youtube-continuous.m4a",
+      "{project}\\outputs\\youtube-audio-wav-export\\youtube-continuous.m4a",
       "-map",
       "0:a:0",
       "-af",
@@ -246,7 +244,7 @@
       "-v",
       "error",
       "-i",
-      "{project}\\outputs\\youtube-audio-export\\youtube-continuous.m4a",
+      "{project}\\outputs\\youtube-audio-wav-export\\youtube-continuous.m4a",
       "-map",
       "0:a:0",
       "-af",
@@ -272,7 +270,7 @@
       "sha256",
       "-of",
       "json",
-      "{project}\\outputs\\youtube-audio-export\\youtube-continuous.m4a"
+      "{project}\\outputs\\youtube-audio-wav-export\\youtube-continuous.m4a"
     ],
     [
       "ffmpeg",
@@ -283,7 +281,7 @@
       "-i",
       "{project}\\renders\\school-movie-full.mp4",
       "-i",
-      "{project}\\outputs\\youtube-audio-export\\youtube-continuous.m4a",
+      "{project}\\outputs\\youtube-audio-wav-export\\youtube-continuous.m4a",
       "-map",
       "0:v:0",
       "-map",
@@ -296,7 +294,7 @@
       "0",
       "-movflags",
       "+faststart",
-      "{project}\\renders\\school-movie-full-youtube.mp4"
+      "{project}\\outputs\\youtube-audio-wav-export\\school-movie-full-youtube.mp4"
     ],
     [
       "ffprobe",
@@ -306,7 +304,7 @@
       "-show_format",
       "-of",
       "json",
-      "{project}\\renders\\school-movie-full-youtube.mp4"
+      "{project}\\outputs\\youtube-audio-wav-export\\school-movie-full-youtube.mp4"
     ],
     [
       "ffprobe",
@@ -336,7 +334,7 @@
       "sha256",
       "-of",
       "json",
-      "{project}\\renders\\school-movie-full-youtube.mp4"
+      "{project}\\outputs\\youtube-audio-wav-export\\school-movie-full-youtube.mp4"
     ],
     [
       "ffprobe",
@@ -351,14 +349,14 @@
       "sha256",
       "-of",
       "json",
-      "{project}\\renders\\school-movie-full-youtube.mp4"
+      "{project}\\outputs\\youtube-audio-wav-export\\school-movie-full-youtube.mp4"
     ],
     [
       "ffmpeg",
       "-v",
       "error",
       "-i",
-      "{project}\\renders\\school-movie-full-youtube.mp4",
+      "{project}\\outputs\\youtube-audio-wav-export\\school-movie-full-youtube.mp4",
       "-map",
       "0:v:0",
       "-map",
@@ -376,7 +374,7 @@
       "-i",
       "{project}\\renders\\school-movie-full-4k.mp4",
       "-i",
-      "{project}\\outputs\\youtube-audio-export\\youtube-continuous.m4a",
+      "{project}\\outputs\\youtube-audio-wav-export\\youtube-continuous.m4a",
       "-map",
       "0:v:0",
       "-map",
@@ -389,7 +387,7 @@
       "0",
       "-movflags",
       "+faststart",
-      "{project}\\renders\\school-movie-full-youtube-4k.mp4"
+      "{project}\\outputs\\youtube-audio-wav-export\\school-movie-full-youtube-4k.mp4"
     ],
     [
       "ffprobe",
@@ -399,7 +397,7 @@
       "-show_format",
       "-of",
       "json",
-      "{project}\\renders\\school-movie-full-youtube-4k.mp4"
+      "{project}\\outputs\\youtube-audio-wav-export\\school-movie-full-youtube-4k.mp4"
     ],
     [
       "ffprobe",
@@ -429,7 +427,7 @@
       "sha256",
       "-of",
       "json",
-      "{project}\\renders\\school-movie-full-youtube-4k.mp4"
+      "{project}\\outputs\\youtube-audio-wav-export\\school-movie-full-youtube-4k.mp4"
     ],
     [
       "ffprobe",
@@ -444,14 +442,14 @@
       "sha256",
       "-of",
       "json",
-      "{project}\\renders\\school-movie-full-youtube-4k.mp4"
+      "{project}\\outputs\\youtube-audio-wav-export\\school-movie-full-youtube-4k.mp4"
     ],
     [
       "ffmpeg",
       "-v",
       "error",
       "-i",
-      "{project}\\renders\\school-movie-full-youtube-4k.mp4",
+      "{project}\\outputs\\youtube-audio-wav-export\\school-movie-full-youtube-4k.mp4",
       "-map",
       "0:v:0",
       "-map",
@@ -483,7 +481,7 @@
       "-v",
       "error",
       "-i",
-      "{project}\\.private\\audio\\school-theme-youtube.mp3",
+      "{project}\\.private\\audio\\school-theme-youtube.wav",
       "-t",
       "85.5",
       "-map",
@@ -497,10 +495,128 @@
       "-"
     ]
   ],
+  "sourceComparison": {
+    "providedWav": {
+      "name": "school-theme-youtube.wav",
+      "sha256": "49d2cc49a774993b1dca2bae12d18c435516924f12674ae3a356af4bafc4ca37"
+    },
+    "retiredMp3": {
+      "name": "school-theme-youtube.mp3",
+      "sha256": "cb54b4fff1b3c94c5dd451b3511befe58cf81f4a93d3d5f9d41e2cb067e9a785"
+    },
+    "decodedWavSeconds": 195.87875,
+    "decodedMp3Seconds": 195.87875,
+    "comparisonSampleRate": 16000,
+    "alignmentOffsetSamples": 0,
+    "alignmentOffsetSeconds": 0.0,
+    "fullTrackCorrelation": 0.9999277617288853,
+    "windows": [
+      {
+        "startSeconds": 0,
+        "seconds": 12.0,
+        "waveformCorrelation": 0.9999913709135683
+      },
+      {
+        "startSeconds": 30,
+        "seconds": 12.0,
+        "waveformCorrelation": 0.999928142534812
+      },
+      {
+        "startSeconds": 65,
+        "seconds": 12.0,
+        "waveformCorrelation": 0.9998884560082455
+      },
+      {
+        "startSeconds": 110,
+        "seconds": 12.0,
+        "waveformCorrelation": 0.9999072445069306
+      },
+      {
+        "startSeconds": 150,
+        "seconds": 12.0,
+        "waveformCorrelation": 0.99996685357301
+      },
+      {
+        "startSeconds": 180,
+        "seconds": 12.0,
+        "waveformCorrelation": 0.999894672214756
+      }
+    ],
+    "sameThemeAndTimingConfirmed": true,
+    "interpretation": "Waveform agreement establishes matching content/timing, not the original mastering provenance of either file."
+  },
+  "supersedes": {
+    "reportCommit": "21dad5b",
+    "replacementMp3Sha256": "cb54b4fff1b3c94c5dd451b3511befe58cf81f4a93d3d5f9d41e2cb067e9a785"
+  },
+  "rawEvidenceDirectory": "outputs/youtube-audio-wav-export/",
+  "sourceCommit": "21dad5b12771e505e4bb325afa564465cdff50ed",
   "tools": {
     "ffmpeg": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
   },
-  "sourceCommit": "4700534281659099a241553b372ee85af5deca5a",
-  "rawEvidenceDirectory": "outputs/youtube-audio-export/",
-  "technicalValidationScope": "Local stream, decode, loudness, fade and continuity checks; no YouTube platform clearance claim."
+  "technicalValidationScope": "Local stream, decode, loudness, fade and continuity checks; no YouTube platform clearance claim.",
+  "replacementCleanup": {
+    "completed": "2026-12-27T22:16:31.2178604+01:00",
+    "method": "Microsoft.VisualBasic.FileIO.FileSystem SendToRecycleBin",
+    "permanentDeletionUsed": false,
+    "recycledFiles": [
+      {
+        "path": ".private/audio/school-theme-youtube.mp3",
+        "sha256": "cb54b4fff1b3c94c5dd451b3511befe58cf81f4a93d3d5f9d41e2cb067e9a785",
+        "bytes": 7869650,
+        "recycleBinContentHashConfirmed": true
+      },
+      {
+        "path": "renders/school-movie-full-youtube.mp4",
+        "sha256": "52865a6d27b4ca4429462ca5efd4aa68e71d5bf81ab6227e6f2d786b9b58c22a",
+        "bytes": 69517871,
+        "recycleBinContentHashConfirmed": true
+      },
+      {
+        "path": "renders/school-movie-full-youtube-4k.mp4.json",
+        "sha256": "8b933a5b7c913381d78a16379ebe86ec0393e24f5a1f5a57d525938ea8d5ccef",
+        "bytes": 1520,
+        "recycleBinContentHashConfirmed": true
+      },
+      {
+        "path": "renders/school-movie-full-youtube.mp4.json",
+        "sha256": "a2dfb9a8ff51bbb9cfd92a38b77c451bb4468fa71aecb3817d951f88b81f8427",
+        "bytes": 1517,
+        "recycleBinContentHashConfirmed": true
+      },
+      {
+        "path": "renders/school-movie-full-youtube-4k.mp4",
+        "sha256": "6fd729955e8e0841d74e7d6bc938719d6bb8256fc67acb395cbf15502289ca4b",
+        "bytes": 272802331,
+        "recycleBinContentHashConfirmed": true
+      }
+    ],
+    "alreadyAbsentReplacementMp3": [
+      "{Downloads}/school-theme-youtube.mp3"
+    ],
+    "promotedFiles": [
+      {
+        "path": "renders/school-movie-full-youtube.mp4",
+        "sha256": "babb1ff326bd67e99c061b2be5e05223eaa1d081505b1b794b036caf5cd13c85",
+        "confirmed": true
+      },
+      {
+        "path": "renders/school-movie-full-youtube.mp4.json",
+        "sha256": "798b87438e297709d95fbe3b0be77efd1f0ce97dbc668ba56ae451b432ddfb12",
+        "confirmed": true
+      },
+      {
+        "path": "renders/school-movie-full-youtube-4k.mp4",
+        "sha256": "4d5fd3e31afc8d18db636ca1e8b3ab306ef52a736b4d7857ae5c7e00f5e82e47",
+        "confirmed": true
+      },
+      {
+        "path": "renders/school-movie-full-youtube-4k.mp4.json",
+        "sha256": "3cb69d7cf6e15e7fb09f2ff9037bd3c196cda7685cdd134d144cf130c0391660",
+        "confirmed": true
+      }
+    ],
+    "preservedHashChecks": 6
+  },
+  "completed": "2026-12-27T22:16:31.2178604+01:00"
 }
