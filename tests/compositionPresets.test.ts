@@ -23,6 +23,7 @@ test("all composition IDs remain unique and retain their captured default values
       "HalleSchoolCoverMap",
       "HalleSchoolCoverPortrait",
       "HalleSchoolCoverCollage",
+      "HalleSchoolCoverRemix",
       "HalleSchoolCoverFrogAsset",
       "HalleSchoolCoverFacadeAsset",
       "HalleSchoolCoverStageAsset",

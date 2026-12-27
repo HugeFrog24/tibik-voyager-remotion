@@ -93,7 +93,11 @@ if (process.argv.includes("--one")) {
   for (const [id, file, inputProps] of [
     ["HalleSchoolCoverFrogAsset", "tibik.png"],
     ["HalleSchoolCoverFacadeAsset", "facade.png"],
-    ["HalleSchoolCoverFacadeAsset", "facade-collage.png", { fieldOfView: 50 }],
+    [
+      "HalleSchoolCoverFacadeAsset",
+      "facade-collage.png",
+      { fieldOfView: 50, azimuth: 155 },
+    ],
     ["HalleSchoolCoverStageAsset", "stage.png"],
   ]) {
     if (
@@ -125,6 +129,7 @@ if (process.argv.includes("--one")) {
     ["HalleSchoolCoverMap", "map"],
     ["HalleSchoolCoverPortrait", "portrait"],
     ["HalleSchoolCoverCollage", "collage"],
+    ["HalleSchoolCoverRemix", "remix"],
   ]) {
     const file = resolve(out, `${name}-1080x1920.png`);
     render(id, file);
@@ -143,7 +148,7 @@ if (process.argv.includes("--one")) {
           `Fresh ${result.id} replay differs: inspect before claiming reproducibility`,
         );
     }
-    console.log("All four independent fresh cover replays are byte-identical");
+    console.log("All five independent fresh cover replays are byte-identical");
   }
   const inputs = [
     "src/Root.tsx",
@@ -184,7 +189,7 @@ if (process.argv.includes("--one")) {
           focus: [9.03, 10.6, -27],
         },
         collageFacadeCamera: {
-          azimuth: 177,
+          azimuth: 155,
           altitude: 10.8,
           distance: 18,
           fov: 50,

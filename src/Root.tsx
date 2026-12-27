@@ -4,7 +4,7 @@ import { CapeStudentRigScene } from "./characters/CapeStudentRigScene";
 import { SchoolClassroomPOVShot } from "./neighborhood/SchoolClassroomPOVShot";
 import { SchoolClassroomDoorShot } from "./neighborhood/SchoolClassroomDoorShot";
 import { Composition, Folder, Still, type CalculateMetadataFunction } from "remotion";
-import { SchoolCoverFacade, SchoolCoverMap, SchoolCoverPortrait, SchoolCoverCollage } from "./covers/SchoolCovers";
+import { SchoolCoverFacade, SchoolCoverMap, SchoolCoverPortrait, SchoolCoverCollage, SchoolCoverRemix } from "./covers/SchoolCovers";
 import { SchoolCoverFrogAsset, SchoolCoverFacadeAsset, SchoolCoverStageAsset } from "./covers/SchoolCoverAssets";
 import { Movie, type MovieProps } from "./Movie";
 import { VoyagerScene, type VoyagerProps } from "./VoyagerScene";
@@ -85,6 +85,7 @@ export const RemotionRoot = () => (
           <Still id="HalleSchoolCoverMap" component={SchoolCoverMap} width={1080} height={1920} />
           <Still id="HalleSchoolCoverPortrait" component={SchoolCoverPortrait} width={1080} height={1920} />
           <Still id="HalleSchoolCoverCollage" component={SchoolCoverCollage} width={1080} height={1920} />
+          <Still id="HalleSchoolCoverRemix" component={SchoolCoverRemix} width={1080} height={1920} />
           <Folder name="Assets">
             <Still id="HalleSchoolCoverFrogAsset" component={SchoolCoverFrogAsset} width={1080} height={1440} />
             <Still id="HalleSchoolCoverFacadeAsset" component={SchoolCoverFacadeAsset} width={1600} height={1100} />

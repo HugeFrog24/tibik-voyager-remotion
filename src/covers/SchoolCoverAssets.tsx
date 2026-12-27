@@ -71,11 +71,13 @@ export const SchoolCoverFrogAsset = () => {
 /** A deliberately framed facade plate, independent of the movie camera. */
 export const SchoolCoverFacadeAsset = ({
   fieldOfView = 44,
+  azimuth = 177,
 }: {
   fieldOfView?: number;
+  azimuth?: number;
 }) => (
   <HalleNeighborhoodScene
-    azimuth={177}
+    azimuth={azimuth}
     altitude={10.8}
     distance={18}
     fieldOfView={fieldOfView}

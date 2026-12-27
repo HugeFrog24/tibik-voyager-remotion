@@ -1,4 +1,4 @@
-Four editable school cover studies, 2026-12-27. Each exports a native **1080 × 1920 (9:16) PNG** and uses only the words **LBZ / HALLE**. The characters and facade come from this project's existing models. These are deliberately framed poster compositions rather than crops of the movie.
+Five editable school cover studies, 2026-12-27. Each exports a native **1080 × 1920 (9:16) PNG** and uses only the words **LBZ / HALLE**. The characters and facade come from this project's existing models. These are deliberately framed poster compositions rather than crops of the movie.
 
 | Study | Intention | PNG | Studio |
 | --- | --- | --- | --- |
@@ -6,10 +6,11 @@ Four editable school cover studies, 2026-12-27. Each exports a native **1080 × 
 | 02 · Map | A simplified actual campus footprint with a locator and Tibik. Strong graphic alternative. | [Map](renders/school-covers/map-1080x1920.png) | [HalleSchoolCoverMap](http://localhost:3000/HalleSchoolCoverMap) |
 | 03 · Portrait | Large friendly Tibik portrait against yellow, with a tilted school landmark card. Strongest character emphasis. | [Portrait](renders/school-covers/portrait-1080x1920.png) | [HalleSchoolCoverPortrait](http://localhost:3000/HalleSchoolCoverPortrait) |
 | 04 · Collage | Diagonal school/Tibik and cape-performer panels. The stage view is a tight left-side head/shoulders view from below, with a slight Dutch tilt under the existing colored beams. | [Collage](renders/school-covers/collage-1080x1920.png) | [HalleSchoolCoverCollage](http://localhost:3000/HalleSchoolCoverCollage) |
+| 05 · Remix | The Portrait's yellow flyer colors, large Tibik, a school landmark card and a rectangular performer-on-stage photo sticker over a teal accent. | [Remix](renders/school-covers/remix-1080x1920.png) | [HalleSchoolCoverRemix](http://localhost:3000/HalleSchoolCoverRemix) |
 
 [Comparison with actual 180-pixel previews](renders/school-covers/comparison.png) · [Grayscale comparison](renders/school-covers/comparison-grayscale.png) · [Render manifest](renders/school-covers/manifest.json) · [Readability measurements](renders/school-covers/readability.json)
 
-The seven new Still compositions live under **Halle / Movie / Covers** in Studio. The three asset stills live in its Assets subfolder. Existing movie compositions, inspection labels, timing, models and delivered movie files are unchanged.
+The eight new Still compositions live under **Halle / Movie / Covers** in Studio. The three asset stills live in its Assets subfolder. Existing movie compositions, inspection labels, timing, models and delivered movie files are unchanged.
 
 To reproduce the covers using the bundled font and committed image plates:
 
@@ -18,7 +19,7 @@ npm run covers:render
 npm run covers:review
 ```
 
-The review command requires Python with Pillow. The render command writes all four PNGs, starts independent fresh Chromium captures to compare each result, and records source, font, plate and output SHA-256 hashes in the manifest. No network request or generative image model is required for reproduction.
+The review command requires Python with Pillow. The render command writes all five PNGs, starts independent fresh Chromium captures to compare each result, and records source, font, plate and output SHA-256 hashes in the manifest. No network request or generative image model is required for reproduction.
 
 To refresh an underlying 3D plate after changing its model, pose, lighting or camera:
 
@@ -30,7 +31,7 @@ npm run covers:render -- --refresh-assets
 npm run covers:review
 ```
 
-The frozen plates support inexpensive layout iteration. A 3D refresh still uses the actual rig and scene; exact pixels may differ across GPU, browser or dependency versions. The four final layout captures were byte-identical across independent fresh browsers on the tested renderer. The manifest records those versions and hashes.
+The frozen plates support inexpensive layout iteration. A 3D refresh still uses the actual rig and scene; exact pixels may differ across GPU, browser or dependency versions. The five final layout captures were byte-identical across independent fresh browsers on the tested renderer. The manifest records those versions and hashes.
 
 Edit [SchoolCovers.tsx](src/covers/SchoolCovers.tsx) for literal editable text, colors, image positions and clipping. The typeface is locally bundled Atkinson Hyperlegible Bold, with its SIL Open Font License in [FONT-LICENSE.txt](public/thumbnail-assets/FONT-LICENSE.txt). [SchoolCoverAssets.tsx](src/covers/SchoolCoverAssets.tsx) defines the dedicated 3D camera and lighting plates. Tibik uses a fixed wave pose at 1.8 seconds. The Aula performer uses the existing stage rig and microphone at 2.2 seconds with the school lighting time fixed to 13:00.
 
@@ -38,7 +39,9 @@ The stage camera is 1.05 m above the audience floor, below the performer's face,
 
 The facade plate uses camera height 10.8 m in project coordinates, target height 10.6 m, distance 18 m and a 44° vertical field of view. Lowering the camera and its aim, together with the closer position and narrower lens, removes much of the earlier sky and enlarges the entrance stairs. The first layout puts Tibik left of the stairs, and the collage fits the facade inside a shorter panel so its diagonal seam preserves more of the approach.
 
-The collage has its own `facade-collage.png` plate, generated by the same facade component with `fieldOfView: 50`. It captures more of the building while preserving the low camera and aim. The 44° plate used in studies 01 and 03 is retained. The collage's Tibik layer stays at left −58, top 610, width 470 and height 627 pixels; widening the background does not resize him. The renderer passes explicit input props to both composition selection and still capture and records the two facade cameras separately in the manifest.
+The collage has its own `facade-collage.png` plate, generated by the same facade component with `fieldOfView: 50` and `azimuth: 155`. Its 25° oblique view reveals the protruding entrance/mural block and stair depth while preserving the low camera and entrance aim. The frontal 44° plate used in studies 01 and 03 is retained. The collage's Tibik layer stays at left −58, top 610, width 470 and height 627 pixels; reframing the background does not resize or move him. The renderer passes explicit input props to both composition selection and still capture and records the two facade cameras separately in the manifest.
+
+Study 05 is an additional template, preserving study 03. It reuses the same Tibik asset, oblique school plate and performer-on-stage plate. The second sticker is a rectangular scene photo with the actual performer, microphone, ribbed stage backdrop and colored beams retained. A cream border, a −6° card tilt, shadow and teal accent give it the flyer treatment. The Tibik remains a large outlined foreground character.
 
 An actual-pixel comparison of the two facade source plates measures top-connected sky at 31.0% before and 9.5% after. The central sky strip shrinks from 343 to 56 pixels in the 1100-pixel-high plate. [Framing measurements](renders/school-covers/framing.json) describe the method; the composition and the unobstructed stairs were also inspected in the final cover PNGs and the live Studio preview.
 

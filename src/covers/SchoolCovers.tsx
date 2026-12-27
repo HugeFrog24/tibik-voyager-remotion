@@ -336,3 +336,119 @@ export const SchoolCoverCollage = () => (
     </Interactive.Div>
   </AbsoluteFill>
 );
+
+/** Fifth option: the Portrait's bright flyer treatment with two scene cards. */
+export const SchoolCoverRemix = () => (
+  <AbsoluteFill style={{ backgroundColor: "#ffd34b" }}>
+    <div
+      style={{
+        position: "absolute",
+        left: 610,
+        top: 1090,
+        width: 470,
+        height: 640,
+        borderRadius: "44% 56% 40% 60%",
+        backgroundColor: "#30b9bb",
+        rotate: "-9deg",
+      }}
+    />
+    <div
+      style={{
+        position: "absolute",
+        left: 525,
+        top: 555,
+        width: 490,
+        height: 640,
+        borderRadius: 42,
+        overflow: "hidden",
+        border: "14px solid #fff6dd",
+        rotate: "5deg",
+        boxShadow: "0 18px 0 rgba(17,45,66,.18)",
+      }}
+    >
+      <Img
+        name="Remix school landmark card"
+        src={asset("facade-collage.png")}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          objectPosition: "50% 50%",
+        }}
+      />
+    </div>
+    <Img
+      name="Remix large Tibik sticker"
+      src={asset("tibik.png")}
+      style={{
+        position: "absolute",
+        left: -300,
+        top: 545,
+        width: 1250,
+        height: 1667,
+        objectFit: "contain",
+        filter:
+          "drop-shadow(10px 0 0 #fff6dd) drop-shadow(-10px 0 0 #fff6dd) drop-shadow(0 10px 0 #fff6dd) drop-shadow(0 -10px 0 #fff6dd) drop-shadow(12px 18px 0 rgba(17,45,66,.2))",
+      }}
+    />
+    <div
+      style={{
+        position: "absolute",
+        left: 580,
+        top: 1210,
+        width: 440,
+        height: 550,
+        borderRadius: 24,
+        overflow: "hidden",
+        border: "14px solid #fff6dd",
+        rotate: "-6deg",
+        boxShadow: "14px 18px 0 rgba(17,45,66,.2)",
+      }}
+    >
+      <Img
+        name="Remix rectangular performer scene sticker"
+        src={asset("stage.png")}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          objectPosition: "50% 50%",
+        }}
+      />
+    </div>
+    <Interactive.Div
+      name="Remix LBZ title"
+      style={{
+        position: "absolute",
+        left: 68,
+        top: 242,
+        fontFamily: "Atkinson Cover",
+        fontWeight: 700,
+        fontSize: 274,
+        lineHeight: 1,
+        letterSpacing: -9,
+        color: "#112d42",
+      }}
+    >
+      LBZ
+    </Interactive.Div>
+    <Interactive.Div
+      name="Remix HALLE locator"
+      style={{
+        position: "absolute",
+        right: 68,
+        top: 340,
+        padding: "12px 18px 8px",
+        borderRadius: 18,
+        backgroundColor: "#fff6dd",
+        color: "#112d42",
+        fontFamily: "Atkinson Cover",
+        fontWeight: 700,
+        fontSize: 110,
+        lineHeight: 1,
+      }}
+    >
+      HALLE
+    </Interactive.Div>
+  </AbsoluteFill>
+);

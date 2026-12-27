@@ -1,7 +1,7 @@
 {
   "date": "2026-12-27",
-  "status": "Reviewed collage-only refinement: stronger Dutch roll and slightly wider performer and facade views; Tibik layer unchanged.",
-  "baseRevision": "9b5cdd2",
+  "status": "Reviewed oblique collage facade with fixed Tibik and added fifth Portrait remix with a rectangular performer-on-stage scene sticker.",
+  "baseRevision": "b901da3",
   "render": {
     "width": 1080,
     "height": 1920,
@@ -31,7 +31,7 @@
       ]
     },
     "collageFacadeCamera": {
-      "azimuth": 177,
+      "azimuth": 155,
       "altitude": 10.8,
       "distance": 18,
       "fov": 50,
@@ -51,17 +51,17 @@
     "remotionVersion": "4.0.551",
     "renderer": "Remotion bundled Chromium / ANGLE; native source-authored layout",
     "inputHashes": {
-      "src/Root.tsx": "9954dfdf58438b4cad2e5b70b778b9e5d51edf4a672b03d01b78f1ab16093051",
+      "src/Root.tsx": "718a9e50b3300d64eadece22487c303b39e7134851b7b16e3d4fece92a675960",
       "package.json": "5bb04dc25271be762a6eba0733f9d946461ab95c78d182845f230575081fd403",
       "package-lock.json": "4b81d102f0c2c45eb659b8f49f28df208640f33c57433a4cb0bf4e8f91e86183",
-      "src/covers/SchoolCoverAssets.tsx": "4cc2878141100b9e46682f57849c65309cd7b1773667ba2d5b55a2945fcc829e",
-      "src/covers/SchoolCovers.tsx": "d178faec9763aed30ec2983e939265f3f51f560033fdf3764665808b277c73cf",
+      "src/covers/SchoolCoverAssets.tsx": "79480dc430ddce47e315c46faa0af35075d414b5f564594ca8eb8783e429031a",
+      "src/covers/SchoolCovers.tsx": "c54ab07b7a790bc695add86479b9b9d0237c12df2b434e035cb8d93718b7b070",
       "scripts/prepare-school-cover-map.mjs": "328979eae0f85a09748f0286277d06790809a631615ae5f91b102d436da2723f",
-      "scripts/render-school-covers.mjs": "f9da678d34fe5efd84db0cf636ae5365dd044d0cbbda361cb191cc16491fbc3e",
+      "scripts/render-school-covers.mjs": "a3bf53582198d9139a39c04d2a14516642b255b34463188ab20caacca8c70586",
       "public/thumbnail-assets/AtkinsonHyperlegible-Bold.ttf": "5a3b0c8cc8ca545155150b4512a1fa248298df121c50d6557e651e61fbdab92f",
       "public/thumbnail-assets/tibik.png": "e76daa4c63873832d1c87e053048ca3edee5b81d606617f9cf74ac1d3da646ff",
       "public/thumbnail-assets/facade.png": "ac2fcbb0d028d6ca61c4c5e7587dedd0704ad4eeefbb30d4e47916a735a747e9",
-      "public/thumbnail-assets/facade-collage.png": "63f6e419d3ff28a3134a7dd7e628a58b982a7cce94d6a018a7b25b3e89e04400",
+      "public/thumbnail-assets/facade-collage.png": "68df624cbc4ee73529a742cd49eeb0d3a7c2d7692a95b40b299cb28185c7d732",
       "public/thumbnail-assets/stage.png": "fc825ffd7f090585c5ae5b50394ab2af82b7e8973b142b80ff73a69ca71a31b1",
       "public/thumbnail-assets/campus-map.svg": "479b1694ac3d38032768f3588bd9af63906a2689f5c60c9c4cd6dad6115a1d16"
     },
@@ -84,7 +84,12 @@
       {
         "id": "HalleSchoolCoverCollage",
         "file": "renders/school-covers/collage-1080x1920.png",
-        "sha256": "760a909a64821d876581cc25d11a7fd757b7fe8dead8c211b48fe3f7be19c932"
+        "sha256": "11656d0eca9ae20becfa8c658629df6bf9796eaaf86588e18de885f41e89ebc2"
+      },
+      {
+        "id": "HalleSchoolCoverRemix",
+        "file": "renders/school-covers/remix-1080x1920.png",
+        "sha256": "4278de5231ca9caeea69e57e0a386f2e97b23404af243233a823427c7be3ed4c"
       }
     ],
     "freshByteIdenticalReplay": true
@@ -152,32 +157,48 @@
         "contrastRatio": 9.927412104740494,
         "actualNativeInkHeight": 73,
         "capHeightAt180px": 12.166666666666666
+      },
+      {
+        "cover": "remix",
+        "text": "LBZ",
+        "contrastRatio": 9.927412104740494,
+        "actualNativeInkHeight": 184,
+        "capHeightAt180px": 30.666666666666668
+      },
+      {
+        "cover": "remix",
+        "text": "HALLE",
+        "contrastRatio": 13.180154922143654,
+        "actualNativeInkHeight": 73,
+        "capHeightAt180px": 12.166666666666666
       }
     ],
-    "allFourFreshReplaysByteIdentical": true,
+    "freshReplayCount": 5,
+    "allFreshReplaysByteIdentical": true,
     "method": "Check actual PNG dimensions/hash and ink height in the authored label regions. Foreground/background contrast is calculated from solid authored panels. Visual review is still required for occlusion, composition and recognition.",
     "cropStressTest": "Centered3:4 preview is an optional design stress test, not platform crop certification."
   },
   "manualVisualReview": {
     "observations": [
-      "The collage performer retains the left-side low-angle viewpoint with increased Dutch roll, now about 13.8 degrees.",
-      "The stage lens widens from 35 to 40.5 degrees, leaving more room around the performer while keeping the head, hair and microphone prominent.",
-      "The collage-specific facade widens from 44 to 50 degrees, preserving the low camera, entrance aim and prominent stairs.",
-      "Tibik uses the identical image asset and identical source layer markup, including left -58, top 610, width 470 and height 627 pixels.",
-      "The three other cover outputs match their immediately preceding SHA-256 hashes exactly.",
-      "Both labels remain unobstructed in the actual 180-pixel mobile preview."
+      "At 180 pixels wide, the oblique collage staircase is recognizable as a complete flight beside Tibik, with the blue handrails and yellow step edges distinguishable.",
+      "The oblique 155-degree camera exposes the side of the entrance/mural block and stair side wall; this is actual 3D perspective.",
+      "The collage Tibik image and complete layer markup are identical to the previous revision.",
+      "Study 05 preserves the Portrait yellow/navy treatment and adds teal plus two rectangular scene cards.",
+      "The performer card contains the actual performer and microphone, ribbed stage backdrop and colored beams; the cream rectangular frame and counter-tilt distinguish it as a photo sticker.",
+      "Studies 01, 02 and 03 match their preceding output SHA-256 hashes exactly."
     ],
     "evidence": [
-      "renders/school-covers/comparison.png",
-      "renders/school-covers/comparison-grayscale.png",
-      "renders/school-covers/collage-1080x1920.png",
-      "Remotion Studio HalleSchoolCoverCollage preview"
+      "renders/school-covers/collage-remix-comparison.png",
+      "renders/school-covers/collage-180x320.png",
+      "renders/school-covers/remix-1080x1920.png",
+      "renders/school-covers/collage-stairs-check.png",
+      "Remotion Studio HalleSchoolCoverRemix preview"
     ],
-    "limitation": "The performer lower body is intentionally cropped. Small facade signage is not intended to be readable at 180 pixels. Centered 3:4 crop images are design stress tests, not platform crop certification.",
+    "limitation": "The mobile check establishes that the stair flight and rail/step-edge cues are recognizable; tiny facade text and every individual tread are not claimed readable. Centered 3:4 previews are design stress tests, not platform crop certification.",
     "recommendation": "01 for immediate school recognition; 04 for the school plus concert story."
   },
   "validation": {
-    "typographyAndImageChecks": "Passed for all four final exports",
+    "typographyAndImageChecks": "Passed for all five final exports",
     "sourceHashVerification": "Every current manifest input matches its recorded SHA-256",
     "lintAndTypeScript": "npm run lint passed",
     "regressionTests": {
@@ -187,7 +208,7 @@
       "failed": 0,
       "passed": 2
     },
-    "freshIndependentLayoutReplays": 4,
+    "freshIndependentLayoutReplays": 5,
     "freshByteIdentical": true,
     "originalCompositionDefaultsPreserved": true
   },
@@ -236,5 +257,15 @@
     "previousRevision": "renders/school-covers/before-collage-roll-widen/",
     "identicalTibikLayerMarkup": true,
     "identicalTibikAsset": true
+  },
+  "obliqueRemix": {
+    "collageAzimuth": 155,
+    "stairFlightVisuallyRecognizableAt180px": true,
+    "additionalFifthOption": "HalleSchoolCoverRemix",
+    "offNormalDegrees": 25,
+    "unchangedOriginalThreeOutputHashes": true,
+    "identicalCollageTibikLayer": true,
+    "previousRevision": "renders/school-covers/before-side-remix/",
+    "performerSticker": "Rectangular stage scene photograph"
   }
 }
