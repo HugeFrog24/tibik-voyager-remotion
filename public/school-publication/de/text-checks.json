@@ -1,7 +1,7 @@
 {
-  "instagramCharactersLF": 1023,
-  "instagramCharactersCRLF": 1035,
-  "instagramUtf16Units": 1023,
+  "instagramCharactersLF": 1044,
+  "instagramCharactersCRLF": 1056,
+  "instagramUtf16Units": 1044,
   "instagramHashtags": [
     "#HalleSaale",
     "#HalleNeustadt",
@@ -15,10 +15,10 @@
   "instagramFirst55Characters": "LBZ Halle: DDR-Typenbau mit Stadtgeschichte\n\nAm 15. Jul",
   "instagramFirst125Characters": "LBZ Halle: DDR-Typenbau mit Stadtgeschichte\n\nAm 15. Juli 1964 fand auf diesem Schulgelände die Grundsteinlegung für Halle-Neu",
   "youtubeTitleCharacters": 55,
-  "youtubeDescriptionCharacters": 1168,
+  "youtubeDescriptionCharacters": 1051,
   "files": {
-    "instagram-caption.txt": "27e4d6c5d4a9dc785fab9f1d81b65cf8c46f25c7e44f52982cf370d9ea7de3df",
-    "youtube-beschreibung.txt": "d08cbc29692dfd73e1d637479abd6aaa4ea29152af3bebab571f4252d63085fc",
+    "instagram-caption.txt": "6db063afed9662126f3b060922283e1f7b5046acd3e7e082407df7f781efa436",
+    "youtube-beschreibung.txt": "ddaa96f084a60a2ff6a0aab61e97b5536dbb7033991020c6b3e85ec23862b06d",
     "youtube-titel.txt": "99730849188be5ffcb1e30fbb9eea2a203a7fa64038bb36a874bd57697896df7"
   }
 }

@@ -19,11 +19,12 @@ Aktuelle redaktionelle Entscheidungen:
 - DDR und Typenbauten deutlicher hervorheben.
 - Etablierte Verwendung im DDR-Schulbau beschreiben, keine aktuelle Mode
   oder republikweite Standardisierung des einzelnen Trauzettel-Typs behaupten.
-- Statt „Hommage“: „ein kleiner Gruß an meine ehemalige Schule“.
+- Freigegebener Schluss für beide Fassungen:
+  Ein Stück Halle, ein Stück Saale – und mittendrin grüßt Tibik das LBZ: Helmholtz, Ahu!
 - Keine Leitungs-, Personal- oder Schülernamen.
 - Baugeschichte der heutigen Anlage und Geschichte der Einrichtung trennen.
 
-Instagram: 1.023 Zeichen mit LF-Zeilenumbrüchen, 1.035 mit CRLF,
+Instagram: 1.044 Zeichen mit LF-Zeilenumbrüchen, 1.056 mit CRLF,
 einschließlich Leerzeichen, Absatzumbrüchen und genau fünf Hashtags.
 Die erste Zeile hat 43 Zeichen. Eine abschließende Dateizeile wird nicht gezählt.
 
