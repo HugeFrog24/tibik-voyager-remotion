@@ -1,0 +1,563 @@
+{
+  "date": "2026-12-27",
+  "request": "Recycle obsolete/legacy renders and one-shot experiments; retain partial chunks and 1080p/4K full movie variants.",
+  "scope": "renders/",
+  "completed": "2026-12-27T15:23:04.9851786+01:00",
+  "operation": "Microsoft.VisualBasic.FileIO.FileSystem SendToRecycleBin",
+  "permanentDeletionUsed": false,
+  "recycledFileCount": 83,
+  "recycledBytes": 340557047,
+  "recycledTopLevelItems": 29,
+  "recycleBinItemsConfirmed": 29,
+  "recycled": [
+    {
+      "path": "latest-refinement-build.log",
+      "fileCount": 1,
+      "bytes": 201,
+      "recycled": true
+    },
+    {
+      "path": "latest-refinement-tests.log",
+      "fileCount": 1,
+      "bytes": 31581,
+      "recycled": true
+    },
+    {
+      "path": "school-aquarium-0815.mp4",
+      "fileCount": 1,
+      "bytes": 11563027,
+      "recycled": true
+    },
+    {
+      "path": "school-classroom-pov-0730.mp4",
+      "fileCount": 1,
+      "bytes": 8189465,
+      "recycled": true
+    },
+    {
+      "path": "school-movie-34s.mp4",
+      "fileCount": 1,
+      "bytes": 33127353,
+      "recycled": true
+    },
+    {
+      "path": "school-movie-34s.mp4.json",
+      "fileCount": 1,
+      "bytes": 2576,
+      "recycled": true
+    },
+    {
+      "path": "school-movie-part1-clouds.mp4",
+      "fileCount": 1,
+      "bytes": 30476215,
+      "recycled": true
+    },
+    {
+      "path": "school-movie-part1-clouds.mp4.json",
+      "fileCount": 1,
+      "bytes": 2595,
+      "recycled": true
+    },
+    {
+      "path": "school-movie-part1.mp4",
+      "fileCount": 1,
+      "bytes": 28477828,
+      "recycled": true
+    },
+    {
+      "path": "school-movie-part1.mp4.json",
+      "fileCount": 1,
+      "bytes": 3021,
+      "recycled": true
+    },
+    {
+      "path": "school-movie-part2-clouds.mp4",
+      "fileCount": 1,
+      "bytes": 29133045,
+      "recycled": true
+    },
+    {
+      "path": "school-movie-part2-clouds.mp4.json",
+      "fileCount": 1,
+      "bytes": 2801,
+      "recycled": true
+    },
+    {
+      "path": "school-movie-part2.mp4",
+      "fileCount": 1,
+      "bytes": 72848760,
+      "recycled": true
+    },
+    {
+      "path": "school-movie-part2.mp4.json",
+      "fileCount": 1,
+      "bytes": 4109,
+      "recycled": true
+    },
+    {
+      "path": "school-north-hook-3s.mp4",
+      "fileCount": 1,
+      "bytes": 4615409,
+      "recycled": true
+    },
+    {
+      "path": "school-opening-15s-v2-continuous-descent.mp4",
+      "fileCount": 1,
+      "bytes": 26454807,
+      "recycled": true
+    },
+    {
+      "path": "school-opening-15s-v2-continuous-descent.mp4.json",
+      "fileCount": 1,
+      "bytes": 1359,
+      "recycled": true
+    },
+    {
+      "path": "school-opening-15s-v3-stairs-left.mp4",
+      "fileCount": 1,
+      "bytes": 27055664,
+      "recycled": true
+    },
+    {
+      "path": "school-opening-15s-v3-stairs-left.mp4.json",
+      "fileCount": 1,
+      "bytes": 1358,
+      "recycled": true
+    },
+    {
+      "path": "school-opening-15s.mp4",
+      "fileCount": 1,
+      "bytes": 27055664,
+      "recycled": true
+    },
+    {
+      "path": "school-opening-15s.mp4.json",
+      "fileCount": 1,
+      "bytes": 1359,
+      "recycled": true
+    },
+    {
+      "path": "classroom-evidence/test.log",
+      "fileCount": 1,
+      "bytes": 32593,
+      "recycled": true
+    },
+    {
+      "path": "school-covers/before-camera-refinement",
+      "fileCount": 8,
+      "bytes": 6934357,
+      "recycled": true
+    },
+    {
+      "path": "school-covers/before-collage-roll-widen",
+      "fileCount": 5,
+      "bytes": 4374521,
+      "recycled": true
+    },
+    {
+      "path": "school-covers/before-options-06-07",
+      "fileCount": 6,
+      "bytes": 6159317,
+      "recycled": true
+    },
+    {
+      "path": "school-covers/before-side-remix",
+      "fileCount": 6,
+      "bytes": 5431373,
+      "recycled": true
+    },
+    {
+      "path": "school-covers/draft-01",
+      "fileCount": 4,
+      "bytes": 3101537,
+      "recycled": true
+    },
+    {
+      "path": "school-covers/pre-campus-coverage-2026-12-27",
+      "fileCount": 31,
+      "bytes": 14142291,
+      "recycled": true
+    },
+    {
+      "path": "school-covers/06-approved-before-arm-fix.png",
+      "fileCount": 1,
+      "bytes": 1332861,
+      "recycled": true
+    }
+  ],
+  "retentionPolicy": [
+    "Every partial chunk/cache and its supporting files",
+    "Every full movie variant and companion metadata, including archived full movies",
+    "All seven current covers and current review outputs",
+    "Active GIS environment, source imagery/downloads and original reference inventories"
+  ],
+  "fullMovieException": "All full-movie variants, including old full-length working/archived versions, were retained under the user exception.",
+  "retainedFileCount": 24240,
+  "retainedInventoryComparison": {
+    "exactMatch": true,
+    "fields": [
+      "relative path",
+      "file length",
+      "UTC last-write ticks"
+    ],
+    "scope": "Every retained renders/ file"
+  },
+  "chunkFilesRetained": 15171,
+  "chunkBytesRetained": 36719864526,
+  "criticalFileHashComparison": {
+    "algorithm": "SHA-256",
+    "allUnchanged": true,
+    "files": [
+      {
+        "path": "archive/pre-campus-coverage-2026-12-27/school-movie-full-1080p-optics.mp4",
+        "sha256": "403fc1099b146b30dcf98ebdc2320d5a84af77e3b944e17184bbdbb995c92f47",
+        "bytes": 101444631
+      },
+      {
+        "path": "archive/pre-campus-coverage-2026-12-27/school-movie-full-1080p-optics.mp4.json",
+        "sha256": "9085f549d39ac8a45a9b961f8110065df8c5ef664670e03bcdc901ea5b909ed6",
+        "bytes": 10507
+      },
+      {
+        "path": "archive/pre-campus-coverage-2026-12-27/school-movie-full-4k-optics.mp4",
+        "sha256": "dd9aef8cedf85e132008352a28d4944973681a426663edd5b438f4eb87a5b7db",
+        "bytes": 268978053
+      },
+      {
+        "path": "archive/pre-campus-coverage-2026-12-27/school-movie-full-4k-optics.mp4.json",
+        "sha256": "f1821d51f1f33aa20cee2c8afff205619634f1bbbab794cf27123e89fbba13aa",
+        "bytes": 10507
+      },
+      {
+        "path": "archive/pre-campus-coverage-2026-12-27/school-movie-full-4k.mp4",
+        "sha256": "dd9aef8cedf85e132008352a28d4944973681a426663edd5b438f4eb87a5b7db",
+        "bytes": 268978053
+      },
+      {
+        "path": "archive/pre-campus-coverage-2026-12-27/school-movie-full-4k.mp4.json",
+        "sha256": "f1821d51f1f33aa20cee2c8afff205619634f1bbbab794cf27123e89fbba13aa",
+        "bytes": 10507
+      },
+      {
+        "path": "archive/pre-campus-coverage-2026-12-27/school-movie-full.mp4",
+        "sha256": "403fc1099b146b30dcf98ebdc2320d5a84af77e3b944e17184bbdbb995c92f47",
+        "bytes": 101444631
+      },
+      {
+        "path": "archive/pre-campus-coverage-2026-12-27/school-movie-full.mp4.json",
+        "sha256": "9085f549d39ac8a45a9b961f8110065df8c5ef664670e03bcdc901ea5b909ed6",
+        "bytes": 10507
+      },
+      {
+        "path": "archive/pre-north-verge-2026-12-27/school-movie-full-1080p-optics.mp4",
+        "sha256": "4cbf4f5e016030fe8534111ef0eba5c1dedac43dbff57331de1bdc6d98cf2f54",
+        "bytes": 101426320
+      },
+      {
+        "path": "archive/pre-north-verge-2026-12-27/school-movie-full-1080p-optics.mp4.json",
+        "sha256": "726c3713103bbae693cf73930d7173e684062ccedba9968d5a69934c72ff8f41",
+        "bytes": 10519
+      },
+      {
+        "path": "archive/pre-north-verge-2026-12-27/school-movie-full-4k-optics.mp4",
+        "sha256": "e3f52ecd306a2b4296e652487f7b2cba1414913fded83083f42aed840f5eee61",
+        "bytes": 268949941
+      },
+      {
+        "path": "archive/pre-north-verge-2026-12-27/school-movie-full-4k-optics.mp4.json",
+        "sha256": "b359cfcdd68e8f0ac70543c9458430ee41eed7677f93966ad256503b18d8895d",
+        "bytes": 10516
+      },
+      {
+        "path": "archive/pre-north-verge-2026-12-27/school-movie-full-4k.mp4",
+        "sha256": "e3f52ecd306a2b4296e652487f7b2cba1414913fded83083f42aed840f5eee61",
+        "bytes": 268949941
+      },
+      {
+        "path": "archive/pre-north-verge-2026-12-27/school-movie-full-4k.mp4.json",
+        "sha256": "b359cfcdd68e8f0ac70543c9458430ee41eed7677f93966ad256503b18d8895d",
+        "bytes": 10516
+      },
+      {
+        "path": "archive/pre-north-verge-2026-12-27/school-movie-full.mp4",
+        "sha256": "4cbf4f5e016030fe8534111ef0eba5c1dedac43dbff57331de1bdc6d98cf2f54",
+        "bytes": 101426320
+      },
+      {
+        "path": "archive/pre-north-verge-2026-12-27/school-movie-full.mp4.json",
+        "sha256": "726c3713103bbae693cf73930d7173e684062ccedba9968d5a69934c72ff8f41",
+        "bytes": 10519
+      },
+      {
+        "path": "archive/pre-optics-2026-12-27/school-movie-full-4k.mp4",
+        "sha256": "5770878ead0e2d6ca7b020c29b4acc58a43c8720b8a0b9266b09d874bd29afe7",
+        "bytes": 270032249
+      },
+      {
+        "path": "archive/pre-optics-2026-12-27/school-movie-full-4k.mp4.json",
+        "sha256": "fb8f7509cdfe2e5b4c4776c6be8ff78c34cf4bba52c1388dfdcd62c7dc42b795",
+        "bytes": 9707
+      },
+      {
+        "path": "archive/pre-optics-2026-12-27/school-movie-full.mp4",
+        "sha256": "afcb44adad05dac957fe0db96b4e02cb293df69bd6919fb01b750c237e49c4b9",
+        "bytes": 101671792
+      },
+      {
+        "path": "archive/pre-optics-2026-12-27/school-movie-full.mp4.json",
+        "sha256": "d2fdab62fcc2d169d8e652df0d81a9b8e1b397f00626d7bf0dca0b4c8ab1a046",
+        "bytes": 9377
+      },
+      {
+        "path": "school-covers/collage-1080x1920.png",
+        "sha256": "ca64928d31c204382fee8510de6995578fd3ffeee335f3b3e62ba05aaa9406c4",
+        "bytes": 1325008
+      },
+      {
+        "path": "school-covers/collage-180x320.png",
+        "sha256": "2dc84f9e40c75bc213a5799e34b56fe0432bfd937159c7759c9bfdcb8e8c9ddd",
+        "bytes": 71945
+      },
+      {
+        "path": "school-covers/collage-center-crop-check.png",
+        "sha256": "21ff8a349f1c3f5027f3afe172abff5300cc7377e8d84a926e5440e276ae2fb7",
+        "bytes": 63860
+      },
+      {
+        "path": "school-covers/collage-remix-comparison.png",
+        "sha256": "087a24caae44413a18173223c0993f79030475995215276436e2fdd840ce1b0c",
+        "bytes": 687049
+      },
+      {
+        "path": "school-covers/collage-stairs-check.png",
+        "sha256": "f63be752fa01f2e35a087e3a785bfca4f8a1d5e442d1de2b86b75e2f86b107fd",
+        "bytes": 144649
+      },
+      {
+        "path": "school-covers/comparison-grayscale.png",
+        "sha256": "340e2db38b1a1e4d0732332a4918c0ed7106f9750a7c1ebb7b347d87482ae0de",
+        "bytes": 412038
+      },
+      {
+        "path": "school-covers/comparison.png",
+        "sha256": "c64f7d70df1ca8ac9e32e5d26fe21b4ffa18d25141ddbf3ba22134db5f272c6e",
+        "bytes": 1102716
+      },
+      {
+        "path": "school-covers/facade-1080x1920.png",
+        "sha256": "c29fd881513946327385a3eb4523db9b1fbed04590e6d6d5c845637e1f9888e2",
+        "bytes": 1075820
+      },
+      {
+        "path": "school-covers/facade-180x320.png",
+        "sha256": "7e8dc8f7e9b768508ec94a924ea071d3c604b7cd8621a209674737a7d630452f",
+        "bytes": 50198
+      },
+      {
+        "path": "school-covers/facade-center-crop-check.png",
+        "sha256": "11f0ba61688ab8ac93f74e6411409d5746d07bff80d83a47e410335fed98c590",
+        "bytes": 48065
+      },
+      {
+        "path": "school-covers/framing.json",
+        "sha256": "fdfa728b1aea036d6ae1add66ae0273a1cbd5bb070e8b4b26dd8fb45fddc59ae",
+        "bytes": 503
+      },
+      {
+        "path": "school-covers/hybrids-comparison.png",
+        "sha256": "38216e2a6c3ef852e48856045971c1857fb0cca81e54613daf46e416868c9496",
+        "bytes": 718935
+      },
+      {
+        "path": "school-covers/hybrids-mobile.png",
+        "sha256": "fd6cce5cfd9b0bb5abf9876c1036797437a71109f2eb5684684c7d33712d0cc7",
+        "bytes": 134865
+      },
+      {
+        "path": "school-covers/manifest.json",
+        "sha256": "cc747e88943b62dbd8cefdd942b596a5060324340102ad50f1de5c15e56c2fab",
+        "bytes": 4857
+      },
+      {
+        "path": "school-covers/map-1080x1920.png",
+        "sha256": "17fce81f135cda687799dab83eca558d61d472f3a9557fded7301a54366ec4c7",
+        "bytes": 638559
+      },
+      {
+        "path": "school-covers/map-180x320.png",
+        "sha256": "2a34e3464c441a70970e9a17a4fd1c36e946d15e0baf8e64394a98c20eb6ae2e",
+        "bytes": 36415
+      },
+      {
+        "path": "school-covers/map-center-crop-check.png",
+        "sha256": "d013f79cb946253cd47bcdf7f1b0a42b641685d82d9eecdaf679ddf32d292976",
+        "bytes": 33354
+      },
+      {
+        "path": "school-covers/photo-prints-1080x1920.png",
+        "sha256": "40b365c50cd6bde1ecec1459715c81c0c437a4efbebc40f9c8d52ba1805a727b",
+        "bytes": 1283781
+      },
+      {
+        "path": "school-covers/photo-prints-180x320.png",
+        "sha256": "b8d97e29c1c67cb7aa380b7f42aed5476731b73ff9c8215519a7ae861bbeb22b",
+        "bytes": 66488
+      },
+      {
+        "path": "school-covers/photo-prints-center-crop-check.png",
+        "sha256": "f804642cb1eb3d0c666b6d4c666ecb968745651b741bdd27d03efbfb07fdeb63",
+        "bytes": 61589
+      },
+      {
+        "path": "school-covers/portrait-1080x1920.png",
+        "sha256": "240e5c0000f863baa2b0cff3587de4910af2895ff89a611f44d5ba6334912222",
+        "bytes": 1501636
+      },
+      {
+        "path": "school-covers/portrait-180x320.png",
+        "sha256": "9e8171f2e9c8e5dbaf328acf6904ff2b7614d70de865341c5f00f34a5a904f52",
+        "bytes": 61105
+      },
+      {
+        "path": "school-covers/portrait-center-crop-check.png",
+        "sha256": "32134f1bd71c982da44c62ba7d734299b1f39af913a1153cb7cc99cac4d5e9ba",
+        "bytes": 53639
+      },
+      {
+        "path": "school-covers/readability.json",
+        "sha256": "9b168d30fb76d01326c1b1f1f8e1231f28faa5bfaba0e5c359f06ca8be51a5be",
+        "bytes": 3192
+      },
+      {
+        "path": "school-covers/remix-1080x1920.png",
+        "sha256": "0e46a9209cb50f6b2b2eab4115ae466b9339271314dee55e4db2ded79503d485",
+        "bytes": 1638941
+      },
+      {
+        "path": "school-covers/remix-180x320.png",
+        "sha256": "4d7091a486082139bf0087992a23d377e0d187734dbc3a8bd3a4d0f2e04959a9",
+        "bytes": 73106
+      },
+      {
+        "path": "school-covers/remix-center-crop-check.png",
+        "sha256": "e3fd24b0548c3eeb3d465c9e2a01c36d25d23a8dd85f5bc68cfec1f462ee976a",
+        "bytes": 62837
+      },
+      {
+        "path": "school-covers/yellow-collage-1080x1920.png",
+        "sha256": "58b43d3521568eb665b29cd27ecfde3e7a5cc39d5a708bb3ea902622d9f503c6",
+        "bytes": 1341083
+      },
+      {
+        "path": "school-covers/yellow-collage-180x320.png",
+        "sha256": "a15e19c93e99cf9cd4f58f0d091f1d431e1caf9421f9a046f27bf724455e1e6a",
+        "bytes": 73236
+      },
+      {
+        "path": "school-covers/yellow-collage-center-crop-check.png",
+        "sha256": "9ad9c602f5fa67ff29ae8e248faf1a726b32531af3158eb5a313070587971107",
+        "bytes": 64918
+      },
+      {
+        "path": "school-movie-full-1080p-coverage.mp4",
+        "sha256": "1ce8999e651c656f94915be6f8cf42431afa243cd5a55c64aaab6e1da0bc2472",
+        "bytes": 69321223
+      },
+      {
+        "path": "school-movie-full-1080p-coverage.mp4.json",
+        "sha256": "653fd6b7caeffbb50420373794f2ba9bfb006b62af9446680f166b1608217f1e",
+        "bytes": 53273
+      },
+      {
+        "path": "school-movie-full-1080p-optics.mp4",
+        "sha256": "1ce8999e651c656f94915be6f8cf42431afa243cd5a55c64aaab6e1da0bc2472",
+        "bytes": 69321223
+      },
+      {
+        "path": "school-movie-full-1080p-optics.mp4.json",
+        "sha256": "653fd6b7caeffbb50420373794f2ba9bfb006b62af9446680f166b1608217f1e",
+        "bytes": 53273
+      },
+      {
+        "path": "school-movie-full-1080p-verge.mp4",
+        "sha256": "403fc1099b146b30dcf98ebdc2320d5a84af77e3b944e17184bbdbb995c92f47",
+        "bytes": 101444631
+      },
+      {
+        "path": "school-movie-full-1080p-verge.mp4.json",
+        "sha256": "9085f549d39ac8a45a9b961f8110065df8c5ef664670e03bcdc901ea5b909ed6",
+        "bytes": 10507
+      },
+      {
+        "path": "school-movie-full-4k-coverage.mp4",
+        "sha256": "a7402a9d78d1d8d7045dc655d0ade061b266834544f753b9e461b0eb922ccb7b",
+        "bytes": 272070777
+      },
+      {
+        "path": "school-movie-full-4k-coverage.mp4.json",
+        "sha256": "ef2e2f12072f7fc6c9d8142a1b674ace58285e2240e64d6bd591756b7be07b55",
+        "bytes": 10514
+      },
+      {
+        "path": "school-movie-full-4k-optics.mp4",
+        "sha256": "a7402a9d78d1d8d7045dc655d0ade061b266834544f753b9e461b0eb922ccb7b",
+        "bytes": 272070777
+      },
+      {
+        "path": "school-movie-full-4k-optics.mp4.json",
+        "sha256": "ef2e2f12072f7fc6c9d8142a1b674ace58285e2240e64d6bd591756b7be07b55",
+        "bytes": 10514
+      },
+      {
+        "path": "school-movie-full-4k-verge.mp4",
+        "sha256": "dd9aef8cedf85e132008352a28d4944973681a426663edd5b438f4eb87a5b7db",
+        "bytes": 268978053
+      },
+      {
+        "path": "school-movie-full-4k-verge.mp4.json",
+        "sha256": "f1821d51f1f33aa20cee2c8afff205619634f1bbbab794cf27123e89fbba13aa",
+        "bytes": 10507
+      },
+      {
+        "path": "school-movie-full-4k.mp4",
+        "sha256": "a7402a9d78d1d8d7045dc655d0ade061b266834544f753b9e461b0eb922ccb7b",
+        "bytes": 272070777
+      },
+      {
+        "path": "school-movie-full-4k.mp4.json",
+        "sha256": "ef2e2f12072f7fc6c9d8142a1b674ace58285e2240e64d6bd591756b7be07b55",
+        "bytes": 10514
+      },
+      {
+        "path": "school-movie-full-87s-20261226.mp4",
+        "sha256": "a4dafdc1ce1572a758b71c3da6975d17ce7088f8193283c8f31a7fa2ccfd8887",
+        "bytes": 102073824
+      },
+      {
+        "path": "school-movie-full-87s-20261226.mp4.json",
+        "sha256": "aff53262a0d9b9b32a3c429457b71e0b1a6292e92ef6ff6e5ff5abe925ea83ad",
+        "bytes": 9004
+      },
+      {
+        "path": "school-movie-full.mp4",
+        "sha256": "1ce8999e651c656f94915be6f8cf42431afa243cd5a55c64aaab6e1da0bc2472",
+        "bytes": 69321223
+      },
+      {
+        "path": "school-movie-full.mp4.json",
+        "sha256": "653fd6b7caeffbb50420373794f2ba9bfb006b62af9446680f166b1608217f1e",
+        "bytes": 53273
+      }
+    ]
+  },
+  "sourceDataRetained": [
+    "geo-venv/",
+    "halle-research/",
+    "turnhalle-evidence/",
+    "classroom-evidence/metadata.json",
+    "perimeter-project-snapshot.json"
+  ],
+  "currentCoversRetained": 7,
+  "restoration": "All 29 shell items were confirmed in the Windows Recycle Bin after recycling. Use Restore there if an old draft or short export is needed.",
+  "localOperationalEvidence": "outputs/render-cleanup/"
+}
