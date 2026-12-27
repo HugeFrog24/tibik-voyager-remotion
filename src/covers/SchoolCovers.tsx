@@ -245,7 +245,7 @@ export const SchoolCoverCollage = () => (
     >
       <Img
         name="LBZ exterior half"
-        src={asset("facade.png")}
+        src={asset("facade-collage.png")}
         style={{
           position: "absolute",
           left: 0,

@@ -69,12 +69,16 @@ export const SchoolCoverFrogAsset = () => {
 };
 
 /** A deliberately framed facade plate, independent of the movie camera. */
-export const SchoolCoverFacadeAsset = () => (
+export const SchoolCoverFacadeAsset = ({
+  fieldOfView = 44,
+}: {
+  fieldOfView?: number;
+}) => (
   <HalleNeighborhoodScene
     azimuth={177}
     altitude={10.8}
     distance={18}
-    fieldOfView={44}
+    fieldOfView={fieldOfView}
     focusX={9.03}
     focusZ={-27}
     targetHeight={10.6}
@@ -93,7 +97,7 @@ const CoverStageCamera = ({ room }: { room: AulaRegistration }) => {
       aulaWorldPoint(room, [actor.x + 0.85, 1.05, actor.z - 1.85]),
     );
     camera.lookAt(aulaWorldPoint(room, [actor.x, 1.95, actor.z]));
-    camera.rotateZ(-0.11);
+    camera.rotateZ(-0.24);
     camera.layers.enable(1);
     camera.updateMatrixWorld();
   }, [camera, room]);
@@ -114,7 +118,7 @@ export const SchoolCoverStageAsset = () => {
         <ThreeCanvas
           width={width}
           height={height}
-          camera={{ fov: 35, near: 0.025, far: 100 }}
+          camera={{ fov: 40.5, near: 0.025, far: 100 }}
           shadows
         >
           <color attach="background" args={["#112d42"]} />

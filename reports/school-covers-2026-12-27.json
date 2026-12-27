@@ -1,7 +1,7 @@
 {
   "date": "2026-12-27",
-  "status": "Reviewed revised left-side performer close-up and lower stair-focused facade plates in all four 9:16 covers.",
-  "baseRevision": "fe86123",
+  "status": "Reviewed collage-only refinement: stronger Dutch roll and slightly wider performer and facade views; Tibik layer unchanged.",
+  "baseRevision": "9b5cdd2",
   "render": {
     "width": 1080,
     "height": 1920,
@@ -16,8 +16,8 @@
         -1.85
       ],
       "targetHeight": 1.95,
-      "rollRadians": -0.11,
-      "fov": 35
+      "rollRadians": -0.24,
+      "fov": 40.5
     },
     "facadeCamera": {
       "azimuth": 177,
@@ -30,6 +30,23 @@
         -27
       ]
     },
+    "collageFacadeCamera": {
+      "azimuth": 177,
+      "altitude": 10.8,
+      "distance": 18,
+      "fov": 50,
+      "focus": [
+        9.03,
+        10.6,
+        -27
+      ]
+    },
+    "collageTibikPlacement": {
+      "left": -58,
+      "top": 610,
+      "width": 470,
+      "height": 627
+    },
     "nodeVersion": "v24.12.0",
     "remotionVersion": "4.0.551",
     "renderer": "Remotion bundled Chromium / ANGLE; native source-authored layout",
@@ -37,14 +54,15 @@
       "src/Root.tsx": "9954dfdf58438b4cad2e5b70b778b9e5d51edf4a672b03d01b78f1ab16093051",
       "package.json": "5bb04dc25271be762a6eba0733f9d946461ab95c78d182845f230575081fd403",
       "package-lock.json": "4b81d102f0c2c45eb659b8f49f28df208640f33c57433a4cb0bf4e8f91e86183",
-      "src/covers/SchoolCoverAssets.tsx": "e94cef704ff08cbfd55e4c328a12bb6c4f1bbaf45051b355cd623d7249c8534b",
-      "src/covers/SchoolCovers.tsx": "e160db3c828dc045f5439b5ec4d7c6ff71f44ca5d49ffe99b96e1c1c81c1b6cb",
+      "src/covers/SchoolCoverAssets.tsx": "4cc2878141100b9e46682f57849c65309cd7b1773667ba2d5b55a2945fcc829e",
+      "src/covers/SchoolCovers.tsx": "d178faec9763aed30ec2983e939265f3f51f560033fdf3764665808b277c73cf",
       "scripts/prepare-school-cover-map.mjs": "328979eae0f85a09748f0286277d06790809a631615ae5f91b102d436da2723f",
-      "scripts/render-school-covers.mjs": "c8e6d8a3d41834ce68ad6ab929ebebefbe89eaff2b4989cf90b4385e148c5a1c",
+      "scripts/render-school-covers.mjs": "f9da678d34fe5efd84db0cf636ae5365dd044d0cbbda361cb191cc16491fbc3e",
       "public/thumbnail-assets/AtkinsonHyperlegible-Bold.ttf": "5a3b0c8cc8ca545155150b4512a1fa248298df121c50d6557e651e61fbdab92f",
       "public/thumbnail-assets/tibik.png": "e76daa4c63873832d1c87e053048ca3edee5b81d606617f9cf74ac1d3da646ff",
       "public/thumbnail-assets/facade.png": "ac2fcbb0d028d6ca61c4c5e7587dedd0704ad4eeefbb30d4e47916a735a747e9",
-      "public/thumbnail-assets/stage.png": "e60969222b137433f592447a8bd33d97d912659cc9de7ebf221723af0fdd8b42",
+      "public/thumbnail-assets/facade-collage.png": "63f6e419d3ff28a3134a7dd7e628a58b982a7cce94d6a018a7b25b3e89e04400",
+      "public/thumbnail-assets/stage.png": "fc825ffd7f090585c5ae5b50394ab2af82b7e8973b142b80ff73a69ca71a31b1",
       "public/thumbnail-assets/campus-map.svg": "479b1694ac3d38032768f3588bd9af63906a2689f5c60c9c4cd6dad6115a1d16"
     },
     "outputs": [
@@ -66,7 +84,7 @@
       {
         "id": "HalleSchoolCoverCollage",
         "file": "renders/school-covers/collage-1080x1920.png",
-        "sha256": "1264b1412df27f1c268ef0662267e1647422f0d895fb07a11d65861c7ad3cecc"
+        "sha256": "760a909a64821d876581cc25d11a7fd757b7fe8dead8c211b48fe3f7be19c932"
       }
     ],
     "freshByteIdenticalReplay": true
@@ -142,13 +160,12 @@
   },
   "manualVisualReview": {
     "observations": [
-      "Both labels are readable and unobstructed in all four actual 180-pixel previews.",
-      "The facade plate now frames the mural, door and full stair flight with far less sky; moving the camera forward cleared the foreground vehicle roof.",
-      "Tibik is left of the stairs in study 01, exposing more of their center and right flight.",
-      "The collage uses a shorter facade panel so more stairs survive the diagonal split.",
-      "The portrait card also shows the closer stair-focused facade.",
-      "The map school footprint retains four courtyard holes and its locator targets the school; its output hash remains identical to the previous revision.",
-      "The collage performer is seen from the opposite, left side; the camera stays below the face with a visible Dutch tilt. The enlarged hair, face, microphone and shoulders remain unobstructed. The lower body is intentionally cropped for the requested close-up."
+      "The collage performer retains the left-side low-angle viewpoint with increased Dutch roll, now about 13.8 degrees.",
+      "The stage lens widens from 35 to 40.5 degrees, leaving more room around the performer while keeping the head, hair and microphone prominent.",
+      "The collage-specific facade widens from 44 to 50 degrees, preserving the low camera, entrance aim and prominent stairs.",
+      "Tibik uses the identical image asset and identical source layer markup, including left -58, top 610, width 470 and height 627 pixels.",
+      "The three other cover outputs match their immediately preceding SHA-256 hashes exactly.",
+      "Both labels remain unobstructed in the actual 180-pixel mobile preview."
     ],
     "evidence": [
       "renders/school-covers/comparison.png",
@@ -165,11 +182,10 @@
     "lintAndTypeScript": "npm run lint passed",
     "regressionTests": {
       "files": [
-        "tests/compositionPresets.test.ts",
-        "tests/schoolMovieWalk.test.ts"
+        "tests/compositionPresets.test.ts"
       ],
       "failed": 0,
-      "passed": 14
+      "passed": 2
     },
     "freshIndependentLayoutReplays": 4,
     "freshByteIdentical": true,
@@ -209,5 +225,16 @@
   "guidance": [
     "https://threejs.org/docs/pages/PerspectiveCamera.html",
     "https://www.remotion.dev/docs/renderer/render-still"
-  ]
+  ],
+  "collageOnlyRefinement": {
+    "unchangedOtherOutputHashes": true,
+    "rollDegrees": 13.750987,
+    "facadeFovBefore": 44,
+    "stageFovAfter": 40.5,
+    "stageFovBefore": 35,
+    "facadeFovAfter": 50,
+    "previousRevision": "renders/school-covers/before-collage-roll-widen/",
+    "identicalTibikLayerMarkup": true,
+    "identicalTibikAsset": true
+  }
 }
