@@ -1,0 +1,80 @@
+{
+  "sceneSha256": "5de82568a404a8c4f466cfda1d76397c5cb47e7bd05208220e1bb597b39d0141",
+  "schoolId": "DEST_DESTLIKA0000SG35",
+  "bounds": [
+    -95,
+    -92,
+    137,
+    100
+  ],
+  "buildingCount": 25,
+  "roads": [
+    {
+      "id": 25975124,
+      "name": "Zerbster Straße",
+      "kind": "residential"
+    },
+    {
+      "id": 25975214,
+      "name": "Oebisfelder Weg",
+      "kind": "residential"
+    },
+    {
+      "id": 28192891,
+      "name": "Schönebecker Straße",
+      "kind": "residential"
+    },
+    {
+      "id": 30736846,
+      "name": "Zerbster Straße",
+      "kind": "residential"
+    },
+    {
+      "id": 30737667,
+      "name": "",
+      "kind": "living_street"
+    },
+    {
+      "id": 159845921,
+      "name": "Zscherbener Straße",
+      "kind": "tertiary"
+    },
+    {
+      "id": 850337952,
+      "name": "Burger Hof",
+      "kind": "service"
+    },
+    {
+      "id": 1051527302,
+      "name": "Am Gastronom",
+      "kind": "living_street"
+    },
+    {
+      "id": 1092891004,
+      "name": "Zerbster Straße",
+      "kind": "residential"
+    },
+    {
+      "id": 1279374831,
+      "name": "Zscherbener Straße",
+      "kind": "tertiary"
+    },
+    {
+      "id": 1279374832,
+      "name": "Zscherbener Straße",
+      "kind": "tertiary"
+    },
+    {
+      "id": 1300227339,
+      "name": "",
+      "kind": "service"
+    },
+    {
+      "id": 1300227340,
+      "name": "",
+      "kind": "service"
+    }
+  ],
+  "method": "Orthographic source LoD2 ground triangles and retained local road axes; diagrammatic colors/road widths, project grid north. Not a new survey or satellite screenshot.",
+  "credits": "GeoBasis-DE / LVermGeo ST, dl-de/by-2-0; OpenStreetMap contributors, ODbL."
+}

@@ -1,0 +1,178 @@
+{
+  "date": "2026-12-27",
+  "status": "Reviewed four 9:16 still concepts, including the requested low upward and tilted performer camera.",
+  "baseRevision": "2ee6213",
+  "render": {
+    "width": 1080,
+    "height": 1920,
+    "frame": 0,
+    "frogPose": "wave",
+    "frogTimeSeconds": 1.8,
+    "stageTimeSeconds": 2.2,
+    "stageCamera": {
+      "eyeRelativeToPerformer": [
+        -0.85,
+        0.83,
+        -3.5
+      ],
+      "targetHeight": 1.8,
+      "rollRadians": -0.11,
+      "fov": 47
+    },
+    "nodeVersion": "v24.12.0",
+    "remotionVersion": "4.0.551",
+    "renderer": "Remotion bundled Chromium / ANGLE; native source-authored layout",
+    "inputHashes": {
+      "src/Root.tsx": "9954dfdf58438b4cad2e5b70b778b9e5d51edf4a672b03d01b78f1ab16093051",
+      "package.json": "5bb04dc25271be762a6eba0733f9d946461ab95c78d182845f230575081fd403",
+      "package-lock.json": "4b81d102f0c2c45eb659b8f49f28df208640f33c57433a4cb0bf4e8f91e86183",
+      "src/covers/SchoolCoverAssets.tsx": "3cd7e1c4f469fca09710c15054a4a888b3051fb5b20039e34f2f11f32b58ccbf",
+      "src/covers/SchoolCovers.tsx": "fa503f11e8117fdaa368bb63e57684c82e728fa2f3d8bec57e70df36b8e25e7b",
+      "scripts/prepare-school-cover-map.mjs": "328979eae0f85a09748f0286277d06790809a631615ae5f91b102d436da2723f",
+      "scripts/render-school-covers.mjs": "12597afe0c669cccd98346a10375954ea34735a72d4333fbe957ca9c5c3e4a3f",
+      "public/thumbnail-assets/AtkinsonHyperlegible-Bold.ttf": "5a3b0c8cc8ca545155150b4512a1fa248298df121c50d6557e651e61fbdab92f",
+      "public/thumbnail-assets/tibik.png": "e76daa4c63873832d1c87e053048ca3edee5b81d606617f9cf74ac1d3da646ff",
+      "public/thumbnail-assets/facade.png": "a653561bbee3998104bb9176eeff504d2f8b52f1ebea075e02098a967dc25a03",
+      "public/thumbnail-assets/stage.png": "cae3d3b719ea6a047cb90d7116a506f61d673b2902a39010a4d0533fc6ad52bf",
+      "public/thumbnail-assets/campus-map.svg": "479b1694ac3d38032768f3588bd9af63906a2689f5c60c9c4cd6dad6115a1d16"
+    },
+    "outputs": [
+      {
+        "id": "HalleSchoolCoverFacade",
+        "file": "renders/school-covers/facade-1080x1920.png",
+        "sha256": "266bd81a5d58a4742461cdc7576088b6e9b3264640d55067754d62a19e30e833"
+      },
+      {
+        "id": "HalleSchoolCoverMap",
+        "file": "renders/school-covers/map-1080x1920.png",
+        "sha256": "17fce81f135cda687799dab83eca558d61d472f3a9557fded7301a54366ec4c7"
+      },
+      {
+        "id": "HalleSchoolCoverPortrait",
+        "file": "renders/school-covers/portrait-1080x1920.png",
+        "sha256": "13b6e87b226c3e40e2b575b26f71c0bb8a6be05a4b403eefb5e2a1e15f819b09"
+      },
+      {
+        "id": "HalleSchoolCoverCollage",
+        "file": "renders/school-covers/collage-1080x1920.png",
+        "sha256": "d63fb67e78164d6d938bcaed25644c00260682b97954cbc4f5e7cc40b52b5d06"
+      }
+    ],
+    "freshByteIdenticalReplay": true
+  },
+  "readability": {
+    "size": [
+      1080,
+      1920
+    ],
+    "wordsPerCover": 2,
+    "font": "Bundled Atkinson Hyperlegible Bold",
+    "actualRenderedTypography": [
+      {
+        "cover": "facade",
+        "text": "LBZ",
+        "contrastRatio": 13.180154922143654,
+        "actualNativeInkHeight": 171,
+        "capHeightAt180px": 28.5
+      },
+      {
+        "cover": "facade",
+        "text": "HALLE",
+        "contrastRatio": 9.927412104740494,
+        "actualNativeInkHeight": 73,
+        "capHeightAt180px": 12.166666666666666
+      },
+      {
+        "cover": "map",
+        "text": "HALLE",
+        "contrastRatio": 12.8100073775716,
+        "actualNativeInkHeight": 149,
+        "capHeightAt180px": 24.833333333333332
+      },
+      {
+        "cover": "map",
+        "text": "LBZ",
+        "contrastRatio": 9.796759772586794,
+        "actualNativeInkHeight": 93,
+        "capHeightAt180px": 15.5
+      },
+      {
+        "cover": "portrait",
+        "text": "LBZ",
+        "contrastRatio": 9.927412104740494,
+        "actualNativeInkHeight": 184,
+        "capHeightAt180px": 30.666666666666668
+      },
+      {
+        "cover": "portrait",
+        "text": "HALLE",
+        "contrastRatio": 13.180154922143654,
+        "actualNativeInkHeight": 73,
+        "capHeightAt180px": 12.166666666666666
+      },
+      {
+        "cover": "collage",
+        "text": "LBZ",
+        "contrastRatio": 13.180154922143654,
+        "actualNativeInkHeight": 171,
+        "capHeightAt180px": 28.5
+      },
+      {
+        "cover": "collage",
+        "text": "HALLE",
+        "contrastRatio": 9.927412104740494,
+        "actualNativeInkHeight": 73,
+        "capHeightAt180px": 12.166666666666666
+      }
+    ],
+    "allFourFreshReplaysByteIdentical": true,
+    "method": "Check actual PNG dimensions/hash and ink height in the authored label regions. Foreground/background contrast is calculated from solid authored panels. Visual review is still required for occlusion, composition and recognition.",
+    "cropStressTest": "Centered3:4 preview is an optional design stress test, not platform crop certification."
+  },
+  "manualVisualReview": {
+    "observations": [
+      "Both labels are readable and unobstructed in all four actual 180-pixel previews.",
+      "The facade mural and entrance stairs remain identifiable in studies 01 and 04.",
+      "The map school footprint retains four courtyard holes and its locator targets the school.",
+      "The portrait HALLE badge is above the frog layer so every letter remains visible.",
+      "The collage performer is seen from below the face with upward perspective and a visible Dutch tilt; hair, microphone, cape and boots remain inside the stage panel.",
+      "Grayscale review preserves label contrast and both character silhouettes."
+    ],
+    "evidence": [
+      "renders/school-covers/comparison.png",
+      "renders/school-covers/comparison-grayscale.png",
+      "renders/school-covers/collage-1080x1920.png",
+      "Remotion Studio HalleSchoolCoverCollage preview"
+    ],
+    "limitation": "Small facade signage and microphone detail are not intended to be readable at 180 pixels. Centered 3:4 crop images are design stress tests, not platform crop certification.",
+    "recommendation": "01 for immediate school recognition; 04 for the school plus concert story."
+  },
+  "validation": {
+    "typographyAndImageChecks": "Passed for all four final exports",
+    "sourceHashVerification": "Every current manifest input matches its recorded SHA-256",
+    "lintAndTypeScript": "npm run lint passed",
+    "regressionTests": {
+      "files": [
+        "tests/compositionPresets.test.ts",
+        "tests/schoolMovieWalk.test.ts"
+      ],
+      "failed": 0,
+      "passed": 14
+    },
+    "freshIndependentLayoutReplays": 4,
+    "freshByteIdentical": true,
+    "originalCompositionDefaultsPreserved": true
+  },
+  "preservedMovieDeliveries": [
+    {
+      "file": "renders/school-movie-full-4k.mp4",
+      "sha256": "e3f52ecd306a2b4296e652487f7b2cba1414913fded83083f42aed840f5eee61",
+      "unchanged": true
+    },
+    {
+      "file": "renders/school-movie-full.mp4",
+      "sha256": "4cbf4f5e016030fe8534111ef0eba5c1dedac43dbff57331de1bdc6d98cf2f54",
+      "unchanged": true
+    }
+  ]
+}

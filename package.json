@@ -11,6 +11,7 @@
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
     "@react-three/postprocessing": "^3.2.2",
+    "@remotion/fonts": "4.0.551",
     "@remotion/motion-blur": "4.0.551",
     "@remotion/three": "4.0.551",
     "postprocessing": "^6.39.6",
@@ -48,6 +49,8 @@
     "test:collisions": "node --test tests/frogPlanetCollision.test.ts",
     "test:school-reflections": "node scripts/check-reflection-seeks.mjs",
     "render:chunks": "node scripts/render-film-chunks.mjs",
+    "covers:render": "node scripts/render-school-covers.mjs --verify",
+    "covers:review": "python scripts/review-school-covers.py",
     "audio:school-theme": "node scripts/prepare-school-theme.mjs",
     "audit:residential-frontage": "node scripts/audit-residential-frontage.mjs",
     "format:check": "prettier --check src tests scripts",

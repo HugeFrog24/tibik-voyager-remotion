@@ -3,7 +3,9 @@ import { ClawdRigScene } from "./characters/ClawdRigScene";
 import { CapeStudentRigScene } from "./characters/CapeStudentRigScene";
 import { SchoolClassroomPOVShot } from "./neighborhood/SchoolClassroomPOVShot";
 import { SchoolClassroomDoorShot } from "./neighborhood/SchoolClassroomDoorShot";
-import { Composition, Folder, type CalculateMetadataFunction } from "remotion";
+import { Composition, Folder, Still, type CalculateMetadataFunction } from "remotion";
+import { SchoolCoverFacade, SchoolCoverMap, SchoolCoverPortrait, SchoolCoverCollage } from "./covers/SchoolCovers";
+import { SchoolCoverFrogAsset, SchoolCoverFacadeAsset, SchoolCoverStageAsset } from "./covers/SchoolCoverAssets";
 import { Movie, type MovieProps } from "./Movie";
 import { VoyagerScene, type VoyagerProps } from "./VoyagerScene";
 import { FrogRigScene, type FrogRigSceneProps } from "./frog/FrogRigScene";
@@ -78,6 +80,17 @@ export const RemotionRoot = () => (
   <>
     <Folder name="Halle">
       <Folder name="Movie">
+        <Folder name="Covers">
+          <Still id="HalleSchoolCoverFacade" component={SchoolCoverFacade} width={1080} height={1920} />
+          <Still id="HalleSchoolCoverMap" component={SchoolCoverMap} width={1080} height={1920} />
+          <Still id="HalleSchoolCoverPortrait" component={SchoolCoverPortrait} width={1080} height={1920} />
+          <Still id="HalleSchoolCoverCollage" component={SchoolCoverCollage} width={1080} height={1920} />
+          <Folder name="Assets">
+            <Still id="HalleSchoolCoverFrogAsset" component={SchoolCoverFrogAsset} width={1080} height={1440} />
+            <Still id="HalleSchoolCoverFacadeAsset" component={SchoolCoverFacadeAsset} width={1600} height={1100} />
+            <Still id="HalleSchoolCoverStageAsset" component={SchoolCoverStageAsset} width={1400} height={1300} />
+          </Folder>
+        </Folder>
         <Folder name="Part-1-Morning">
         <Composition id="HalleSchoolMovie" component={SchoolMovieTimeline} durationInFrames={975} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: false }} />
         <Composition id="HalleSchoolMovieFull" component={SchoolMovieFull} durationInFrames={2565} fps={30} width={1080} height={1920} defaultProps={{ showSafeArea: false }} />

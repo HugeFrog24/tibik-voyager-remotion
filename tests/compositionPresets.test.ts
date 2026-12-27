@@ -18,9 +18,18 @@ test("all composition IDs remain unique and retain their captured default values
   );
   assert.deepEqual(
     ids,
-    baseline.presets.map((p) => p.id),
+    [
+      "HalleSchoolCoverFacade",
+      "HalleSchoolCoverMap",
+      "HalleSchoolCoverPortrait",
+      "HalleSchoolCoverCollage",
+      "HalleSchoolCoverFrogAsset",
+      "HalleSchoolCoverFacadeAsset",
+      "HalleSchoolCoverStageAsset",
+      ...baseline.presets.map((p) => p.id),
+    ],
   );
-  assert.equal(new Set(ids).size, baseline.presets.length);
+  assert.equal(new Set(ids).size, ids.length);
   for (const p of baseline.presets)
     assert.equal(
       presetHash(readPresetProps(source, p.id)),
