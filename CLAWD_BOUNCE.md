@@ -49,8 +49,9 @@ or contrast against arbitrary scenery.
 
 The animation is included in the validated
 [optical-mode UHD export](renders/school-movie-full-4k-optics.mp4).
-The native 1080p refresh is in progress. The preceding approved movies remain
-available until both new deliveries pass review.
+The separately rendered [native 1080p delivery](renders/school-movie-full.mp4)
+also passed review. Both canonical movie names now contain the validated optical
+mode and revised jumps; the preceding deliveries remain archived.
 
 The scale-aware correction increases flight to 0.58 s. Actual deformed sole
 vertices at the tested airborne poses clear the projected floor by 7.25–8.99 px
@@ -66,3 +67,10 @@ records every case and its source hashes. The full-scene
 [gym](outputs/school-optics-export-review/4k/gym-mobile-motion/clawd-gym-mobile.mp4)
 and [yard](outputs/school-optics-export-review/4k/yard-mobile-motion/clawd-yard-mobile.mp4)
 previews show the compression, airborne stretch, separate shadow and landing.
+
+All twelve actual encoded apex frames were also inspected in the
+[mobile contact sheet](outputs/school-optics-export-review/4k/all-hop-apex-mobile/all-apex-full.jpg).
+Each shows floor/paving separation. During the final courtyard apex, Clawd is
+partly cropped at the right edge as the foreground drummer fills more of the
+frame; the visible feet still clear the paving. Centre-in-frame projection alone
+is not treated as proof that the entire character remains visible.

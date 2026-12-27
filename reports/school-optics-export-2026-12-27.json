@@ -1,0 +1,3161 @@
+{
+  "reviewedUtc": "2026-12-27T05:33:31.299193+00:00",
+  "accepted": true,
+  "renderSource": {
+    "commit": "1ecdf74dd28ee55a3013ff3f7963b68a853cbdae",
+    "startedUtc": "2026-12-27T01:57:03.300791+00:00",
+    "sourceFiles": {
+      "src/neighborhood/ArchitecturalLightTransport.ts": "be82d7932ea33c33a7dbe0ee32e2a5f0477cbeade980ef19febb60d885f1ee89",
+      "src/neighborhood/architecturalOptics.ts": "4069d3a9785d4916f948814792b1b95b2e833487cf43173b52bc157cc2fe71b5",
+      "src/neighborhood/SceneReflections.tsx": "9465c347b611113d82ff856f89ff8e9aae60321154e9ff7450de2d9f4f1f98d8",
+      "src/characters/Clawd.tsx": "e1e95e39c4e834ad4b38611efdbc488b3dd11f8468b8a9f0053d6b5db54cfae1",
+      "src/characters/clawdBounce.ts": "29fdbf3d940ec0589538836e6b0404d85cba6957b6f3b87e9f91d380afcf6a94",
+      "src/characters/clawdHop.ts": "9cdc7ac0d38c48a68601e3f41b25de9aed14d1c8c09fea1e2e763d51118714ba",
+      "src/neighborhood/schoolFilmSchedule.ts": "6172e7250f291e08b7cf5948054613725ae0077fb982ce2620d2865457b5e7b7",
+      "scripts/render-film-chunks.mjs": "c370cb204488aba190de2ee9da61f4726a68123c173db7a91abe32ef3e67c848",
+      "scripts/render-school-pass.mjs": "4206f1c60e6939470430a11e02332ac5450ecb12c4d7e90084a5ff0a35b1c609",
+      "scripts/lib/render-variant.mjs": "8aadb6278a6fe09e9197ab2f24cff084da62c7839cd3db11d5e4cefa82b440ea",
+      "scripts/lib/render-log-guard.mjs": "da2124af3d53c3f39c8b8c39ca5aad1592085ed999175a2c0cf4470cd6df20dd"
+    },
+    "previousMovies": {
+      "renders/school-movie-full-4k.mp4": "5770878ead0e2d6ca7b020c29b4acc58a43c8720b8a0b9266b09d874bd29afe7",
+      "renders/school-movie-full.mp4": "afcb44adad05dac957fe0db96b4e02cb293df69bd6919fb01b750c237e49c4b9"
+    },
+    "mode": "architectural-optics-v1",
+    "supersededCommit": "1478fbca588af961156ca0ec9dfffa45f4441892",
+    "assets": {
+      "public/neighborhood/halle-oebisfelder/scene.json": "5de82568a404a8c4f466cfda1d76397c5cb47e7bd05208220e1bb597b39d0141",
+      "public/neighborhood/halle-oebisfelder/orthophoto.jpg": "578d578215eb599657b5da1241ba4dd060030e31c8744f9f1bdf4cc115b7277a",
+      "public/audio/school-theme.mp3": "40d8f57839367cd0574778dd2174433cfbe2bb473af7340240bbf624dcab860a"
+    },
+    "previousCaptureCommit": "b0ca0a4e704d65b473620ce461e1ad7f8761cf20",
+    "capacity": 16,
+    "resumedUtc": "2026-12-27T02:25:24.146116+00:00",
+    "retainedChunks": {
+      "indices": [
+        0,
+        1,
+        2
+      ],
+      "frameRange": [
+        0,
+        539
+      ],
+      "captureCommit": "b0ca0a4e704d65b473620ce461e1ad7f8761cf20",
+      "compatibilityEvidence": "reports/architectural-capacity-2026-12-27.json",
+      "nativeComparisons": 18,
+      "allPixelIdentical": true,
+      "reason": "All original completed captures had zero eighth-layer overflow. Additional empty layers transmit identity energy."
+    }
+  },
+  "outputs": {
+    "4k": {
+      "file": "renders\\school-movie-full-4k-optics.mp4",
+      "sha256": "e3f52ecd306a2b4296e652487f7b2cba1414913fded83083f42aed840f5eee61",
+      "width": 2160,
+      "height": 3840,
+      "frames": 2565,
+      "fps": 30,
+      "seconds": 85.5,
+      "chunks": 15,
+      "nativeCacheFrames": 2565,
+      "frozenBundleRuntimeFiles": 130,
+      "nativeReplay": {
+        "videoSha256": "e3f52ecd306a2b4296e652487f7b2cba1414913fded83083f42aed840f5eee61",
+        "size": [
+          2160,
+          3840
+        ],
+        "samples": 111,
+        "identical": 111,
+        "maximumChannelDifference": 0,
+        "maximumMeanDifference": 0.0
+      },
+      "geometry": {
+        "observations": 99,
+        "size": [
+          2160,
+          3840
+        ],
+        "errors": [],
+        "maximumVertices": 11204344,
+        "maximumIndices": 14554590,
+        "maximumInstances": 240355
+      },
+      "reflection": {
+        "productionFramesIdentical": 30,
+        "maximumChannelDifference": 0,
+        "seekHistoryPassed": true,
+        "plans": {
+          "continuous": [
+            315,
+            316,
+            317,
+            318,
+            319,
+            320,
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            328,
+            329,
+            330,
+            331,
+            332,
+            333,
+            334,
+            335,
+            336,
+            337,
+            338,
+            339,
+            340,
+            341,
+            342,
+            343,
+            344
+          ],
+          "sparse": [
+            45,
+            75,
+            195,
+            314,
+            315,
+            344
+          ]
+        }
+      },
+      "temporal": {
+        "flagged": [
+          77,
+          91,
+          92,
+          115,
+          119,
+          123,
+          254,
+          255,
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          850,
+          851,
+          852,
+          853,
+          854,
+          855,
+          858,
+          859,
+          860,
+          861,
+          873,
+          874,
+          875,
+          876,
+          877,
+          878,
+          879,
+          1904
+        ],
+        "planar": [
+          254,
+          255,
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          850,
+          851,
+          852,
+          853,
+          854,
+          855,
+          858,
+          859,
+          860,
+          861,
+          873,
+          874,
+          875,
+          876,
+          877,
+          878,
+          879
+        ],
+        "crow": [
+          77,
+          91,
+          92,
+          115,
+          119,
+          123
+        ],
+        "impact": [
+          1904
+        ],
+        "unresolved": [],
+        "duplicates": [],
+        "motionSpikes": [],
+        "audioUnexpectedSilentWindows": 0,
+        "note": "Classifiers are evidence for individual visual review, not an automatic perceptual certificate."
+      },
+      "ptsMaximumErrorSeconds": 6.666666773000318e-07,
+      "focus": {
+        "nativeFramesMeasured": 270,
+        "eligibleRectifiedLabelFrames": 103,
+        "sourceState": {
+          "frames": 270,
+          "maximumDifference": 0,
+          "sourceSteps": {
+            "maximumFocusStepMetres": 0.03966602714436718,
+            "maximumRangeStepMetres": 0.012912414896103286,
+            "maximumLensLogStep": 0.03668799179303861,
+            "maximumAngularStepRadians": 0.0019479500117849805,
+            "method": "Evaluate actual production frame-derived focus and lens at every aquarium frame. Native encoded temporal review remains separate; source values alone do not prove the final pixels are smooth."
+          },
+          "lateHoldAtSevenAndSevenPointFive": [
+            {
+              "seconds": 7,
+              "focus": {
+                "distance": 4.650271111757416,
+                "range": 0.8,
+                "bokehScale": 5
+              },
+              "camera": {
+                "eye": [
+                  14.401747476806891,
+                  1.9,
+                  6.2
+                ],
+                "target": [
+                  11.750514478210665,
+                  1.0519999999999998,
+                  9.911000000000001
+                ],
+                "yaw": -0.004650084765693113,
+                "pitch": -0.000914811783724807,
+                "roll": 0.008608761207606884,
+                "fov": 16.20857816259846
+              }
+            },
+            {
+              "seconds": 7.5,
+              "focus": {
+                "distance": 4.650271111757416,
+                "range": 0.8,
+                "bokehScale": 5
+              },
+              "camera": {
+                "eye": [
+                  14.401747476806891,
+                  1.94957023881113,
+                  6.2
+                ],
+                "target": [
+                  11.750514478210665,
+                  1.10157023881113,
+                  9.911000000000001
+                ],
+                "yaw": -0.004042370103950662,
+                "pitch": -0.00027807424961539195,
+                "roll": 0.0026485196516981115,
+                "fov": 16.20857816259846
+              }
+            }
+          ]
+        }
+      },
+      "audio": {
+        "source": "audio/school-theme.mp3",
+        "sourceSha256": "40d8f57839367cd0574778dd2174433cfbe2bb473af7340240bbf624dcab860a",
+        "samples": 4104000,
+        "peak": 0.6029192209243774,
+        "referenceCorrelation": 0.9994857733781057,
+        "referenceSnrDb": 29.878388521530187,
+        "unexpectedSilent10msWindows": 0,
+        "joins": [
+          {
+            "seconds": 1.5,
+            "sampleStepResidual": 5.9922924265265465e-05,
+            "rmsBefore": 0.009441112168133259,
+            "rmsAfter": 0.009143964387476444
+          },
+          {
+            "seconds": 6,
+            "sampleStepResidual": 0.00019779475405812263,
+            "rmsBefore": 0.08879277110099792,
+            "rmsAfter": 0.08999355137348175
+          },
+          {
+            "seconds": 11.5,
+            "sampleStepResidual": 0.0008617639541625977,
+            "rmsBefore": 0.13840052485466003,
+            "rmsAfter": 0.1381770372390747
+          },
+          {
+            "seconds": 12,
+            "sampleStepResidual": 0.00051155686378479,
+            "rmsBefore": 0.1027568131685257,
+            "rmsAfter": 0.17776918411254883
+          },
+          {
+            "seconds": 14.5,
+            "sampleStepResidual": 0.0002650916576385498,
+            "rmsBefore": 0.14193101227283478,
+            "rmsAfter": 0.16051018238067627
+          },
+          {
+            "seconds": 18,
+            "sampleStepResidual": 5.3688883781433105e-05,
+            "rmsBefore": 0.03352013975381851,
+            "rmsAfter": 0.08845751732587814
+          },
+          {
+            "seconds": 23.5,
+            "sampleStepResidual": 9.670108556747437e-05,
+            "rmsBefore": 0.10203725844621658,
+            "rmsAfter": 0.11098502576351166
+          },
+          {
+            "seconds": 24,
+            "sampleStepResidual": 0.0011078566312789917,
+            "rmsBefore": 0.14067873358726501,
+            "rmsAfter": 0.11352894455194473
+          },
+          {
+            "seconds": 30,
+            "sampleStepResidual": 0.0011426247656345367,
+            "rmsBefore": 0.09407098591327667,
+            "rmsAfter": 0.1360154002904892
+          },
+          {
+            "seconds": 32.5,
+            "sampleStepResidual": 0.0028473474085330963,
+            "rmsBefore": 0.07882115989923477,
+            "rmsAfter": 0.06526187807321548
+          },
+          {
+            "seconds": 34.5,
+            "sampleStepResidual": 1.1833311873488128e-05,
+            "rmsBefore": 0.0003453211102169007,
+            "rmsAfter": 0.0004507706325966865
+          },
+          {
+            "seconds": 36,
+            "sampleStepResidual": 0.003942865878343582,
+            "rmsBefore": 0.18876513838768005,
+            "rmsAfter": 0.1806679219007492
+          },
+          {
+            "seconds": 42,
+            "sampleStepResidual": 0.00516122579574585,
+            "rmsBefore": 0.16031695902347565,
+            "rmsAfter": 0.23013809323310852
+          },
+          {
+            "seconds": 42.5,
+            "sampleStepResidual": 0.0004969537258148193,
+            "rmsBefore": 0.20092442631721497,
+            "rmsAfter": 0.12380487471818924
+          },
+          {
+            "seconds": 46.5,
+            "sampleStepResidual": 0.006018459796905518,
+            "rmsBefore": 0.31268250942230225,
+            "rmsAfter": 0.3013336658477783
+          },
+          {
+            "seconds": 48,
+            "sampleStepResidual": 0.0009827688336372375,
+            "rmsBefore": 0.16050007939338684,
+            "rmsAfter": 0.16413487493991852
+          },
+          {
+            "seconds": 52.5,
+            "sampleStepResidual": 0.005178719758987427,
+            "rmsBefore": 0.1932106912136078,
+            "rmsAfter": 0.20811639726161957
+          },
+          {
+            "seconds": 54,
+            "sampleStepResidual": 0.0009469836950302124,
+            "rmsBefore": 0.13081412017345428,
+            "rmsAfter": 0.2182651162147522
+          },
+          {
+            "seconds": 60,
+            "sampleStepResidual": 0.006196103990077972,
+            "rmsBefore": 0.21747751533985138,
+            "rmsAfter": 0.21775685250759125
+          },
+          {
+            "seconds": 60.5,
+            "sampleStepResidual": 0.0019895583391189575,
+            "rmsBefore": 0.20120769739151,
+            "rmsAfter": 0.20571410655975342
+          },
+          {
+            "seconds": 64.5,
+            "sampleStepResidual": 0.005725231021642685,
+            "rmsBefore": 0.22789964079856873,
+            "rmsAfter": 0.21557246148586273
+          },
+          {
+            "seconds": 66,
+            "sampleStepResidual": 0.002074301242828369,
+            "rmsBefore": 0.17056377232074738,
+            "rmsAfter": 0.23952528834342957
+          },
+          {
+            "seconds": 69.5,
+            "sampleStepResidual": 0.001183345913887024,
+            "rmsBefore": 0.05032046511769295,
+            "rmsAfter": 0.04642282798886299
+          },
+          {
+            "seconds": 72,
+            "sampleStepResidual": 0.00014893151819705963,
+            "rmsBefore": 0.03904404863715172,
+            "rmsAfter": 0.04145723953843117
+          },
+          {
+            "seconds": 74.5,
+            "sampleStepResidual": 6.553903222084045e-05,
+            "rmsBefore": 0.03677399083971977,
+            "rmsAfter": 0.03699997439980507
+          },
+          {
+            "seconds": 78,
+            "sampleStepResidual": 0.00020028650760650635,
+            "rmsBefore": 0.11587134003639221,
+            "rmsAfter": 0.1279488503932953
+          },
+          {
+            "seconds": 80.5,
+            "sampleStepResidual": 0.0008667260408401489,
+            "rmsBefore": 0.09653250873088837,
+            "rmsAfter": 0.15758243203163147
+          },
+          {
+            "seconds": 84,
+            "sampleStepResidual": 0.00041569024324417114,
+            "rmsBefore": 0.09204530715942383,
+            "rmsAfter": 0.06646988540887833
+          }
+        ],
+        "mode": "theme-only",
+        "bells": [],
+        "drumHits": []
+      },
+      "manualReview": {
+        "allShotOverview": true,
+        "candidateTripletPages": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "rawCandidates": 46,
+        "unexplainedCandidates": 0,
+        "observations": {
+          "77,91,92,115,119,123": "Actual crow bodies and bending wings occluding the view; native crop proof and projected triangles agree.",
+          "254-265": "Moving roof/facade crossbars remain continuous, with camera-driven sampling residuals; exact plane reprojection removes the flags.",
+          "468-477": "Pencil and desk contents shift smoothly with the POV head lift; no isolated color/material pop.",
+          "850-855,858-861,873-879": "Aquarium/floor/cabinet edges and fish remain continuous during the deliberate handheld pan and lens transition. Blur on intervening edges is intentional.",
+          "1904": "Authored impact puff appears with the drummer hand contact and decays; supported by the actual hand/puff geometry."
+        },
+        "focus": "270 native encoded frames measured;103 valid rectified label patches. All270 source focus/lens states match the current code exactly. The later sharpness variation coincides with the operator rising/reframing while the same S label shifts away from the newly aimed row; the focus distance/range/lens hold stays unchanged. No unexplained focus hunting in the reviewed progression.",
+        "walking": "Actual encoded previews show continued stride and translation at departure end and Katharinen start/end. Source contact/velocity regressions passed separately.",
+        "color": "Individual shot review retained the intentional aerial haze, cool outdoor building shadows, bright interiors and shaded Katharinen facade. Swing sand/foliage details and food contrast remain readable.",
+        "still": "fixed-van-native.png shows continuous inspected van shadow without the previously reported untinted strip.",
+        "allJumpApexes": {
+          "reviewedUtc": "2026-12-27T04:38:27.176172+00:00",
+          "sourceVideo": "renders/school-movie-full-4k-optics.mp4",
+          "sourceSha256": "e3f52ecd306a2b4296e652487f7b2cba1414913fded83083f42aed840f5eee61",
+          "previewSize": [
+            360,
+            640
+          ],
+          "actualEncodedFrames": [
+            1411,
+            1443,
+            1473,
+            1504,
+            1536,
+            1566,
+            1833,
+            1852,
+            1873,
+            1892,
+            1912,
+            1933
+          ],
+          "allTwelveApexesInspected": true,
+          "floorClearanceVisuallyPresent": true,
+          "note": "All six gym and six yard apex frames show separation from floor/paving and floor shadow. In the final yard apex, Clawd is partly cropped at the right edge during the foreground dolly-in; visible feet still clear paving. These are rendered apex stills, supplemented by independently reviewed moving gym/yard previews."
+        }
+      }
+    },
+    "1080": {
+      "file": "renders\\school-movie-full-1080p-optics.mp4",
+      "sha256": "4cbf4f5e016030fe8534111ef0eba5c1dedac43dbff57331de1bdc6d98cf2f54",
+      "width": 1080,
+      "height": 1920,
+      "frames": 2565,
+      "fps": 30,
+      "seconds": 85.5,
+      "chunks": 15,
+      "nativeCacheFrames": 2565,
+      "frozenBundleRuntimeFiles": 130,
+      "nativeReplay": {
+        "videoSha256": "4cbf4f5e016030fe8534111ef0eba5c1dedac43dbff57331de1bdc6d98cf2f54",
+        "size": [
+          1080,
+          1920
+        ],
+        "samples": 111,
+        "identical": 110,
+        "maximumChannelDifference": 6,
+        "maximumMeanDifference": 4.340277777777778e-06
+      },
+      "geometry": {
+        "observations": 99,
+        "size": [
+          1080,
+          1920
+        ],
+        "errors": [],
+        "maximumVertices": 11204344,
+        "maximumIndices": 14554590,
+        "maximumInstances": 240355
+      },
+      "reflection": {
+        "productionFramesIdentical": 30,
+        "maximumChannelDifference": 0,
+        "seekHistoryPassed": true,
+        "plans": {
+          "continuous": [
+            315,
+            316,
+            317,
+            318,
+            319,
+            320,
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            328,
+            329,
+            330,
+            331,
+            332,
+            333,
+            334,
+            335,
+            336,
+            337,
+            338,
+            339,
+            340,
+            341,
+            342,
+            343,
+            344
+          ],
+          "sparse": [
+            45,
+            75,
+            195,
+            314,
+            315,
+            344
+          ]
+        }
+      },
+      "temporal": {
+        "flagged": [
+          77,
+          91,
+          92,
+          115,
+          119,
+          123,
+          254,
+          255,
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265,
+          473,
+          851,
+          852,
+          853,
+          854,
+          855
+        ],
+        "planar": [
+          254,
+          255,
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265,
+          473,
+          851,
+          852,
+          853,
+          854,
+          855
+        ],
+        "crow": [
+          77,
+          91,
+          92,
+          115,
+          119,
+          123
+        ],
+        "impact": [],
+        "unresolved": [],
+        "duplicates": [],
+        "motionSpikes": [],
+        "audioUnexpectedSilentWindows": 0,
+        "note": "Classifiers are evidence for individual visual review, not an automatic perceptual certificate."
+      },
+      "ptsMaximumErrorSeconds": 6.666666773000318e-07,
+      "focus": {
+        "nativeFramesMeasured": 270,
+        "eligibleRectifiedLabelFrames": 103,
+        "sourceState": {
+          "frames": 270,
+          "maximumDifference": 0,
+          "sourceSteps": {
+            "maximumFocusStepMetres": 0.03966602714436718,
+            "maximumRangeStepMetres": 0.012912414896103286,
+            "maximumLensLogStep": 0.03668799179303861,
+            "maximumAngularStepRadians": 0.0019479500117849805,
+            "method": "Evaluate actual production frame-derived focus and lens at every aquarium frame. Native encoded temporal review remains separate; source values alone do not prove the final pixels are smooth."
+          },
+          "lateHoldAtSevenAndSevenPointFive": [
+            {
+              "seconds": 7,
+              "focus": {
+                "distance": 4.650271111757416,
+                "range": 0.8,
+                "bokehScale": 5
+              },
+              "camera": {
+                "eye": [
+                  14.401747476806891,
+                  1.9,
+                  6.2
+                ],
+                "target": [
+                  11.750514478210665,
+                  1.0519999999999998,
+                  9.911000000000001
+                ],
+                "yaw": -0.004650084765693113,
+                "pitch": -0.000914811783724807,
+                "roll": 0.008608761207606884,
+                "fov": 16.20857816259846
+              }
+            },
+            {
+              "seconds": 7.5,
+              "focus": {
+                "distance": 4.650271111757416,
+                "range": 0.8,
+                "bokehScale": 5
+              },
+              "camera": {
+                "eye": [
+                  14.401747476806891,
+                  1.94957023881113,
+                  6.2
+                ],
+                "target": [
+                  11.750514478210665,
+                  1.10157023881113,
+                  9.911000000000001
+                ],
+                "yaw": -0.004042370103950662,
+                "pitch": -0.00027807424961539195,
+                "roll": 0.0026485196516981115,
+                "fov": 16.20857816259846
+              }
+            }
+          ]
+        }
+      },
+      "audio": {
+        "source": "audio/school-theme.mp3",
+        "sourceSha256": "40d8f57839367cd0574778dd2174433cfbe2bb473af7340240bbf624dcab860a",
+        "samples": 4104000,
+        "peak": 0.6029192209243774,
+        "referenceCorrelation": 0.9994857733781057,
+        "referenceSnrDb": 29.878388521530187,
+        "unexpectedSilent10msWindows": 0,
+        "joins": [
+          {
+            "seconds": 1.5,
+            "sampleStepResidual": 5.9922924265265465e-05,
+            "rmsBefore": 0.009441112168133259,
+            "rmsAfter": 0.009143964387476444
+          },
+          {
+            "seconds": 6,
+            "sampleStepResidual": 0.00019779475405812263,
+            "rmsBefore": 0.08879277110099792,
+            "rmsAfter": 0.08999355137348175
+          },
+          {
+            "seconds": 11.5,
+            "sampleStepResidual": 0.0008617639541625977,
+            "rmsBefore": 0.13840052485466003,
+            "rmsAfter": 0.1381770372390747
+          },
+          {
+            "seconds": 12,
+            "sampleStepResidual": 0.00051155686378479,
+            "rmsBefore": 0.1027568131685257,
+            "rmsAfter": 0.17776918411254883
+          },
+          {
+            "seconds": 14.5,
+            "sampleStepResidual": 0.0002650916576385498,
+            "rmsBefore": 0.14193101227283478,
+            "rmsAfter": 0.16051018238067627
+          },
+          {
+            "seconds": 18,
+            "sampleStepResidual": 5.3688883781433105e-05,
+            "rmsBefore": 0.03352013975381851,
+            "rmsAfter": 0.08845751732587814
+          },
+          {
+            "seconds": 23.5,
+            "sampleStepResidual": 9.670108556747437e-05,
+            "rmsBefore": 0.10203725844621658,
+            "rmsAfter": 0.11098502576351166
+          },
+          {
+            "seconds": 24,
+            "sampleStepResidual": 0.0011078566312789917,
+            "rmsBefore": 0.14067873358726501,
+            "rmsAfter": 0.11352894455194473
+          },
+          {
+            "seconds": 30,
+            "sampleStepResidual": 0.0011426247656345367,
+            "rmsBefore": 0.09407098591327667,
+            "rmsAfter": 0.1360154002904892
+          },
+          {
+            "seconds": 32.5,
+            "sampleStepResidual": 0.0028473474085330963,
+            "rmsBefore": 0.07882115989923477,
+            "rmsAfter": 0.06526187807321548
+          },
+          {
+            "seconds": 34.5,
+            "sampleStepResidual": 1.1833311873488128e-05,
+            "rmsBefore": 0.0003453211102169007,
+            "rmsAfter": 0.0004507706325966865
+          },
+          {
+            "seconds": 36,
+            "sampleStepResidual": 0.003942865878343582,
+            "rmsBefore": 0.18876513838768005,
+            "rmsAfter": 0.1806679219007492
+          },
+          {
+            "seconds": 42,
+            "sampleStepResidual": 0.00516122579574585,
+            "rmsBefore": 0.16031695902347565,
+            "rmsAfter": 0.23013809323310852
+          },
+          {
+            "seconds": 42.5,
+            "sampleStepResidual": 0.0004969537258148193,
+            "rmsBefore": 0.20092442631721497,
+            "rmsAfter": 0.12380487471818924
+          },
+          {
+            "seconds": 46.5,
+            "sampleStepResidual": 0.006018459796905518,
+            "rmsBefore": 0.31268250942230225,
+            "rmsAfter": 0.3013336658477783
+          },
+          {
+            "seconds": 48,
+            "sampleStepResidual": 0.0009827688336372375,
+            "rmsBefore": 0.16050007939338684,
+            "rmsAfter": 0.16413487493991852
+          },
+          {
+            "seconds": 52.5,
+            "sampleStepResidual": 0.005178719758987427,
+            "rmsBefore": 0.1932106912136078,
+            "rmsAfter": 0.20811639726161957
+          },
+          {
+            "seconds": 54,
+            "sampleStepResidual": 0.0009469836950302124,
+            "rmsBefore": 0.13081412017345428,
+            "rmsAfter": 0.2182651162147522
+          },
+          {
+            "seconds": 60,
+            "sampleStepResidual": 0.006196103990077972,
+            "rmsBefore": 0.21747751533985138,
+            "rmsAfter": 0.21775685250759125
+          },
+          {
+            "seconds": 60.5,
+            "sampleStepResidual": 0.0019895583391189575,
+            "rmsBefore": 0.20120769739151,
+            "rmsAfter": 0.20571410655975342
+          },
+          {
+            "seconds": 64.5,
+            "sampleStepResidual": 0.005725231021642685,
+            "rmsBefore": 0.22789964079856873,
+            "rmsAfter": 0.21557246148586273
+          },
+          {
+            "seconds": 66,
+            "sampleStepResidual": 0.002074301242828369,
+            "rmsBefore": 0.17056377232074738,
+            "rmsAfter": 0.23952528834342957
+          },
+          {
+            "seconds": 69.5,
+            "sampleStepResidual": 0.001183345913887024,
+            "rmsBefore": 0.05032046511769295,
+            "rmsAfter": 0.04642282798886299
+          },
+          {
+            "seconds": 72,
+            "sampleStepResidual": 0.00014893151819705963,
+            "rmsBefore": 0.03904404863715172,
+            "rmsAfter": 0.04145723953843117
+          },
+          {
+            "seconds": 74.5,
+            "sampleStepResidual": 6.553903222084045e-05,
+            "rmsBefore": 0.03677399083971977,
+            "rmsAfter": 0.03699997439980507
+          },
+          {
+            "seconds": 78,
+            "sampleStepResidual": 0.00020028650760650635,
+            "rmsBefore": 0.11587134003639221,
+            "rmsAfter": 0.1279488503932953
+          },
+          {
+            "seconds": 80.5,
+            "sampleStepResidual": 0.0008667260408401489,
+            "rmsBefore": 0.09653250873088837,
+            "rmsAfter": 0.15758243203163147
+          },
+          {
+            "seconds": 84,
+            "sampleStepResidual": 0.00041569024324417114,
+            "rmsBefore": 0.09204530715942383,
+            "rmsAfter": 0.06646988540887833
+          }
+        ],
+        "mode": "theme-only",
+        "bells": [],
+        "drumHits": []
+      },
+      "manualReview": {
+        "allShotOverview": true,
+        "candidateTripletPages": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rawCandidates": 24,
+        "unexplainedCandidates": 0,
+        "observations": {
+          "77,91,92,115,119,123": "Actual crow bodies and bending wings cross the view. The adjacent-frame crops and production-posed triangle masks agree.",
+          "254-265": "Roof/facade crossbars remain continuous during camera descent. Exact plane reprojection supports the edge/parallax interpretation.",
+          "473": "The pencil shifts with the POV head lift; no isolated color or material pop.",
+          "851-855": "Floor grout, cabinet edge and handle move continuously during the aquarium pan; no material-wide flash."
+        },
+        "nativeReplayDifference": {
+          "frame": 92,
+          "pixels": [
+            {
+              "xy": [
+                280,
+                825
+              ],
+              "productionRGB": [
+                18,
+                15,
+                15
+              ],
+              "replayRGB": [
+                14,
+                11,
+                11
+              ],
+              "max": 4
+            },
+            {
+              "xy": [
+                280,
+                826
+              ],
+              "productionRGB": [
+                15,
+                12,
+                11
+              ],
+              "replayRGB": [
+                9,
+                7,
+                7
+              ],
+              "max": 6
+            }
+          ],
+          "cropXY": [
+            235,
+            780
+          ],
+          "nativeSize": [
+            1080,
+            1920
+          ],
+          "reducedPreviewDifferences": {
+            "360": {
+              "maximumChannelDifference": 1,
+              "differingPixels": 1
+            },
+            "180": {
+              "maximumChannelDifference": 1,
+              "differingPixels": 1
+            }
+          },
+          "visualReview": "Two isolated pixels on a bending crow wing edge; no gap, material-wide tint difference or visible pop in the inspected native crop/mobile preview. Other pixels match exactly. This is a bounded individually judged difference, not a fully identical native sample."
+        },
+        "focus": "270 native aquarium frames measured,103 eligible rectified S-label patches. All270 source focus/lens states match exactly. The later sharpness drop accompanies upward operator reframing and a different aimed row; source focus distance/range/lens hold stays unchanged. No unexplained focus jump in the inspected progression.",
+        "walking": {
+          "previews": [
+            {
+              "file": "departure-tail-mobile.mp4",
+              "movieSeconds": [
+                78.5,
+                80.5
+              ],
+              "samples": 8
+            },
+            {
+              "file": "katharinen-start-mobile.mp4",
+              "movieSeconds": [
+                80.5,
+                81.5
+              ],
+              "samples": 4
+            },
+            {
+              "file": "katharinen-tail-mobile.mp4",
+              "movieSeconds": [
+                83.5,
+                85.5
+              ],
+              "samples": 8
+            }
+          ],
+          "method": "360x640 previews extracted from the newly assembled native1080 movie; inspected 8 departure-tail,4 Katharinen-start and8 Katharinen-tail samples at4fps. Alternating foot/leg poses and world translation continue through both cuts; sparse imagery is not a standalone foot-sliding measurement. Source contact/velocity regressions passed separately.",
+          "audio": "Preview clips are silent; final movie audio is checked separately.",
+          "reviewedUtc": "2026-12-27T05:15:35.883482+00:00",
+          "sourceVideo": "renders/school-movie-full-1080p-optics.mp4",
+          "nativeDrawingBuffer": [
+            1080,
+            1920
+          ]
+        },
+        "color": "Reviewed all15 shots individually: retained deliberate aerial haze, cool outdoor shadows and bright interiors. Swing sand/foliage and food contrast remain readable. The shaded Katharinen facade is retained rather than globally lifted.",
+        "still": "The inspected native1080 van still has a continuous shadow without the previously reported untinted strip.",
+        "pointer": "Four distinct purposeful pointer holds are visible in the reviewed classroom crops.",
+        "bootstrap": "Both independent fresh swing sessions have7/7 pixel-identical production comparisons. Original React520 cause was not exposed; failed attempts produced no accepted image. One additional control browser crashed before capture and a fresh process completed."
+      },
+      "captureRecoveries": {
+        "reviewedUtc": "2026-12-27T05:12:25.856725+00:00",
+        "sourceLog": "outputs\\school-optics-export-review\\render-1080.log",
+        "freshProcessRetryNotices": 2,
+        "browserCrashes": [
+          {
+            "first": 45,
+            "last": 179,
+            "capturedCountAtFailure": 0,
+            "error": "Page crashed!",
+            "logLine": 117
+          },
+          {
+            "first": 1440,
+            "last": 1574,
+            "capturedCountAtFailure": 0,
+            "error": "Page crashed!",
+            "logLine": 3042
+          }
+        ],
+        "completedCaptureRanges": [
+          {
+            "first": 0,
+            "last": 44,
+            "frames": 45
+          },
+          {
+            "first": 45,
+            "last": 179,
+            "frames": 135
+          },
+          {
+            "first": 180,
+            "last": 344,
+            "frames": 165
+          },
+          {
+            "first": 345,
+            "last": 359,
+            "frames": 15
+          },
+          {
+            "first": 360,
+            "last": 434,
+            "frames": 75
+          },
+          {
+            "first": 435,
+            "last": 539,
+            "frames": 105
+          },
+          {
+            "first": 540,
+            "last": 704,
+            "frames": 165
+          },
+          {
+            "first": 705,
+            "last": 719,
+            "frames": 15
+          },
+          {
+            "first": 720,
+            "last": 899,
+            "frames": 180
+          },
+          {
+            "first": 900,
+            "last": 974,
+            "frames": 75
+          },
+          {
+            "first": 975,
+            "last": 1034,
+            "frames": 60
+          },
+          {
+            "first": 1035,
+            "last": 1079,
+            "frames": 45
+          },
+          {
+            "first": 1080,
+            "last": 1259,
+            "frames": 180
+          },
+          {
+            "first": 1260,
+            "last": 1274,
+            "frames": 15
+          },
+          {
+            "first": 1275,
+            "last": 1394,
+            "frames": 120
+          },
+          {
+            "first": 1395,
+            "last": 1439,
+            "frames": 45
+          },
+          {
+            "first": 1440,
+            "last": 1574,
+            "frames": 135
+          },
+          {
+            "first": 1575,
+            "last": 1619,
+            "frames": 45
+          },
+          {
+            "first": 1620,
+            "last": 1799,
+            "frames": 180
+          },
+          {
+            "first": 1800,
+            "last": 1814,
+            "frames": 15
+          },
+          {
+            "first": 1815,
+            "last": 1934,
+            "frames": 120
+          },
+          {
+            "first": 1935,
+            "last": 1979,
+            "frames": 45
+          },
+          {
+            "first": 1980,
+            "last": 2084,
+            "frames": 105
+          },
+          {
+            "first": 2085,
+            "last": 2159,
+            "frames": 75
+          },
+          {
+            "first": 2160,
+            "last": 2234,
+            "frames": 75
+          },
+          {
+            "first": 2235,
+            "last": 2339,
+            "frames": 105
+          },
+          {
+            "first": 2340,
+            "last": 2414,
+            "frames": 75
+          },
+          {
+            "first": 2415,
+            "last": 2519,
+            "frames": 105
+          },
+          {
+            "first": 2520,
+            "last": 2564,
+            "frames": 45
+          }
+        ],
+        "opticalCapacityRecords": 2475,
+        "nonzeroOverflowRecords": [],
+        "shaderErrorMatches": [],
+        "notes": "Browser cleanup target-close warnings are separate from capture failures. Each recorded page crash occurred before this attempt captured any frame. Completion, per-frame PNG headers, independent replay and bundle identity are checked separately."
+      },
+      "bootstrapReplayRecovery": {
+        "checkedUtc": "2026-12-27T05:28:11.129845+00:00",
+        "recordedError": "React520 during concurrent render bootstrap at first requested swing frame1575; no frame accepted from failed attempt.",
+        "officialErrorReference": "https://react.dev/errors/520",
+        "errorMeaning": "React reports that concurrent rendering encountered an error and it recovered by synchronously rendering the root. The production serializer did not expose the original cause.",
+        "firstFreshIndependentSession": [
+          {
+            "frame": 1575,
+            "maximum": 0
+          },
+          {
+            "frame": 1619,
+            "maximum": 0
+          },
+          {
+            "frame": 1620,
+            "maximum": 0
+          },
+          {
+            "frame": 1695,
+            "maximum": 0
+          },
+          {
+            "frame": 1799,
+            "maximum": 0
+          },
+          {
+            "frame": 1800,
+            "maximum": 0
+          },
+          {
+            "frame": 1814,
+            "maximum": 0
+          }
+        ],
+        "secondFreshIndependentSession": [
+          {
+            "frame": 1575,
+            "maximum": 0
+          },
+          {
+            "frame": 1619,
+            "maximum": 0
+          },
+          {
+            "frame": 1620,
+            "maximum": 0
+          },
+          {
+            "frame": 1695,
+            "maximum": 0
+          },
+          {
+            "frame": 1799,
+            "maximum": 0
+          },
+          {
+            "frame": 1800,
+            "maximum": 0
+          },
+          {
+            "frame": 1814,
+            "maximum": 0
+          }
+        ],
+        "bothSessionsPixelIdenticalToProduction": true,
+        "encodedReportIndependentlyAsserted": true,
+        "runtimeSourceChanged": false,
+        "originalFailureLog": "replay-initial-with-react520.log",
+        "limits": "The original underlying cause was not exposed and has not been reproduced. These controls validate the delivered pixels; they do not prove that the renderer can never encounter a bootstrap error.",
+        "controlBrowserPageCrashes": 1,
+        "controlReact520Occurrences": 0
+      }
+    }
+  },
+  "resolutionComparison": {
+    "samples": 99,
+    "sameFrameSets": true,
+    "drawingBuffers": [
+      [
+        2160,
+        3840
+      ],
+      [
+        1080,
+        1920
+      ]
+    ],
+    "maximumCameraDelta": 0.0,
+    "maximumProjectionDelta": 0.0,
+    "geometryCountDifferenceFrames": [],
+    "frames": [
+      {
+        "frame": 0,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 22,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 44,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 45,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 77,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 92,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 123,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 179,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 180,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 344,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 705,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 719,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 720,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 759,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 780,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 807,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 819,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 870,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 894,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 899,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 900,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 909,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 940,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 974,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 975,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 995,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1034,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1035,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1055,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1079,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1080,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1155,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1245,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1259,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1260,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1274,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1275,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1335,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1394,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1395,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1402,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1410,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1412,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1422,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1423,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1439,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1440,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1472,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1485,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1530,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1574,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1575,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1619,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1620,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1695,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1799,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1800,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1814,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1815,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1822,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1830,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1832,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1842,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1843,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1845,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1904,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1934,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1935,
+        "cameraMaximumDelta": 0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1979,
+        "cameraMaximumDelta": 0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 1980,
+        "cameraMaximumDelta": 0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2025,
+        "cameraMaximumDelta": 0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2057,
+        "cameraMaximumDelta": 0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2084,
+        "cameraMaximumDelta": 0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2085,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2159,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2160,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2234,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2235,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2325,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2339,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2340,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2385,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2400,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2408,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2413,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2414,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2415,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2416,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2420,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2425,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2460,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2504,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2519,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2520,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2535,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2550,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2560,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2563,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      },
+      {
+        "frame": 2564,
+        "cameraMaximumDelta": 0.0,
+        "projectionMaximumDelta": 0.0,
+        "geometryCountDifferences": {}
+      }
+    ],
+    "method": "Compare actual runtime camera/projection matrices and indexed/instance/vertex counts on matching global frames of both independently rendered resolutions. Dense assembly and terrain ray tests are separate; equal counts alone are not a full vertex-coordinate proof."
+  },
+  "clawdApexClearance": {
+    "method": "Independent CPU projection of the same elastic sole vertices and production camera/actor transforms at every in-shot ballistic apex. Includes actual scene scale and DGM; centre-in-frustum is not an occlusion claim. Four sampled poses also have separate actual-WebGL clearance proof.",
+    "rows": [
+      {
+        "kind": "gym",
+        "beat": 0.25,
+        "apexSeconds": 0.54,
+        "soleVertices": 48,
+        "metres": 0.179890499409914,
+        "pixels360": 7.61132219852229,
+        "pixels180": 3.805661099261145,
+        "projectedCentre": [
+          -0.7568066178436558,
+          0.116715680249921,
+          0.994933029605083
+        ],
+        "centreInFrame": true
+      },
+      {
+        "kind": "gym",
+        "beat": 1.3,
+        "apexSeconds": 1.59,
+        "soleVertices": 48,
+        "metres": 0.179890499409914,
+        "pixels360": 7.434830052392719,
+        "pixels180": 3.7174150261963597,
+        "projectedCentre": [
+          -0.5591008412184884,
+          0.11453972157544293,
+          0.9950652549890939
+        ],
+        "centreInFrame": true
+      },
+      {
+        "kind": "gym",
+        "beat": 2.32,
+        "apexSeconds": 2.61,
+        "soleVertices": 48,
+        "metres": 0.179890499409914,
+        "pixels360": 7.069433964473318,
+        "pixels180": 3.534716982236659,
+        "projectedCentre": [
+          -0.16119681099524458,
+          0.10322382894357784,
+          0.995344401902245
+        ],
+        "centreInFrame": true
+      },
+      {
+        "kind": "gym",
+        "beat": 3.35,
+        "apexSeconds": 3.64,
+        "soleVertices": 48,
+        "metres": 0.179890499409914,
+        "pixels360": 7.4175441246002025,
+        "pixels180": 3.7087720623001013,
+        "projectedCentre": [
+          0.32361813980200216,
+          0.07608872567850528,
+          0.995180491282986
+        ],
+        "centreInFrame": true
+      },
+      {
+        "kind": "gym",
+        "beat": 4.4,
+        "apexSeconds": 4.69,
+        "soleVertices": 48,
+        "metres": 0.179890499409914,
+        "pixels360": 7.724725294921109,
+        "pixels180": 3.8623626474605546,
+        "projectedCentre": [
+          0.7336997847891421,
+          0.05719637457632003,
+          0.9949691454784472
+        ],
+        "centreInFrame": true
+      },
+      {
+        "kind": "gym",
+        "beat": 5.4,
+        "apexSeconds": 5.69,
+        "soleVertices": 48,
+        "metres": 0.179890499409914,
+        "pixels360": 7.812523488926393,
+        "pixels180": 3.9062617444631966,
+        "projectedCentre": [
+          0.7396439550648793,
+          0.05572000899423869,
+          0.9949671931667916
+        ],
+        "centreInFrame": true
+      },
+      {
+        "kind": "drum",
+        "beat": 0.3,
+        "apexSeconds": 0.59,
+        "soleVertices": 48,
+        "metres": 0.22004353637703566,
+        "pixels360": 9.095556961324949,
+        "pixels180": 4.547778480662474,
+        "projectedCentre": [
+          0.44451916269424296,
+          0.2697673880520563,
+          0.9966609581530721
+        ],
+        "centreInFrame": true
+      },
+      {
+        "kind": "drum",
+        "beat": 0.9333333333333333,
+        "apexSeconds": 1.2233333333333334,
+        "soleVertices": 48,
+        "metres": 0.2183555021615362,
+        "pixels360": 8.935195811182037,
+        "pixels180": 4.467597905591019,
+        "projectedCentre": [
+          0.45930971226137113,
+          0.2789062446082295,
+          0.996550407413941
+        ],
+        "centreInFrame": true
+      },
+      {
+        "kind": "drum",
+        "beat": 1.6333333333333333,
+        "apexSeconds": 1.9233333333333333,
+        "soleVertices": 48,
+        "metres": 0.21928113552664996,
+        "pixels360": 9.01371651758069,
+        "pixels180": 4.506858258790345,
+        "projectedCentre": [
+          0.5994100978835739,
+          0.2962165571808688,
+          0.9962112962976468
+        ],
+        "centreInFrame": true
+      },
+      {
+        "kind": "drum",
+        "beat": 2.2666666666666666,
+        "apexSeconds": 2.5566666666666666,
+        "soleVertices": 48,
+        "metres": 0.2203232031484479,
+        "pixels360": 9.645273812075192,
+        "pixels180": 4.822636906037596,
+        "projectedCentre": [
+          0.5997683212997015,
+          0.3127618365924796,
+          0.9956235643082457
+        ],
+        "centreInFrame": true
+      },
+      {
+        "kind": "drum",
+        "beat": 2.933333333333333,
+        "apexSeconds": 3.223333333333333,
+        "soleVertices": 48,
+        "metres": 0.22007229104802128,
+        "pixels360": 10.24932657691263,
+        "pixels180": 5.124663288456315,
+        "projectedCentre": [
+          0.6873930831213396,
+          0.35085238790471873,
+          0.9950648520645514
+        ],
+        "centreInFrame": true
+      },
+      {
+        "kind": "drum",
+        "beat": 3.6333333333333333,
+        "apexSeconds": 3.9233333333333333,
+        "soleVertices": 48,
+        "metres": 0.21841042289624824,
+        "pixels360": 10.328369344955775,
+        "pixels180": 5.164184672477887,
+        "projectedCentre": [
+          0.9087437113561863,
+          0.4006079434359517,
+          0.9949579328723194
+        ],
+        "centreInFrame": true
+      }
+    ]
+  },
+  "clawdApexVisualReview": {
+    "reviewedUtc": "2026-12-27T04:38:27.176172+00:00",
+    "sourceVideo": "renders/school-movie-full-4k-optics.mp4",
+    "sourceSha256": "e3f52ecd306a2b4296e652487f7b2cba1414913fded83083f42aed840f5eee61",
+    "previewSize": [
+      360,
+      640
+    ],
+    "actualEncodedFrames": [
+      1411,
+      1443,
+      1473,
+      1504,
+      1536,
+      1566,
+      1833,
+      1852,
+      1873,
+      1892,
+      1912,
+      1933
+    ],
+    "allTwelveApexesInspected": true,
+    "floorClearanceVisuallyPresent": true,
+    "note": "All six gym and six yard apex frames show separation from floor/paving and floor shadow. In the final yard apex, Clawd is partly cropped at the right edge during the foreground dolly-in; visible feet still clear paving. These are rendered apex stills, supplemented by independently reviewed moving gym/yard previews."
+  },
+  "clawdRenderedMobileProof": {
+    "passed": true,
+    "airborneClearance": [
+      {
+        "id": "ClawdGymMobile",
+        "kind": "gym",
+        "frame": 15,
+        "minimumMetres": 0.17204249457120896,
+        "minimumPixels": 7.254023160230529,
+        "soles": 48
+      },
+      {
+        "id": "ClawdGymMobile",
+        "kind": "gym",
+        "frame": 17,
+        "minimumMetres": 0.17640249457120893,
+        "minimumPixels": 7.472708894082131,
+        "soles": 48
+      },
+      {
+        "id": "ClawdDrumMobile",
+        "kind": "drum",
+        "frame": 15,
+        "minimumMetres": 0.18005729153654393,
+        "minimumPixels": 7.460459065908633,
+        "soles": 48
+      },
+      {
+        "id": "ClawdDrumMobile",
+        "kind": "drum",
+        "frame": 17,
+        "minimumMetres": 0.2171376966814531,
+        "minimumPixels": 8.991678029421282,
+        "soles": 48
+      }
+    ],
+    "frames": [
+      {
+        "scene": "ClawdGymMobile",
+        "frame": 7,
+        "phase": "shared ground compression",
+        "measurements": [
+          {
+            "displayWidth": 360,
+            "control": {
+              "box": [
+                7,
+                275,
+                69,
+                315
+              ],
+              "width": 62,
+              "height": 40,
+              "pixels": 1767
+            },
+            "elastic": {
+              "box": [
+                3,
+                283,
+                73,
+                315
+              ],
+              "width": 70,
+              "height": 32,
+              "pixels": 1575
+            },
+            "widthChange": 8,
+            "heightChange": -8,
+            "aspectRatioChange": 0.7085714285714285,
+            "passed": true
+          },
+          {
+            "displayWidth": 180,
+            "control": {
+              "box": [
+                4,
+                137,
+                35,
+                158
+              ],
+              "width": 31,
+              "height": 21,
+              "pixels": 447
+            },
+            "elastic": {
+              "box": [
+                1,
+                141,
+                36,
+                158
+              ],
+              "width": 35,
+              "height": 17,
+              "pixels": 393
+            },
+            "widthChange": 4,
+            "heightChange": -4,
+            "aspectRatioChange": 0.7170068027210885,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "scene": "ClawdGymMobile",
+        "frame": 15,
+        "phase": "airborne",
+        "measurements": [
+          {
+            "displayWidth": 360,
+            "control": {
+              "box": [
+                24,
+                258,
+                64,
+                300
+              ],
+              "width": 40,
+              "height": 42,
+              "pixels": 1437
+            },
+            "elastic": {
+              "box": [
+                26,
+                260,
+                62,
+                311
+              ],
+              "width": 36,
+              "height": 51,
+              "pixels": 1585
+            },
+            "widthChange": -4,
+            "heightChange": 9,
+            "aspectRatioChange": 1.3492063492063493,
+            "passed": true
+          },
+          {
+            "displayWidth": 180,
+            "control": {
+              "box": [
+                12,
+                129,
+                32,
+                150
+              ],
+              "width": 20,
+              "height": 21,
+              "pixels": 362
+            },
+            "elastic": {
+              "box": [
+                13,
+                130,
+                31,
+                155
+              ],
+              "width": 18,
+              "height": 25,
+              "pixels": 394
+            },
+            "widthChange": -2,
+            "heightChange": 4,
+            "aspectRatioChange": 1.3227513227513226,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "scene": "ClawdGymMobile",
+        "frame": 17,
+        "phase": "airborne",
+        "measurements": [
+          {
+            "displayWidth": 360,
+            "control": {
+              "box": [
+                33,
+                258,
+                58,
+                300
+              ],
+              "width": 25,
+              "height": 42,
+              "pixels": 979
+            },
+            "elastic": {
+              "box": [
+                33,
+                260,
+                57,
+                311
+              ],
+              "width": 24,
+              "height": 51,
+              "pixels": 1078
+            },
+            "widthChange": -1,
+            "heightChange": 9,
+            "aspectRatioChange": 1.2648809523809523,
+            "passed": true
+          },
+          {
+            "displayWidth": 180,
+            "control": {
+              "box": [
+                16,
+                129,
+                29,
+                150
+              ],
+              "width": 13,
+              "height": 21,
+              "pixels": 246
+            },
+            "elastic": {
+              "box": [
+                17,
+                130,
+                28,
+                155
+              ],
+              "width": 11,
+              "height": 25,
+              "pixels": 267
+            },
+            "widthChange": -2,
+            "heightChange": 4,
+            "aspectRatioChange": 1.406926406926407,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "scene": "ClawdGymMobile",
+        "frame": 27,
+        "phase": "shared ground compression",
+        "measurements": [
+          {
+            "displayWidth": 360,
+            "control": {
+              "box": [
+                18,
+                276,
+                82,
+                319
+              ],
+              "width": 64,
+              "height": 43,
+              "pixels": 1743
+            },
+            "elastic": {
+              "box": [
+                14,
+                284,
+                86,
+                319
+              ],
+              "width": 72,
+              "height": 35,
+              "pixels": 1595
+            },
+            "widthChange": 8,
+            "heightChange": -8,
+            "aspectRatioChange": 0.7235142118863049,
+            "passed": true
+          },
+          {
+            "displayWidth": 180,
+            "control": {
+              "box": [
+                9,
+                138,
+                41,
+                160
+              ],
+              "width": 32,
+              "height": 22,
+              "pixels": 451
+            },
+            "elastic": {
+              "box": [
+                7,
+                142,
+                43,
+                160
+              ],
+              "width": 36,
+              "height": 18,
+              "pixels": 394
+            },
+            "widthChange": 4,
+            "heightChange": -4,
+            "aspectRatioChange": 0.7272727272727273,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "scene": "ClawdGymMobile",
+        "frame": 28,
+        "phase": "shared ground compression",
+        "measurements": [
+          {
+            "displayWidth": 360,
+            "control": {
+              "box": [
+                19,
+                276,
+                83,
+                320
+              ],
+              "width": 64,
+              "height": 44,
+              "pixels": 1775
+            },
+            "elastic": {
+              "box": [
+                14,
+                284,
+                87,
+                320
+              ],
+              "width": 73,
+              "height": 36,
+              "pixels": 1605
+            },
+            "widthChange": 9,
+            "heightChange": -8,
+            "aspectRatioChange": 0.7173100871731009,
+            "passed": true
+          },
+          {
+            "displayWidth": 180,
+            "control": {
+              "box": [
+                9,
+                138,
+                41,
+                160
+              ],
+              "width": 32,
+              "height": 22,
+              "pixels": 439
+            },
+            "elastic": {
+              "box": [
+                7,
+                142,
+                43,
+                160
+              ],
+              "width": 36,
+              "height": 18,
+              "pixels": 397
+            },
+            "widthChange": 4,
+            "heightChange": -4,
+            "aspectRatioChange": 0.7272727272727273,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "scene": "ClawdDrumMobile",
+        "frame": 7,
+        "phase": "shared ground compression",
+        "measurements": [
+          {
+            "displayWidth": 360,
+            "control": {
+              "box": [
+                246,
+                231,
+                293,
+                263
+              ],
+              "width": 47,
+              "height": 32,
+              "pixels": 1114
+            },
+            "elastic": {
+              "box": [
+                244,
+                236,
+                296,
+                263
+              ],
+              "width": 52,
+              "height": 27,
+              "pixels": 997
+            },
+            "widthChange": 5,
+            "heightChange": -5,
+            "aspectRatioChange": 0.7626201923076924,
+            "passed": true
+          },
+          {
+            "displayWidth": 180,
+            "control": {
+              "box": [
+                123,
+                116,
+                147,
+                131
+              ],
+              "width": 24,
+              "height": 15,
+              "pixels": 269
+            },
+            "elastic": {
+              "box": [
+                122,
+                118,
+                148,
+                131
+              ],
+              "width": 26,
+              "height": 13,
+              "pixels": 255
+            },
+            "widthChange": 2,
+            "heightChange": -2,
+            "aspectRatioChange": 0.8,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "scene": "ClawdDrumMobile",
+        "frame": 15,
+        "phase": "airborne",
+        "measurements": [
+          {
+            "displayWidth": 360,
+            "control": {
+              "box": [
+                245,
+                216,
+                283,
+                248
+              ],
+              "width": 38,
+              "height": 32,
+              "pixels": 999
+            },
+            "elastic": {
+              "box": [
+                246,
+                218,
+                281,
+                256
+              ],
+              "width": 35,
+              "height": 38,
+              "pixels": 1105
+            },
+            "widthChange": -3,
+            "heightChange": 6,
+            "aspectRatioChange": 1.2892857142857144,
+            "passed": true
+          },
+          {
+            "displayWidth": 180,
+            "control": {
+              "box": [
+                122,
+                108,
+                142,
+                124
+              ],
+              "width": 20,
+              "height": 16,
+              "pixels": 245
+            },
+            "elastic": {
+              "box": [
+                123,
+                109,
+                141,
+                128
+              ],
+              "width": 18,
+              "height": 19,
+              "pixels": 278
+            },
+            "widthChange": -2,
+            "heightChange": 3,
+            "aspectRatioChange": 1.3194444444444444,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "scene": "ClawdDrumMobile",
+        "frame": 17,
+        "phase": "airborne",
+        "measurements": [
+          {
+            "displayWidth": 360,
+            "control": {
+              "box": [
+                249,
+                214,
+                275,
+                246
+              ],
+              "width": 26,
+              "height": 32,
+              "pixels": 750
+            },
+            "elastic": {
+              "box": [
+                250,
+                216,
+                273,
+                255
+              ],
+              "width": 23,
+              "height": 39,
+              "pixels": 812
+            },
+            "widthChange": -3,
+            "heightChange": 7,
+            "aspectRatioChange": 1.3777173913043477,
+            "passed": true
+          },
+          {
+            "displayWidth": 180,
+            "control": {
+              "box": [
+                124,
+                107,
+                137,
+                123
+              ],
+              "width": 13,
+              "height": 16,
+              "pixels": 192
+            },
+            "elastic": {
+              "box": [
+                125,
+                108,
+                137,
+                127
+              ],
+              "width": 12,
+              "height": 19,
+              "pixels": 208
+            },
+            "widthChange": -1,
+            "heightChange": 3,
+            "aspectRatioChange": 1.2864583333333333,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "scene": "ClawdDrumMobile",
+        "frame": 27,
+        "phase": "shared ground compression",
+        "measurements": [
+          {
+            "displayWidth": 360,
+            "control": {
+              "box": [
+                235,
+                231,
+                271,
+                264
+              ],
+              "width": 36,
+              "height": 33,
+              "pixels": 999
+            },
+            "elastic": {
+              "box": [
+                233,
+                237,
+                274,
+                264
+              ],
+              "width": 41,
+              "height": 27,
+              "pixels": 889
+            },
+            "widthChange": 5,
+            "heightChange": -6,
+            "aspectRatioChange": 0.7184035476718404,
+            "passed": true
+          },
+          {
+            "displayWidth": 180,
+            "control": {
+              "box": [
+                117,
+                115,
+                136,
+                132
+              ],
+              "width": 19,
+              "height": 17,
+              "pixels": 249
+            },
+            "elastic": {
+              "box": [
+                116,
+                119,
+                137,
+                132
+              ],
+              "width": 21,
+              "height": 13,
+              "pixels": 217
+            },
+            "widthChange": 2,
+            "heightChange": -4,
+            "aspectRatioChange": 0.6918767507002801,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "scene": "ClawdDrumMobile",
+        "frame": 28,
+        "phase": "shared ground compression",
+        "measurements": [
+          {
+            "displayWidth": 360,
+            "control": {
+              "box": [
+                235,
+                230,
+                271,
+                264
+              ],
+              "width": 36,
+              "height": 34,
+              "pixels": 1003
+            },
+            "elastic": {
+              "box": [
+                233,
+                237,
+                274,
+                264
+              ],
+              "width": 41,
+              "height": 27,
+              "pixels": 893
+            },
+            "widthChange": 5,
+            "heightChange": -7,
+            "aspectRatioChange": 0.6972740315638452,
+            "passed": true
+          },
+          {
+            "displayWidth": 180,
+            "control": {
+              "box": [
+                118,
+                115,
+                136,
+                132
+              ],
+              "width": 18,
+              "height": 17,
+              "pixels": 249
+            },
+            "elastic": {
+              "box": [
+                116,
+                119,
+                137,
+                132
+              ],
+              "width": 21,
+              "height": 13,
+              "pixels": 218
+            },
+            "widthChange": 3,
+            "heightChange": -4,
+            "aspectRatioChange": 0.6554621848739496,
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "method": "Actual 360x640 antialiased shared-model silhouettes at the original gym/drum cameras and poses, compared with same-frame undeformed controls; repeated after Lanczos reduction to 180x320. This verifies screen-pixel shape change, not surrounding-scene contrast. Grounded and airborne changes must both clear fixed pixel thresholds.",
+    "sourceSha256": {
+      "src/characters/Clawd.tsx": "e1e95e39c4e834ad4b38611efdbc488b3dd11f8468b8a9f0053d6b5db54cfae1",
+      "src/characters/clawdBounce.ts": "29fdbf3d940ec0589538836e6b0404d85cba6957b6f3b87e9f91d380afcf6a94",
+      "src/characters/clawdHop.ts": "9cdc7ac0d38c48a68601e3f41b25de9aed14d1c8c09fea1e2e763d51118714ba",
+      "tests/fixtures/ClawdMobileScene.tsx": "25861b805942326ccceff9c07d31e25bcf1e73f8c7606743e5fcdc6913e24c75",
+      "scripts/check-clawd-mobile.py": "1c14ec124b9e84f42256f80adccee63abc6585defc70b38d114cc518b64c1cc8"
+    }
+  },
+  "opticalCapacity": {
+    "capacity": 16,
+    "colorAttachmentMiB": 288,
+    "aquariumFrames": 270,
+    "aquariumOverflowTexels": 0,
+    "fixtureSamples": [
+      {
+        "frame": 0,
+        "clear": [
+          61,
+          61,
+          61
+        ],
+        "single": [
+          12,
+          31,
+          56
+        ],
+        "stack": [
+          2,
+          16,
+          51
+        ],
+        "opaque": [
+          0,
+          0,
+          0
+        ],
+        "abovePane": [
+          61,
+          61,
+          61
+        ]
+      },
+      {
+        "frame": 1,
+        "clear": [
+          61,
+          61,
+          61
+        ],
+        "single": [
+          12,
+          31,
+          56
+        ],
+        "stack": [
+          2,
+          16,
+          51
+        ],
+        "opaque": [
+          0,
+          0,
+          0
+        ],
+        "abovePane": [
+          61,
+          61,
+          61
+        ]
+      },
+      {
+        "frame": 3,
+        "clear": [
+          61,
+          61,
+          61
+        ],
+        "single": [
+          12,
+          31,
+          56
+        ],
+        "stack": [
+          0,
+          0,
+          28
+        ],
+        "opaque": [
+          0,
+          0,
+          0
+        ],
+        "abovePane": [
+          61,
+          61,
+          61
+        ]
+      },
+      {
+        "frame": 4,
+        "clear": [
+          57,
+          57,
+          57
+        ],
+        "single": [
+          57,
+          57,
+          57
+        ],
+        "stack": [
+          57,
+          57,
+          57
+        ],
+        "opaque": [
+          57,
+          57,
+          57
+        ],
+        "abovePane": [
+          57,
+          57,
+          57
+        ]
+      },
+      {
+        "frame": 5,
+        "clear": [
+          61,
+          61,
+          61
+        ],
+        "single": [
+          12,
+          31,
+          56
+        ],
+        "stack": [
+          2,
+          16,
+          51
+        ],
+        "opaque": [
+          0,
+          0,
+          0
+        ],
+        "abovePane": [
+          61,
+          61,
+          61
+        ]
+      }
+    ],
+    "seventeenthLayerRejected": true,
+    "sameStateFrame0And5Identical": true,
+    "freshSunIdentical": true,
+    "nativeCompatibility": {
+      "method": "Native 2160x3840 pixel comparison after increasing supported optical layers from eight to sixteen. Completed old chunks had zero overflow on every captured frame. Extra layers must remain identity energy.",
+      "frames": [
+        {
+          "frame": 0,
+          "maxError": 0,
+          "meanError": 0.0,
+          "pixelsDifferent": 0,
+          "identical": true
+        },
+        {
+          "frame": 22,
+          "maxError": 0,
+          "meanError": 0.0,
+          "pixelsDifferent": 0,
+          "identical": true
+        },
+        {
+          "frame": 44,
+          "maxError": 0,
+          "meanError": 0.0,
+          "pixelsDifferent": 0,
+          "identical": true
+        },
+        {
+          "frame": 45,
+          "maxError": 0,
+          "meanError": 0.0,
+          "pixelsDifferent": 0,
+          "identical": true
+        },
+        {
+          "frame": 77,
+          "maxError": 0,
+          "meanError": 0.0,
+          "pixelsDifferent": 0,
+          "identical": true
+        },
+        {
+          "frame": 179,
+          "maxError": 0,
+          "meanError": 0.0,
+          "pixelsDifferent": 0,
+          "identical": true
+        },
+        {
+          "frame": 180,
+          "maxError": 0,
+          "meanError": 0.0,
+          "pixelsDifferent": 0,
+          "identical": true
+        },
+        {
+          "frame": 235,
+          "maxError": 0,
+          "meanError": 0.0,
+          "pixelsDifferent": 0,
+          "identical": true
+        },
+        {
+          "frame": 315,
+          "maxError": 0,
+          "meanError": 0.0,
+          "pixelsDifferent": 0,
+          "identical": true
+        },
+        {
+          "frame": 344,
+          "maxError": 0,
+          "meanError": 0.0,
+          "pixelsDifferent": 0,
+          "identical": true
+        },
+        {
+          "frame": 345,
+          "maxError": 0,
+          "meanError": 0.0,
+          "pixelsDifferent": 0,
+          "identical": true
+        },
+        {
+          "frame": 359,
+          "maxError": 0,
+          "meanError": 0.0,
+          "pixelsDifferent": 0,
+          "identical": true
+        },
+        {
+          "frame": 360,
+          "maxError": 0,
+          "meanError": 0.0,
+          "pixelsDifferent": 0,
+          "identical": true
+        },
+        {
+          "frame": 374,
+          "maxError": 0,
+          "meanError": 0.0,
+          "pixelsDifferent": 0,
+          "identical": true
+        },
+        {
+          "frame": 420,
+          "maxError": 0,
+          "meanError": 0.0,
+          "pixelsDifferent": 0,
+          "identical": true
+        },
+        {
+          "frame": 435,
+          "maxError": 0,
+          "meanError": 0.0,
+          "pixelsDifferent": 0,
+          "identical": true
+        },
+        {
+          "frame": 480,
+          "maxError": 0,
+          "meanError": 0.0,
+          "pixelsDifferent": 0,
+          "identical": true
+        },
+        {
+          "frame": 539,
+          "maxError": 0,
+          "meanError": 0.0,
+          "pixelsDifferent": 0,
+          "identical": true
+        }
+      ]
+    },
+    "testsPassed": 423,
+    "testsFailed": 0,
+    "lintPassed": true,
+    "sourceSha256": {
+      "src/neighborhood/ArchitecturalLightTransport.ts": "be82d7932ea33c33a7dbe0ee32e2a5f0477cbeade980ef19febb60d885f1ee89",
+      "src/neighborhood/architecturalOptics.ts": "4069d3a9785d4916f948814792b1b95b2e833487cf43173b52bc157cc2fe71b5",
+      "tests/fixtures/ArchitecturalOpticsScene.tsx": "bccb64d87d29d0879861da860c7cc68192ad6a898183ce42ccbf756d88f469d5"
+    }
+  },
+  "regressions": {
+    "nodePass": 424,
+    "nodeFail": 0,
+    "nodeSkipped": 0,
+    "pythonPass": 8,
+    "lintPassed": true,
+    "publicationPassed": true,
+    "publicationCandidates": 656,
+    "runtimeFreezeUnchanged": true,
+    "nodeCommand": "Node24 --no-opt --test --test-concurrency=2 tests/*.test.ts",
+    "logs": [
+      "tests-release.log",
+      "python-tests.log",
+      "lint-release.log",
+      "publication-release.log"
+    ],
+    "finishedUtc": "2026-12-27T04:23:14.477417+00:00",
+    "publicationCheckedUtc": "2026-12-27T05:33:30.995793+00:00"
+  },
+  "promotion": {
+    "promotedUtc": "2026-12-27T05:32:57.242520+00:00",
+    "bothAcceptedBeforePromotion": true,
+    "outputs": [
+      {
+        "quality": "4k",
+        "validatedSource": "renders\\school-movie-full-4k-optics.mp4",
+        "canonicalFile": "renders\\school-movie-full-4k.mp4",
+        "canonicalSha256": "e3f52ecd306a2b4296e652487f7b2cba1414913fded83083f42aed840f5eee61",
+        "previousFile": "renders\\archive\\pre-optics-2026-12-27\\school-movie-full-4k.mp4",
+        "previousSha256": "5770878ead0e2d6ca7b020c29b4acc58a43c8720b8a0b9266b09d874bd29afe7",
+        "metadataCopied": true
+      },
+      {
+        "quality": "1080",
+        "validatedSource": "renders\\school-movie-full-1080p-optics.mp4",
+        "canonicalFile": "renders\\school-movie-full.mp4",
+        "canonicalSha256": "4cbf4f5e016030fe8534111ef0eba5c1dedac43dbff57331de1bdc6d98cf2f54",
+        "previousFile": "renders\\archive\\pre-optics-2026-12-27\\school-movie-full.mp4",
+        "previousSha256": "afcb44adad05dac957fe0db96b4e02cb293df69bd6919fb01b750c237e49c4b9",
+        "metadataCopied": true
+      }
+    ]
+  },
+  "scopeAndLimits": [
+    "Native replay is pixel comparison at each output resolution; temporal screening analyzes every encoded frame at270x480 and native crops are reviewed separately. This does not certify every possible subpixel shimmer.",
+    "Optical transport uses rasterized direct-sun depth layers and local HDR reflections. It is not full path tracing, indirect GI or caustics.",
+    "Dense fleet seam and terrain probes, finite/index/instance audits and camera comparisons support the inspected geometry. The imagery-derived alignment is not a ground survey and the outer500m neighborhood is not completely reconstructed.",
+    "Audio source/mix/gaps are checked programmatically; no subjective-listening claim is made."
+  ],
+  "guidance": {
+    "RemotionFlickering": "https://www.remotion.dev/docs/flickering",
+    "RemotionThreeCanvas": "https://www.remotion.dev/docs/three-canvas",
+    "ThreeShadows": "https://threejs.org/manual/pages/shadows.html",
+    "OpenGLTransparency": "https://wikis.khronos.org/opengl/Transparency_Sorting",
+    "NvidiaDepthPeeling": "https://developer.download.nvidia.com/assets/gamedev/docs/order_independent_transparency.pdf"
+  }
+}

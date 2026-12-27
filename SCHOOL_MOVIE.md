@@ -1,14 +1,17 @@
 # School short film
 
-The current validated native UHD export is **85.5 seconds** (2565 frames,
-**2160 × 3840**, 30 fps):
-[school-movie-full-4k-optics.mp4](renders/school-movie-full-4k-optics.mp4).
-It includes shared Clawd squash/stretch with adequate scaled-foot clearance,
+Both validated exports are **85.5 seconds**, 30 fps, with 2565 frames:
+
+- [Portrait UHD, 2160 × 3840](renders/school-movie-full-4k.mp4)
+- [Native 1080p, 1080 × 1920](renders/school-movie-full.mp4)
+
+Both include shared Clawd squash/stretch with adequate scaled-foot clearance,
 architectural/stationary optics, continuous departure/outro walking, sealed
-fleet joins and the corrected Am Gastronom road surface. The native 1080p refresh
-is currently rendering; the preceding canonical movies are preserved pending
-both new deliveries' review. See
-[the current review](SCHOOL_MOVIE_OPTICAL_REVIEW_2026-12-27.md),
+fleet joins and the corrected Am Gastronom road surface. Their native replay,
+reflection, temporal, focus, geometry and soundtrack checks passed. The previous
+canonical deliveries are preserved in `renders/archive/pre-optics-2026-12-27/`.
+See [the current review](SCHOOL_MOVIE_OPTICAL_REVIEW_2026-12-27.md),
+[the machine-readable evidence](reports/school-optics-export-2026-12-27.json),
 [CLAWD_BOUNCE.md](CLAWD_BOUNCE.md) and
 [ARCHITECTURAL_OPTICS.md](ARCHITECTURAL_OPTICS.md), including the
 `--architectural-optics` chunk-export flag and separate cache policy.

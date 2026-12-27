@@ -5,7 +5,9 @@ The accepted UHD delivery is
 **2160 × 3840, 30 fps, 85.5 seconds, 2565 frames**, H.264 with stereo AAC.
 The drawing buffer is native UHD. SHA-256:
 `e3f52ecd306a2b4296e652487f7b2cba1414913fded83083f42aed840f5eee61`.
-Runtime source is commit `1ecdf74`; the native 1080 × 1920 refresh is in progress.
+Runtime source is commit `1ecdf74`. The separately rendered native 1080 × 1920
+delivery also passed review. Both canonical movie names now contain these
+validated exports; their preceding deliveries and metadata are archived.
 
 ## Optical and animation corrections
 
@@ -77,10 +79,62 @@ The actual emitted-road test has zero lawn overlaps at 11,670 sampled points;
 the original-lawn control exposes 4,300 overlaps. Imagery registration and source
 terrain remain unchanged.
 
+## Native 1080p and resolution comparison
+
+The accepted [1080p movie](renders/school-movie-full.mp4) is 1080 × 1920,
+30 fps, 85.5 seconds, independently captured at its native drawing-buffer size.
+SHA-256: `4cbf4f5e016030fe8534111ef0eba5c1dedac43dbff57331de1bdc6d98cf2f54`.
+
+- 110/111 native replay samples are pixel-identical; maximum channel
+  difference 6.
+- 30/30 continuous reflection frames match production, with the separate
+  sparse-history test passing.
+- All 2565 frame-cache images have the correct dimensions and contiguous ranges;
+  all 130 frozen runtime files match the production bundle.
+- 99 runtime geometry observations have no index, finite-position or buffer-size errors.
+  The 99 matching UHD/1080p observations have identical camera and projection
+  matrices and no mesh/geometry/vertex/index/instance count differences.
+- All 2565 encoded frames were screened: no exact duplicates or motion-spike
+  candidates. All 24 raw flicker triplets were reviewed individually, with zero
+  unexplained candidates. Reprojection/masks support those judgments; the three
+  inserted-flash controls remain detected.
+- All 270 native aquarium frames were measured, with 103 eligible label patches;
+  the independently recomputed source focus/lens states match exactly.
+- The soundtrack correlation is 0.999486, SNR 29.88 dB and peak
+  0.603. No unexpected 10 ms silent windows or failed audio joins.
+
+The one non-identical replay sample is frame 92: two adjacent pixels on a bending
+crow-wing edge differ by at most 6/255; all other pixels match. At both 360 px and
+180 px preview widths this becomes a one-level difference at a single pixel.
+The native crop and mobile overview were inspected individually, with no visible
+flash. This bounded difference is reported explicitly rather than calling all
+111 samples identical.
+
+Two headless browser startup crashes occurred before either failed attempt
+captured a frame. Fresh-process retries completed both ranges; all final cache,
+replay and shader/capacity checks passed. Cleanup target-close warnings are
+recorded separately. No partial failed capture was accepted as a delivery.
+
+One independent replay startup also reported
+[React520](https://react.dev/errors/520) at the first requested swing frame, before
+capturing an image. The error stopped that run. Two fresh independent sessions
+then produced seven pixel-identical production comparisons each, without the
+error recurring. React's production error serializer did not expose the original
+underlying cause. These controls validate the delivered pixels; they do not prove
+that the renderer can never encounter a bootstrap error. Runtime source was not
+changed during this investigation. An extra control attempt also had a browser
+page crash before producing an image; a fresh control process then completed.
+
+The [combined release evidence](reports/school-optics-export-2026-12-27.json)
+records both hashes, native replay/geometry summaries, complete candidate and
+audio-join results, capture recovery, source freeze and canonical/archive
+promotion. Detailed per-frame artifacts remain in each resolution's local
+`outputs/school-optics-export-review/` directory.
+
 ## Scope and reproducibility
 
-The 15-shot overview, all eight candidate-triplet sheets, native crops, focus
-progression and mobile motion previews were judged individually. This combines
+The 15-shot overviews, all eight UHD and four 1080p candidate-triplet sheets,
+native crops, focus progression and mobile motion previews were judged individually. This combines
 native pixel replay with a 270 × 480 encoded temporal screen; it does not certify
 every possible subpixel shimmer. The optical mode is rasterized direct sunlight
 and local reflections, with no full path tracing, indirect GI or caustics. The
@@ -101,4 +155,6 @@ npm run render:chunks -- --composition HalleSchoolMovieFull --width 2160 --heigh
 For a changed shot, pass its affected six-second chunk indices with `--changed`.
 The `none` form above resumes the frozen, verified cache.
 
-The native 1080p delivery and its independent QA will be added when complete.
+The equivalent 1080p command uses `--width 1080 --height 1920` and
+`--output renders/school-movie-full-1080p-optics.mp4`. The reviewed source files
+also remain available under their explicit `*-optics.mp4` names.

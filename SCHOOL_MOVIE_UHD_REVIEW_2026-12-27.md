@@ -1,6 +1,10 @@
 # School movie — native portrait UHD review, 27 December 2026
 
-The refreshed export is [school-movie-full-4k.mp4](renders/school-movie-full-4k.mp4):
+This historical pre-optics review refers to the preserved
+[school-movie-full-4k.mp4](renders/archive/pre-optics-2026-12-27/school-movie-full-4k.mp4).
+The newer canonical delivery is documented in
+[the optical-mode review](SCHOOL_MOVIE_OPTICAL_REVIEW_2026-12-27.md).
+The archived movie is:
 **2160 × 3840, 30 fps, 85.5 seconds, 2565 frames**, H.264 with stereo AAC.
 The WebGL drawing buffer is native UHD; this is not an enlarged 1080p encode.
 

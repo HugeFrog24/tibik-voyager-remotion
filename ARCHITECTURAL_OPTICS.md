@@ -5,10 +5,12 @@ physical transmissive building panes and stationary glass, existing opaque
 stationary shadow casters, and local reflections on glass and metallic panels.
 It is included in the validated 85.5-second
 [optical-mode UHD export](renders/school-movie-full-4k-optics.mp4).
-The native 1080p refresh is in progress. See
+The separately rendered [native 1080p export](renders/school-movie-full.mp4)
+also passed its own pixel replay and reflection checks. See
 [the current review](SCHOOL_MOVIE_OPTICAL_REVIEW_2026-12-27.md).
 The preceding standard-mode export documented in
-SCHOOL_MOVIE_UHD_REVIEW_2026-12-27.md and its caches remain preserved.
+SCHOOL_MOVIE_UHD_REVIEW_2026-12-27.md is archived under
+`renders/archive/pre-optics-2026-12-27/`; its caches remain preserved.
 
 ## Rendering policy
 
@@ -42,19 +44,21 @@ as physical volumes. The full inventory is in OPTICAL_SURFACES.md.
 ## Verification
 
 `npm run test:architectural-optics` compares 30 continuous entrance frames with a
-sparse seek history, using the bundled browser. The [release proof](reports/architectural-optics-2026-12-27.json) uses 540×960;
-the endpoint PNGs match exactly. Native UHD, classroom, Aula, gym and aquarium
-spot checks complement the history test. The final native 2160×3840 probe has
-valid indices, finite positions and zero runtime geometry errors across 11.20
-million vertices and 14.55 million indices. This is not a full new movie render.
+sparse seek history, using the bundled browser. The initial
+[pilot proof](reports/architectural-optics-2026-12-27.json) used 540×960 and eight
+layers; it is retained as historical evidence. The completed UHD movie now has
+111 independent native pixel comparisons, 30 production/reflection comparisons
+and 99 runtime geometry observations. The latter cover finite positions, valid
+indices and native 2160×3840 buffers, including a scene with 11.20 million vertices
+and 14.55 million indices. See the current full-movie review linked above.
 
 The controlled 640×480 linear-output fixture checks clear light, one and two
 panes, an opaque front-facing blocker, a receiver above the pane, a closed-volume
-entry, changing sunlight and a nine-pane overflow. The single/double samples are
-RGB (12,31,56)/(2,16,51), against clear (61,61,61); the opaque control is black.
-Repeating the baseline and changing seek history preserve the PNG pixels. The
-ninth-layer control is detected and its capture rejected. Unit tests also cover
-independent CPU ray intersections, topology and React hook replacement.
+entry and changing sunlight. The single/double samples are RGB (12,31,56)/(2,16,51),
+against clear (61,61,61); the opaque control is black. Repeating the baseline and
+changing seek history preserve the PNG pixels. The current sixteen-layer fixture
+supports nine panes and rejects the seventeen-layer overflow control. Unit tests
+also cover independent CPU ray intersections, topology and React hook replacement.
 
 The first production optical export exposed a capacity limit that the sparse
 pilot views had missed: the aquarium's light frustum includes stacked building
@@ -76,7 +80,7 @@ footage. The initial optical export needs new-mode chunks; later small changes
 can again refresh only explicitly selected chunks. No existing completed render
 progress is discarded.
 
-Example for a separate, reviewable next export:
+Example for the optical-mode export:
 
 ```powershell
 npm run render:chunks -- --composition HalleSchoolMovieFull --width 2160 --height 3840 --gl angle --concurrency 1 --capture-frames --architectural-optics --output renders/school-movie-full-4k-optics.mp4
@@ -106,5 +110,5 @@ the project-specific tests supply its validation.
 This renderer still uses raster shadow maps, thin-slab parallel transmission and
 a local cubemap approximation. It is not RTX/path tracing, refractive caustics,
 multi-bounce global illumination or per-pane parallax. Depth-layer resolution and
-the finite layer budget remain limits. Do not equate this pilot with a complete
+the finite layer budget remain limits. Do not equate this implementation with a complete
 physical simulation of all interiors or every reflective object in the city.
