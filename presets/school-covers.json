@@ -1,0 +1,12 @@
+{
+  "selected": "HalleSchoolCoverYellowCollage",
+  "covers": [
+    { "id": "HalleSchoolCoverFacade", "name": "facade" },
+    { "id": "HalleSchoolCoverMap", "name": "map" },
+    { "id": "HalleSchoolCoverPortrait", "name": "portrait" },
+    { "id": "HalleSchoolCoverCollage", "name": "collage" },
+    { "id": "HalleSchoolCoverRemix", "name": "remix" },
+    { "id": "HalleSchoolCoverYellowCollage", "name": "yellow-collage" },
+    { "id": "HalleSchoolCoverPhotoPrints", "name": "photo-prints" }
+  ]
+}

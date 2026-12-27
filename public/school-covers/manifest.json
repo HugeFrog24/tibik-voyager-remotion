@@ -1,0 +1,119 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "frame": 0,
+  "frogPose": "wave",
+  "frogTimeSeconds": 1.8,
+  "stageTimeSeconds": 2.2,
+  "selectedStagePoseSeconds": 8.2,
+  "stageCamera": {
+    "eyeRelativeToPerformer": [
+      0.85,
+      1.05,
+      -1.85
+    ],
+    "targetHeight": 1.95,
+    "rollRadians": -0.24,
+    "fov": 40.5
+  },
+  "facadeCamera": {
+    "azimuth": 177,
+    "altitude": 10.8,
+    "distance": 18,
+    "fov": 44,
+    "focus": [
+      9.03,
+      10.6,
+      -27
+    ]
+  },
+  "collageFacadeCamera": {
+    "azimuth": 155,
+    "altitude": 10.8,
+    "distance": 18,
+    "fov": 50,
+    "focus": [
+      9.03,
+      10.6,
+      -27
+    ]
+  },
+  "collageTibikPlacement": {
+    "left": -58,
+    "top": 610,
+    "width": 470,
+    "height": 627
+  },
+  "hybridTibikPlacement": {
+    "left": -58,
+    "top": 610,
+    "width": 470,
+    "height": 627
+  },
+  "nodeVersion": "v24.12.0",
+  "remotionVersion": "4.0.551",
+  "renderer": "Remotion bundled Chromium / ANGLE; native source-authored layout",
+  "inputHashes": {
+    "src/Root.tsx": "78754bcec50ad1f0fabd443c52ce23828fdd23b4bf374585160c90afcd5b995c",
+    "package.json": "d76729d8df0eaa7a4d6b329370b4669dfcd886adbdb33790ab8f631be0372186",
+    "package-lock.json": "2edd2c6de52ae9efb84342164df4a92c82638fac4ca31e47e2a354ce4576969f",
+    "src/covers/SchoolCoverAssets.tsx": "f553e68712a6840d3b7fe8538b1b29693431f265844cb0445da97ee08be2da22",
+    "src/covers/SchoolCovers.tsx": "c54ab07b7a790bc695add86479b9b9d0237c12df2b434e035cb8d93718b7b070",
+    "src/covers/SchoolCoverHybrids.tsx": "1c29b19361f4673d44e585939f63829b07f5cbabe9e134d37ca82756ae327b96",
+    "scripts/prepare-school-cover-map.mjs": "328979eae0f85a09748f0286277d06790809a631615ae5f91b102d436da2723f",
+    "scripts/render-school-covers.mjs": "0a5bd73dcf471138a0ca8d6bdfda93c1a10a79d0f1328d5c6b0441f3d6244c04",
+    "scripts/lib/file-hash.mjs": "b579ecac2167fcbca64d1d993c3e4b44527ff77b2136bd0d46965a0a0096cbf8",
+    "presets/school-covers.json": "614fe5cd5092cb69f72a12624c92d39f9ddc7e6220545d8d12f9c9adc3f2e12c",
+    "public/thumbnail-assets/AtkinsonHyperlegible-Bold.ttf": "5a3b0c8cc8ca545155150b4512a1fa248298df121c50d6557e651e61fbdab92f",
+    "public/thumbnail-assets/tibik.png": "e76daa4c63873832d1c87e053048ca3edee5b81d606617f9cf74ac1d3da646ff",
+    "public/thumbnail-assets/facade.png": "ac2fcbb0d028d6ca61c4c5e7587dedd0704ad4eeefbb30d4e47916a735a747e9",
+    "public/thumbnail-assets/facade-collage.png": "68df624cbc4ee73529a742cd49eeb0d3a7c2d7692a95b40b299cb28185c7d732",
+    "public/thumbnail-assets/stage.png": "fc825ffd7f090585c5ae5b50394ab2af82b7e8973b142b80ff73a69ca71a31b1",
+    "public/thumbnail-assets/stage-selected.png": "272643f5890356efd1beb83a78de4efb81a4b9d6a28c3c42961d2c114ffca6d9",
+    "public/thumbnail-assets/campus-map.svg": "479b1694ac3d38032768f3588bd9af63906a2689f5c60c9c4cd6dad6115a1d16"
+  },
+  "outputs": [
+    {
+      "id": "HalleSchoolCoverFacade",
+      "file": "public/school-covers/01-facade.png",
+      "sha256": "3bee1302d1622ccd704c105b45cfd36bc54abf1ac3acb908bb978a01309e72c6"
+    },
+    {
+      "id": "HalleSchoolCoverMap",
+      "file": "public/school-covers/02-map.png",
+      "sha256": "17fce81f135cda687799dab83eca558d61d472f3a9557fded7301a54366ec4c7"
+    },
+    {
+      "id": "HalleSchoolCoverPortrait",
+      "file": "public/school-covers/03-portrait.png",
+      "sha256": "4486c6fd95c8dd279a2a225c83d84e6f96283446d33f2e3f15062884ce767638"
+    },
+    {
+      "id": "HalleSchoolCoverCollage",
+      "file": "public/school-covers/04-collage.png",
+      "sha256": "11656d0eca9ae20becfa8c658629df6bf9796eaaf86588e18de885f41e89ebc2"
+    },
+    {
+      "id": "HalleSchoolCoverRemix",
+      "file": "public/school-covers/05-remix.png",
+      "sha256": "4278de5231ca9caeea69e57e0a386f2e97b23404af243233a823427c7be3ed4c"
+    },
+    {
+      "id": "HalleSchoolCoverYellowCollage",
+      "file": "public/school-covers/06-yellow-collage.png",
+      "sha256": "32a3e19230da102026c125e21cd7e0769fef693481bc62f704d9338c1db4b7ab"
+    },
+    {
+      "id": "HalleSchoolCoverPhotoPrints",
+      "file": "public/school-covers/07-photo-prints.png",
+      "sha256": "92fb7057997dd886e8eb3bc6ea243ee714de68b438314f1a23c15fea35d9f6f2"
+    }
+  ],
+  "freshByteIdenticalReplay": true,
+  "selected": {
+    "option": "06",
+    "id": "HalleSchoolCoverYellowCollage",
+    "file": "public/school-covers/06-yellow-collage.png",
+    "sha256": "32a3e19230da102026c125e21cd7e0769fef693481bc62f704d9338c1db4b7ab"
+  }
+}

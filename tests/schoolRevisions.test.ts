@@ -203,6 +203,7 @@ test("Braille rise keeps optical magnification constant, reveals real upper-row 
     Math.sqrt(
       Array.from({ length: 30 }, (_, f) => shake(begin + f / 30) ** 2).reduce(
         (a, b) => a + b,
+        0,
       ) / 30,
     );
   assert.ok(rms(7) > rms(0) * 3, "zoom fails to amplify shake in screen space");

@@ -151,7 +151,8 @@ test("eight large crow passes cross in opposed directions at cloud altitude and 
         .find((p) => p.crossing === t)!
         .position.clone()
         .project(c).x - v.x;
-    dx > 0 ? right++ : left++;
+    if (dx > 0) right++;
+    else left++;
   }
   assert.ok(left >= 3 && right >= 3, "crows all cross in one direction");
 });

@@ -12,6 +12,11 @@ bundle or run the public geometry regressions. Nothing in that directory should
 be staged or uploaded. Existing runtime imagery/audio and the retained survey
 inputs are unchanged. Author credits and data licenses remain in the project.
 
+The seven designed school cover exports are authorized publication artwork,
+retained at native resolution in `public/school-covers/`. Their manifest records
+option 06 as selected and preserves integrity hashes for every alternative.
+The editable source, bundled font, render plates and generator remain versioned.
+
 Numerical classroom/gym fixtures include anonymous clip IDs, frame times and
 integrity hashes. Separate local tests verify the original frame archive when it
 is present; a public checkout skips only those two private-frame tests.

@@ -1,0 +1,222 @@
+{
+  "date": "2026-12-27",
+  "baseRevision": "0256795",
+  "selected": {
+    "option": "06",
+    "id": "HalleSchoolCoverYellowCollage",
+    "file": "public/school-covers/06-yellow-collage.png",
+    "sha256": "32a3e19230da102026c125e21cd7e0769fef693481bc62f704d9338c1db4b7ab"
+  },
+  "retainedLibrary": "public/school-covers/",
+  "scope": "Select and retain option 06, separate its free hand from the braid using a dedicated frozen cover plate, retain all seven variants and generator, complete release audits. No movie animation, camera, timing, shader or geometry value changes.",
+  "thumbnailOnlyAdjustment": {
+    "plate": "public/thumbnail-assets/stage-selected.png",
+    "poseSeconds": 8.2,
+    "originalPlatePoseSeconds": 2.2,
+    "onlyConsumer": "HalleSchoolCoverYellowCollage",
+    "movieRigEdited": false,
+    "otherSixExportsByteIdentical": true,
+    "visuallyReviewedAtWidths": [
+      1080,
+      180
+    ],
+    "observation": "Lower glove and bent elbow interrupt the braid/arm tangent; entrance stairs, mural, microphone and performer silhouette remain recognizable in the 180-pixel review and live Studio."
+  },
+  "reproduction": {
+    "catalog": "presets/school-covers.json",
+    "render": "npm run covers:render",
+    "review": "npm run covers:review",
+    "archive": "npm run covers:archive",
+    "freshByteIdenticalReplays": 7,
+    "inputsVerified": true,
+    "retainedCopiesVerified": true,
+    "nodeVersion": "v24.12.0",
+    "remotionVersion": "4.0.551",
+    "limit": "Frozen PNG layout replays are byte-identical on the tested renderer. Rebuilding 3D plates can differ with GPU/browser/dependency versions."
+  },
+  "preservedAlternatives": [
+    {
+      "id": "HalleSchoolCoverFacade",
+      "unchanged": true,
+      "sha256": "3bee1302d1622ccd704c105b45cfd36bc54abf1ac3acb908bb978a01309e72c6"
+    },
+    {
+      "id": "HalleSchoolCoverMap",
+      "unchanged": true,
+      "sha256": "17fce81f135cda687799dab83eca558d61d472f3a9557fded7301a54366ec4c7"
+    },
+    {
+      "id": "HalleSchoolCoverPortrait",
+      "unchanged": true,
+      "sha256": "4486c6fd95c8dd279a2a225c83d84e6f96283446d33f2e3f15062884ce767638"
+    },
+    {
+      "id": "HalleSchoolCoverCollage",
+      "unchanged": true,
+      "sha256": "11656d0eca9ae20becfa8c658629df6bf9796eaaf86588e18de885f41e89ebc2"
+    },
+    {
+      "id": "HalleSchoolCoverRemix",
+      "unchanged": true,
+      "sha256": "4278de5231ca9caeea69e57e0a386f2e97b23404af243233a823427c7be3ed4c"
+    },
+    {
+      "id": "HalleSchoolCoverYellowCollage",
+      "unchanged": false,
+      "sha256": "32a3e19230da102026c125e21cd7e0769fef693481bc62f704d9338c1db4b7ab"
+    },
+    {
+      "id": "HalleSchoolCoverPhotoPrints",
+      "unchanged": true,
+      "sha256": "92fb7057997dd886e8eb3bc6ea243ee714de68b438314f1a23c15fea35d9f6f2"
+    }
+  ],
+  "preservedMovieDeliveries": [
+    {
+      "file": "renders/school-movie-full-4k.mp4",
+      "sha256": "e3f52ecd306a2b4296e652487f7b2cba1414913fded83083f42aed840f5eee61",
+      "unchanged": true
+    },
+    {
+      "file": "renders/school-movie-full.mp4",
+      "sha256": "4cbf4f5e016030fe8534111ef0eba5c1dedac43dbff57331de1bdc6d98cf2f54",
+      "unchanged": true
+    }
+  ],
+  "releaseChecks": {
+    "runtime": "Node 24.12.0; --jitless; existing TypeScript 5.9.3 compiler through module.registerHooks; two test workers",
+    "node": {
+      "command": "npm run test:release",
+      "tests": 424,
+      "passed": 424,
+      "failed": 0,
+      "skipped": 0
+    },
+    "python": {
+      "command": "python -m unittest discover -s tests -p test_*.py",
+      "passed": 8,
+      "failed": 0
+    },
+    "lint": "npm run lint passed",
+    "allSourceEslint": "eslint src tests scripts *.mjs passed",
+    "auditTypeScript": "tsc --noEmit -p tsconfig.audit.json passed",
+    "knip": "knip --no-suppressions and --strict --no-suppressions passed",
+    "dependencyGraph": "544 modules / 3111 dependencies; zero violations",
+    "build": "npm run build passed",
+    "npmAudit": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      }
+    },
+    "dependencyTree": "npm ls --all --json passed",
+    "changedJavaScriptTypeScriptFormatting": "Prettier check passed",
+    "publication": "npm run check:publication and git diff --check passed",
+    "opticalSourceInventory": "185 sites in 56 of 355 source files; native directory traversal completed"
+  },
+  "fixedAuditFindings": [
+    "Declared the already-used @remotion/bundler as an exact direct development dependency at the existing 4.0.551 version; no installed dependency versions changed.",
+    "Replaced ripgrep subprocess use in optical source inventory with native Node directory traversal; no undeclared external binary requirement.",
+    "Included render fixture TSX files in Knip and audit TypeScript coverage, removing two prior broad-audit parser failures.",
+    "Kept real regression/fixture APIs explicitly internal and made two module-only optical helpers non-exported; no optical material or shader behavior changed.",
+    "Shared cover catalog, file hashing, plate refresh routing and comparison-pair construction; kept source-editable per-instance layout styles and literal Root registrations.",
+    "Replaced Python review assertions with explicit validation and deprecated image iteration with supported pixel reads.",
+    "Made sum reductions explicit in the Medi-mobil audit and shake regression; simplified case-insensitive publication-path character class without changing its matching behavior.",
+    "Declared actual Node globals for scripts in the regular ESLint configuration and replaced a side-effect ternary in the crow regression with equivalent if/else.",
+    "Retained byte-preserved sealed-row survey implementation after its source-preservation regression rejected an unnecessary reduction cleanup."
+  ],
+  "testExecutionNotes": [
+    "Earlier concurrent and serial runs had native worker access violations (Windows exit code 3221225477), rather than assertion failures. The heavy dining file passed independently. The landscape file also failed independently with native execution; replacing only the TypeScript loader did not resolve it. The exact native fault origin was not established.",
+    "The existing jitless reference approach cannot use the native WebAssembly-dependent TypeScript loader. A test-only module.registerHooks bridge now uses the already-installed TypeScript compiler and allows all 424 checks to run under the interpreter, without skips or retries. Production compilation and rendering are unchanged."
+  ],
+  "broadReview": {
+    "sonar": {
+      "command": "eslint src tests scripts *.mjs --config eslint.audit.config.mjs --format json",
+      "exitCode": 1,
+      "files": 517,
+      "messages": 3722,
+      "parserErrors": 0,
+      "countsByRule": {
+        "sonarjs/arguments-order": 4,
+        "sonarjs/arrow-function-convention": 1539,
+        "sonarjs/bool-param-default": 1,
+        "sonarjs/cognitive-complexity": 128,
+        "sonarjs/composite-assertions": 258,
+        "sonarjs/conditional-indentation": 6,
+        "sonarjs/cyclomatic-complexity": 118,
+        "sonarjs/destructuring-assignment-syntax": 11,
+        "sonarjs/elseif-without-else": 18,
+        "sonarjs/expression-complexity": 50,
+        "sonarjs/file-header": 517,
+        "sonarjs/function-name": 20,
+        "sonarjs/max-lines": 5,
+        "sonarjs/max-lines-per-function": 18,
+        "sonarjs/max-union-size": 21,
+        "sonarjs/misplaced-loop-counter": 1,
+        "sonarjs/nested-control-flow": 152,
+        "sonarjs/no-alphabetical-sort": 9,
+        "sonarjs/no-duplicate-string": 84,
+        "sonarjs/no-empty-test-file": 405,
+        "sonarjs/no-floating-point-equality": 18,
+        "sonarjs/no-inconsistent-returns": 1,
+        "sonarjs/no-incorrect-string-concat": 1,
+        "sonarjs/no-misleading-array-reverse": 4,
+        "sonarjs/no-nested-assignment": 1,
+        "sonarjs/no-nested-conditional": 154,
+        "sonarjs/no-nested-incdec": 9,
+        "sonarjs/no-nested-template-literals": 8,
+        "sonarjs/no-os-command-from-path": 9,
+        "sonarjs/no-wildcard-import": 1,
+        "sonarjs/prefer-immediate-return": 1,
+        "sonarjs/prefer-regexp-exec": 2,
+        "sonarjs/reduce-initial-value": 2,
+        "sonarjs/shorthand-property-grouping": 122,
+        "sonarjs/single-char-in-character-classes": 1,
+        "sonarjs/strings-comparison": 6,
+        "sonarjs/super-linear-regex": 1,
+        "sonarjs/too-many-break-or-continue-in-loop": 16
+      }
+    },
+    "jscpd": {
+      "command": "npm run audit:clones",
+      "exitCode": 0,
+      "modes": {
+        "strict": {
+          "candidates": 860,
+          "coverCandidates": 20
+        },
+        "weak": {
+          "candidates": 855,
+          "coverCandidates": 22
+        },
+        "normalized": {
+          "candidates": 6452,
+          "coverCandidates": 121
+        }
+      }
+    },
+    "disposition": [
+      "Broad Sonar is a separate review scan, not a zero-warning release gate: Prettier arrow syntax, all-source test-only rules, headers, React naming, exact deterministic keys and procedural builder complexity retain documented context or maintainability backlog. See CODE_AUDIT.md and CODE_AUDIT_REVIEW.md.",
+      "Raw clone candidates include independent JSX positions/styles, literal composition registrations, survey data, numerical models, imports and regression assertions. Consolidated common execution logic; did not couple distinct authored geometry or editable cover instances merely to lower counts.",
+      "Reviewed correctness-looking cases retain intentional rotated-axis arguments, fresh temporary-array sorting, React effect cleanup, local bounded filename regex and canonical ISO/date/key ordering.",
+      "The two reduce calls in the immutable sealed-row source are valid for required nonempty survey faces; source-preservation checks intentionally prohibit cosmetic changes.",
+      "This release does not claim zero broad recommendations or exhaustive removal of every possible clone."
+    ]
+  },
+  "qualityEvidence": [
+    "renders/school-covers/manifest.json",
+    "renders/school-covers/readability.json",
+    "renders/school-covers/hybrids-mobile.png",
+    "outputs/cover-release/"
+  ],
+  "guides": [
+    "https://threejs.org/docs/pages/PerspectiveCamera.html",
+    "https://www.remotion.dev/docs/renderer/render-still",
+    "https://nodejs.org/api/module.html#moduleregisterhooksoptions",
+    "https://github.com/microsoft/TypeScript/wiki/Using-the-Compiler-API"
+  ]
+}

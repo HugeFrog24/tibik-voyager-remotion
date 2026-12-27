@@ -30,6 +30,7 @@ import {
   type OpticalMaterialHook,
 } from "./architecturalOptics";
 
+/** @internal Shared with the architectural-optics render fixture. */
 export const ARCHITECTURAL_OPTICAL_LAYERS = 16;
 const MAP_SIZE = 1024;
 const fragment = `

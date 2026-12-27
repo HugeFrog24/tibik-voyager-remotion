@@ -48,7 +48,7 @@ export const SchoolCoverYellowCollage = () => (
     >
       <Img
         name="06 full-width performer stage scene"
-        src={asset("stage.png")}
+        src={asset("stage-selected.png")}
         style={{
           position: "absolute",
           left: 0,

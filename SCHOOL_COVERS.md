@@ -1,5 +1,7 @@
 Seven editable school cover studies, 2026-12-27. Each exports a native **1080 × 1920 (9:16) PNG** and uses only the words **LBZ / HALLE**. The characters and facade come from this project's existing models. These are deliberately framed poster compositions rather than crops of the movie.
 
+**Selected: 06 · Yellow collage.** All seven native PNGs are retained in the versioned [cover library](public/school-covers/README.md), together with a hash manifest and this reproducible generator. The selected [06 PNG](public/school-covers/06-yellow-collage.png) uses a lower free-hand pose to separate the glove from the braid in its tilted stage photograph. The movie animation and delivered movie files are unchanged.
+
 | Study | Intention | PNG | Studio |
 | --- | --- | --- | --- |
 | 01 · Facade | Recognizable mural and entrance stairs, with waving Tibik in the foreground. Strongest direct school identification. | [Facade](renders/school-covers/facade-1080x1920.png) | [HalleSchoolCoverFacade](http://localhost:3000/HalleSchoolCoverFacade) |
@@ -14,13 +16,14 @@ Seven editable school cover studies, 2026-12-27. Each exports a native **1080 ×
 
 [06 and 07 side by side, including actual mobile previews](renders/school-covers/hybrids-comparison.png) · [180-pixel mobile pair](renders/school-covers/hybrids-mobile.png)
 
-The ten new Still compositions live under **Halle / Movie / Covers** in Studio. The three asset stills live in its Assets subfolder. Existing movie compositions, inspection labels, timing, models and delivered movie files are unchanged.
+The seven cover compositions live under **Halle / Movie / Covers** in Studio. Three reusable asset compositions live in its Assets subfolder. Existing movie compositions, inspection labels, timing, models and delivered movie files are unchanged.
 
 To reproduce the covers using the bundled font and committed image plates:
 
 ```sh
 npm run covers:render
 npm run covers:review
+npm run covers:archive
 ```
 
 The review command requires Python with Pillow. The render command writes all seven PNGs, starts independent fresh Chromium captures to compare each result, and records source, font, plate and output SHA-256 hashes in the manifest. No network request or generative image model is required for reproduction.
@@ -29,6 +32,7 @@ To refresh an underlying 3D plate after changing its model, pose, lighting or ca
 
 ```sh
 npm run covers:render -- --refresh-stage
+npm run covers:render -- --refresh-selected-stage
 npm run covers:render -- --refresh-facade
 npm run covers:render -- --refresh-collage-facade
 npm run covers:render -- --refresh-assets
@@ -37,7 +41,7 @@ npm run covers:review
 
 The frozen plates support inexpensive layout iteration. A 3D refresh still uses the actual rig and scene; exact pixels may differ across GPU, browser or dependency versions. The seven final layout captures were byte-identical across independent fresh browsers on the tested renderer. The manifest records those versions and hashes.
 
-Edit [SchoolCovers.tsx](src/covers/SchoolCovers.tsx) for literal editable text, colors, image positions and clipping. The typeface is locally bundled Atkinson Hyperlegible Bold, with its SIL Open Font License in [FONT-LICENSE.txt](public/thumbnail-assets/FONT-LICENSE.txt). [SchoolCoverAssets.tsx](src/covers/SchoolCoverAssets.tsx) defines the dedicated 3D camera and lighting plates. Tibik uses a fixed wave pose at 1.8 seconds. The Aula performer uses the existing stage rig and microphone at 2.2 seconds with the school lighting time fixed to 13:00.
+Edit [SchoolCovers.tsx](src/covers/SchoolCovers.tsx) for literal editable text, colors, image positions and clipping. The typeface is locally bundled Atkinson Hyperlegible Bold, with its SIL Open Font License in [FONT-LICENSE.txt](public/thumbnail-assets/FONT-LICENSE.txt). [SchoolCoverAssets.tsx](src/covers/SchoolCoverAssets.tsx) defines the dedicated 3D camera and lighting plates. Tibik uses a fixed wave pose at 1.8 seconds. The Aula performer uses the existing stage rig and microphone at 2.2 seconds with the school lighting time fixed to 13:00. Only selected option 06 uses `stage-selected.png`, frozen at 8.2 seconds: this repeats the original root position while lowering the free hand. The other stage covers retain their original plate. `--refresh-selected-stage` refreshes only that dedicated plate; the movie's rig and animation are not edited.
 
 The stage camera is 1.05 m above the audience floor, below the performer's face, 1.85 m forward of the performer and 0.85 m toward the performer's left. The performer faces local −Z, so that left-side camera offset is local +X. It aims at height 1.95 m, uses a 40.5° vertical field of view and rolls −0.24 radians (about −13.8°). This widens the preceding 35° close-up slightly and increases its earlier −6.3° tilt while keeping the upward concert perspective. Neither Aula movie camera is changed.
 
@@ -55,6 +59,8 @@ The map generator [prepare-school-cover-map.mjs](scripts/prepare-school-cover-ma
 
 Mobile review uses actual rendered PNGs at 180 × 320, plus grayscale and an optional central 3:4 crop stress test. The two labels remain unobstructed in the reviewed designs. Their authored solid-panel contrast exceeds 9.7:1, and the smallest measured letter height is at least 12 pixels in the 180-pixel-wide preview. These checks support legibility; they do not certify every viewer's accessibility needs or any platform's changing crop behavior. Important text stays inside the central 240–1680 vertical pixel band of the original 9:16 design.
 
-Validation records are in [school-covers-2026-12-27.json](reports/school-covers-2026-12-27.json). The existing composition preservation test explicitly admits the seven new stills while retaining every captured original default value. The preserved 4K and 1080p movie files were compared to their delivery hashes after this work.
+Validation records are in [school-covers-2026-12-27.json](reports/school-covers-2026-12-27.json) and the [release audit](reports/school-cover-release-2026-12-27.json). The existing composition preservation test explicitly admits the cover/asset stills while retaining every captured original default value. The preserved 4K and 1080p movie files were compared to their delivery hashes after this work.
+
+`npm run test:release` runs the full numerical suite in Node's interpreter mode using the existing TypeScript compiler through a test-only [module loading hook](scripts/lib/register-test-typescript.mjs). This avoids the native access violations observed on this Windows machine without skipping assertions, weakening tolerances or changing production compilation. `npm run lint` and the audit TypeScript check remain separate type-check gates. The approach follows Node's [synchronous module hooks](https://nodejs.org/api/module.html#moduleregisterhooksoptions) and TypeScript's [compiler API](https://github.com/microsoft/TypeScript/wiki/Using-the-Compiler-API).
 
 Camera and still-export behavior were checked against the official [Three.js PerspectiveCamera reference](https://threejs.org/docs/pages/PerspectiveCamera.html) and [Remotion renderStill reference](https://www.remotion.dev/docs/renderer/render-still). The previous cover revision is retained locally in `renders/school-covers/before-camera-refinement/` for comparison.

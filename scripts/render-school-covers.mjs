@@ -12,19 +12,53 @@ import {
   copyFileSync,
 } from "node:fs";
 import { resolve } from "node:path";
-import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { renderLogGuard } from "./lib/render-log-guard.mjs";
 import { retryCapture, captureExitCode } from "./lib/capture-retry.mjs";
+import { hashFile as hash } from "./lib/file-hash.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const out = resolve(root, "renders/school-covers");
 const work = resolve(root, "outputs/school-covers");
 const assets = resolve(root, "public/thumbnail-assets");
+const catalog = JSON.parse(
+  readFileSync(resolve(root, "presets/school-covers.json"), "utf8"),
+);
 mkdirSync(out, { recursive: true });
 mkdirSync(work, { recursive: true });
-const hash = (file) =>
-  createHash("sha256").update(readFileSync(file)).digest("hex");
+const plates = [
+  { id: "HalleSchoolCoverFrogAsset", file: "tibik.png", refresh: [] },
+  {
+    id: "HalleSchoolCoverFacadeAsset",
+    file: "facade.png",
+    refresh: ["--refresh-facade"],
+  },
+  {
+    id: "HalleSchoolCoverFacadeAsset",
+    file: "facade-collage.png",
+    refresh: ["--refresh-facade", "--refresh-collage-facade"],
+    props: { fieldOfView: 50, azimuth: 155 },
+  },
+  {
+    id: "HalleSchoolCoverStageAsset",
+    file: "stage.png",
+    refresh: ["--refresh-stage"],
+  },
+  {
+    id: "HalleSchoolCoverStageAsset",
+    file: "stage-selected.png",
+    refresh: ["--refresh-stage", "--refresh-selected-stage"],
+    props: { poseSeconds: 8.2 },
+  },
+];
+const verifyReplay = (result, render) => {
+  const repeat = resolve(work, `${result.id}-repeat.png`);
+  render(result.id, repeat);
+  if (hash(repeat) !== result.sha256)
+    throw Error(
+      `Fresh ${result.id} replay differs: inspect before claiming reproducibility`,
+    );
+};
 if (process.argv.includes("--one")) {
   const i = process.argv.indexOf("--one");
   const id = process.argv[i + 1],
@@ -90,49 +124,24 @@ if (process.argv.includes("--one")) {
         ).status,
       (attempt) => console.log("Fresh cover capture process", attempt),
     );
-  for (const [id, file, inputProps] of [
-    ["HalleSchoolCoverFrogAsset", "tibik.png"],
-    ["HalleSchoolCoverFacadeAsset", "facade.png"],
-    [
-      "HalleSchoolCoverFacadeAsset",
-      "facade-collage.png",
-      { fieldOfView: 50, azimuth: 155 },
-    ],
-    ["HalleSchoolCoverStageAsset", "stage.png"],
-  ]) {
+  for (const plate of plates) {
+    const file = resolve(assets, plate.file);
     if (
       process.argv.includes("--refresh-assets") ||
-      (file === "facade.png" && process.argv.includes("--refresh-facade")) ||
-      (file === "facade-collage.png" &&
-        (process.argv.includes("--refresh-facade") ||
-          process.argv.includes("--refresh-collage-facade"))) ||
-      (file === "stage.png" && process.argv.includes("--refresh-stage")) ||
-      !existsSync(resolve(assets, file))
+      plate.refresh.some((flag) => process.argv.includes(flag)) ||
+      !existsSync(file)
     )
-      render(id, resolve(assets, file), inputProps);
+      render(plate.id, file, plate.props);
   }
   // bundle() snapshots public before the 3D plates exist. Install the newly
   // baked plates into that snapshot before any layout references them.
-  for (const name of [
-    "tibik.png",
-    "facade.png",
-    "facade-collage.png",
-    "stage.png",
-  ])
+  for (const { file: name } of plates)
     copyFileSync(
       resolve(assets, name),
       resolve(work, "bundle/public/thumbnail-assets", name),
     );
   const results = [];
-  for (const [id, name] of [
-    ["HalleSchoolCoverFacade", "facade"],
-    ["HalleSchoolCoverMap", "map"],
-    ["HalleSchoolCoverPortrait", "portrait"],
-    ["HalleSchoolCoverCollage", "collage"],
-    ["HalleSchoolCoverRemix", "remix"],
-    ["HalleSchoolCoverYellowCollage", "yellow-collage"],
-    ["HalleSchoolCoverPhotoPrints", "photo-prints"],
-  ]) {
+  for (const { id, name } of catalog.covers) {
     const file = resolve(out, `${name}-1080x1920.png`);
     render(id, file);
     results.push({
@@ -142,14 +151,7 @@ if (process.argv.includes("--one")) {
     });
   }
   if (process.argv.includes("--verify")) {
-    for (const result of results) {
-      const repeat = resolve(work, `${result.id}-repeat.png`);
-      render(result.id, repeat);
-      if (hash(repeat) !== result.sha256)
-        throw Error(
-          `Fresh ${result.id} replay differs: inspect before claiming reproducibility`,
-        );
-    }
+    for (const result of results) verifyReplay(result, render);
     console.log("All seven independent fresh cover replays are byte-identical");
   }
   const inputs = [
@@ -161,11 +163,10 @@ if (process.argv.includes("--one")) {
     "src/covers/SchoolCoverHybrids.tsx",
     "scripts/prepare-school-cover-map.mjs",
     "scripts/render-school-covers.mjs",
+    "scripts/lib/file-hash.mjs",
+    "presets/school-covers.json",
     "public/thumbnail-assets/AtkinsonHyperlegible-Bold.ttf",
-    "public/thumbnail-assets/tibik.png",
-    "public/thumbnail-assets/facade.png",
-    "public/thumbnail-assets/facade-collage.png",
-    "public/thumbnail-assets/stage.png",
+    ...plates.map(({ file }) => `public/thumbnail-assets/${file}`),
     "public/thumbnail-assets/campus-map.svg",
   ];
   writeFileSync(
@@ -178,6 +179,7 @@ if (process.argv.includes("--one")) {
         frogPose: "wave",
         frogTimeSeconds: 1.8,
         stageTimeSeconds: 2.2,
+        selectedStagePoseSeconds: 8.2,
         stageCamera: {
           eyeRelativeToPerformer: [0.85, 1.05, -1.85],
           targetHeight: 1.95,

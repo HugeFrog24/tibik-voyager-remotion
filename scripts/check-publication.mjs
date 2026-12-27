@@ -26,7 +26,7 @@ for (const file of candidates) {
   const contents = fs.readFileSync(path.join(root, file), "utf8");
   contents.split(/\r?\n/).forEach((line, i) => {
     const personalPath =
-      /(?<![\w])[A-Za-z]:[\\/](?![\\/]?(?:Program Files|Windows)[\\/])/i;
+      /(?<![\w])[a-z]:[\\/](?![\\/]?(?:Program Files|Windows)[\\/])/i;
     const networkShare = /(?:\\\\|\/\/)(?:\d{1,3}\.){3}\d{1,3}[\\/]/;
     const toolArtifact = /sediment:\/\/file_[a-z\d]+/;
     if (

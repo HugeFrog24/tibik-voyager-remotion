@@ -16,6 +16,7 @@ import {
 import { VEHICLE_GLASS_MATERIAL } from "./glassMaterials.ts";
 import type { NeighborhoodData } from "./neighborhoodData.ts";
 
+/** @internal Exposed to pane/seam regressions; runtime use is local to this module. */
 export const transitGlassPanes = (data: NeighborhoodData) => {
   const p = transitPlacement(data),
     door = transitPassengerDoor();

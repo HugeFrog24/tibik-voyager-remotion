@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'renders/school-covers'
 ASSETS = ROOT / 'public/thumbnail-assets'
 FONT = ASSETS / 'AtkinsonHyperlegible-Bold.ttf'
-NAMES = ['facade', 'map', 'portrait', 'collage', 'remix', 'yellow-collage', 'photo-prints']
+CATALOG = json.loads((ROOT / 'presets/school-covers.json').read_text())
+NAMES = [cover['name'] for cover in CATALOG['covers']]
 INK = '#112d42'
 CREAM = '#fff6dd'
 YELLOW = '#ffd34b'
@@ -32,6 +33,11 @@ def contrast(a, b):
     return (hi + .05) / (lo + .05)
 
 
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
 # Regions are a design acceptance specification, measured against actual PNG ink.
 labels = {
     'facade': [('LBZ', (65, 245, 610, 473), CREAM, INK),
@@ -50,7 +56,7 @@ labels = {
                      ('HALLE', (660, 335, 985, 438), INK, CREAM)],
 }
 manifest = json.loads((OUT / 'manifest.json').read_text())
-assert manifest['freshByteIdenticalReplay']
+require(manifest['freshByteIdenticalReplay'], 'Fresh cover replay verification is required')
 rows = []
 sheet = Image.new('RGB', (325 * len(NAMES) + 20, 1010), '#e9e9e5')
 draw = ImageDraw.Draw(sheet)
@@ -59,9 +65,9 @@ small = ImageFont.truetype(str(FONT), 17)
 for i, name in enumerate(NAMES):
     file = OUT / f'{name}-1080x1920.png'
     im = Image.open(file).convert('RGB')
-    assert im.size == (1080, 1920)
+    require(im.size == (1080, 1920), (name, 'Unexpected image size', im.size))
     record = next(o for o in manifest['outputs'] if name + '-' in o['file'])
-    assert hashlib.sha256(file.read_bytes()).hexdigest() == record['sha256']
+    require(hashlib.sha256(file.read_bytes()).hexdigest() == record['sha256'], (name, 'Image hash mismatch'))
     x = 35 + i * 325
     draw.text((x, 15), f'{i + 1:02d}  {name.upper()}', font=heading, fill=INK)
     sheet.paste(im.resize((270, 480), Image.Resampling.LANCZOS), (x, 52))
@@ -76,42 +82,42 @@ for i, name in enumerate(NAMES):
         region = im.crop(box)
         ink = Image.new('L', region.size)
         ink.putdata([255 if max(abs(a - b) for a, b in zip(pixel, rgb(foreground))) <= 6 else 0
-                     for pixel in region.getdata()])
+                     for pixel in [region.getpixel((x, y)) for y in range(region.height) for x in range(region.width)]])
         measured = ink.getbbox()
-        assert measured, (name, text, 'Missing text ink')
+        require(measured, (name, text, 'Missing text ink'))
         cap_height = measured[3] - measured[1]
         ratio = contrast(foreground, background)
-        assert cap_height / 6 >= 12, (name, text, cap_height)
-        assert ratio >= 7, (name, text, ratio)
-        assert 240 <= box[1] + measured[1] < box[1] + measured[3] <= 1680
+        require(cap_height / 6 >= 12, (name, text, cap_height))
+        require(ratio >= 7, (name, text, ratio))
+        require(240 <= box[1] + measured[1] < box[1] + measured[3] <= 1680, (name, text, 'Outside crop-safe band'))
         rows.append({'cover': name, 'text': text, 'contrastRatio': ratio,
                      'actualNativeInkHeight': cap_height, 'capHeightAt180px': cap_height / 6})
-    assert len(' '.join(t[0] for t in labels[name]).split()) == 2
+    require(len(' '.join(t[0] for t in labels[name]).split()) == 2, (name, 'Expected exactly two label words'))
 sheet.save(OUT / 'comparison.png')
 ImageOps.grayscale(sheet).save(OUT / 'comparison-grayscale.png')
-pair = Image.new('RGB', (1000, 920), '#e9e9e5')
-pair_draw = ImageDraw.Draw(pair)
-for x, name, title in [(30, 'collage', '04  OBLIQUE COLLAGE'), (520, 'remix', '05  PORTRAIT REMIX')]:
-    pair_draw.text((x, 20), title, font=heading, fill=INK)
-    pair.paste(Image.open(OUT / f'{name}-1080x1920.png').convert('RGB').resize(
-        (450, 800), Image.Resampling.LANCZOS), (x, 65))
-pair.save(OUT / 'collage-remix-comparison.png')
-hybrids = Image.new('RGB', (1000, 1320), '#e9e9e5')
-hybrids_draw = ImageDraw.Draw(hybrids)
-mobile_pair = Image.new('RGB', (500, 400), '#e9e9e5')
-mobile_draw = ImageDraw.Draw(mobile_pair)
-for i, (name, title) in enumerate([('yellow-collage', '06  YELLOW COLLAGE'), ('photo-prints', '07  PHOTO PRINTS')]):
-    x = 30 + i * 490
-    poster = Image.open(OUT / f'{name}-1080x1920.png').convert('RGB')
-    hybrids_draw.text((x, 20), title, font=heading, fill=INK)
-    hybrids.paste(poster.resize((450, 800), Image.Resampling.LANCZOS), (x, 65))
-    hybrids_draw.text((x + 80, 890), '180 px mobile check', font=small, fill=INK)
-    tiny = Image.open(OUT / f'{name}-180x320.png').convert('RGB')
-    hybrids.paste(tiny, (x + 135, 940))
-    mobile_draw.text((30 + i * 250, 15), f'{i + 6:02d} / 180 px', font=small, fill=INK)
-    mobile_pair.paste(tiny, (30 + i * 250, 50))
-hybrids.save(OUT / 'hybrids-comparison.png')
-mobile_pair.save(OUT / 'hybrids-mobile.png')
+def comparison_pair(entries, output_name, with_mobile=False):
+    pair = Image.new('RGB', (1000, 1320 if with_mobile else 920), '#e9e9e5')
+    pair_draw = ImageDraw.Draw(pair)
+    mobile_pair = Image.new('RGB', (500, 400), '#e9e9e5')
+    mobile_draw = ImageDraw.Draw(mobile_pair)
+    for i, (name, title) in enumerate(entries):
+        x = 30 + i * 490
+        poster = Image.open(OUT / f'{name}-1080x1920.png').convert('RGB')
+        pair_draw.text((x, 20), title, font=heading, fill=INK)
+        pair.paste(poster.resize((450, 800), Image.Resampling.LANCZOS), (x, 65))
+        if with_mobile:
+            pair_draw.text((x + 80, 890), '180 px mobile check', font=small, fill=INK)
+            tiny = Image.open(OUT / f'{name}-180x320.png').convert('RGB')
+            pair.paste(tiny, (x + 135, 940))
+            mobile_draw.text((30 + i * 250, 15), f'{title[:2]} / 180 px', font=small, fill=INK)
+            mobile_pair.paste(tiny, (30 + i * 250, 50))
+    pair.save(OUT / output_name)
+    if with_mobile:
+        mobile_pair.save(OUT / 'hybrids-mobile.png')
+
+
+comparison_pair([('collage', '04  OBLIQUE COLLAGE'), ('remix', '05  PORTRAIT REMIX')], 'collage-remix-comparison.png')
+comparison_pair([('yellow-collage', '06  YELLOW COLLAGE'), ('photo-prints', '07  PHOTO PRINTS')], 'hybrids-comparison.png', with_mobile=True)
 Image.open(OUT / 'collage-1080x1920.png').crop((350, 760, 1020, 1085)).save(
     OUT / 'collage-stairs-check.png')
 report = {'size': [1080, 1920], 'wordsPerCover': 2, 'font': 'Bundled Atkinson Hyperlegible Bold',

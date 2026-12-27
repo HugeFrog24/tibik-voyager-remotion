@@ -83,7 +83,8 @@ const topologyCache = new WeakMap<
 >();
 
 /** Count each closed pane volume once. Open sheets must transmit from either
- * direction; closed volumes rasterize their light-facing entry surface only. */
+ * direction; closed volumes rasterize their light-facing entry surface only.
+ * @internal Exported for topology regressions; runtime consumers are in this module. */
 export const isClosedOpticalSurface = (geometry: BufferGeometry) => {
   const p = geometry.getAttribute("position"),
     edges = new Map<string, number>();
@@ -110,7 +111,7 @@ export const isClosedOpticalSurface = (geometry: BufferGeometry) => {
   topologyCache.set(geometry, { key: version, closed });
   return closed;
 };
-export const opticalPath = (mesh: Mesh) => {
+const opticalPath = (mesh: Mesh) => {
   const names: string[] = [];
   let object = mesh as import("three").Object3D | null;
   while (object) {
@@ -119,7 +120,7 @@ export const opticalPath = (mesh: Mesh) => {
   }
   return names.join(" / ");
 };
-export const isArchitecturalGlass = (
+const isArchitecturalGlass = (
   mesh: Mesh,
   material: Material,
 ): material is MeshPhysicalMaterial =>
@@ -187,7 +188,8 @@ export const architecturalOpaqueCasters = (scene: Scene) => {
 
 /** Independent CPU oracle for stationary sun paths. This deliberately does not
  * read the raster atlas, and never mutates the source mesh/material/instances.
- * Shader-deformed foliage/effects are outside this stationary-geometry oracle. */
+ * Shader-deformed foliage/effects are outside this stationary-geometry oracle.
+ * @internal Independent test oracle, outside the production renderer graph. */
 export const traceArchitecturalSun = (
   scene: Scene,
   receiver: Vector3,

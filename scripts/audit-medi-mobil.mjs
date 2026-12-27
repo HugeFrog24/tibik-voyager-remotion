@@ -63,7 +63,7 @@ for (let i = 0; i < 4096; i++) {
   }
   signal.push(sum / count);
 }
-const mean = signal.reduce((a, b) => a + b) / signal.length;
+const mean = signal.reduce((a, b) => a + b, 0) / signal.length;
 const harmonicPeaks = Array.from({ length: 45 }, (_, j) => {
   const frequency = j + 35;
   let re = 0,

@@ -1,17 +1,14 @@
-import { spawnSync } from "node:child_process";
-import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
-import { resolve, dirname } from "node:path";
+import { readFileSync, readdirSync, mkdirSync, writeFileSync } from "node:fs";
+import { resolve, dirname, join, relative } from "node:path";
 import ts from "typescript";
 
 const output = resolve(
   process.argv[2] ?? "outputs/optical-surfaces/source-inventory.json",
 );
-const found = spawnSync("rg", ["--files", "src"], { encoding: "utf8" });
-if (found.status) throw Error(found.stderr);
-const files = found.stdout
-  .trim()
-  .split(/\r?\n/)
-  .filter((f) => /\.[cm]?[jt]sx?$/.test(f));
+const files = readdirSync("src", { recursive: true, withFileTypes: true })
+  .filter((entry) => entry.isFile() && /\.[cm]?[jt]sx?$/.test(entry.name))
+  .map((entry) => relative(".", join(entry.parentPath, entry.name)))
+  .sort();
 const rows = [];
 for (const file of files) {
   const text = readFileSync(file, "utf8"),

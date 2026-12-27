@@ -91,10 +91,16 @@ export const SchoolCoverFacadeAsset = ({
   />
 );
 
-const CoverStageCamera = ({ room }: { room: AulaRegistration }) => {
+const CoverStageCamera = ({
+  room,
+  poseSeconds,
+}: {
+  room: AulaRegistration;
+  poseSeconds: number;
+}) => {
   const { camera } = useThree();
   useLayoutEffect(() => {
-    const actor = aulaStagePerformerRoot(room, 2.2);
+    const actor = aulaStagePerformerRoot(room, poseSeconds);
     camera.position.copy(
       aulaWorldPoint(room, [actor.x + 0.85, 1.05, actor.z - 1.85]),
     );
@@ -102,12 +108,16 @@ const CoverStageCamera = ({ room }: { room: AulaRegistration }) => {
     camera.rotateZ(-0.24);
     camera.layers.enable(1);
     camera.updateMatrixWorld();
-  }, [camera, room]);
+  }, [camera, room, poseSeconds]);
   return null;
 };
 
 /** Same stage, performer rig, microphone and ray-tested beams as the movie. */
-export const SchoolCoverStageAsset = () => {
+export const SchoolCoverStageAsset = ({
+  poseSeconds = 2.2,
+}: {
+  poseSeconds?: number;
+}) => {
   const { width, height } = useVideoConfig();
   const data = useSchoolData(
     "Loading school cover stage",
@@ -124,7 +134,7 @@ export const SchoolCoverStageAsset = () => {
           shadows
         >
           <color attach="background" args={["#112d42"]} />
-          <CoverStageCamera room={room} />
+          <CoverStageCamera room={room} poseSeconds={poseSeconds} />
           <ambientLight color="#fff8e7" intensity={0.48} />
           <hemisphereLight args={["#e4f0f3", "#9d8760", 0.65]} />
           <directionalLight
@@ -136,7 +146,7 @@ export const SchoolCoverStageAsset = () => {
             data={data}
             lightsOn
             stageBeams
-            stageBeamTimeOffset={2.2}
+            stageBeamTimeOffset={poseSeconds}
             time={new Date("2022-07-15T13:00:00+02:00")}
           />
         </ThreeCanvas>
