@@ -120,7 +120,6 @@ Contexts overlap: do not sum them into a project-wide physical-object total. The
 | [src/neighborhood/LitterBin.tsx](src/neighborhood/LitterBin.tsx) | 19, 32, 40 |
 | [src/neighborhood/MediMobilPavilion.tsx](src/neighborhood/MediMobilPavilion.tsx) | 277, 290, 303, 503 |
 | [src/neighborhood/NestSwing.tsx](src/neighborhood/NestSwing.tsx) | 214 |
-| [src/neighborhood/ParkedVehicleFleet.tsx](src/neighborhood/ParkedVehicleFleet.tsx) | 28 |
 | [src/neighborhood/PerimeterFence.tsx](src/neighborhood/PerimeterFence.tsx) | 42, 102, 110, 118, 127 |
 | [src/neighborhood/ResidentialForecourt.tsx](src/neighborhood/ResidentialForecourt.tsx) | 126, 135 |
 | [src/neighborhood/SchoolAquarium.tsx](src/neighborhood/SchoolAquarium.tsx) | 18, 257, 265, 279, 346 |

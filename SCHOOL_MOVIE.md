@@ -1,11 +1,13 @@
 # School short film
 
-The current full export is **85.5 seconds** (2565 frames, 1080 × 1920, 30 fps).
-It includes the northern strip, 1.5-second walking hook, four Clawd explanation
-holds, stronger fish colors and the matching solid gym-ladder wall backing.
-See [the current export verification](SCHOOL_MOVIE_REVIEW_85P5_2026-12-26.md)
-for frame, focus, audio and demonstrated chunk-reuse evidence. Earlier timing
-notes below describe preceding edits.
+The current native UHD export is **85.5 seconds** (2565 frames, **2160 × 3840**,
+30 fps): [school-movie-full-4k.mp4](renders/school-movie-full-4k.mp4).
+It includes continuous departure/outro walking, sealed fleet joins and the
+corrected Am Gastronom road surface. See
+[the UHD review](SCHOOL_MOVIE_UHD_REVIEW_2026-12-27.md) for replay, seam,
+alignment, reflection, motion, focus and audio evidence. The separate 1080p
+movie remains the earlier version and awaits its requested refresh.
+Earlier timing notes below describe preceding edits.
 
 The classroom includes the requested [shared Clawd character](CLAWD.md) in the
 teacher's swivel chair at T1, facing the class with both square eyes visible to
