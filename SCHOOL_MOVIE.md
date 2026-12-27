@@ -1,24 +1,30 @@
 # School short film
 
-The departure's opening has a pending source/preview correction: Tibik now
-enters the six-second shot already mid-stride at the existing entrance position,
-with the original cruise speed and step cadence. Acceleration happens before
-the cut-in and braking after the cut-out. The arrival remains unchanged after
-checking its high aerial startup and uninterrupted visible approach; Katharinen
-also remains unchanged. Twelve native UHD diagnostic frames support the review,
-including five identical arrival frames and both identical Katharinen endpoints.
-All 435 release tests pass. See the [walking review](reports/school-walk-cutins-2026-12-27.json).
-**The MP4s below have not yet been refreshed for this departure correction.**
-Only export chunks 12 and 13 need recapture at each resolution.
+Both full exports now include the departure-start correction: Tibik enters the
+six-second shot already mid-stride at the existing entrance position, with the
+original cruise speed and step cadence. Acceleration happens before the cut-in
+and braking after the cut-out. Only chunks 12 and 13 were refreshed; the other
+13 chunks retain their previous bytes at each resolution. The 1080p update uses
+the lossless UHD exterior frames, preserving the existing delivery method.
+
+All 180 unchanged Sportplatz/Katharinen context frames inside those chunks also
+retain their previous lossless pixels at both sizes. Five independently captured
+native UHD departure samples match production exactly. The fresh 22 walking
+regressions pass, following the 435-test source validation. All 2,565 timestamps,
+native decoded frame hashes and the continuous soundtrack were checked at each
+resolution; the refreshed footage and neighbouring joins have no flicker/motion
+screening flags. The decoded soundtrack remains identical to the previous
+delivery. See the [export verification](reports/school-departure-export-2026-12-27.json)
+and the preceding [source walking review](reports/school-walk-cutins-2026-12-27.json).
 
 Both validated exports are **85.5 seconds**, 30 fps, with 2565 frames:
 
 - [Portrait UHD, 2160 × 3840](renders/school-movie-full-4k.mp4)
 - [1080p delivery, 1080 × 1920](renders/school-movie-full.mp4)
 
-The latest delivery repairs the confirmed setback, four inner-courtyard,
+Both retain the repaired setback, four inner-courtyard,
 perimeter and sports-approach coverage gaps with existing turf and paving.
-Chunks 0, 1, 5 and 8–14 were refreshed; the five interior-only chunks retain their
+In that preceding coverage pass, chunks 0, 1, 5 and 8–14 were refreshed; the five interior-only chunks retain their
 validated bytes at both resolutions. Eight independent native UHD replays match
 production pixels exactly, and ten original interior references remain identical.
 HD exterior frames use the lossless UHD master, while 270 unchanged interior

@@ -1,0 +1,1071 @@
+{
+  "date": "2026-12-27",
+  "reviewedAt": "2026-12-27T15:52:38.619600+01:00",
+  "accepted": true,
+  "sourceRevision": "83d8dc3",
+  "departureFixCommit": "26a4692",
+  "scope": "Refresh only chunks 12/13 of both 85.5s portrait full movies for the departure-start correction. Preserve every other chunk and the continuous soundtrack.",
+  "renderingVariant": "architectural-optics-v1",
+  "renderStatus": {
+    "uhd": {
+      "started": "2026-12-27T15:27:43.3236814+01:00",
+      "completed": "2026-12-27T15:47:48.0945820+01:00",
+      "exitCode": 0
+    },
+    "hd": {
+      "started": "2026-12-27T15:48:50.8343651+01:00",
+      "completed": "2026-12-27T15:49:36.8485675+01:00",
+      "exitCode": 0
+    }
+  },
+  "outputs": [
+    {
+      "quality": "uhd",
+      "files": [
+        "renders/school-movie-full-4k.mp4",
+        "renders/school-movie-full-4k-optics.mp4"
+      ],
+      "width": 2160,
+      "height": 3840,
+      "duration": 85.5,
+      "frameCount": 2565,
+      "sha256": "2c723e2025573e1263b285fe4f15772dbf08d0cec53de289f87f74c2f0f99abd",
+      "previousSha256": "a7402a9d78d1d8d7045dc655d0ade061b266834544f753b9e461b0eb922ccb7b",
+      "refreshedChunks": [
+        12,
+        13
+      ],
+      "reusedChunks": 13,
+      "chunks": [
+        {
+          "index": 0,
+          "first": 0,
+          "last": 179,
+          "reused": true,
+          "sha256": "747ceec642994ec30876a51671e5f499ce761932982f96ab6f6bccc0e7ed0594",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 1,
+          "first": 180,
+          "last": 359,
+          "reused": true,
+          "sha256": "dac57f726d718a590e598e2a6aeac2370f9e184362119625e857f8f18a1e3d6e",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 2,
+          "first": 360,
+          "last": 539,
+          "reused": true,
+          "sha256": "8468adf8b93559c55addbbf47bc1cdfec98e679aa960a184861c0bec1712d438",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 3,
+          "first": 540,
+          "last": 719,
+          "reused": true,
+          "sha256": "5c505e14d01e9862d08d9ebf15ca726e504327f1f33967d224524f40b66c093e",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 4,
+          "first": 720,
+          "last": 899,
+          "reused": true,
+          "sha256": "12b35ec4e7439275e113524963d59b1f5d9561080cd5b6015356875cf35fa634",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 5,
+          "first": 900,
+          "last": 1079,
+          "reused": true,
+          "sha256": "fbb034e53442ae1217459049de7e48ff272f79435a347dc7de0998df7d9017b6",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 6,
+          "first": 1080,
+          "last": 1259,
+          "reused": true,
+          "sha256": "274350a0f6ab5123ffb06c7bc065635ef855dc6b87bd29ce43ffc3d2441c8db3",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 7,
+          "first": 1260,
+          "last": 1439,
+          "reused": true,
+          "sha256": "72a8accabd3ea8135f3680387a94a2b86dab4bf821b22801123edacb28ad5556",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 8,
+          "first": 1440,
+          "last": 1619,
+          "reused": true,
+          "sha256": "7cd4c461fa76ac082aeefb92e0c2e4acb501e554830e38df0508788b803b0df6",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 9,
+          "first": 1620,
+          "last": 1799,
+          "reused": true,
+          "sha256": "a0b489c90194bf88439a10244606e9f6fd8f4d3321fadf552a56673c5d238e90",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 10,
+          "first": 1800,
+          "last": 1979,
+          "reused": true,
+          "sha256": "9ca901074d7c19a2b9d1d72bcce8266bdf75fcb2bf1b0e91319431a2ab9d4265",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 11,
+          "first": 1980,
+          "last": 2159,
+          "reused": true,
+          "sha256": "465136b85f13add48e6e8f9b1da33c0f87dc802835f2ace6eb31452372d6f171",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 12,
+          "first": 2160,
+          "last": 2339,
+          "reused": false,
+          "sha256": "450d9adaa63fb47ed24da231fe74fbb79d3483e847cebb214fd004476c0f0084",
+          "byteIdenticalToPrevious": false
+        },
+        {
+          "index": 13,
+          "first": 2340,
+          "last": 2519,
+          "reused": false,
+          "sha256": "3e19e504a61e128df437c10e677b273286e64ca5842d865529fa4f396e2b7300",
+          "byteIdenticalToPrevious": false
+        },
+        {
+          "index": 14,
+          "first": 2520,
+          "last": 2564,
+          "reused": true,
+          "sha256": "aa1f7c454414ece0ca317bd10e4b5db0fe64b1d36fb816bf1a95fd94db52bf82",
+          "byteIdenticalToPrevious": true
+        }
+      ],
+      "unchangedRecapturedContextFrames": 180,
+      "updatedDepartureFrames": 180,
+      "independentNativeReplays": [
+        {
+          "frame": 2235,
+          "byteIdentical": true
+        },
+        {
+          "frame": 2236,
+          "byteIdentical": true
+        },
+        {
+          "frame": 2242,
+          "byteIdentical": true
+        },
+        {
+          "frame": 2265,
+          "byteIdentical": true
+        },
+        {
+          "frame": 2414,
+          "byteIdentical": true
+        }
+      ],
+      "qualityChecks": {
+        "frameCount": 2565,
+        "nativeDecodedFrameCount": 2565,
+        "maxPtsErrorSeconds": 6.666666773000318e-07,
+        "duplicates": [],
+        "temporalScreenRange": [
+          2155,
+          2525
+        ],
+        "analysisSize": [
+          270,
+          480
+        ],
+        "intentionalCutsExcluded": [
+          2235,
+          2415
+        ],
+        "screenedTriplets": 365,
+        "flickerCandidates": [],
+        "motionSpikeCandidates": [],
+        "chunkJoins": [
+          {
+            "boundaryFrame": 2160,
+            "seconds": 72.0,
+            "sharpnessVariance": [
+              686.9292602539062,
+              688.3739013671875,
+              686.8389892578125,
+              687.4203491210938,
+              690.4381103515625,
+              691.7343139648438,
+              692.7803955078125,
+              689.3489990234375,
+              687.985107421875
+            ],
+            "sharpnessRatio": 1.004461451963949,
+            "sharpnessCandidate": false,
+            "temporalMetrics": [
+              {
+                "movieFrame": 2159,
+                "validFraction": 0.9105324074074074,
+                "flashFraction": 0.0046523452396084915,
+                "rawEdgeResidualFraction": 0.009787720859285623,
+                "signedMean": -0.1138157993555069,
+                "largestFlashBlob": 38,
+                "largestFlashBox": [
+                  77,
+                  410,
+                  38,
+                  16
+                ],
+                "motion": 0.18354834616184235,
+                "flag": false
+              },
+              {
+                "movieFrame": 2160,
+                "validFraction": 0.9070601851851852,
+                "flashFraction": 0.004653141082897367,
+                "rawEdgeResidualFraction": 0.009433882012674918,
+                "signedMean": -0.175638347864151,
+                "largestFlashBlob": 43,
+                "largestFlashBox": [
+                  3,
+                  446,
+                  40,
+                  17
+                ],
+                "motion": 0.18200857937335968,
+                "flag": false
+              },
+              {
+                "movieFrame": 2161,
+                "validFraction": 0.9098379629629629,
+                "flashFraction": 0.0046558961964126705,
+                "rawEdgeResidualFraction": 0.009718865284314973,
+                "signedMean": -0.07264131307601929,
+                "largestFlashBlob": 44,
+                "largestFlashBox": [
+                  80,
+                  419,
+                  39,
+                  17
+                ],
+                "motion": 0.16799774765968323,
+                "flag": false
+              }
+            ]
+          },
+          {
+            "boundaryFrame": 2340,
+            "seconds": 78.0,
+            "sharpnessVariance": [
+              736.4164428710938,
+              739.8294677734375,
+              741.7325439453125,
+              739.2303466796875,
+              727.5475463867188,
+              725.7705688476562,
+              737.3206787109375,
+              737.5048217773438,
+              750.302978515625
+            ],
+            "sharpnessRatio": 0.9951131195495219,
+            "sharpnessCandidate": false,
+            "temporalMetrics": [
+              {
+                "movieFrame": 2339,
+                "validFraction": 0.9362808641975309,
+                "flashFraction": 0.0018707454962008207,
+                "rawEdgeResidualFraction": 0.025811343145819253,
+                "signedMean": -0.04308758303523064,
+                "largestFlashBlob": 3,
+                "largestFlashBox": [
+                  23,
+                  24,
+                  1,
+                  3
+                ],
+                "motion": 0.7071472406387329,
+                "flag": false
+              },
+              {
+                "movieFrame": 2340,
+                "validFraction": 0.938233024691358,
+                "flashFraction": 0.0015625642501747605,
+                "rawEdgeResidualFraction": 0.025379333031785845,
+                "signedMean": -0.027444932609796524,
+                "largestFlashBlob": 2,
+                "largestFlashBox": [
+                  23,
+                  17,
+                  1,
+                  2
+                ],
+                "motion": 0.6928346157073975,
+                "flag": false
+              },
+              {
+                "movieFrame": 2341,
+                "validFraction": 0.9425154320987654,
+                "flashFraction": 0.0024314367580843227,
+                "rawEdgeResidualFraction": 0.02479738027015964,
+                "signedMean": 0.051930684596300125,
+                "largestFlashBlob": 3,
+                "largestFlashBox": [
+                  24,
+                  22,
+                  1,
+                  3
+                ],
+                "motion": 0.6728114485740662,
+                "flag": false
+              }
+            ]
+          },
+          {
+            "boundaryFrame": 2520,
+            "seconds": 84.0,
+            "sharpnessVariance": [
+              423.40765380859375,
+              422.6410827636719,
+              421.6182556152344,
+              420.9681701660156,
+              420.74737548828125,
+              418.64581298828125,
+              417.91229248046875,
+              417.7142333984375,
+              418.0647277832031
+            ],
+            "sharpnessRatio": 0.9916100239066251,
+            "sharpnessCandidate": false,
+            "temporalMetrics": [
+              {
+                "movieFrame": 2519,
+                "validFraction": 0.9723148148148149,
+                "flashFraction": 0.0,
+                "rawEdgeResidualFraction": 3.967876075294416e-05,
+                "signedMean": 0.011587521061301231,
+                "largestFlashBlob": 0,
+                "largestFlashBox": null,
+                "motion": 0.0594707652926445,
+                "flag": false
+              },
+              {
+                "movieFrame": 2520,
+                "validFraction": 0.9723456790123457,
+                "flashFraction": 0.0,
+                "rawEdgeResidualFraction": 4.761300152361605e-05,
+                "signedMean": -0.05642537400126457,
+                "largestFlashBlob": 0,
+                "largestFlashBox": null,
+                "motion": 0.06604378670454025,
+                "flag": false
+              },
+              {
+                "movieFrame": 2521,
+                "validFraction": 0.9726774691358024,
+                "flashFraction": 0.0,
+                "rawEdgeResidualFraction": 6.346234699624779e-05,
+                "signedMean": 0.03756574168801308,
+                "largestFlashBlob": 0,
+                "largestFlashBox": null,
+                "motion": 0.0576290637254715,
+                "flag": false
+              }
+            ]
+          }
+        ],
+        "audio": {
+          "samples": 4104000,
+          "seconds": 85.5,
+          "peak": 0.6029192209243774,
+          "interiorMin10msRms": 0.00016025424702093005,
+          "interiorSilent10msWindows": 0,
+          "referenceCorrelation": 0.9994857733781057,
+          "referenceSnrDb": 29.878388521530187,
+          "joins": [
+            {
+              "seconds": 6,
+              "sampleJump": 0.013290725648403168,
+              "localMaxSampleStep": 0.03704974055290222,
+              "rmsBefore": 0.08879277110099792,
+              "rmsAfter": 0.08999355137348175
+            },
+            {
+              "seconds": 12,
+              "sampleJump": 0.007790714502334595,
+              "localMaxSampleStep": 0.040389224886894226,
+              "rmsBefore": 0.1027568131685257,
+              "rmsAfter": 0.17776918411254883
+            },
+            {
+              "seconds": 18,
+              "sampleJump": 0.012962386012077332,
+              "localMaxSampleStep": 0.024537168443202972,
+              "rmsBefore": 0.03352013975381851,
+              "rmsAfter": 0.08845751732587814
+            },
+            {
+              "seconds": 24,
+              "sampleJump": 0.006445050239562988,
+              "localMaxSampleStep": 0.03271988034248352,
+              "rmsBefore": 0.14067873358726501,
+              "rmsAfter": 0.11352894455194473
+            },
+            {
+              "seconds": 30,
+              "sampleJump": 0.009210966527462006,
+              "localMaxSampleStep": 0.10552427172660828,
+              "rmsBefore": 0.09407098591327667,
+              "rmsAfter": 0.1360154002904892
+            },
+            {
+              "seconds": 36,
+              "sampleJump": 0.006322581321001053,
+              "localMaxSampleStep": 0.25016120076179504,
+              "rmsBefore": 0.18876513838768005,
+              "rmsAfter": 0.1806679219007492
+            },
+            {
+              "seconds": 42,
+              "sampleJump": 0.024569392204284668,
+              "localMaxSampleStep": 0.13298863172531128,
+              "rmsBefore": 0.16031695902347565,
+              "rmsAfter": 0.23013809323310852
+            },
+            {
+              "seconds": 48,
+              "sampleJump": 0.015854626893997192,
+              "localMaxSampleStep": 0.2488965392112732,
+              "rmsBefore": 0.16050007939338684,
+              "rmsAfter": 0.16413487493991852
+            },
+            {
+              "seconds": 54,
+              "sampleJump": 0.05798466503620148,
+              "localMaxSampleStep": 0.5469377636909485,
+              "rmsBefore": 0.13081412017345428,
+              "rmsAfter": 0.2182651162147522
+            },
+            {
+              "seconds": 60,
+              "sampleJump": 0.025040440261363983,
+              "localMaxSampleStep": 0.3574051558971405,
+              "rmsBefore": 0.21747751533985138,
+              "rmsAfter": 0.21775685250759125
+            },
+            {
+              "seconds": 66,
+              "sampleJump": 0.07685977220535278,
+              "localMaxSampleStep": 0.5364446043968201,
+              "rmsBefore": 0.17056377232074738,
+              "rmsAfter": 0.23952528834342957
+            },
+            {
+              "seconds": 72,
+              "sampleJump": 0.002811106853187084,
+              "localMaxSampleStep": 0.016645383089780807,
+              "rmsBefore": 0.03904404863715172,
+              "rmsAfter": 0.04145723953843117
+            },
+            {
+              "seconds": 78,
+              "sampleJump": 0.001331474632024765,
+              "localMaxSampleStep": 0.031116610392928123,
+              "rmsBefore": 0.11587134003639221,
+              "rmsAfter": 0.1279488503932953
+            },
+            {
+              "seconds": 84,
+              "sampleJump": 0.0029981620609760284,
+              "localMaxSampleStep": 0.021536991000175476,
+              "rmsBefore": 0.09204530715942383,
+              "rmsAfter": 0.06646988540887833
+            }
+          ],
+          "decodedByteIdenticalToPrevious": true,
+          "decodedSha256": "51fe4a90df27f02ce04c4b0d29a83aeb8fbe075261084a0fd3f5e15be2c1b7df",
+          "exporterAudioGaps": []
+        }
+      }
+    },
+    {
+      "quality": "hd",
+      "files": [
+        "renders/school-movie-full.mp4",
+        "renders/school-movie-full-1080p-optics.mp4"
+      ],
+      "width": 1080,
+      "height": 1920,
+      "duration": 85.5,
+      "frameCount": 2565,
+      "sha256": "b93253f0cf96b40a5608f32285d69e013d099be1ebff3f3755ff235b9036e7bb",
+      "previousSha256": "1ce8999e651c656f94915be6f8cf42431afa243cd5a55c64aaab6e1da0bc2472",
+      "refreshedChunks": [
+        12,
+        13
+      ],
+      "reusedChunks": 13,
+      "chunks": [
+        {
+          "index": 0,
+          "first": 0,
+          "last": 179,
+          "reused": true,
+          "sha256": "db368c396b10bc3be138b2fd73b9847b980a88b17d5969056424a1878b31e23c",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 1,
+          "first": 180,
+          "last": 359,
+          "reused": true,
+          "sha256": "33955281ca9317d0bc2b0a1ba3fe0afe34fe5ba5ff1887cb8c3820cba50c3af0",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 2,
+          "first": 360,
+          "last": 539,
+          "reused": true,
+          "sha256": "547ae5a1241d86ad835b5b8a63b6aef8fb5e815ed48d42e2f77d63ea429f4c5c",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 3,
+          "first": 540,
+          "last": 719,
+          "reused": true,
+          "sha256": "0cd30898690245f4135f553410f5d891fdde606ace650f1d8b69b521f0e57f93",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 4,
+          "first": 720,
+          "last": 899,
+          "reused": true,
+          "sha256": "7537d46ba5ef4cc87854430e273d06968e82f6907e1430be83538ceca3e96d77",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 5,
+          "first": 900,
+          "last": 1079,
+          "reused": true,
+          "sha256": "262ea777a7e49c2ec1afbe77d6e3335ad9b648705b1b230a0eb9e774a23280d9",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 6,
+          "first": 1080,
+          "last": 1259,
+          "reused": true,
+          "sha256": "84970430a55396fcb032bf39b316c1868885fc38d949256c0d46172f0832cf64",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 7,
+          "first": 1260,
+          "last": 1439,
+          "reused": true,
+          "sha256": "b1474fb1e12fdb0e9d842ea8323e232fd7e1e2cbf061d681eab45b7bf38e73f8",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 8,
+          "first": 1440,
+          "last": 1619,
+          "reused": true,
+          "sha256": "fe0a47406c08924592bd4dcce176b91aceb3f85afd77c41034bba52f51ea6e8e",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 9,
+          "first": 1620,
+          "last": 1799,
+          "reused": true,
+          "sha256": "fadbce699ced6bf47193de897aa9906dd231b562d3a1d46b1e64fad55127a56c",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 10,
+          "first": 1800,
+          "last": 1979,
+          "reused": true,
+          "sha256": "00dc32ee43088470ac24671f5d5df97e3f1ff5f2a30c9bcf285e2c0c9094d313",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 11,
+          "first": 1980,
+          "last": 2159,
+          "reused": true,
+          "sha256": "1f1f790b040e4dd57f8254cfafb5128d719b0276ad57363a52f5f499ed561526",
+          "byteIdenticalToPrevious": true
+        },
+        {
+          "index": 12,
+          "first": 2160,
+          "last": 2339,
+          "reused": false,
+          "sha256": "1141ba997655282a458ab34930519f6f10e4e02f77c013f9ff384991f5543404",
+          "byteIdenticalToPrevious": false
+        },
+        {
+          "index": 13,
+          "first": 2340,
+          "last": 2519,
+          "reused": false,
+          "sha256": "c27590c29771128a8705b2dd0b9b543123946b199254a1ed074f468c239e117d",
+          "byteIdenticalToPrevious": false
+        },
+        {
+          "index": 14,
+          "first": 2520,
+          "last": 2564,
+          "reused": true,
+          "sha256": "1d5fb07ff88f87953028759ca70de28643904d2dfac709f394fc14d554b401c3",
+          "byteIdenticalToPrevious": true
+        }
+      ],
+      "unchangedRecapturedContextFrames": 180,
+      "updatedDepartureFrames": 180,
+      "independentNativeReplays": [],
+      "qualityChecks": {
+        "frameCount": 2565,
+        "nativeDecodedFrameCount": 2565,
+        "maxPtsErrorSeconds": 6.666666773000318e-07,
+        "duplicates": [],
+        "temporalScreenRange": [
+          2155,
+          2525
+        ],
+        "analysisSize": [
+          270,
+          480
+        ],
+        "intentionalCutsExcluded": [
+          2235,
+          2415
+        ],
+        "screenedTriplets": 365,
+        "flickerCandidates": [],
+        "motionSpikeCandidates": [],
+        "chunkJoins": [
+          {
+            "boundaryFrame": 2160,
+            "seconds": 72.0,
+            "sharpnessVariance": [
+              684.5808715820312,
+              686.8737182617188,
+              684.4425659179688,
+              685.6799926757812,
+              693.2332153320312,
+              693.9119262695312,
+              694.8220825195312,
+              692.1823120117188,
+              690.706787109375
+            ],
+            "sharpnessRatio": 1.011054917850305,
+            "sharpnessCandidate": false,
+            "temporalMetrics": [
+              {
+                "movieFrame": 2159,
+                "validFraction": 0.9095293209876543,
+                "flashFraction": 0.004589607635206787,
+                "rawEdgeResidualFraction": 0.009654294803817604,
+                "signedMean": -0.11226581782102585,
+                "largestFlashBlob": 41,
+                "largestFlashBox": [
+                  3,
+                  441,
+                  38,
+                  16
+                ],
+                "motion": 0.18276190757751465,
+                "flag": false
+              },
+              {
+                "movieFrame": 2160,
+                "validFraction": 0.9083333333333333,
+                "flashFraction": 0.004825008494733265,
+                "rawEdgeResidualFraction": 0.009921848453958545,
+                "signedMean": -0.1956818401813507,
+                "largestFlashBlob": 38,
+                "largestFlashBox": [
+                  3,
+                  448,
+                  35,
+                  15
+                ],
+                "motion": 0.1827193796634674,
+                "flag": false
+              },
+              {
+                "movieFrame": 2161,
+                "validFraction": 0.9103395061728395,
+                "flashFraction": 0.004517714866926598,
+                "rawEdgeResidualFraction": 0.009187997965756908,
+                "signedMean": -0.040163587778806686,
+                "largestFlashBlob": 32,
+                "largestFlashBox": [
+                  84,
+                  421,
+                  31,
+                  14
+                ],
+                "motion": 0.170376718044281,
+                "flag": false
+              }
+            ]
+          },
+          {
+            "boundaryFrame": 2340,
+            "seconds": 78.0,
+            "sharpnessVariance": [
+              731.5177001953125,
+              733.9156494140625,
+              743.9523315429688,
+              738.7439575195312,
+              726.92138671875,
+              723.6512451171875,
+              733.3306274414062,
+              734.008056640625,
+              750.3820190429688
+            ],
+            "sharpnessRatio": 0.9954225314497348,
+            "sharpnessCandidate": false,
+            "temporalMetrics": [
+              {
+                "movieFrame": 2339,
+                "validFraction": 0.9367361111111111,
+                "flashFraction": 0.0018945478208581478,
+                "rawEdgeResidualFraction": 0.025502261101638373,
+                "signedMean": 0.017517702654004097,
+                "largestFlashBlob": 3,
+                "largestFlashBox": [
+                  23,
+                  24,
+                  1,
+                  3
+                ],
+                "motion": 0.6978445053100586,
+                "flag": false
+              },
+              {
+                "movieFrame": 2340,
+                "validFraction": 0.9379166666666666,
+                "flashFraction": 0.0015713180973065469,
+                "rawEdgeResidualFraction": 0.02472152294453494,
+                "signedMean": -0.0750640332698822,
+                "largestFlashBlob": 2,
+                "largestFlashBox": [
+                  23,
+                  17,
+                  1,
+                  2
+                ],
+                "motion": 0.6844993233680725,
+                "flag": false
+              },
+              {
+                "movieFrame": 2341,
+                "validFraction": 0.9428780864197531,
+                "flashFraction": 0.0021195283026588215,
+                "rawEdgeResidualFraction": 0.02364215160764994,
+                "signedMean": 0.07844573259353638,
+                "largestFlashBlob": 2,
+                "largestFlashBox": [
+                  24,
+                  23,
+                  1,
+                  2
+                ],
+                "motion": 0.6788830757141113,
+                "flag": false
+              }
+            ]
+          },
+          {
+            "boundaryFrame": 2520,
+            "seconds": 84.0,
+            "sharpnessVariance": [
+              421.9245300292969,
+              421.5380554199219,
+              420.5633544921875,
+              421.9461669921875,
+              422.1044921875,
+              418.68994140625,
+              418.2793884277344,
+              417.674560546875,
+              419.27001953125
+            ],
+            "sharpnessRatio": 0.99456848353763,
+            "sharpnessCandidate": false,
+            "temporalMetrics": [
+              {
+                "movieFrame": 2519,
+                "validFraction": 0.972199074074074,
+                "flashFraction": 0.0,
+                "rawEdgeResidualFraction": 6.349357524385502e-05,
+                "signedMean": 0.01997005194425583,
+                "largestFlashBlob": 0,
+                "largestFlashBox": null,
+                "motion": 0.061764419078826904,
+                "flag": false
+              },
+              {
+                "movieFrame": 2520,
+                "validFraction": 0.9717978395061728,
+                "flashFraction": 0.0,
+                "rawEdgeResidualFraction": 7.939973798086467e-05,
+                "signedMean": -0.08853335678577423,
+                "largestFlashBlob": 0,
+                "largestFlashBox": null,
+                "motion": 0.0652884691953659,
+                "flag": false
+              },
+              {
+                "movieFrame": 2521,
+                "validFraction": 0.9719907407407408,
+                "flashFraction": 0.0,
+                "rawEdgeResidualFraction": 5.556878621894102e-05,
+                "signedMean": 0.05656373128294945,
+                "largestFlashBlob": 0,
+                "largestFlashBox": null,
+                "motion": 0.05964471399784088,
+                "flag": false
+              }
+            ]
+          }
+        ],
+        "audio": {
+          "samples": 4104000,
+          "seconds": 85.5,
+          "peak": 0.6029192209243774,
+          "interiorMin10msRms": 0.00016025424702093005,
+          "interiorSilent10msWindows": 0,
+          "referenceCorrelation": 0.9994857733781057,
+          "referenceSnrDb": 29.878388521530187,
+          "joins": [
+            {
+              "seconds": 6,
+              "sampleJump": 0.013290725648403168,
+              "localMaxSampleStep": 0.03704974055290222,
+              "rmsBefore": 0.08879277110099792,
+              "rmsAfter": 0.08999355137348175
+            },
+            {
+              "seconds": 12,
+              "sampleJump": 0.007790714502334595,
+              "localMaxSampleStep": 0.040389224886894226,
+              "rmsBefore": 0.1027568131685257,
+              "rmsAfter": 0.17776918411254883
+            },
+            {
+              "seconds": 18,
+              "sampleJump": 0.012962386012077332,
+              "localMaxSampleStep": 0.024537168443202972,
+              "rmsBefore": 0.03352013975381851,
+              "rmsAfter": 0.08845751732587814
+            },
+            {
+              "seconds": 24,
+              "sampleJump": 0.006445050239562988,
+              "localMaxSampleStep": 0.03271988034248352,
+              "rmsBefore": 0.14067873358726501,
+              "rmsAfter": 0.11352894455194473
+            },
+            {
+              "seconds": 30,
+              "sampleJump": 0.009210966527462006,
+              "localMaxSampleStep": 0.10552427172660828,
+              "rmsBefore": 0.09407098591327667,
+              "rmsAfter": 0.1360154002904892
+            },
+            {
+              "seconds": 36,
+              "sampleJump": 0.006322581321001053,
+              "localMaxSampleStep": 0.25016120076179504,
+              "rmsBefore": 0.18876513838768005,
+              "rmsAfter": 0.1806679219007492
+            },
+            {
+              "seconds": 42,
+              "sampleJump": 0.024569392204284668,
+              "localMaxSampleStep": 0.13298863172531128,
+              "rmsBefore": 0.16031695902347565,
+              "rmsAfter": 0.23013809323310852
+            },
+            {
+              "seconds": 48,
+              "sampleJump": 0.015854626893997192,
+              "localMaxSampleStep": 0.2488965392112732,
+              "rmsBefore": 0.16050007939338684,
+              "rmsAfter": 0.16413487493991852
+            },
+            {
+              "seconds": 54,
+              "sampleJump": 0.05798466503620148,
+              "localMaxSampleStep": 0.5469377636909485,
+              "rmsBefore": 0.13081412017345428,
+              "rmsAfter": 0.2182651162147522
+            },
+            {
+              "seconds": 60,
+              "sampleJump": 0.025040440261363983,
+              "localMaxSampleStep": 0.3574051558971405,
+              "rmsBefore": 0.21747751533985138,
+              "rmsAfter": 0.21775685250759125
+            },
+            {
+              "seconds": 66,
+              "sampleJump": 0.07685977220535278,
+              "localMaxSampleStep": 0.5364446043968201,
+              "rmsBefore": 0.17056377232074738,
+              "rmsAfter": 0.23952528834342957
+            },
+            {
+              "seconds": 72,
+              "sampleJump": 0.002811106853187084,
+              "localMaxSampleStep": 0.016645383089780807,
+              "rmsBefore": 0.03904404863715172,
+              "rmsAfter": 0.04145723953843117
+            },
+            {
+              "seconds": 78,
+              "sampleJump": 0.001331474632024765,
+              "localMaxSampleStep": 0.031116610392928123,
+              "rmsBefore": 0.11587134003639221,
+              "rmsAfter": 0.1279488503932953
+            },
+            {
+              "seconds": 84,
+              "sampleJump": 0.0029981620609760284,
+              "localMaxSampleStep": 0.021536991000175476,
+              "rmsBefore": 0.09204530715942383,
+              "rmsAfter": 0.06646988540887833
+            }
+          ],
+          "decodedByteIdenticalToPrevious": true,
+          "decodedSha256": "51fe4a90df27f02ce04c4b0d29a83aeb8fbe075261084a0fd3f5e15be2c1b7df",
+          "exporterAudioGaps": []
+        }
+      }
+    }
+  ],
+  "hdMethod": "Lanczos downsample of validated lossless 2160x3840 exterior master PNGs through the existing chunk encoder; no H.264-source downsample and no second 3D render. The other 13 HD chunks retain their previous bytes.",
+  "footContactChecks": {
+    "freshTests": 22,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "previousFullSourceSuite": {
+      "tests": 435,
+      "passed": 435,
+      "failed": 0,
+      "sameProductionSource": true
+    },
+    "maximumStanceSlipMeters": 2.6645352591003757e-15,
+    "openingSoleClearanceMeters": 0.08254526970831932,
+    "openingProjectedLiftAt1080Pixels": 15.060802108346696,
+    "cruiseSpeedCheckedLocalSeconds": [
+      0,
+      6
+    ],
+    "sourceHashes": {
+      "src/neighborhood/schoolDepartureLayout.ts": "54cafd4b87c425cccd3ac29b58b203f1057119b7ce56b62ef2c9fad67d4b1305",
+      "tests/schoolDeparture.test.ts": "78a690b67d2145061f1a31566059c1cd7e9159bdbb9da4b8513cd5bb3449b8fa",
+      "tests/schoolMovieWalk.test.ts": "957d75cd2b7d2e2d4b631be5f92585687a4e563e322047ac73b2f5d7dbc94ef9"
+    },
+    "guards": [
+      "Paving/terrain contacts",
+      "IK reach and fixed world sole anchors",
+      "Obstacle/tree/fence clearance",
+      "Camera frustum/safe margins",
+      "Transit remains in frame",
+      "Flower-bed exclusion"
+    ]
+  },
+  "opticalAudit": {
+    "capacityChecks": 360,
+    "maximumOverflowTexels": 0,
+    "shaderCompileOrDrawFailures": 0,
+    "capacityLayers": 16,
+    "browserCleanupWarning": "The renderer logged a post-capture browser-target cleanup warning. All capture passes completed successfully; frame counts, independent native replays and encoded-frame checks passed."
+  },
+  "visualReview": [
+    {
+      "method": "Video Understanding sampled encoded chunk 12",
+      "movieSeconds": [
+        74.5,
+        76.3333333333
+      ],
+      "frames": 12,
+      "samplingFps": 6,
+      "shortSidePixels": 360,
+      "finding": "Visible alternating steps from cut-in; no observed pause, foot/body clipping or surface flash in the sampled sequence. Camera backs away continuously. Contact correctness also checked numerically."
+    },
+    {
+      "method": "Video Understanding sampled encoded chunk 13, both pages",
+      "movieSeconds": [
+        78,
+        81.25
+      ],
+      "frames": 14,
+      "samplingFps": 4,
+      "shortSidePixels": 360,
+      "finding": "Departure gait continues as the camera rises through the last sampled pre-cut frame. The intended cut to Katharinen occurs at 80.5s and the sampled outro begins walking. No observed transition flash outside the authored cut."
+    },
+    {
+      "method": "Decoded 270x480 frame triplets",
+      "movieFrames": [
+        2235,
+        2236,
+        2340,
+        2414,
+        2415,
+        2520
+      ],
+      "finding": "Opening stride, continuous chunk join and authored departure/Katharinen cut reviewed. No unintended single-frame flash or surface separation observed."
+    }
+  ],
+  "audioReview": "Complete 48 kHz stereo decoded audio is byte-identical to the previous validated export at both resolutions. Continuous source muxing is retained, with the same 2 s final fade. All 14 six-second join neighbourhoods and source-relative silence checks are recorded; no listening-review claim is made.",
+  "previousDeliveriesSavedLocally": "outputs/departure-export/before/",
+  "localEvidence": "outputs/departure-export/",
+  "limits": [
+    "Motion-compensated temporal screening covers every refreshed frame plus neighbouring cached frames at 270x480; it is not an absolute proof against subpixel or subjective perceptual shimmer.",
+    "All 2565 timestamps and native decoded frame hashes, the complete audio and byte identity of the other 13 chunks are checked at each resolution.",
+    "The 1080p changed chunks use the lossless UHD master, not an independent 1080p 3D replay.",
+    "Other full-length historical variants remain retained under the user cleanup exception; only the canonical and current-optics aliases are refreshed."
+  ],
+  "references": [
+    {
+      "url": "https://www.remotion.dev/docs/renderer/render-frames",
+      "usedFor": "Documented frame capture, input props and deterministic editorial ranges."
+    },
+    {
+      "url": "https://www.remotion.dev/docs/performance",
+      "usedFor": "Render concurrency/performance guidance; one GPU capture worker retained."
+    },
+    {
+      "url": "https://threejs.org/docs/pages/PerspectiveCamera.html",
+      "usedFor": "Portrait projection and relative projected foot-clearance checks."
+    }
+  ]
+}
