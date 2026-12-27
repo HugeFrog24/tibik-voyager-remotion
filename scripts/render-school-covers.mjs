@@ -151,10 +151,17 @@ if (process.argv.includes("--one")) {
         frogTimeSeconds: 1.8,
         stageTimeSeconds: 2.2,
         stageCamera: {
-          eyeRelativeToPerformer: [-0.85, 0.83, -3.5],
-          targetHeight: 1.8,
+          eyeRelativeToPerformer: [0.85, 1.05, -1.85],
+          targetHeight: 1.95,
           rollRadians: -0.11,
-          fov: 47,
+          fov: 35,
+        },
+        facadeCamera: {
+          azimuth: 177,
+          altitude: 10.8,
+          distance: 18,
+          fov: 44,
+          focus: [9.03, 10.6, -27],
         },
         nodeVersion: process.version,
         remotionVersion: JSON.parse(

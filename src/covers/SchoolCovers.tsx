@@ -61,10 +61,10 @@ export const SchoolCoverFacade = () => (
     <div
       style={{
         position: "absolute",
-        left: 280,
-        top: 1050,
-        width: 600,
-        height: 600,
+        left: 80,
+        top: 1120,
+        width: 540,
+        height: 540,
         borderRadius: "50%",
         backgroundColor: "#ffd34b",
       }}
@@ -74,10 +74,10 @@ export const SchoolCoverFacade = () => (
       src={asset("tibik.png")}
       style={{
         position: "absolute",
-        left: 180,
-        top: 850,
-        width: 760,
-        height: 1014,
+        left: -20,
+        top: 910,
+        width: 690,
+        height: 920,
         objectFit: "contain",
         filter: "drop-shadow(0 16px 12px rgba(0,0,0,.2))",
       }}
@@ -248,10 +248,10 @@ export const SchoolCoverCollage = () => (
         src={asset("facade.png")}
         style={{
           position: "absolute",
-          left: -60,
+          left: 0,
           top: 478,
-          width: 1200,
-          height: 825,
+          width: 1080,
+          height: 700,
           objectFit: "cover",
         }}
       />

@@ -1,7 +1,7 @@
 {
   "date": "2026-12-27",
-  "status": "Reviewed four 9:16 still concepts, including the requested low upward and tilted performer camera.",
-  "baseRevision": "2ee6213",
+  "status": "Reviewed revised left-side performer close-up and lower stair-focused facade plates in all four 9:16 covers.",
+  "baseRevision": "fe86123",
   "render": {
     "width": 1080,
     "height": 1920,
@@ -11,13 +11,24 @@
     "stageTimeSeconds": 2.2,
     "stageCamera": {
       "eyeRelativeToPerformer": [
-        -0.85,
-        0.83,
-        -3.5
+        0.85,
+        1.05,
+        -1.85
       ],
-      "targetHeight": 1.8,
+      "targetHeight": 1.95,
       "rollRadians": -0.11,
-      "fov": 47
+      "fov": 35
+    },
+    "facadeCamera": {
+      "azimuth": 177,
+      "altitude": 10.8,
+      "distance": 18,
+      "fov": 44,
+      "focus": [
+        9.03,
+        10.6,
+        -27
+      ]
     },
     "nodeVersion": "v24.12.0",
     "remotionVersion": "4.0.551",
@@ -26,21 +37,21 @@
       "src/Root.tsx": "9954dfdf58438b4cad2e5b70b778b9e5d51edf4a672b03d01b78f1ab16093051",
       "package.json": "5bb04dc25271be762a6eba0733f9d946461ab95c78d182845f230575081fd403",
       "package-lock.json": "4b81d102f0c2c45eb659b8f49f28df208640f33c57433a4cb0bf4e8f91e86183",
-      "src/covers/SchoolCoverAssets.tsx": "3cd7e1c4f469fca09710c15054a4a888b3051fb5b20039e34f2f11f32b58ccbf",
-      "src/covers/SchoolCovers.tsx": "fa503f11e8117fdaa368bb63e57684c82e728fa2f3d8bec57e70df36b8e25e7b",
+      "src/covers/SchoolCoverAssets.tsx": "e94cef704ff08cbfd55e4c328a12bb6c4f1bbaf45051b355cd623d7249c8534b",
+      "src/covers/SchoolCovers.tsx": "e160db3c828dc045f5439b5ec4d7c6ff71f44ca5d49ffe99b96e1c1c81c1b6cb",
       "scripts/prepare-school-cover-map.mjs": "328979eae0f85a09748f0286277d06790809a631615ae5f91b102d436da2723f",
-      "scripts/render-school-covers.mjs": "12597afe0c669cccd98346a10375954ea34735a72d4333fbe957ca9c5c3e4a3f",
+      "scripts/render-school-covers.mjs": "c8e6d8a3d41834ce68ad6ab929ebebefbe89eaff2b4989cf90b4385e148c5a1c",
       "public/thumbnail-assets/AtkinsonHyperlegible-Bold.ttf": "5a3b0c8cc8ca545155150b4512a1fa248298df121c50d6557e651e61fbdab92f",
       "public/thumbnail-assets/tibik.png": "e76daa4c63873832d1c87e053048ca3edee5b81d606617f9cf74ac1d3da646ff",
-      "public/thumbnail-assets/facade.png": "a653561bbee3998104bb9176eeff504d2f8b52f1ebea075e02098a967dc25a03",
-      "public/thumbnail-assets/stage.png": "cae3d3b719ea6a047cb90d7116a506f61d673b2902a39010a4d0533fc6ad52bf",
+      "public/thumbnail-assets/facade.png": "ac2fcbb0d028d6ca61c4c5e7587dedd0704ad4eeefbb30d4e47916a735a747e9",
+      "public/thumbnail-assets/stage.png": "e60969222b137433f592447a8bd33d97d912659cc9de7ebf221723af0fdd8b42",
       "public/thumbnail-assets/campus-map.svg": "479b1694ac3d38032768f3588bd9af63906a2689f5c60c9c4cd6dad6115a1d16"
     },
     "outputs": [
       {
         "id": "HalleSchoolCoverFacade",
         "file": "renders/school-covers/facade-1080x1920.png",
-        "sha256": "266bd81a5d58a4742461cdc7576088b6e9b3264640d55067754d62a19e30e833"
+        "sha256": "3bee1302d1622ccd704c105b45cfd36bc54abf1ac3acb908bb978a01309e72c6"
       },
       {
         "id": "HalleSchoolCoverMap",
@@ -50,12 +61,12 @@
       {
         "id": "HalleSchoolCoverPortrait",
         "file": "renders/school-covers/portrait-1080x1920.png",
-        "sha256": "13b6e87b226c3e40e2b575b26f71c0bb8a6be05a4b403eefb5e2a1e15f819b09"
+        "sha256": "4486c6fd95c8dd279a2a225c83d84e6f96283446d33f2e3f15062884ce767638"
       },
       {
         "id": "HalleSchoolCoverCollage",
         "file": "renders/school-covers/collage-1080x1920.png",
-        "sha256": "d63fb67e78164d6d938bcaed25644c00260682b97954cbc4f5e7cc40b52b5d06"
+        "sha256": "1264b1412df27f1c268ef0662267e1647422f0d895fb07a11d65861c7ad3cecc"
       }
     ],
     "freshByteIdenticalReplay": true
@@ -132,11 +143,12 @@
   "manualVisualReview": {
     "observations": [
       "Both labels are readable and unobstructed in all four actual 180-pixel previews.",
-      "The facade mural and entrance stairs remain identifiable in studies 01 and 04.",
-      "The map school footprint retains four courtyard holes and its locator targets the school.",
-      "The portrait HALLE badge is above the frog layer so every letter remains visible.",
-      "The collage performer is seen from below the face with upward perspective and a visible Dutch tilt; hair, microphone, cape and boots remain inside the stage panel.",
-      "Grayscale review preserves label contrast and both character silhouettes."
+      "The facade plate now frames the mural, door and full stair flight with far less sky; moving the camera forward cleared the foreground vehicle roof.",
+      "Tibik is left of the stairs in study 01, exposing more of their center and right flight.",
+      "The collage uses a shorter facade panel so more stairs survive the diagonal split.",
+      "The portrait card also shows the closer stair-focused facade.",
+      "The map school footprint retains four courtyard holes and its locator targets the school; its output hash remains identical to the previous revision.",
+      "The collage performer is seen from the opposite, left side; the camera stays below the face with a visible Dutch tilt. The enlarged hair, face, microphone and shoulders remain unobstructed. The lower body is intentionally cropped for the requested close-up."
     ],
     "evidence": [
       "renders/school-covers/comparison.png",
@@ -144,7 +156,7 @@
       "renders/school-covers/collage-1080x1920.png",
       "Remotion Studio HalleSchoolCoverCollage preview"
     ],
-    "limitation": "Small facade signage and microphone detail are not intended to be readable at 180 pixels. Centered 3:4 crop images are design stress tests, not platform crop certification.",
+    "limitation": "The performer lower body is intentionally cropped. Small facade signage is not intended to be readable at 180 pixels. Centered 3:4 crop images are design stress tests, not platform crop certification.",
     "recommendation": "01 for immediate school recognition; 04 for the school plus concert story."
   },
   "validation": {
@@ -174,5 +186,28 @@
       "sha256": "4cbf4f5e016030fe8534111ef0eba5c1dedac43dbff57331de1bdc6d98cf2f54",
       "unchanged": true
     }
+  ],
+  "framingComparison": {
+    "method": "Actual PNG pixels: for each column, measure the contiguous sky-color run from the top edge, RGB tolerance 8. This quantifies the facade source plate, not a platform crop.",
+    "before": {
+      "size": [
+        1600,
+        1100
+      ],
+      "skyConnectedToTopEdgeFraction": 0.3098153409090909,
+      "centralSkyHeight": 343
+    },
+    "after": {
+      "size": [
+        1600,
+        1100
+      ],
+      "skyConnectedToTopEdgeFraction": 0.09534034090909091,
+      "centralSkyHeight": 56
+    }
+  },
+  "guidance": [
+    "https://threejs.org/docs/pages/PerspectiveCamera.html",
+    "https://www.remotion.dev/docs/renderer/render-still"
   ]
 }

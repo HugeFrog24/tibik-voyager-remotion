@@ -72,12 +72,12 @@ export const SchoolCoverFrogAsset = () => {
 export const SchoolCoverFacadeAsset = () => (
   <HalleNeighborhoodScene
     azimuth={177}
-    altitude={13.2}
-    distance={23}
-    fieldOfView={51}
+    altitude={10.8}
+    distance={18}
+    fieldOfView={44}
     focusX={9.03}
     focusZ={-27}
-    targetHeight={12.5}
+    targetHeight={10.6}
     orbit={false}
     showTrees={false}
     showLabels={false}
@@ -90,9 +90,9 @@ const CoverStageCamera = ({ room }: { room: AulaRegistration }) => {
   useLayoutEffect(() => {
     const actor = aulaStagePerformerRoot(room, 2.2);
     camera.position.copy(
-      aulaWorldPoint(room, [actor.x - 0.85, 0.83, actor.z - 3.5]),
+      aulaWorldPoint(room, [actor.x + 0.85, 1.05, actor.z - 1.85]),
     );
-    camera.lookAt(aulaWorldPoint(room, [actor.x, 1.8, actor.z]));
+    camera.lookAt(aulaWorldPoint(room, [actor.x, 1.95, actor.z]));
     camera.rotateZ(-0.11);
     camera.layers.enable(1);
     camera.updateMatrixWorld();
@@ -114,7 +114,7 @@ export const SchoolCoverStageAsset = () => {
         <ThreeCanvas
           width={width}
           height={height}
-          camera={{ fov: 47, near: 0.025, far: 100 }}
+          camera={{ fov: 35, near: 0.025, far: 100 }}
           shadows
         >
           <color attach="background" args={["#112d42"]} />
