@@ -1,7 +1,7 @@
 {
   "date": "2026-12-27",
-  "status": "Reviewed oblique collage facade with fixed Tibik and added fifth Portrait remix with a rectangular performer-on-stage scene sticker.",
-  "baseRevision": "b901da3",
+  "status": "Added options 06 and 07, preserving all five preceding exports and the collage-size Tibik layer in both hybrids. Reviewed large side-by-side and actual mobile previews.",
+  "baseRevision": "044e380",
   "render": {
     "width": 1080,
     "height": 1920,
@@ -47,17 +47,24 @@
       "width": 470,
       "height": 627
     },
+    "hybridTibikPlacement": {
+      "left": -58,
+      "top": 610,
+      "width": 470,
+      "height": 627
+    },
     "nodeVersion": "v24.12.0",
     "remotionVersion": "4.0.551",
     "renderer": "Remotion bundled Chromium / ANGLE; native source-authored layout",
     "inputHashes": {
-      "src/Root.tsx": "718a9e50b3300d64eadece22487c303b39e7134851b7b16e3d4fece92a675960",
+      "src/Root.tsx": "78754bcec50ad1f0fabd443c52ce23828fdd23b4bf374585160c90afcd5b995c",
       "package.json": "5bb04dc25271be762a6eba0733f9d946461ab95c78d182845f230575081fd403",
       "package-lock.json": "4b81d102f0c2c45eb659b8f49f28df208640f33c57433a4cb0bf4e8f91e86183",
       "src/covers/SchoolCoverAssets.tsx": "79480dc430ddce47e315c46faa0af35075d414b5f564594ca8eb8783e429031a",
       "src/covers/SchoolCovers.tsx": "c54ab07b7a790bc695add86479b9b9d0237c12df2b434e035cb8d93718b7b070",
+      "src/covers/SchoolCoverHybrids.tsx": "fc50bdfef7fb436308170afcd37c6006e575e5c4e8e638e8a2b339003055c0d2",
       "scripts/prepare-school-cover-map.mjs": "328979eae0f85a09748f0286277d06790809a631615ae5f91b102d436da2723f",
-      "scripts/render-school-covers.mjs": "a3bf53582198d9139a39c04d2a14516642b255b34463188ab20caacca8c70586",
+      "scripts/render-school-covers.mjs": "86e91135c0ad1f84f4b027e2de73ce5aacc4bb3ecc7e4108c587de1055294422",
       "public/thumbnail-assets/AtkinsonHyperlegible-Bold.ttf": "5a3b0c8cc8ca545155150b4512a1fa248298df121c50d6557e651e61fbdab92f",
       "public/thumbnail-assets/tibik.png": "e76daa4c63873832d1c87e053048ca3edee5b81d606617f9cf74ac1d3da646ff",
       "public/thumbnail-assets/facade.png": "ac2fcbb0d028d6ca61c4c5e7587dedd0704ad4eeefbb30d4e47916a735a747e9",
@@ -90,6 +97,16 @@
         "id": "HalleSchoolCoverRemix",
         "file": "renders/school-covers/remix-1080x1920.png",
         "sha256": "4278de5231ca9caeea69e57e0a386f2e97b23404af243233a823427c7be3ed4c"
+      },
+      {
+        "id": "HalleSchoolCoverYellowCollage",
+        "file": "renders/school-covers/yellow-collage-1080x1920.png",
+        "sha256": "211c77229e832dc8cf6f0f2a626034246757c657717e0bf3edb2af7998e74530"
+      },
+      {
+        "id": "HalleSchoolCoverPhotoPrints",
+        "file": "renders/school-covers/photo-prints-1080x1920.png",
+        "sha256": "92fb7057997dd886e8eb3bc6ea243ee714de68b438314f1a23c15fea35d9f6f2"
       }
     ],
     "freshByteIdenticalReplay": true
@@ -171,34 +188,61 @@
         "contrastRatio": 13.180154922143654,
         "actualNativeInkHeight": 73,
         "capHeightAt180px": 12.166666666666666
+      },
+      {
+        "cover": "yellow-collage",
+        "text": "LBZ",
+        "contrastRatio": 9.927412104740494,
+        "actualNativeInkHeight": 171,
+        "capHeightAt180px": 28.5
+      },
+      {
+        "cover": "yellow-collage",
+        "text": "HALLE",
+        "contrastRatio": 13.180154922143654,
+        "actualNativeInkHeight": 73,
+        "capHeightAt180px": 12.166666666666666
+      },
+      {
+        "cover": "photo-prints",
+        "text": "LBZ",
+        "contrastRatio": 9.927412104740494,
+        "actualNativeInkHeight": 171,
+        "capHeightAt180px": 28.5
+      },
+      {
+        "cover": "photo-prints",
+        "text": "HALLE",
+        "contrastRatio": 13.180154922143654,
+        "actualNativeInkHeight": 73,
+        "capHeightAt180px": 12.166666666666666
       }
     ],
-    "freshReplayCount": 5,
+    "freshReplayCount": 7,
     "allFreshReplaysByteIdentical": true,
     "method": "Check actual PNG dimensions/hash and ink height in the authored label regions. Foreground/background contrast is calculated from solid authored panels. Visual review is still required for occlusion, composition and recognition.",
     "cropStressTest": "Centered3:4 preview is an optional design stress test, not platform crop certification."
   },
   "manualVisualReview": {
     "observations": [
-      "At 180 pixels wide, the oblique collage staircase is recognizable as a complete flight beside Tibik, with the blue handrails and yellow step edges distinguishable.",
-      "The oblique 155-degree camera exposes the side of the entrance/mural block and stair side wall; this is actual 3D perspective.",
-      "The collage Tibik image and complete layer markup are identical to the previous revision.",
-      "Study 05 preserves the Portrait yellow/navy treatment and adds teal plus two rectangular scene cards.",
-      "The performer card contains the actual performer and microphone, ribbed stage backdrop and colored beams; the cream rectangular frame and counter-tilt distinguish it as a photo sticker.",
-      "Studies 01, 02 and 03 match their preceding output SHA-256 hashes exactly."
+      "Both actual 180-pixel-wide renders retain a recognizable complete stair flight beside Tibik; the blue rails and yellow step edges distinguish it from the surrounding facade.",
+      "Both retain an unobstructed performer head with white hair, burgundy/gold cape and handheld microphone in the stage photograph.",
+      "In 07, the photo-print overlap covers foreground paving below the stairs rather than the stair flight.",
+      "Option 06 uses the continuous large diagonal scene panels; 07 uses two wide cream-bordered photographs with opposing tilts.",
+      "Both independently authored Tibik layers match the collage left/top/width/height exactly: -58, 610, 470, 627 pixels.",
+      "All five previous cover output hashes are identical to the archived preceding revision."
     ],
     "evidence": [
-      "renders/school-covers/collage-remix-comparison.png",
-      "renders/school-covers/collage-180x320.png",
-      "renders/school-covers/remix-1080x1920.png",
-      "renders/school-covers/collage-stairs-check.png",
-      "Remotion Studio HalleSchoolCoverRemix preview"
+      "renders/school-covers/hybrids-comparison.png",
+      "renders/school-covers/hybrids-mobile.png",
+      "renders/school-covers/yellow-collage-1080x1920.png",
+      "renders/school-covers/photo-prints-1080x1920.png"
     ],
     "limitation": "The mobile check establishes that the stair flight and rail/step-edge cues are recognizable; tiny facade text and every individual tread are not claimed readable. Centered 3:4 previews are design stress tests, not platform crop certification.",
-    "recommendation": "01 for immediate school recognition; 04 for the school plus concert story."
+    "recommendation": "06 for continuous cinematic scene coverage; 07 for a printed-photo poster treatment."
   },
   "validation": {
-    "typographyAndImageChecks": "Passed for all five final exports",
+    "typographyAndImageChecks": "Passed for all seven final exports",
     "sourceHashVerification": "Every current manifest input matches its recorded SHA-256",
     "lintAndTypeScript": "npm run lint passed",
     "regressionTests": {
@@ -208,7 +252,7 @@
       "failed": 0,
       "passed": 2
     },
-    "freshIndependentLayoutReplays": 5,
+    "freshIndependentLayoutReplays": 7,
     "freshByteIdentical": true,
     "originalCompositionDefaultsPreserved": true
   },
@@ -267,5 +311,23 @@
     "identicalCollageTibikLayer": true,
     "previousRevision": "renders/school-covers/before-side-remix/",
     "performerSticker": "Rectangular stage scene photograph"
+  },
+  "hybridOptions": {
+    "preservedFivePreviousOutputHashes": true,
+    "stairsAndPerformerManuallyRecognizable": true,
+    "sameTibikPlacementInBoth": {
+      "top": 610,
+      "height": 627,
+      "left": -58,
+      "width": 470
+    },
+    "source": "src/covers/SchoolCoverHybrids.tsx",
+    "mobileProof": "renders/school-covers/hybrids-mobile.png",
+    "mobileWidth": 180,
+    "comparison": "renders/school-covers/hybrids-comparison.png",
+    "newOptions": [
+      "06 Yellow collage",
+      "07 Photo prints"
+    ]
   }
 }

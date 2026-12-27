@@ -130,6 +130,8 @@ if (process.argv.includes("--one")) {
     ["HalleSchoolCoverPortrait", "portrait"],
     ["HalleSchoolCoverCollage", "collage"],
     ["HalleSchoolCoverRemix", "remix"],
+    ["HalleSchoolCoverYellowCollage", "yellow-collage"],
+    ["HalleSchoolCoverPhotoPrints", "photo-prints"],
   ]) {
     const file = resolve(out, `${name}-1080x1920.png`);
     render(id, file);
@@ -148,7 +150,7 @@ if (process.argv.includes("--one")) {
           `Fresh ${result.id} replay differs: inspect before claiming reproducibility`,
         );
     }
-    console.log("All five independent fresh cover replays are byte-identical");
+    console.log("All seven independent fresh cover replays are byte-identical");
   }
   const inputs = [
     "src/Root.tsx",
@@ -156,6 +158,7 @@ if (process.argv.includes("--one")) {
     "package-lock.json",
     "src/covers/SchoolCoverAssets.tsx",
     "src/covers/SchoolCovers.tsx",
+    "src/covers/SchoolCoverHybrids.tsx",
     "scripts/prepare-school-cover-map.mjs",
     "scripts/render-school-covers.mjs",
     "public/thumbnail-assets/AtkinsonHyperlegible-Bold.ttf",
@@ -196,6 +199,7 @@ if (process.argv.includes("--one")) {
           focus: [9.03, 10.6, -27],
         },
         collageTibikPlacement: { left: -58, top: 610, width: 470, height: 627 },
+        hybridTibikPlacement: { left: -58, top: 610, width: 470, height: 627 },
         nodeVersion: process.version,
         remotionVersion: JSON.parse(
           readFileSync(

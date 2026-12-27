@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'renders/school-covers'
 ASSETS = ROOT / 'public/thumbnail-assets'
 FONT = ASSETS / 'AtkinsonHyperlegible-Bold.ttf'
-NAMES = ['facade', 'map', 'portrait', 'collage', 'remix']
+NAMES = ['facade', 'map', 'portrait', 'collage', 'remix', 'yellow-collage', 'photo-prints']
 INK = '#112d42'
 CREAM = '#fff6dd'
 YELLOW = '#ffd34b'
@@ -44,6 +44,10 @@ labels = {
                 ('HALLE', (660, 335, 985, 438), INK, YELLOW)],
     'remix': [('LBZ', (60, 240, 620, 510), INK, YELLOW),
               ('HALLE', (660, 350, 985, 460), INK, CREAM)],
+    'yellow-collage': [('LBZ', (65, 245, 610, 473), INK, YELLOW),
+                       ('HALLE', (660, 335, 985, 438), INK, CREAM)],
+    'photo-prints': [('LBZ', (65, 245, 610, 473), INK, YELLOW),
+                     ('HALLE', (660, 335, 985, 438), INK, CREAM)],
 }
 manifest = json.loads((OUT / 'manifest.json').read_text())
 assert manifest['freshByteIdenticalReplay']
@@ -92,6 +96,22 @@ for x, name, title in [(30, 'collage', '04  OBLIQUE COLLAGE'), (520, 'remix', '0
     pair.paste(Image.open(OUT / f'{name}-1080x1920.png').convert('RGB').resize(
         (450, 800), Image.Resampling.LANCZOS), (x, 65))
 pair.save(OUT / 'collage-remix-comparison.png')
+hybrids = Image.new('RGB', (1000, 1320), '#e9e9e5')
+hybrids_draw = ImageDraw.Draw(hybrids)
+mobile_pair = Image.new('RGB', (500, 400), '#e9e9e5')
+mobile_draw = ImageDraw.Draw(mobile_pair)
+for i, (name, title) in enumerate([('yellow-collage', '06  YELLOW COLLAGE'), ('photo-prints', '07  PHOTO PRINTS')]):
+    x = 30 + i * 490
+    poster = Image.open(OUT / f'{name}-1080x1920.png').convert('RGB')
+    hybrids_draw.text((x, 20), title, font=heading, fill=INK)
+    hybrids.paste(poster.resize((450, 800), Image.Resampling.LANCZOS), (x, 65))
+    hybrids_draw.text((x + 80, 890), '180 px mobile check', font=small, fill=INK)
+    tiny = Image.open(OUT / f'{name}-180x320.png').convert('RGB')
+    hybrids.paste(tiny, (x + 135, 940))
+    mobile_draw.text((30 + i * 250, 15), f'{i + 6:02d} / 180 px', font=small, fill=INK)
+    mobile_pair.paste(tiny, (30 + i * 250, 50))
+hybrids.save(OUT / 'hybrids-comparison.png')
+mobile_pair.save(OUT / 'hybrids-mobile.png')
 Image.open(OUT / 'collage-1080x1920.png').crop((350, 760, 1020, 1085)).save(
     OUT / 'collage-stairs-check.png')
 report = {'size': [1080, 1920], 'wordsPerCover': 2, 'font': 'Bundled Atkinson Hyperlegible Bold',
