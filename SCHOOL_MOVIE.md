@@ -22,6 +22,12 @@ Both validated exports are **85.5 seconds**, 30 fps, with 2565 frames:
 - [Portrait UHD, 2160 × 3840](renders/school-movie-full-4k.mp4)
 - [1080p delivery, 1080 × 1920](renders/school-movie-full.mp4)
 
+These are now the only retained full-movie files under `renders/`, with their
+metadata sidecars. Superseded deliveries, old archives and identical `-optics`
+aliases were moved to the Windows Recycle Bin at the user's request. All partial
+chunks and current thumbnails remain unchanged. See the
+[full-movie cleanup manifest](reports/full-movie-cleanup-2026-12-27.json).
+
 Both retain the repaired setback, four inner-courtyard,
 perimeter and sports-approach coverage gaps with existing turf and paving.
 In that preceding coverage pass, chunks 0, 1, 5 and 8–14 were refreshed; the five interior-only chunks retain their
@@ -38,9 +44,9 @@ The decoded soundtrack is unchanged. All seven covers were regenerated, keeping
 selected option 06 and its separate lower-hand pose. See the
 [coverage and delivery evidence](reports/campus-coverage-fix-2026-12-27.json) and
 [reproduction instructions](CAMPUS_GROUND_COVERAGE.md).
-The preceding deliveries are archived in `renders/archive/pre-campus-coverage-2026-12-27/`.
-The earlier [bike-verge repair](reports/north-entrance-verge-2026-12-27.json) and
-its `pre-north-verge-2026-12-27/` archive remain as historical evidence.
+The preceding coverage and [bike-verge repair](reports/north-entrance-verge-2026-12-27.json)
+reports retain their historical hashes and review evidence; their superseded
+movie archives have since been recycled.
 The separate [red/control pixel audit](COVERAGE_READBACK_AUDIT.md) identifies
 remaining imagery-backed surfaces and intentional paving joints. Its findings
 are individually reviewed; it does not certify complete neighborhood coverage.
@@ -49,7 +55,7 @@ Both include shared Clawd squash/stretch with adequate scaled-foot clearance,
 architectural/stationary optics, continuous departure/outro walking, sealed
 fleet joins and the corrected Am Gastronom road surface. Their native replay,
 reflection, temporal, focus, geometry and soundtrack checks passed. The previous
-canonical deliveries are preserved in `renders/archive/pre-optics-2026-12-27/`.
+standard-mode movie files have since been recycled; their review records remain.
 See [the preceding optical review](SCHOOL_MOVIE_OPTICAL_REVIEW_2026-12-27.md),
 [the machine-readable evidence](reports/school-optics-export-2026-12-27.json),
 [CLAWD_BOUNCE.md](CLAWD_BOUNCE.md) and

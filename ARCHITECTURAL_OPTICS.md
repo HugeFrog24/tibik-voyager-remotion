@@ -4,13 +4,14 @@ This is a separately selected render mode, `--architectural-optics`. It covers
 physical transmissive building panes and stationary glass, existing opaque
 stationary shadow casters, and local reflections on glass and metallic panels.
 It is included in the validated 85.5-second
-[optical-mode UHD export](renders/school-movie-full-4k-optics.mp4).
-The separately rendered [native 1080p export](renders/school-movie-full.mp4)
-also passed its own pixel replay and reflection checks. See
-[the current review](SCHOOL_MOVIE_OPTICAL_REVIEW_2026-12-27.md).
-The preceding standard-mode export documented in
-SCHOOL_MOVIE_UHD_REVIEW_2026-12-27.md is archived under
-`renders/archive/pre-optics-2026-12-27/`; its caches remain preserved.
+[optical-mode UHD export](renders/school-movie-full-4k.mp4).
+The [1080p delivery](renders/school-movie-full.mp4) retains native interior chunks
+and uses lossless UHD-derived exterior frames. See the
+[latest selective refresh](reports/school-departure-export-2026-12-27.json) and
+[preceding optical review](SCHOOL_MOVIE_OPTICAL_REVIEW_2026-12-27.md).
+The user recycled superseded full movies and redundant `-optics` aliases;
+all partial chunk caches remain preserved. See the
+[cleanup manifest](reports/full-movie-cleanup-2026-12-27.json).
 
 ## Rendering policy
 
@@ -83,7 +84,7 @@ progress is discarded.
 Example for the optical-mode export:
 
 ```powershell
-npm run render:chunks -- --composition HalleSchoolMovieFull --width 2160 --height 3840 --gl angle --concurrency 1 --capture-frames --architectural-optics --output renders/school-movie-full-4k-optics.mp4
+npm run render:chunks -- --composition HalleSchoolMovieFull --width 2160 --height 3840 --gl angle --concurrency 1 --capture-frames --architectural-optics --output renders/school-movie-full-4k.mp4
 ```
 
 ## Guidance and limits

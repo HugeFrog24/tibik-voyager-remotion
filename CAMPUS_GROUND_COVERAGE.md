@@ -77,7 +77,7 @@ for selecting these chunks.
 The 1080p refresh can reuse the validated lossless UHD captures:
 
 ```powershell
-node --no-opt scripts/render-film-chunks.mjs --composition HalleSchoolMovieFull --output renders/school-movie-full-1080p-coverage.mp4 --width 1080 --height 1920 --changed 0,1,5,8,9,10,11,12,13,14 --capture-frames --architectural-optics --gl angle --concurrency 1 --from-uhd renders/school-movie-full-4k-coverage.mp4 --retain-frames outputs/campus-coverage-fix/retained-hd-frames.json
+node --no-opt scripts/render-film-chunks.mjs --composition HalleSchoolMovieFull --output renders/school-movie-full-1080p-coverage.mp4 --width 1080 --height 1920 --changed 0,1,5,8,9,10,11,12,13,14 --capture-frames --architectural-optics --gl angle --concurrency 1 --from-uhd renders/school-movie-full-4k.mp4 --retain-frames outputs/campus-coverage-fix/retained-hd-frames.json
 ```
 
 This converts exterior master PNGs one-for-one with Lanczos, then uses the
