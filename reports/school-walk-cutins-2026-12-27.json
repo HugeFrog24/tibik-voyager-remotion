@@ -1,0 +1,212 @@
+{
+  "date": "2026-12-27",
+  "baseExportCommit": "6114452",
+  "scope": "Departure cut-in correction and arrival review; existing MP4s preserved without re-export.",
+  "departure": {
+    "movieFrames": [
+      2235,
+      2414
+    ],
+    "durationSeconds": 6,
+    "change": "Unseen preroll replaces the visible initial pause/double-support pose. Root starts at the same entrance position, already at original cruise speed and cadence.",
+    "stepIntervalSeconds": 0.4625,
+    "prerollSeconds": 1.15,
+    "brakingBeginsAtLocalSeconds": 6.025,
+    "firstFrameMoving": 1,
+    "firstFramePlantedFeet": 1,
+    "firstSwingSoleClearanceMeters": 0.08254526970831932,
+    "firstSwingProjectedLiftPixelsAt1080x1920": 15.060802108346696,
+    "maximumMeasuredStanceSoleSlipMeters": 2.6645352591003757e-15,
+    "cruiseSpeedCheckedLocalSeconds": [
+      0,
+      6
+    ],
+    "openingCameraAndRootPositionRetained": true,
+    "endBehavior": "Still walking at the cut. Eliminating the original ramp also advances the later root/camera along the existing route; the old end-frame coordinates are not frozen.",
+    "existingGuardsPassed": [
+      "Paving/terrain contacts",
+      "IK reach and fixed world sole anchors",
+      "Obstacle/tree/fence clearance",
+      "Camera frustum/safe margins",
+      "Transit remains in frame",
+      "Flower-bed exclusion"
+    ]
+  },
+  "arrival": {
+    "sourceUnchanged": true,
+    "startupEndsAtLocalSeconds": 1.5,
+    "maximumConservativeSilhouetteHeightDuringStartupAt180pxWide": 4.412521440995634,
+    "firstSilhouetteOver6Pixels": {
+      "frame": 66,
+      "seconds": 2.2,
+      "height1080": 36.15859777500353,
+      "heightAt180": 6.026432962500588,
+      "speed": 0.5564990158848286,
+      "moving": 1
+    },
+    "cruiseCheckedUntilLocalSeconds": 10,
+    "visualReview": "No obvious pause in the reviewed mobile aerial/approach frames. The initial mathematical pause remains in the high aerial while Tibik is tiny; this is not a claim of motion from frame zero.",
+    "limitation": "The 6px conservative silhouette budget supports regression detection, not a universal human-perception guarantee."
+  },
+  "katharinen": {
+    "sourceUnchanged": true,
+    "cruiseSpeedCheckedLocalSeconds": [
+      0,
+      5
+    ],
+    "maximumMeasuredStanceSoleSlipMeters": 1.0048591735576161e-14
+  },
+  "nativeFrames": {
+    "dimensions": [
+      2160,
+      3840
+    ],
+    "samples": [
+      {
+        "group": "arrival",
+        "movieFrame": 45,
+        "changedPixels": 0,
+        "maximumRgbChange": 0,
+        "byteIdentical": true
+      },
+      {
+        "group": "arrival",
+        "movieFrame": 75,
+        "changedPixels": 0,
+        "maximumRgbChange": 0,
+        "byteIdentical": true
+      },
+      {
+        "group": "arrival",
+        "movieFrame": 90,
+        "changedPixels": 0,
+        "maximumRgbChange": 0,
+        "byteIdentical": true
+      },
+      {
+        "group": "arrival",
+        "movieFrame": 111,
+        "changedPixels": 0,
+        "maximumRgbChange": 0,
+        "byteIdentical": true
+      },
+      {
+        "group": "arrival",
+        "movieFrame": 344,
+        "changedPixels": 0,
+        "maximumRgbChange": 0,
+        "byteIdentical": true
+      },
+      {
+        "group": "departure",
+        "movieFrame": 2235,
+        "changedPixels": 149070,
+        "maximumRgbChange": 253,
+        "byteIdentical": false
+      },
+      {
+        "group": "departure",
+        "movieFrame": 2236,
+        "changedPixels": 2518882,
+        "maximumRgbChange": 254,
+        "byteIdentical": false
+      },
+      {
+        "group": "departure",
+        "movieFrame": 2242,
+        "changedPixels": 6097994,
+        "maximumRgbChange": 208,
+        "byteIdentical": false
+      },
+      {
+        "group": "departure",
+        "movieFrame": 2265,
+        "changedPixels": 6837135,
+        "maximumRgbChange": 254,
+        "byteIdentical": false
+      },
+      {
+        "group": "departure",
+        "movieFrame": 2414,
+        "changedPixels": 6926789,
+        "maximumRgbChange": 226,
+        "byteIdentical": false
+      },
+      {
+        "group": "katharinen",
+        "movieFrame": 2415,
+        "changedPixels": 0,
+        "maximumRgbChange": 0,
+        "byteIdentical": true
+      },
+      {
+        "group": "katharinen",
+        "movieFrame": 2564,
+        "changedPixels": 0,
+        "maximumRgbChange": 0,
+        "byteIdentical": true
+      }
+    ],
+    "unchangedArrivalFrames": 5,
+    "unchangedKatharinenFrames": 2,
+    "departureOpeningFrame": 2235,
+    "exportsRefreshed": false,
+    "pendingExportChunks": [
+      12,
+      13
+    ]
+  },
+  "manualReviewImages": [
+    "outputs/departure-opening-fix/native/opening-before-after.png",
+    "outputs/departure-opening-fix/native/arrival-mobile.png",
+    "outputs/departure-opening-fix/native/preview-2235.png",
+    "outputs/departure-opening-fix/native/preview-2242.png",
+    "outputs/departure-opening-fix/native/preview-2414.png"
+  ],
+  "validation": {
+    "releaseTests": 435,
+    "passed": 435,
+    "failed": 0,
+    "skipped": 0,
+    "staticGateExitCodes": {
+      "tests": 0,
+      "jscpd": 0,
+      "typeScript": 0,
+      "dependencies": 0,
+      "knip": 0,
+      "eslint": 0,
+      "knipProduction": 0
+    },
+    "diagnosticCaptureCompleted": true,
+    "publicationCheck": {
+      "exitCode": 0,
+      "candidateFiles": 708
+    },
+    "npmAudit": {
+      "exitCode": 0,
+      "vulnerabilities": 0
+    }
+  },
+  "productionExportsRefreshed": false,
+  "pendingExportChunkIndices": [
+    12,
+    13
+  ],
+  "unchangedProductionFiles": "All existing full-movie variants and their sidecars retain their pre-cleanup hashes; see render-cleanup-2026-12-27.json.",
+  "sources": [
+    {
+      "url": "https://www.remotion.dev/docs/use-current-frame",
+      "relevance": "Sequence-local frame zero is the visible edit boundary; preroll must be evaluated using local time."
+    },
+    {
+      "url": "https://threejs.org/docs/pages/LineCurve3.html",
+      "relevance": "A straight path extension preserves direction and distance-based cruise speed."
+    }
+  ],
+  "sourceHashes": {
+    "src/neighborhood/schoolDepartureLayout.ts": "54cafd4b87c425cccd3ac29b58b203f1057119b7ce56b62ef2c9fad67d4b1305",
+    "tests/schoolDeparture.test.ts": "78a690b67d2145061f1a31566059c1cd7e9159bdbb9da4b8513cd5bb3449b8fa",
+    "tests/schoolMovieWalk.test.ts": "957d75cd2b7d2e2d4b631be5f92585687a4e563e322047ac73b2f5d7dbc94ef9"
+  },
+  "localOperationalEvidence": "outputs/departure-opening-fix/"
+}

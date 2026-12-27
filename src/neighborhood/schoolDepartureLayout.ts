@@ -18,13 +18,24 @@ export const schoolDeparturePlan = (data: NeighborhoodData) => {
     const arrival = schoolArrivalLayout(data).path;
     const from = arrival.getPointAt(1),
       originalEnd = arrival.getPointAt(0.35);
-    // Continue the route beyond the six-second cut. Preserve the old cruise
-    // speed and .4625s step cadence; the deceleration/final plants stay unseen.
-    const to = from.clone().lerp(originalEnd, (7.4 - 1.15) / (5.55 - 1.11));
+    // Both acceleration and initial double support happen before the edit.
+    // Back up the unseen path origin by the ramp's half-speed distance, so
+    // frame zero retains the old entrance position while already mid-stride.
+    const speed = from.distanceTo(originalEnd) / (5.55 - 1.11),
+      direction = originalEnd.clone().sub(from).normalize(),
+      leadIn = 1.15,
+      duration = 18 * 0.4625,
+      pathStart = from
+        .clone()
+        .addScaledVector(direction, (-speed * leadIn) / 2),
+      to = pathStart
+        .clone()
+        .addScaledVector(direction, speed * (duration - leadIn));
     plan = planPlushWalk(
-      new LineCurve3(from, to),
+      new LineCurve3(pathStart, to),
       (x, z) => terrainSurfaceHeight(data, x, z) + 0.003,
-      { scale: 0.27, start: 0.15, end: 7.55, steps: 16 },
+      // Same cruise speed/cadence; braking begins at6.025s, after the cut.
+      { scale: 0.27, start: -leadIn, end: duration - leadIn, steps: 18 },
     );
     plans.set(data, plan);
   }
@@ -49,10 +60,8 @@ export const schoolDepartureCamera = (
     .clone()
     .addScaledVector(forward, 8 + 10 * ease)
     .addScaledVector(south, 2.2);
-  eye.y =
-    plan.ground(plan.path.getPointAt(0).x, plan.path.getPointAt(0).z) +
-    1.9 +
-    8.1 * lift;
+  const opening = plushWalkRoot(plan.path, plan.settings, 0).position;
+  eye.y = plan.ground(opening.x, opening.z) + 1.9 + 8.1 * lift;
   const target = root.position
     .clone()
     .addScaledVector(south, 1.3 - 0.5 * ease)

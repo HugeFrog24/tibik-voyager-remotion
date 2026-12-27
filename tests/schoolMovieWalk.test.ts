@@ -174,6 +174,75 @@ test("aerial depth precision resolves paving and approach speed stays steady acr
   }
 });
 
+test("arrival startup stays tiny in the aerial; the discernible approach keeps walking through the cut", () => {
+  const duration = plan.settings.end - plan.settings.start,
+    ramp = Math.min(1.15, duration / 5),
+    cruiseAt = plan.settings.start + ramp,
+    cruiseSpeed = plan.path.getLength() / (duration - ramp),
+    camera = new PerspectiveCamera(54, 1080 / 1920, 0.15, 3000);
+  assert.ok(
+    cruiseAt <= 1.5,
+    "acceleration must finish during the opening aerial",
+  );
+  let maximumStartupHeightAt180 = 0;
+  for (let frame = 0; frame <= 300; frame++) {
+    const time = frame / 30,
+      pose = plushWalkPose(plan, time);
+    if (time >= cruiseAt) {
+      const speed =
+        plushWalkRoot(
+          plan.path,
+          plan.settings,
+          time + 0.0005,
+        ).position.distanceTo(
+          plushWalkRoot(plan.path, plan.settings, time).position,
+        ) / 0.0005;
+      assert.equal(
+        pose.moving,
+        1,
+        `gait fades during the visible approach at ${time}s`,
+      );
+      assert.ok(
+        Math.abs(speed - cruiseSpeed) < 0.001,
+        `arrival slows at ${time}s`,
+      );
+      continue;
+    }
+    const view = schoolArrivalCamera(data, time, settings);
+    camera.position.copy(view.eye);
+    camera.near = view.near;
+    camera.updateProjectionMatrix();
+    camera.lookAt(view.target);
+    camera.updateMatrixWorld();
+    const projectedY: number[] = [];
+    for (const x of [-1.85, 1.85])
+      for (const y of [-2.35, 3.15])
+        for (const z of [-1.2, 1.8])
+          projectedY.push(
+            new Vector3(x, y, z)
+              .multiplyScalar(pose.scale)
+              .applyQuaternion(pose.rotation)
+              .add(pose.position)
+              .project(camera).y,
+          );
+    const heightAt180 =
+      ((Math.max(...projectedY) - Math.min(...projectedY)) * 320) / 2;
+    maximumStartupHeightAt180 = Math.max(
+      maximumStartupHeightAt180,
+      heightAt180,
+    );
+    // This is a conservative silhouette-size budget, not a universal perception test.
+    assert.ok(
+      heightAt180 < 6,
+      `startup exposed at ${heightAt180}px on a 180px-wide preview`,
+    );
+  }
+  console.log(
+    "Arrival startup maximum silhouette at180px:",
+    maximumStartupHeightAt180,
+  );
+});
+
 test("planted Voyager soles stay fixed in world space while IK hips travel past them — no sliding", () => {
   const previous = new Map<string, { points: Vector3[]; body: Vector3 }>();
   let compared = 0,
@@ -673,13 +742,20 @@ test("north establishment stays at pedestrian eye height on the sidewalk and fac
     1080,
     1920,
   );
-  assert.ok(schoolEstablishCamera(data, 0).eye.distanceTo(
-    schoolEstablishCamera(data, 44 / 30).eye) > 1.7, "walking perspective shift too small");
+  assert.ok(
+    schoolEstablishCamera(data, 0).eye.distanceTo(
+      schoolEstablishCamera(data, 44 / 30).eye,
+    ) > 1.7,
+    "walking perspective shift too small",
+  );
   for (let frame = 0; frame < 45; frame++) {
     const view = schoolEstablishCamera(data, frame / 30),
       local = toSchoolNorthLocal(...view.eye.toArray());
-    assert.ok(view.target.distanceTo(world(0, 12.9, SCHOOL_NORTH.stairTopZ - 1.2)) < 1e-10,
-      "walking hook changed the pointed-at entrance/stair location");
+    assert.ok(
+      view.target.distanceTo(world(0, 12.9, SCHOOL_NORTH.stairTopZ - 1.2)) <
+        1e-10,
+      "walking hook changed the pointed-at entrance/stair location",
+    );
     assert.ok(
       local[0] < -15 &&
         local[2] > ENTRANCE_PAVING.sidewalkFront &&

@@ -56,12 +56,57 @@ const data: NeighborhoodData = JSON.parse(
 );
 const plan = schoolDeparturePlan(data),
   sides = ["left", "right"] as const;
+const arrivalPath = schoolArrivalLayout(data).path,
+  departureCruiseSpeed =
+    arrivalPath.getPointAt(1).distanceTo(arrivalPath.getPointAt(0.35)) /
+    (5.55 - 1.11);
 const world = (p: Vector3, pose: ReturnType<typeof plushWalkPose>) =>
   p
     .clone()
     .multiplyScalar(pose.scale)
     .applyQuaternion(pose.rotation)
     .add(pose.position);
+
+test("the departure opens mid-stride at the same entrance position, with a visibly raised sole", () => {
+  const pose = plushWalkPose(plan, 0),
+    opening = schoolArrivalLayout(data).path.getPointAt(1),
+    root = plushWalkRoot(plan.path, plan.settings, 0);
+  assert.ok(root.position.distanceTo(opening) < 1e-10);
+  assert.equal(pose.moving, 1, "no on-screen gait fade-in");
+  assert.equal(
+    Object.values(pose.feet).filter((foot) => foot.planted).length,
+    1,
+  );
+  assert.ok(
+    Math.abs(
+      (plan.settings.end - plan.settings.start) / plan.settings.steps - 0.4625,
+    ) < 1e-12,
+  );
+  const foot = Object.values(pose.feet).find((f) => !f.planted)!;
+  const clearance = Math.min(
+    ...plushFootPoints(pose.scale, foot.yaw, foot.pitch).map(
+      (p) =>
+        foot.ankle.y +
+        p.y -
+        plan.ground(foot.ankle.x + p.x, foot.ankle.z + p.z),
+    ),
+  );
+  assert.ok(clearance > 0.05, `opening sole only ${clearance}m above paving`);
+  const view = schoolDepartureCamera(data, 0),
+    camera = new PerspectiveCamera(view.fov, 1080 / 1920, view.near, 3000);
+  camera.position.copy(view.eye);
+  camera.lookAt(view.target);
+  camera.updateMatrixWorld();
+  // Principal-point offsets cancel when measuring the relative vertical gap.
+  const lifted = foot.ankle.clone().project(camera),
+    onGround = foot.ankle
+      .clone()
+      .add(new Vector3(0, -clearance, 0))
+      .project(camera);
+  const pixels = (Math.abs(lifted.y - onGround.y) * 1920) / 2;
+  assert.ok(pixels > 8, `opening lift reads as only ${pixels}px`);
+  console.log("Departure opening stride:", { clearance, pixels });
+});
 
 for (const { plan, seconds, steps, label } of [
   {
@@ -138,7 +183,7 @@ for (const { plan, seconds, steps, label } of [
     assert.equal(
       previous.size,
       steps + 2,
-      "both initial supports and every alternating step",
+      "every visible support interval must be measured",
     );
     assert.ok(maxSlide < 1e-9, `sole slip ${maxSlide}m`);
     const expected = JSON.stringify(plushWalkPose(plan, 2.4));
@@ -196,8 +241,8 @@ test("the broad fins stay on the west entrance paving and settle onto its terrai
     plan.path,
     plan.settings,
     6,
-  ).position.distanceTo(plan.path.getPointAt(0));
-  assert.ok(visibleTravel > 4.2 && visibleTravel < 4.7);
+  ).position.distanceTo(plushWalkRoot(plan.path, plan.settings, 0).position);
+  assert.ok(Math.abs(visibleTravel - 6 * departureCruiseSpeed) < 1e-10);
   assert.ok(
     plan.path.getLength() > visibleTravel,
     "unseen continuation beyond cut",
@@ -206,12 +251,9 @@ test("the broad fins stay on the west entrance paving and settle onto its terrai
   console.log("Departure foot clearance:", { minClearance, maxSwing, support });
 });
 
-test("departure stays at cruise speed through the cut; Katharinen begins and ends already walking", () => {
-  const a = schoolArrivalLayout(data).path;
-  const originalSpeed =
-    a.getPointAt(1).distanceTo(a.getPointAt(0.35)) / (5.55 - 1.11);
+test("departure and Katharinen stay at cruise speed from frame zero through their cuts", () => {
   for (const [p, first, last, expected] of [
-    [plan, 4.2, 6, originalSpeed],
+    [plan, 0, 6, departureCruiseSpeed],
     [schoolKatharinenDeparturePlan(data), 0, 5, 1.7 / (2.85 - 0.57)],
   ] as const) {
     for (let f = Math.round(first * 60); f <= last * 60; f++) {

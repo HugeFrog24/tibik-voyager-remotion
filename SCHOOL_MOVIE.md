@@ -1,5 +1,16 @@
 # School short film
 
+The departure's opening has a pending source/preview correction: Tibik now
+enters the six-second shot already mid-stride at the existing entrance position,
+with the original cruise speed and step cadence. Acceleration happens before
+the cut-in and braking after the cut-out. The arrival remains unchanged after
+checking its high aerial startup and uninterrupted visible approach; Katharinen
+also remains unchanged. Twelve native UHD diagnostic frames support the review,
+including five identical arrival frames and both identical Katharinen endpoints.
+All 435 release tests pass. See the [walking review](reports/school-walk-cutins-2026-12-27.json).
+**The MP4s below have not yet been refreshed for this departure correction.**
+Only export chunks 12 and 13 need recapture at each resolution.
+
 Both validated exports are **85.5 seconds**, 30 fps, with 2565 frames:
 
 - [Portrait UHD, 2160 × 3840](renders/school-movie-full-4k.mp4)
