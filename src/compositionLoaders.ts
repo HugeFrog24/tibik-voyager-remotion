@@ -26,4 +26,3 @@ export const loadClawdRig = () =>
 
 export const loadCapeStudentRig = () =>
   import("./characters/CapeStudentRigScene").then((module) => ({ default: module.CapeStudentRigScene }));
-

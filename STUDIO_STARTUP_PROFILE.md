@@ -37,8 +37,10 @@ the explanation for this improvement.
 
 Baseline commit: `12842e2`. Baseline and candidate were separate worktrees, with
 identical tracked assets, lockfile, dependency installation and configuration.
-The final source files exactly match the measured candidate; their SHA-256
-hashes are recorded in the JSON report.
+The final Root matches the measured candidate. Final cleanup removes only one
+trailing blank line from the loader module; TypeScript emits identical JavaScript
+before and after that cleanup. Measured and delivered SHA-256 hashes are recorded
+in the JSON report.
 
 Environment: Windows, Node 24.12.0, installed Remotion 4.0.551, the project's
 Rspack configuration, Remotion's bundled Chrome Headless Shell 158 and ANGLE.

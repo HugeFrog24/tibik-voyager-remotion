@@ -553,6 +553,24 @@
       "sha256LfNormalized": "4c4026e02879d1660c4fb38a787be85f8b3fc09985f64e2eab592e8ca3914e06"
     }
   ],
+  "deliveryCleanup": {
+    "change": "Remove one trailing blank line from the loader module",
+    "onlyTrailingWhitespaceChanged": true,
+    "typescriptOutputIdentical": true,
+    "javascriptSha256": "b7a6fe63dde00c6bde5f48dbab3450e19391849c0c390863bc4ea4afe7402b56"
+  },
+  "deliveredSourceHashes": [
+    {
+      "file": "src/Root.tsx",
+      "sha256": "ffd7ec2ed4fdeac2bb69601ed1dc4d10b8cd5be05663ff90fb1753d51a649a8b",
+      "sha256LfNormalized": "f47a79cd767287533f836e8ed9972993dde5941ab6ff8deec62fedbe3c6dd8eb"
+    },
+    {
+      "file": "src/compositionLoaders.ts",
+      "sha256": "0b5e2621316a4eea6b54cacd7c0656eee6960129973a17a05bd2f53fdbd75f82",
+      "sha256LfNormalized": "986e56ed850147e0f6b3298aa10cd97dbe3e76b6d93bf92e39f9140968203984"
+    }
+  ],
   "cpuFinding": {
     "module": "src/frog/FrogVoyagerScene.tsx",
     "moduleScopeCall": "assertFlightClearance()",
