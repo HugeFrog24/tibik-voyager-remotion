@@ -1,19 +1,30 @@
+import {
+  loadImpactStudy,
+  loadVoyager,
+  loadFrogRig,
+  loadFrogVoyager,
+  loadFrogVoyagerMotionBlur,
+  loadFrogVoyagerSafeArea,
+  loadVastSpace,
+  loadClawdRig,
+  loadCapeStudentRig,
+} from "./compositionLoaders";
 import { SchoolAquariumShot } from "./neighborhood/SchoolAquariumShot";
-import { ClawdRigScene } from "./characters/ClawdRigScene";
-import { CapeStudentRigScene } from "./characters/CapeStudentRigScene";
+
+
 import { SchoolClassroomPOVShot } from "./neighborhood/SchoolClassroomPOVShot";
 import { SchoolClassroomDoorShot } from "./neighborhood/SchoolClassroomDoorShot";
 import { Composition, Folder, Still, type CalculateMetadataFunction } from "remotion";
 import { SchoolCoverFacade, SchoolCoverMap, SchoolCoverPortrait, SchoolCoverCollage, SchoolCoverRemix } from "./covers/SchoolCovers";
 import { SchoolCoverYellowCollage, SchoolCoverPhotoPrints } from "./covers/SchoolCoverHybrids";
 import { SchoolCoverFrogAsset, SchoolCoverFacadeAsset, SchoolCoverStageAsset } from "./covers/SchoolCoverAssets";
-import { Movie, type MovieProps } from "./Movie";
-import { VoyagerScene, type VoyagerProps } from "./VoyagerScene";
-import { FrogRigScene, type FrogRigSceneProps } from "./frog/FrogRigScene";
+import type { MovieProps } from "./Movie";
+import type { VoyagerProps } from "./VoyagerScene";
+import type { FrogRigSceneProps } from "./frog/FrogRigScene";
 import { type FrogVoyagerProps } from "./frog/FrogVoyagerScene";
-import { FrogVoyagerMotionBlurTimelineScene, FrogVoyagerTimelineScene } from "./frog/FrogVoyagerTimelineScene";
-import { FrogVoyagerPortraitSafeAreaScene } from "./frog/FrogVoyagerPortraitSafeAreaScene";
-import { VastSpaceStudyScene, type VastSpaceStudyProps } from "./frog/VastSpaceStudyScene";
+
+
+import type { VastSpaceStudyProps } from "./frog/VastSpaceStudyScene";
 import { FLIGHT_DURATION } from "./frog/flightPath";
 import { HalleNeighborhoodScene } from "./neighborhood/HalleNeighborhoodScene";
 import { SchoolGymScene } from "./neighborhood/SchoolGymScene";
@@ -1061,7 +1072,7 @@ export const RemotionRoot = () => (
     </Folder>
     <Composition
       id="VastSpaceQuietVoid"
-      component={VastSpaceStudyScene}
+      lazyComponent={loadVastSpace}
       durationInFrames={FLIGHT_DURATION * 30}
       fps={30}
       width={1080}
@@ -1071,7 +1082,7 @@ export const RemotionRoot = () => (
     />
     <Composition
       id="VastSpaceRemoteGalaxy"
-      component={VastSpaceStudyScene}
+      lazyComponent={loadVastSpace}
       durationInFrames={FLIGHT_DURATION * 30}
       fps={30}
       width={1080}
@@ -1081,7 +1092,7 @@ export const RemotionRoot = () => (
     />
     <Composition
       id="VastSpaceStellarDrift"
-      component={VastSpaceStudyScene}
+      lazyComponent={loadVastSpace}
       durationInFrames={FLIGHT_DURATION * 30}
       fps={30}
       width={1080}
@@ -1091,7 +1102,7 @@ export const RemotionRoot = () => (
     />
     <Composition
       id="FrogVoyagerPortraitSafeArea"
-      component={FrogVoyagerPortraitSafeAreaScene}
+      lazyComponent={loadFrogVoyagerSafeArea}
       durationInFrames={FLIGHT_DURATION * 30}
       fps={30}
       width={1080}
@@ -1107,7 +1118,7 @@ export const RemotionRoot = () => (
     />
     <Composition
       id="FrogVoyagerPortraitMotionBlur"
-      component={FrogVoyagerMotionBlurTimelineScene}
+      lazyComponent={loadFrogVoyagerMotionBlur}
       durationInFrames={FLIGHT_DURATION * 30}
       fps={30}
       width={1080}
@@ -1123,7 +1134,7 @@ export const RemotionRoot = () => (
     />
     <Composition
       id="FrogVoyagerPortrait"
-      component={FrogVoyagerTimelineScene}
+      lazyComponent={loadFrogVoyager}
       durationInFrames={FLIGHT_DURATION * 30}
       fps={30}
       width={1080}
@@ -1139,7 +1150,7 @@ export const RemotionRoot = () => (
     />
     <Composition
       id="FrogVoyagerMotionBlur"
-      component={FrogVoyagerMotionBlurTimelineScene}
+      lazyComponent={loadFrogVoyagerMotionBlur}
       durationInFrames={FLIGHT_DURATION * 30}
       fps={30}
       width={1920}
@@ -1155,7 +1166,7 @@ export const RemotionRoot = () => (
     />
     <Composition
       id="FrogVoyager"
-      component={FrogVoyagerTimelineScene}
+      lazyComponent={loadFrogVoyager}
       durationInFrames={FLIGHT_DURATION * 30}
       fps={30}
       width={1920}
@@ -1171,7 +1182,7 @@ export const RemotionRoot = () => (
     />
     <Composition
       id="PlushFrogRig"
-      component={FrogRigScene}
+      lazyComponent={loadFrogRig}
       durationInFrames={240}
       fps={30}
       width={1920}
@@ -1187,7 +1198,7 @@ export const RemotionRoot = () => (
     />
     <Composition
       id="ClawdRig"
-      component={ClawdRigScene}
+      lazyComponent={loadClawdRig}
       durationInFrames={228}
       fps={30}
       width={1080}
@@ -1196,7 +1207,7 @@ export const RemotionRoot = () => (
     />
     <Composition
       id="CapeStudentRig"
-      component={CapeStudentRigScene}
+      lazyComponent={loadCapeStudentRig}
       durationInFrames={252}
       fps={30}
       width={1080}
@@ -1205,7 +1216,7 @@ export const RemotionRoot = () => (
     />
     <Composition
       id="Voyager1"
-      component={VoyagerScene}
+      lazyComponent={loadVoyager}
       durationInFrames={240}
       fps={30}
       width={1920}
@@ -1220,7 +1231,7 @@ export const RemotionRoot = () => (
     />
     <Composition
       id="ImpactStudy"
-      component={Movie}
+      lazyComponent={loadImpactStudy}
       durationInFrames={240}
       fps={30}
       width={1920}

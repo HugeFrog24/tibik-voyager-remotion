@@ -1,0 +1,855 @@
+{
+  "date": "2026-12-27",
+  "baselineCommit": "12842e2",
+  "decision": "keep",
+  "scope": {
+    "lazyCompositions": [
+      {
+        "id": "VastSpaceQuietVoid",
+        "loader": "loadVastSpace"
+      },
+      {
+        "id": "VastSpaceRemoteGalaxy",
+        "loader": "loadVastSpace"
+      },
+      {
+        "id": "VastSpaceStellarDrift",
+        "loader": "loadVastSpace"
+      },
+      {
+        "id": "FrogVoyagerPortraitSafeArea",
+        "loader": "loadFrogVoyagerSafeArea"
+      },
+      {
+        "id": "FrogVoyagerPortraitMotionBlur",
+        "loader": "loadFrogVoyagerMotionBlur"
+      },
+      {
+        "id": "FrogVoyagerPortrait",
+        "loader": "loadFrogVoyager"
+      },
+      {
+        "id": "FrogVoyagerMotionBlur",
+        "loader": "loadFrogVoyagerMotionBlur"
+      },
+      {
+        "id": "FrogVoyager",
+        "loader": "loadFrogVoyager"
+      },
+      {
+        "id": "PlushFrogRig",
+        "loader": "loadFrogRig"
+      },
+      {
+        "id": "ClawdRig",
+        "loader": "loadClawdRig"
+      },
+      {
+        "id": "CapeStudentRig",
+        "loader": "loadCapeStudentRig"
+      },
+      {
+        "id": "Voyager1",
+        "loader": "loadVoyager"
+      },
+      {
+        "id": "ImpactStudy",
+        "loader": "loadImpactStudy"
+      }
+    ],
+    "lazyImplementations": 9,
+    "totalCompositionsAndStills": 222,
+    "schoolScenesAndCoversRemainEager": true,
+    "allIdsFoldersDefaultsMetadataRetained": true,
+    "noDependenciesChanged": true
+  },
+  "environment": {
+    "os": "Windows",
+    "node": "24.12.0",
+    "remotion": "4.0.551",
+    "bundler": "project Rspack configuration",
+    "browser": "Remotion bundled Chrome Headless Shell 158",
+    "gl": "angle",
+    "viewport": {
+      "width": 1280,
+      "height": 900,
+      "deviceScaleFactor": 1
+    }
+  },
+  "method": {
+    "selectedComposition": "HalleSchoolCoverYellowCollage",
+    "pairs": 7,
+    "freshServerAndBrowserPerSample": true,
+    "httpCacheDisabled": true,
+    "warmOsFilesystemCache": true,
+    "order": "alternating AB / BA",
+    "timer": "Immediately before spawning Studio, through ready cover and quiet assets; browser created before timer.",
+    "readyConditions": [
+      "222 unique composition IDs and selected composition registered",
+      "Cover thumbnail images decoded and fonts loaded",
+      "Remotion render ready, zero delayRender handles",
+      "200 ms stable ready state",
+      "250 ms quiet asset requests"
+    ],
+    "cpuProfilingSeparateFromTimingPairs": true
+  },
+  "statistics": {
+    "processToAssetReadyMs": {
+      "baselineMedian": 8609.306200000006,
+      "candidateMedian": 7369.362699999998,
+      "medianPairedSaving": 1239.9435000000085,
+      "percentFromMedians": 14.402362643345263,
+      "pairedBootstrap95CI": [
+        1174.1701999999786,
+        1282.9936000000016
+      ],
+      "pairedSignFlipTwoSidedP": 0.015625,
+      "baselineSamples": [
+        8550.1068,
+        8577.7084,
+        8631.126499999998,
+        8672.674500000001,
+        8622.261900000012,
+        8609.306200000006,
+        8565.109399999987
+      ],
+      "candidateSamples": [
+        7427.836499999999,
+        7399.216400000001,
+        7348.132899999997,
+        7366.554200000006,
+        7342.964200000002,
+        7369.362699999998,
+        7390.939200000008
+      ]
+    },
+    "uiReadyNavigationMs": {
+      "baselineMedian": 7525.199999988079,
+      "candidateMedian": 6252.800000011921,
+      "medianPairedSaving": 1272.0999999940395,
+      "percentFromMedians": 16.90852070347863,
+      "pairedBootstrap95CI": [
+        1195.2000000178814,
+        1318.7000000178814
+      ],
+      "pairedSignFlipTwoSidedP": 0.015625,
+      "baselineSamples": [
+        7491.0999999940395,
+        7479.4000000059605,
+        7531.699999988079,
+        7576.4000000059605,
+        7560.200000017881,
+        7525.199999988079,
+        7500.799999982119
+      ],
+      "candidateSamples": [
+        6347.0999999940395,
+        6284.199999988079,
+        6252.800000011921,
+        6231,
+        6241.5,
+        6271.9000000059605,
+        6228.699999988079
+      ]
+    },
+    "assetReadyNavigationMs": {
+      "baselineMedian": 7784.699999988079,
+      "candidateMedian": 6568.199999988079,
+      "medianPairedSaving": 1211.699999988079,
+      "percentFromMedians": 15.626806428017302,
+      "pairedBootstrap95CI": [
+        1176.6000000238419,
+        1304.0
+      ],
+      "pairedSignFlipTwoSidedP": 0.015625,
+      "baselineSamples": [
+        7768.799999982119,
+        7748.700000017881,
+        7813.0999999940395,
+        7850.5,
+        7796.9000000059605,
+        7784.699999988079,
+        7757.0999999940395
+      ],
+      "candidateSamples": [
+        6637.899999976158,
+        6572.0999999940395,
+        6509.0999999940395,
+        6529.700000017881,
+        6554.5,
+        6573,
+        6568.199999988079
+      ]
+    },
+    "scriptBytes": {
+      "baselineMedian": 22602017,
+      "candidateMedian": 21921908,
+      "medianPairedSaving": 680109,
+      "percentFromMedians": 3.009063306164224,
+      "pairedBootstrap95CI": [
+        680109,
+        680109
+      ],
+      "pairedSignFlipTwoSidedP": 0.015625,
+      "baselineSamples": [
+        22602017,
+        22602017,
+        22602017,
+        22602017,
+        22602017,
+        22602017,
+        22602017
+      ],
+      "candidateSamples": [
+        21921908,
+        21921908,
+        21921908,
+        21921908,
+        21921908,
+        21921908,
+        21921908
+      ]
+    },
+    "scriptCpuSeconds": {
+      "baselineMedian": 2.062856,
+      "candidateMedian": 0.786063,
+      "medianPairedSaving": 1.2790790000000003,
+      "percentFromMedians": 61.894431797469146,
+      "pairedBootstrap95CI": [
+        1.2710119999999998,
+        1.2876659999999998
+      ],
+      "pairedSignFlipTwoSidedP": 0.015625,
+      "baselineSamples": [
+        2.028422,
+        2.051944,
+        2.062856,
+        2.119292,
+        2.081711,
+        2.072574,
+        2.048606
+      ],
+      "candidateSamples": [
+        0.776096,
+        0.772865,
+        0.786063,
+        0.795146,
+        0.794045,
+        0.793352,
+        0.777594
+      ]
+    },
+    "taskCpuSeconds": {
+      "baselineMedian": 2.13631,
+      "candidateMedian": 0.880352,
+      "medianPairedSaving": 1.255958,
+      "percentFromMedians": 58.7909994336028,
+      "pairedBootstrap95CI": [
+        1.25564,
+        1.2690739999999998
+      ],
+      "pairedSignFlipTwoSidedP": 0.015625,
+      "baselineSamples": [
+        2.09961,
+        2.12868,
+        2.13631,
+        2.18868,
+        2.158057,
+        2.141884,
+        2.122299
+      ],
+      "candidateSamples": [
+        0.867509,
+        0.864768,
+        0.880352,
+        0.899243,
+        0.888983,
+        0.886175,
+        0.866659
+      ]
+    },
+    "serverReadyMs": {
+      "baselineMedian": 793.6720999999998,
+      "candidateMedian": 806.2903000000078,
+      "medianPairedSaving": -15.470500000003085,
+      "percentFromMedians": -1.589850518873988,
+      "pairedBootstrap95CI": [
+        -21.843000000001325,
+        1.055899999992107
+      ],
+      "pairedSignFlipTwoSidedP": 0.0625,
+      "baselineSamples": [
+        767.253,
+        793.6720999999998,
+        791.1717999999964,
+        799.1218000000008,
+        799.7904000000126,
+        796.851999999999,
+        791.0293999999994
+      ],
+      "candidateSamples": [
+        789.0960000000014,
+        809.6108999999997,
+        813.4120999999941,
+        814.5923000000039,
+        787.5668999999907,
+        795.7961000000068,
+        806.2903000000078
+      ]
+    },
+    "builtMs": {
+      "baselineMedian": 997.571100000001,
+      "candidateMedian": 1012.931099999998,
+      "medianPairedSaving": -20.298799999996845,
+      "percentFromMedians": -1.539739874180089,
+      "pairedBootstrap95CI": [
+        -33.549400000003516,
+        -7.97790000000532
+      ],
+      "pairedSignFlipTwoSidedP": 0.0625,
+      "baselineSamples": [
+        965.0722000000001,
+        999.5393000000004,
+        997.571100000001,
+        1002.9242999999988,
+        1007.2475000000122,
+        990.4450999999972,
+        984.2777999999962
+      ],
+      "candidateSamples": [
+        1132.1965,
+        1012.931099999998,
+        1017.8698999999979,
+        1010.9022000000041,
+        993.7315999999992,
+        1023.9945000000007,
+        1006.0716000000102
+      ]
+    },
+    "jsHeapUsedBytes": {
+      "baselineMedian": 41608680,
+      "candidateMedian": 51395652,
+      "medianPairedSaving": -10119356,
+      "percentFromMedians": -23.521467155410843,
+      "pairedBootstrap95CI": [
+        -10910268,
+        7760588
+      ],
+      "pairedSignFlipTwoSidedP": 0.171875,
+      "baselineSamples": [
+        59107152,
+        40786304,
+        59067424,
+        41608680,
+        40729756,
+        41276296,
+        44609224
+      ],
+      "candidateSamples": [
+        51346564,
+        51696572,
+        51062332,
+        53214376,
+        51304104,
+        51395652,
+        51904080
+      ]
+    }
+  },
+  "pairedSamples": [
+    {
+      "pair": 1,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "processToAssetReadyMs": 8550.1068,
+        "uiReadyNavigationMs": 7491.0999999940395,
+        "assetReadyNavigationMs": 7768.799999982119,
+        "scriptBytes": 22602017,
+        "scriptCpuSeconds": 2.028422,
+        "serverReadyMs": 767.253,
+        "builtMs": 965.0722000000001
+      },
+      "candidate": {
+        "processToAssetReadyMs": 7427.836499999999,
+        "uiReadyNavigationMs": 6347.0999999940395,
+        "assetReadyNavigationMs": 6637.899999976158,
+        "scriptBytes": 21921908,
+        "scriptCpuSeconds": 0.776096,
+        "serverReadyMs": 789.0960000000014,
+        "builtMs": 1132.1965
+      }
+    },
+    {
+      "pair": 2,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baseline": {
+        "processToAssetReadyMs": 8577.7084,
+        "uiReadyNavigationMs": 7479.4000000059605,
+        "assetReadyNavigationMs": 7748.700000017881,
+        "scriptBytes": 22602017,
+        "scriptCpuSeconds": 2.051944,
+        "serverReadyMs": 793.6720999999998,
+        "builtMs": 999.5393000000004
+      },
+      "candidate": {
+        "processToAssetReadyMs": 7399.216400000001,
+        "uiReadyNavigationMs": 6284.199999988079,
+        "assetReadyNavigationMs": 6572.0999999940395,
+        "scriptBytes": 21921908,
+        "scriptCpuSeconds": 0.772865,
+        "serverReadyMs": 809.6108999999997,
+        "builtMs": 1012.931099999998
+      }
+    },
+    {
+      "pair": 3,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "processToAssetReadyMs": 8631.126499999998,
+        "uiReadyNavigationMs": 7531.699999988079,
+        "assetReadyNavigationMs": 7813.0999999940395,
+        "scriptBytes": 22602017,
+        "scriptCpuSeconds": 2.062856,
+        "serverReadyMs": 791.1717999999964,
+        "builtMs": 997.571100000001
+      },
+      "candidate": {
+        "processToAssetReadyMs": 7348.132899999997,
+        "uiReadyNavigationMs": 6252.800000011921,
+        "assetReadyNavigationMs": 6509.0999999940395,
+        "scriptBytes": 21921908,
+        "scriptCpuSeconds": 0.786063,
+        "serverReadyMs": 813.4120999999941,
+        "builtMs": 1017.8698999999979
+      }
+    },
+    {
+      "pair": 4,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baseline": {
+        "processToAssetReadyMs": 8672.674500000001,
+        "uiReadyNavigationMs": 7576.4000000059605,
+        "assetReadyNavigationMs": 7850.5,
+        "scriptBytes": 22602017,
+        "scriptCpuSeconds": 2.119292,
+        "serverReadyMs": 799.1218000000008,
+        "builtMs": 1002.9242999999988
+      },
+      "candidate": {
+        "processToAssetReadyMs": 7366.554200000006,
+        "uiReadyNavigationMs": 6231,
+        "assetReadyNavigationMs": 6529.700000017881,
+        "scriptBytes": 21921908,
+        "scriptCpuSeconds": 0.795146,
+        "serverReadyMs": 814.5923000000039,
+        "builtMs": 1010.9022000000041
+      }
+    },
+    {
+      "pair": 5,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "processToAssetReadyMs": 8622.261900000012,
+        "uiReadyNavigationMs": 7560.200000017881,
+        "assetReadyNavigationMs": 7796.9000000059605,
+        "scriptBytes": 22602017,
+        "scriptCpuSeconds": 2.081711,
+        "serverReadyMs": 799.7904000000126,
+        "builtMs": 1007.2475000000122
+      },
+      "candidate": {
+        "processToAssetReadyMs": 7342.964200000002,
+        "uiReadyNavigationMs": 6241.5,
+        "assetReadyNavigationMs": 6554.5,
+        "scriptBytes": 21921908,
+        "scriptCpuSeconds": 0.794045,
+        "serverReadyMs": 787.5668999999907,
+        "builtMs": 993.7315999999992
+      }
+    },
+    {
+      "pair": 6,
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "baseline": {
+        "processToAssetReadyMs": 8609.306200000006,
+        "uiReadyNavigationMs": 7525.199999988079,
+        "assetReadyNavigationMs": 7784.699999988079,
+        "scriptBytes": 22602017,
+        "scriptCpuSeconds": 2.072574,
+        "serverReadyMs": 796.851999999999,
+        "builtMs": 990.4450999999972
+      },
+      "candidate": {
+        "processToAssetReadyMs": 7369.362699999998,
+        "uiReadyNavigationMs": 6271.9000000059605,
+        "assetReadyNavigationMs": 6573,
+        "scriptBytes": 21921908,
+        "scriptCpuSeconds": 0.793352,
+        "serverReadyMs": 795.7961000000068,
+        "builtMs": 1023.9945000000007
+      }
+    },
+    {
+      "pair": 7,
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "baseline": {
+        "processToAssetReadyMs": 8565.109399999987,
+        "uiReadyNavigationMs": 7500.799999982119,
+        "assetReadyNavigationMs": 7757.0999999940395,
+        "scriptBytes": 22602017,
+        "scriptCpuSeconds": 2.048606,
+        "serverReadyMs": 791.0293999999994,
+        "builtMs": 984.2777999999962
+      },
+      "candidate": {
+        "processToAssetReadyMs": 7390.939200000008,
+        "uiReadyNavigationMs": 6228.699999988079,
+        "assetReadyNavigationMs": 6568.199999988079,
+        "scriptBytes": 21921908,
+        "scriptCpuSeconds": 0.777594,
+        "serverReadyMs": 806.2903000000078,
+        "builtMs": 1006.0716000000102
+      }
+    }
+  ],
+  "sourceHashes": [
+    {
+      "variant": "baseline",
+      "file": "src/Root.tsx",
+      "sha256": "fca2d8a2d3b2f36f5fc980523dfff6e0c7c49925d72925400f4491e9aa8d051f",
+      "sha256LfNormalized": "fca2d8a2d3b2f36f5fc980523dfff6e0c7c49925d72925400f4491e9aa8d051f"
+    },
+    {
+      "variant": "candidate",
+      "file": "src/Root.tsx",
+      "sha256": "ffd7ec2ed4fdeac2bb69601ed1dc4d10b8cd5be05663ff90fb1753d51a649a8b",
+      "sha256LfNormalized": "f47a79cd767287533f836e8ed9972993dde5941ab6ff8deec62fedbe3c6dd8eb"
+    },
+    {
+      "variant": "candidate",
+      "file": "src/compositionLoaders.ts",
+      "sha256": "dc11329fe821842e64377b709c53809595809a8d6c9108d51eaf5f4eee2eb52f",
+      "sha256LfNormalized": "4c4026e02879d1660c4fb38a787be85f8b3fc09985f64e2eab592e8ca3914e06"
+    }
+  ],
+  "cpuFinding": {
+    "module": "src/frog/FrogVoyagerScene.tsx",
+    "moduleScopeCall": "assertFlightClearance()",
+    "implementation": "src/frog/flightCollision.ts",
+    "validationRemovedOrWeakened": false,
+    "startupProfileHotFunctions": [
+      "headGap",
+      "headRigClearanceAt",
+      "setFromEuler"
+    ],
+    "candidateStartupHasTheseClearanceLoops": false
+  },
+  "firstDeferredImportProbe": {
+    "kind": "Single import-only observation, not full scene readiness",
+    "observations": [
+      {
+        "variant": "baseline",
+        "firstImport": {
+          "ms": 0.09999999403953552,
+          "defaultType": "function"
+        },
+        "secondImport": {
+          "ms": 0,
+          "defaultType": "function"
+        },
+        "addedResources": [
+          {
+            "name": "/api/subscribe-to-default-props",
+            "bytes": 148
+          },
+          {
+            "name": "/api/subscribe-to-sequence-props",
+            "bytes": 20080
+          }
+        ],
+        "addedBytes": 20228
+      },
+      {
+        "variant": "candidate",
+        "firstImport": {
+          "ms": 1356,
+          "defaultType": "function"
+        },
+        "secondImport": {
+          "ms": 0,
+          "defaultType": "function"
+        },
+        "addedResources": [
+          {
+            "name": "/api/update-available",
+            "bytes": 199
+          },
+          {
+            "name": "/api/subscribe-to-default-props",
+            "bytes": 148
+          },
+          {
+            "name": "/api/subscribe-to-sequence-props",
+            "bytes": 20086
+          },
+          {
+            "name": "/vendors-node_modules_three_examples_jsm_objects_Lensflare_js.bundle.js",
+            "bytes": 12145
+          },
+          {
+            "name": "/vendors-node_modules_remotion_motion-blur_dist_esm_index_mjs.bundle.js",
+            "bytes": 29043
+          },
+          {
+            "name": "/src_frog_FrogVoyagerTimelineScene_tsx.bundle.js",
+            "bytes": 12421
+          },
+          {
+            "name": "/src_frog_FrogVoyagerScene_tsx.bundle.js",
+            "bytes": 371059
+          }
+        ],
+        "addedBytes": 445101
+      }
+    ],
+    "candidateAddedScriptBytes": 424668,
+    "candidateAddedScriptResources": 4,
+    "externalModelOrNeighborhoodRequestsDuringCoverStartup": 0
+  },
+  "preservation": {
+    "runtimeInventoryCount": 222,
+    "allRuntimeMetadataAndDefaultsIdentical": true,
+    "nativeSnapshotPairs": [
+      {
+        "composition": "HalleSchoolCoverYellowCollage",
+        "frame": 0,
+        "baselineSha256": "58b43d3521568eb665b29cd27ecfde3e7a5cc39d5a708bb3ea902622d9f503c6",
+        "candidateSha256": "58b43d3521568eb665b29cd27ecfde3e7a5cc39d5a708bb3ea902622d9f503c6"
+      },
+      {
+        "composition": "HalleSchoolMovieFull",
+        "frame": 2235,
+        "baselineSha256": "7c7bb2d926bd710b533c0c9e6e0800462670a4d170d05a7fae46de34c52847be",
+        "candidateSha256": "7c7bb2d926bd710b533c0c9e6e0800462670a4d170d05a7fae46de34c52847be"
+      },
+      {
+        "composition": "Voyager1",
+        "frame": 30,
+        "baselineSha256": "51805d0a7fbc0d50b61ed86cd2de6a439c1857da28912e99ea91c4159dd329b2",
+        "candidateSha256": "51805d0a7fbc0d50b61ed86cd2de6a439c1857da28912e99ea91c4159dd329b2"
+      },
+      {
+        "composition": "ImpactStudy",
+        "frame": 30,
+        "baselineSha256": "cd29fca6377bcdf9c36fed89944e703f7c96678d94b5a9d96127250856799ccf",
+        "candidateSha256": "cd29fca6377bcdf9c36fed89944e703f7c96678d94b5a9d96127250856799ccf"
+      },
+      {
+        "composition": "PlushFrogRig",
+        "frame": 30,
+        "baselineSha256": "a30170aa341b69cf06e8880adf032b0ac5ef41cae9dd23a903c45221b63cec91",
+        "candidateSha256": "a30170aa341b69cf06e8880adf032b0ac5ef41cae9dd23a903c45221b63cec91"
+      },
+      {
+        "composition": "ClawdRig",
+        "frame": 30,
+        "baselineSha256": "cc2a15bc44ea126e5d75079b44da6972dafb51f524dec8fe7e63b210d7636b68",
+        "candidateSha256": "cc2a15bc44ea126e5d75079b44da6972dafb51f524dec8fe7e63b210d7636b68"
+      },
+      {
+        "composition": "CapeStudentRig",
+        "frame": 30,
+        "baselineSha256": "ecd8ad010e00c3a37022f77d19f6f40998b2909e6585868659aff7e86059bfd7",
+        "candidateSha256": "ecd8ad010e00c3a37022f77d19f6f40998b2909e6585868659aff7e86059bfd7"
+      },
+      {
+        "composition": "VastSpaceStellarDrift",
+        "frame": 90,
+        "baselineSha256": "3fd0aefbf241a393052550d75d29e6b70279a04b9f3907a1b411e6a2e5155134",
+        "candidateSha256": "3fd0aefbf241a393052550d75d29e6b70279a04b9f3907a1b411e6a2e5155134"
+      },
+      {
+        "composition": "FrogVoyagerPortrait",
+        "frame": 90,
+        "baselineSha256": "6ce0efac88a90c7cd80ffc060fb68ca7b076be2c625c869d357b1cea5dbf2ec3",
+        "candidateSha256": "6ce0efac88a90c7cd80ffc060fb68ca7b076be2c625c869d357b1cea5dbf2ec3"
+      },
+      {
+        "composition": "FrogVoyagerPortraitMotionBlur",
+        "frame": 0,
+        "baselineSha256": "c323415a5fb7f59551a0c7e98f211c1b84cdee5c48384a47deea52c17b1ca589",
+        "candidateSha256": "c323415a5fb7f59551a0c7e98f211c1b84cdee5c48384a47deea52c17b1ca589"
+      },
+      {
+        "composition": "FrogVoyagerPortraitSafeArea",
+        "frame": 30,
+        "baselineSha256": "2e399c4868e5184e10e7332c0bc6db50e11b4373141730d302e95e3bf2f2f1d8",
+        "candidateSha256": "2e399c4868e5184e10e7332c0bc6db50e11b4373141730d302e95e3bf2f2f1d8"
+      }
+    ],
+    "nativeSnapshotPairsExact": 11,
+    "inputProps": {
+      "__architecturalOptics": true,
+      "__auditArchitecturalOptics": true
+    },
+    "studioCoverScreenshotsByteIdentical": true,
+    "studioCoverScreenshotSha256": "d2e04b4e3c1efe1ea7d0e5ab2a712926a0e2d137510e51521af695f70d914df8",
+    "exports": [
+      {
+        "file": "renders/school-movie-full-4k.mp4",
+        "bytes": 272811663,
+        "sha256": "2c723e2025573e1263b285fe4f15772dbf08d0cec53de289f87f74c2f0f99abd",
+        "unchangedFromPreviousExport": true
+      },
+      {
+        "file": "renders/school-movie-full.mp4",
+        "bytes": 69527203,
+        "sha256": "b93253f0cf96b40a5608f32285d69e013d099be1ebff3f3755ff235b9036e7bb",
+        "unchangedFromPreviousExport": true
+      }
+    ]
+  },
+  "checks": {
+    "mainRelease": {
+      "tests": 435,
+      "pass": 435,
+      "fail": 0,
+      "skipped": 0
+    },
+    "candidateRelease": {
+      "tests": 435,
+      "pass": 433,
+      "fail": 0,
+      "skipped": 2,
+      "reason": "Private classroom/gym source evidence is absent from isolated worktree; both pass on main checkout."
+    },
+    "eslintAndTypescript": "pass",
+    "knip": "pass",
+    "knipStrictProduction": "pass",
+    "dependencyCruiser": "pass: 555 modules / 3182 dependencies",
+    "jscpdStrictWeakNormalized": "completed successfully; existing clone reports retained, not a zero-duplication claim",
+    "publication": "pass",
+    "npmAudit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "optionalPmdCpd": "Not run: local PMD 7.30.0 installation unavailable. audit:cpd is PMD, not jscpd."
+  },
+  "limits": [
+    "Measures selected cover / Studio interface startup, not 3D GPU throughput or full-film preview readiness.",
+    "Full-film and direct Voyager headless preview timing probes stalled on unchanged baseline; excluded.",
+    "Global render-ready handles include hidden premounted scenes in full-film Studio and were unsuitable as a visible-preview metric.",
+    "Draw-instrumented probes excluded to avoid measurement perturbation.",
+    "Heap samples vary with garbage collection; no memory improvement claimed.",
+    "First import probe is one observation of deferred work, not a first-scene-ready latency estimate.",
+    "No whole-movie re-export was needed or performed."
+  ],
+  "documentation": [
+    "https://www.remotion.dev/docs/composition#component-or-lazycomponent",
+    "https://www.remotion.dev/docs/folder"
+  ],
+  "localEvidenceDirectory": "outputs/studio-startup-profile/",
+  "rawMeasurementArtifacts": [
+    {
+      "file": "outputs/studio-startup-profile/final-1-baseline-HalleSchoolCoverYellowCollage.json",
+      "sha256": "47f3e410ee8709e78bb6c1790eab50da962ab607c9fb76dea972163ff57b18fd"
+    },
+    {
+      "file": "outputs/studio-startup-profile/final-1-candidate-HalleSchoolCoverYellowCollage.json",
+      "sha256": "5e0ea3e6cc6c5576b647abd68d94f7187daa2352be39110930b256f773f90cdd"
+    },
+    {
+      "file": "outputs/studio-startup-profile/final-2-baseline-HalleSchoolCoverYellowCollage.json",
+      "sha256": "258a0dd6571c40bf6e730922c65687edfb4e8d0ae10201178f607f233c70dbcc"
+    },
+    {
+      "file": "outputs/studio-startup-profile/final-2-candidate-HalleSchoolCoverYellowCollage.json",
+      "sha256": "b6665105aecb841bd4a997501912e874afff7f9077cb1c6b46cd237ec0f3d9a4"
+    },
+    {
+      "file": "outputs/studio-startup-profile/final-3-baseline-HalleSchoolCoverYellowCollage.json",
+      "sha256": "67dabfdf69420a4db42d531df91b87700f681e9a2cabf83f2d5e5bfed2b0190a"
+    },
+    {
+      "file": "outputs/studio-startup-profile/final-3-candidate-HalleSchoolCoverYellowCollage.json",
+      "sha256": "992f4a7817d727e0c37d634599762730ce556012d465cd740d68d19e1c4f2ef5"
+    },
+    {
+      "file": "outputs/studio-startup-profile/final-4-baseline-HalleSchoolCoverYellowCollage.json",
+      "sha256": "d5d6517b8df856c9999c417eb64e4033c085a035d621d755c736aabe24d1b1de"
+    },
+    {
+      "file": "outputs/studio-startup-profile/final-4-candidate-HalleSchoolCoverYellowCollage.json",
+      "sha256": "a0a08c8dd2f86b700f5dea26107bcb1382c0fc98e7c6228851739926da5cc559"
+    },
+    {
+      "file": "outputs/studio-startup-profile/final-5-baseline-HalleSchoolCoverYellowCollage.json",
+      "sha256": "b2f2c186bce30920a83c046d54c8c0e2b01b19823b9ff226532f232df1dcf4fb"
+    },
+    {
+      "file": "outputs/studio-startup-profile/final-5-candidate-HalleSchoolCoverYellowCollage.json",
+      "sha256": "51520b0a2f7bc132e946265169f0558d5388df8b6123caed01ebde6f53780383"
+    },
+    {
+      "file": "outputs/studio-startup-profile/final-6-baseline-HalleSchoolCoverYellowCollage.json",
+      "sha256": "a017b851250625d17719420d0918014e82c23d1ca230d3ad993710bb0f6f6b36"
+    },
+    {
+      "file": "outputs/studio-startup-profile/final-6-candidate-HalleSchoolCoverYellowCollage.json",
+      "sha256": "bf7d23388875bd8fe6c6c0c1b2886d608caa1ebb88fe150203c976ede8e33190"
+    },
+    {
+      "file": "outputs/studio-startup-profile/final-7-baseline-HalleSchoolCoverYellowCollage.json",
+      "sha256": "4492ddd3fcfca481e4474fa4c441cb97f28b400db80680419075f5b3b0c46634"
+    },
+    {
+      "file": "outputs/studio-startup-profile/final-7-candidate-HalleSchoolCoverYellowCollage.json",
+      "sha256": "a810a9fd2973294893f3c7457630526539b1e7657cc1e0b2fddc39aa4a7edc78"
+    }
+  ],
+  "operationalScripts": [
+    {
+      "file": "outputs/studio-startup-profile/benchmark.mjs",
+      "sha256": "4cb1ef27b31517958846aba8b23e527b54871b2ef2d33b02ba4e359e14793e70"
+    },
+    {
+      "file": "outputs/studio-startup-profile/import-probe.mjs",
+      "sha256": "1660fa0d0b68e2ebb40cf5f1ac7d0a9b01fe11e57ab0a530f268431590aa4e45"
+    },
+    {
+      "file": "outputs/studio-startup-profile/validate.mjs",
+      "sha256": "4d8d8b23ebfa47e50446fddd840a5f48caf86a61d9166e1bab5ec81bd3954efc"
+    }
+  ],
+  "invalidProbeArtifacts": [
+    "repeated-1-baseline-HalleSchoolMovieFull-error.txt",
+    "final-1-baseline-HalleSchoolMovieFull-error.txt",
+    "views-1-baseline-HalleSchoolMovieFull-error.txt",
+    "views-light-1-baseline-Voyager1-error.txt"
+  ]
+}
