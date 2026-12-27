@@ -381,7 +381,7 @@ test("the north-facing sandbox camera includes the performer, distant right-hand
       ))
         inside(westPanelPoint(panel, ...box.position));
     }
-    assert.ok(p.clawdHop >= 0 && p.clawdHop < 0.27);
+    assert.ok(p.clawdHop >= 0 && p.clawdHop <= (9.81 * 0.58 ** 2) / 8 + 1e-10);
     assert.ok(
       p.clawdPosition.y -
         terrainSurfaceHeight(data, p.clawdPosition.x, p.clawdPosition.z) >=

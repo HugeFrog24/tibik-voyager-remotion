@@ -1,5 +1,39 @@
 {
   "passed": true,
+  "airborneClearance": [
+    {
+      "id": "ClawdGymMobile",
+      "kind": "gym",
+      "frame": 15,
+      "minimumMetres": 0.17204249457120896,
+      "minimumPixels": 7.254023160230529,
+      "soles": 48
+    },
+    {
+      "id": "ClawdGymMobile",
+      "kind": "gym",
+      "frame": 17,
+      "minimumMetres": 0.17640249457120893,
+      "minimumPixels": 7.472708894082131,
+      "soles": 48
+    },
+    {
+      "id": "ClawdDrumMobile",
+      "kind": "drum",
+      "frame": 15,
+      "minimumMetres": 0.18005729153654393,
+      "minimumPixels": 7.460459065908633,
+      "soles": 48
+    },
+    {
+      "id": "ClawdDrumMobile",
+      "kind": "drum",
+      "frame": 17,
+      "minimumMetres": 0.2171376966814531,
+      "minimumPixels": 8.991678029421282,
+      "soles": 48
+    }
+  ],
   "frames": [
     {
       "scene": "ClawdGymMobile",
@@ -75,58 +109,58 @@
           "displayWidth": 360,
           "control": {
             "box": [
-              33,
-              264,
-              57,
-              307
+              24,
+              258,
+              64,
+              300
             ],
-            "width": 24,
-            "height": 43,
-            "pixels": 974
+            "width": 40,
+            "height": 42,
+            "pixels": 1437
           },
           "elastic": {
             "box": [
-              33,
-              266,
-              56,
-              318
+              26,
+              260,
+              62,
+              311
             ],
-            "width": 23,
-            "height": 52,
-            "pixels": 1062
+            "width": 36,
+            "height": 51,
+            "pixels": 1585
           },
-          "widthChange": -1,
+          "widthChange": -4,
           "heightChange": 9,
-          "aspectRatioChange": 1.261880687563195,
+          "aspectRatioChange": 1.3492063492063493,
           "passed": true
         },
         {
           "displayWidth": 180,
           "control": {
             "box": [
-              16,
-              132,
-              29,
-              154
+              12,
+              129,
+              32,
+              150
             ],
-            "width": 13,
-            "height": 22,
-            "pixels": 244
+            "width": 20,
+            "height": 21,
+            "pixels": 362
           },
           "elastic": {
             "box": [
-              17,
-              133,
-              28,
-              159
+              13,
+              130,
+              31,
+              155
             ],
-            "width": 11,
-            "height": 26,
-            "pixels": 264
+            "width": 18,
+            "height": 25,
+            "pixels": 394
           },
           "widthChange": -2,
           "heightChange": 4,
-          "aspectRatioChange": 1.396694214876033,
+          "aspectRatioChange": 1.3227513227513226,
           "passed": true
         }
       ]
@@ -140,123 +174,58 @@
           "displayWidth": 360,
           "control": {
             "box": [
-              19,
-              266,
-              76,
-              308
+              33,
+              258,
+              58,
+              300
             ],
-            "width": 57,
+            "width": 25,
             "height": 42,
-            "pixels": 1887
+            "pixels": 979
           },
           "elastic": {
             "box": [
-              21,
-              268,
-              73,
-              319
+              33,
+              260,
+              57,
+              311
             ],
-            "width": 52,
+            "width": 24,
             "height": 51,
-            "pixels": 2044
+            "pixels": 1078
           },
-          "widthChange": -5,
+          "widthChange": -1,
           "heightChange": 9,
-          "aspectRatioChange": 1.331043956043956,
+          "aspectRatioChange": 1.2648809523809523,
           "passed": true
         },
         {
           "displayWidth": 180,
           "control": {
             "box": [
-              9,
-              133,
-              38,
-              154
+              16,
+              129,
+              29,
+              150
             ],
-            "width": 29,
+            "width": 13,
             "height": 21,
-            "pixels": 471
+            "pixels": 246
           },
           "elastic": {
-            "box": [
-              11,
-              134,
-              37,
-              159
-            ],
-            "width": 26,
-            "height": 25,
-            "pixels": 520
-          },
-          "widthChange": -3,
-          "heightChange": 4,
-          "aspectRatioChange": 1.3278388278388278,
-          "passed": true
-        }
-      ]
-    },
-    {
-      "scene": "ClawdGymMobile",
-      "frame": 25,
-      "phase": "shared ground compression",
-      "measurements": [
-        {
-          "displayWidth": 360,
-          "control": {
             "box": [
               17,
-              276,
-              81,
-              319
+              130,
+              28,
+              155
             ],
-            "width": 64,
-            "height": 43,
-            "pixels": 1742
+            "width": 11,
+            "height": 25,
+            "pixels": 267
           },
-          "elastic": {
-            "box": [
-              13,
-              284,
-              85,
-              319
-            ],
-            "width": 72,
-            "height": 35,
-            "pixels": 1594
-          },
-          "widthChange": 8,
-          "heightChange": -8,
-          "aspectRatioChange": 0.7235142118863049,
-          "passed": true
-        },
-        {
-          "displayWidth": 180,
-          "control": {
-            "box": [
-              9,
-              138,
-              41,
-              160
-            ],
-            "width": 32,
-            "height": 22,
-            "pixels": 456
-          },
-          "elastic": {
-            "box": [
-              6,
-              142,
-              43,
-              160
-            ],
-            "width": 37,
-            "height": 18,
-            "pixels": 399
-          },
-          "widthChange": 5,
-          "heightChange": -4,
-          "aspectRatioChange": 0.7076167076167077,
+          "widthChange": -2,
+          "heightChange": 4,
+          "aspectRatioChange": 1.406926406926407,
           "passed": true
         }
       ]
@@ -318,6 +287,71 @@
             "width": 36,
             "height": 18,
             "pixels": 394
+          },
+          "widthChange": 4,
+          "heightChange": -4,
+          "aspectRatioChange": 0.7272727272727273,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "scene": "ClawdGymMobile",
+      "frame": 28,
+      "phase": "shared ground compression",
+      "measurements": [
+        {
+          "displayWidth": 360,
+          "control": {
+            "box": [
+              19,
+              276,
+              83,
+              320
+            ],
+            "width": 64,
+            "height": 44,
+            "pixels": 1775
+          },
+          "elastic": {
+            "box": [
+              14,
+              284,
+              87,
+              320
+            ],
+            "width": 73,
+            "height": 36,
+            "pixels": 1605
+          },
+          "widthChange": 9,
+          "heightChange": -8,
+          "aspectRatioChange": 0.7173100871731009,
+          "passed": true
+        },
+        {
+          "displayWidth": 180,
+          "control": {
+            "box": [
+              9,
+              138,
+              41,
+              160
+            ],
+            "width": 32,
+            "height": 22,
+            "pixels": 439
+          },
+          "elastic": {
+            "box": [
+              7,
+              142,
+              43,
+              160
+            ],
+            "width": 36,
+            "height": 18,
+            "pixels": 397
           },
           "widthChange": 4,
           "heightChange": -4,
@@ -400,58 +434,58 @@
           "displayWidth": 360,
           "control": {
             "box": [
-              248,
-              220,
-              277,
-              253
+              245,
+              216,
+              283,
+              248
             ],
-            "width": 29,
-            "height": 33,
-            "pixels": 832
+            "width": 38,
+            "height": 32,
+            "pixels": 999
           },
           "elastic": {
             "box": [
-              249,
-              222,
-              275,
-              261
+              246,
+              218,
+              281,
+              256
             ],
-            "width": 26,
-            "height": 39,
-            "pixels": 915
+            "width": 35,
+            "height": 38,
+            "pixels": 1105
           },
           "widthChange": -3,
           "heightChange": 6,
-          "aspectRatioChange": 1.3181818181818181,
+          "aspectRatioChange": 1.2892857142857144,
           "passed": true
         },
         {
           "displayWidth": 180,
           "control": {
             "box": [
-              124,
-              110,
-              138,
-              127
+              122,
+              108,
+              142,
+              124
             ],
-            "width": 14,
-            "height": 17,
-            "pixels": 208
+            "width": 20,
+            "height": 16,
+            "pixels": 245
           },
           "elastic": {
             "box": [
-              125,
-              111,
-              138,
-              131
+              123,
+              109,
+              141,
+              128
             ],
-            "width": 13,
-            "height": 20,
-            "pixels": 214
+            "width": 18,
+            "height": 19,
+            "pixels": 278
           },
-          "widthChange": -1,
+          "widthChange": -2,
           "heightChange": 3,
-          "aspectRatioChange": 1.2669683257918554,
+          "aspectRatioChange": 1.3194444444444444,
           "passed": true
         }
       ]
@@ -465,123 +499,58 @@
           "displayWidth": 360,
           "control": {
             "box": [
-              252,
-              221,
-              265,
-              253
+              249,
+              214,
+              275,
+              246
             ],
-            "width": 13,
+            "width": 26,
             "height": 32,
-            "pixels": 416
+            "pixels": 750
           },
           "elastic": {
             "box": [
-              252,
-              223,
-              265,
-              262
+              250,
+              216,
+              273,
+              255
             ],
-            "width": 13,
+            "width": 23,
             "height": 39,
-            "pixels": 485
+            "pixels": 812
           },
-          "widthChange": 0,
+          "widthChange": -3,
           "heightChange": 7,
-          "aspectRatioChange": 1.21875,
+          "aspectRatioChange": 1.3777173913043477,
           "passed": true
         },
         {
           "displayWidth": 180,
           "control": {
             "box": [
-              126,
-              110,
-              133,
-              127
+              124,
+              107,
+              137,
+              123
             ],
-            "width": 7,
-            "height": 17,
-            "pixels": 116
+            "width": 13,
+            "height": 16,
+            "pixels": 192
           },
           "elastic": {
             "box": [
-              126,
-              111,
-              132,
-              131
+              125,
+              108,
+              137,
+              127
             ],
-            "width": 6,
-            "height": 20,
-            "pixels": 118
+            "width": 12,
+            "height": 19,
+            "pixels": 208
           },
           "widthChange": -1,
           "heightChange": 3,
-          "aspectRatioChange": 1.3725490196078434,
-          "passed": true
-        }
-      ]
-    },
-    {
-      "scene": "ClawdDrumMobile",
-      "frame": 25,
-      "phase": "shared ground compression",
-      "measurements": [
-        {
-          "displayWidth": 360,
-          "control": {
-            "box": [
-              235,
-              231,
-              271,
-              265
-            ],
-            "width": 36,
-            "height": 34,
-            "pixels": 997
-          },
-          "elastic": {
-            "box": [
-              233,
-              237,
-              274,
-              265
-            ],
-            "width": 41,
-            "height": 28,
-            "pixels": 879
-          },
-          "widthChange": 5,
-          "heightChange": -6,
-          "aspectRatioChange": 0.7230989956958394,
-          "passed": true
-        },
-        {
-          "displayWidth": 180,
-          "control": {
-            "box": [
-              117,
-              115,
-              136,
-              132
-            ],
-            "width": 19,
-            "height": 17,
-            "pixels": 247
-          },
-          "elastic": {
-            "box": [
-              116,
-              119,
-              137,
-              132
-            ],
-            "width": 21,
-            "height": 13,
-            "pixels": 216
-          },
-          "widthChange": 2,
-          "heightChange": -4,
-          "aspectRatioChange": 0.6918767507002801,
+          "aspectRatioChange": 1.2864583333333333,
           "passed": true
         }
       ]
@@ -650,14 +619,79 @@
           "passed": true
         }
       ]
+    },
+    {
+      "scene": "ClawdDrumMobile",
+      "frame": 28,
+      "phase": "shared ground compression",
+      "measurements": [
+        {
+          "displayWidth": 360,
+          "control": {
+            "box": [
+              235,
+              230,
+              271,
+              264
+            ],
+            "width": 36,
+            "height": 34,
+            "pixels": 1003
+          },
+          "elastic": {
+            "box": [
+              233,
+              237,
+              274,
+              264
+            ],
+            "width": 41,
+            "height": 27,
+            "pixels": 893
+          },
+          "widthChange": 5,
+          "heightChange": -7,
+          "aspectRatioChange": 0.6972740315638452,
+          "passed": true
+        },
+        {
+          "displayWidth": 180,
+          "control": {
+            "box": [
+              118,
+              115,
+              136,
+              132
+            ],
+            "width": 18,
+            "height": 17,
+            "pixels": 249
+          },
+          "elastic": {
+            "box": [
+              116,
+              119,
+              137,
+              132
+            ],
+            "width": 21,
+            "height": 13,
+            "pixels": 218
+          },
+          "widthChange": 3,
+          "heightChange": -4,
+          "aspectRatioChange": 0.6554621848739496,
+          "passed": true
+        }
+      ]
     }
   ],
   "method": "Actual 360x640 antialiased shared-model silhouettes at the original gym/drum cameras and poses, compared with same-frame undeformed controls; repeated after Lanczos reduction to 180x320. This verifies screen-pixel shape change, not surrounding-scene contrast. Grounded and airborne changes must both clear fixed pixel thresholds.",
   "sourceSha256": {
     "src/characters/Clawd.tsx": "e1e95e39c4e834ad4b38611efdbc488b3dd11f8468b8a9f0053d6b5db54cfae1",
-    "src/characters/clawdBounce.ts": "c48e7c48337e68b9c4ccf2163ecbb9ae6a55756e27963a1d6b20aa1a30b4ce68",
-    "src/characters/clawdHop.ts": "c99934780bd4077a14deb4010fa385a02cefd153129e8f9d0b58def8bb3ea931",
-    "tests/fixtures/ClawdMobileScene.tsx": "187e8ebc17cdf03d5016a714fc23086176c0c143ea934a0e5aff404244d0f38d",
-    "scripts/check-clawd-mobile.py": "b736e7a830d59981400deb20c0b894c53f85baaa840bdb262c894fa642da49f3"
+    "src/characters/clawdBounce.ts": "29fdbf3d940ec0589538836e6b0404d85cba6957b6f3b87e9f91d380afcf6a94",
+    "src/characters/clawdHop.ts": "9cdc7ac0d38c48a68601e3f41b25de9aed14d1c8c09fea1e2e763d51118714ba",
+    "tests/fixtures/ClawdMobileScene.tsx": "25861b805942326ccceff9c07d31e25bcf1e73f8c7606743e5fcdc6913e24c75",
+    "scripts/check-clawd-mobile.py": "1c14ec124b9e84f42256f80adccee63abc6585defc70b38d114cc518b64c1cc8"
   }
 }

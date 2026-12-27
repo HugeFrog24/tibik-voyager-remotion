@@ -1,5 +1,8 @@
 import { CLAWD, type ClawdPoint } from "./clawdLayout.ts";
 
+/** World-time flight budget: enough clearance after deformation at both scene scales. */
+export const CLAWD_JUMP_AIRTIME = 0.58;
+
 const smooth = (value: number) => {
   const u = Math.max(0, Math.min(1, value));
   return u ** 3 * (10 - 15 * u + 6 * u * u);
@@ -17,7 +20,7 @@ export type ClawdBounce = {
 export const clawdBounce = (
   seconds: number,
   beats: readonly number[],
-  airtime = 0.46,
+  airtime = CLAWD_JUMP_AIRTIME,
 ): ClawdBounce => {
   const index = beats.reduce((a, beat, i) => (beat <= seconds ? i : a), -1);
   const compressed = 0.78;

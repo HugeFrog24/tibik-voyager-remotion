@@ -5,11 +5,14 @@ import { Vector3 } from "three";
 import {
   clawdBounce,
   clawdBounceLegPoint,
+  CLAWD_JUMP_AIRTIME,
 } from "../src/characters/clawdBounce.ts";
 import { clawdHopPose } from "../src/characters/clawdHop.ts";
 import { CLAWD, clawdPose } from "../src/characters/clawdLayout.ts";
 import { SCHOOL_DRUM_HITS } from "../src/schoolDrumBeats.ts";
 import { schoolDrumLayout } from "../src/neighborhood/schoolDrumLayout.ts";
+import { schoolGymClawdPose } from "../src/neighborhood/schoolGymShotLayout.ts";
+import { gymRegistration } from "../src/neighborhood/schoolGymLayout.ts";
 import {
   terrainSurfaceHeight,
   type NeighborhoodData,
@@ -20,17 +23,17 @@ test("landing, hold and wind-up share one compression without a second squeeze",
   for (const beats of schedules) {
     for (let i = 0; i < beats.length; i++) {
       const end = beats[i + 1] ?? beats[i] + 1;
-      for (let t = beats[i] + 0.46; t <= end; t += 1 / 240)
+      for (let t = beats[i] + CLAWD_JUMP_AIRTIME; t <= end; t += 1 / 240)
         assert.ok(Math.abs(clawdBounce(t, beats).vertical - 0.78) < 1e-12);
       const samples = Array.from({ length: 241 }, (_, j) =>
-        clawdBounce(beats[i] + (j * 0.46) / 240, beats),
+        clawdBounce(beats[i] + (j * CLAWD_JUMP_AIRTIME) / 240, beats),
       );
       assert.ok(Math.max(...samples.map((s) => s.vertical)) >= 1.1999);
       for (let j = 1; j <= 120; j++)
         assert.ok(samples[j].vertical >= samples[j - 1].vertical - 1e-12);
       for (let j = 121; j <= 240; j++)
         assert.ok(samples[j].vertical <= samples[j - 1].vertical + 1e-12);
-      for (const t of [beats[i], beats[i] + 0.46]) {
+      for (const t of [beats[i], beats[i] + CLAWD_JUMP_AIRTIME]) {
         const a = clawdBounce(t - 1e-6, beats),
           b = clawdBounce(t + 1e-6, beats);
         assert.ok(Math.abs(a.vertical - b.vertical) < 1e-8);
@@ -76,31 +79,35 @@ test("the actual deformed yard feet clear the registered uneven terrain througho
 
 test("elastic feet stay planted, the airborne silhouette clears the floor, and torso motion retains gravity", () => {
   for (const beats of schedules) {
-    for (let t = 0; t < beats.at(-1)! + 0.9; t += 1 / 240) {
-      const p = clawdHopPose(t, beats, () => 0),
-        s = p.bounce;
-      assert.ok(Math.abs(s.horizontal ** 2 * s.vertical - 1) < 1e-12);
-      for (const leg of clawdPose("standing").legs)
-        for (const x of [-1, 1])
-          for (const z of [-1, 1]) {
-            const point: [number, number, number] = [
-              leg.foot[0] + (x * leg.footSize[0]) / 2,
-              0,
-              (z * leg.footSize[2]) / 2,
-            ];
-            const q = clawdBounceLegPoint(point, s);
-            assert.ok(p.height + q[1] >= -1e-9, `sole crossed floor at ${t}`);
-            if (!p.airborne)
-              assert.deepEqual(
-                q,
-                point,
-                "grounded sole slides during the compression hold",
+    for (const scale of [1, 1.35, 1.65])
+      for (let t = 0; t < beats.at(-1)! + 0.9; t += 1 / 240) {
+        const p = clawdHopPose(t, beats, () => 0),
+          s = p.bounce;
+        assert.ok(Math.abs(s.horizontal ** 2 * s.vertical - 1) < 1e-12);
+        for (const leg of clawdPose("standing").legs)
+          for (const x of [-1, 1])
+            for (const z of [-1, 1]) {
+              const point: [number, number, number] = [
+                leg.foot[0] + (x * leg.footSize[0]) / 2,
+                0,
+                (z * leg.footSize[2]) / 2,
+              ];
+              const q = clawdBounceLegPoint(point, s);
+              assert.ok(
+                p.height + scale * q[1] >= -1e-9,
+                `sole crossed floor at ${t}`,
               );
-          }
-    }
+              if (!p.airborne)
+                assert.deepEqual(
+                  q,
+                  point,
+                  "grounded sole slides during the compression hold",
+                );
+            }
+      }
     const centre = CLAWD.legLength + CLAWD.height / 2;
     for (const beat of beats)
-      for (let dt = 0.03; dt < 0.43; dt += 0.01) {
+      for (let dt = 0.03; dt < CLAWD_JUMP_AIRTIME - 0.03; dt += 0.01) {
         const y = (t: number) => {
           const p = clawdHopPose(t, beats, () => 0);
           return p.height + centre * p.bounce.vertical + p.bounce.lift;
@@ -118,4 +125,26 @@ test("elastic feet stay planted, the airborne silhouette clears the floor, and t
         assert.deepEqual(a, expected, "seek history accumulated deformation");
     }
   }
+});
+
+test("the full 1.65-scale gym model never sinks through the floor after stretching", () => {
+  const data: NeighborhoodData = JSON.parse(
+    readFileSync("public/neighborhood/halle-oebisfelder/scene.json", "utf8"),
+  );
+  const room = gymRegistration(data);
+  let minimum = Infinity,
+    peak = 0;
+  for (let frame = 0; frame < 1440; frame++) {
+    const p = schoolGymClawdPose(room, frame / 240);
+    const sole = clawdBounceLegPoint([0, 0, 0], p.bounce);
+    const height = p.position[1] + p.scale * sole[1];
+    minimum = Math.min(minimum, height);
+    peak = Math.max(peak, height);
+    assert.ok(
+      height >= 0.003 - 1e-8,
+      `scaled elastic gym foot crossed floor at ${frame}/240: ${height}`,
+    );
+  }
+  assert.ok(peak >= 0.17, `gym airborne clearance remains too small: ${peak}`);
+  console.log("Scaled gym sole clearance (m)", { minimum, peak });
 });

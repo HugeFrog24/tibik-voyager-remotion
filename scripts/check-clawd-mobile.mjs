@@ -1,4 +1,4 @@
-import { mkdirSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import {
@@ -27,11 +27,18 @@ if (bundle.status !== 0) throw Error("Mobile proof bundle failed");
 const browser = await openBrowser("chrome", {
   chromiumOptions: { gl: "angle" },
 });
+const clearance = [];
 try {
   for (const id of ["ClawdGymMobile", "ClawdDrumMobile"])
     for (const control of [true, false]) {
       const inputProps = { control },
-        guard = renderLogGuard();
+        guard = renderLogGuard(({ text }) => {
+          if (text.startsWith("CLAWD_MOBILE_CLEARANCE:"))
+            clearance.push({
+              id,
+              ...JSON.parse(text.slice(text.indexOf(":") + 1)),
+            });
+        });
       const composition = await selectComposition({
         serveUrl,
         id,
@@ -44,7 +51,7 @@ try {
         inputProps,
         puppeteerInstance: browser,
         concurrency: 1,
-        frames: [7, 15, 17, 25, 27],
+        frames: [7, 15, 17, 27, 28],
         outputDir: resolve(out, id, control ? "control" : "elastic"),
         imageFormat: "png",
         onBrowserLog: guard.onBrowserLog,
@@ -55,6 +62,10 @@ try {
 } finally {
   await browser.close({ silent: true });
 }
+writeFileSync(
+  resolve(out, "clearance.json"),
+  JSON.stringify(clearance, null, 2),
+);
 const proof = spawnSync("python", ["scripts/check-clawd-mobile.py", out], {
   stdio: "inherit",
   windowsHide: true,

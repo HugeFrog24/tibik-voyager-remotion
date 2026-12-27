@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { PerspectiveCamera, Vector3 } from "three";
 import { clawdHopPose } from "../src/characters/clawdHop.ts";
+import { CLAWD_JUMP_AIRTIME } from "../src/characters/clawdBounce.ts";
 import { clawdPose } from "../src/characters/clawdLayout.ts";
 import { gymRegistration } from "../src/neighborhood/schoolGymLayout.ts";
 import {
@@ -15,7 +16,7 @@ test("every landing scatters visibly in two dimensions, holds still on the groun
   const beats = [0.25, 1.3, 2.32, 3.35, 4.4, 5.4];
   for (const seed of [3, 7]) {
     const landings = beats.map((t) =>
-      clawdHopPose(t + 0.46, beats, () => 0.003, { seed }),
+      clawdHopPose(t + CLAWD_JUMP_AIRTIME, beats, () => 0.003, { seed }),
     );
     let prior = { x: 0, z: 0 };
     for (const [i, p] of landings.entries()) {
@@ -68,7 +69,7 @@ test("hop turns vary, preserve landing heading, never rotate on the ground, and 
   const beats = [0.25, 1.3, 2.32, 3.35, 4.4, 5.4];
   for (const seed of [3, 7]) {
     const turns = beats.map((t) => {
-      const p = clawdHopPose(t + 0.46, beats, () => 0, { seed });
+      const p = clawdHopPose(t + CLAWD_JUMP_AIRTIME, beats, () => 0, { seed });
       return p.endYaw - p.startYaw;
     });
     assert.equal(new Set(turns.map((a) => a.toFixed(3))).size, beats.length);
@@ -76,11 +77,11 @@ test("hop turns vary, preserve landing heading, never rotate on the ground, and 
     assert.ok(turns.every((a) => Math.abs(Math.abs(a) - Math.PI / 2) > 0.02));
     for (const t of beats) {
       const p = (s: number) => clawdHopPose(s, beats, () => 0.003, { seed });
-      const landing = p(t + 0.46);
+      const landing = p(t + CLAWD_JUMP_AIRTIME);
       assert.ok(Math.abs(landing.hop) < 1e-12);
       assert.ok(Math.abs(landing.yaw - p(t + 0.8).yaw) < 1e-12);
       assert.ok(Math.abs(p(t + 1e-4).yaw - p(t).yaw) < 1e-7);
-      for (let a = 0.01; a < 0.45; a += 0.01) {
+      for (let a = 0.01; a < CLAWD_JUMP_AIRTIME - 0.01; a += 0.01) {
         const dt = 0.001;
         assert.ok(
           Math.abs(

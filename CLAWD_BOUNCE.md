@@ -8,7 +8,9 @@ Landing, the grounded pause and the next wind-up share one continuous compressed
 shape: 78% height, with reciprocal-square-root horizontal compensation. Flight
 lengthens to 120% height. Quintic transitions have no extra ground squeeze or
 secondary jitter. Torso-centre compensation retains the existing ballistic path,
-timings, scattered destinations and turns. Shorter custom airtimes reduce the
+takeoff beats, scattered destinations and turns. Flight now lasts 0.58 seconds
+(9.81 m/s² ballistic launch), giving adequate clearance at the actual 1.35/1.65
+scene scales after stretching. Shorter custom airtimes reduce the
 available stretch. This is stylized deformation, not a muscle/soft-body solver.
 
 The torso, eyes and arms transform together. Leg vertices taper toward fixed
@@ -36,8 +38,10 @@ At least one airborne angle must also narrow by 3 px. The 180 px thresholds are
 1 px widening/narrowing and 2 px height change. Side-on frames are checked using
 height and aspect ratio, since width alone is a poor measure at an edge-on yaw.
 
-All 20 size/pose checks pass. The smaller drum-background appearance widens by
-2 px and shortens by 2–4 px at 180 px width; the airborne poses lengthen by 3 px.
+All 20 size/pose checks pass. Four additional actual-mesh airborne checks
+require at least a 6 px sole-to-ground gap at 360 px width (3 px at 180 px).
+The full-scale gym floor regression prevents the earlier scale-dependent dip. The smaller drum-background appearance widens by
+2–3 px and shortens by 2–4 px at 180 px width; the airborne poses lengthen by 3 px.
 The measured [report](reports/clawd-bounce-mobile-2026-12-27.json) includes source
 hashes. Actual full-scene gym/drum frames were reviewed separately for background
 contrast and placement; the isolated silhouette test does not certify occlusion
@@ -45,3 +49,8 @@ or contrast against arbitrary scenery.
 
 These changes are ready for the next export. The already completed UHD file is
 the preceding fix wave; it has not been overwritten with this animation pass.
+
+The scale-aware correction increases flight to 0.58 s. Actual deformed sole
+vertices at the tested airborne poses clear the projected floor by 7.25–8.99 px
+at 360 px width, or 3.63–4.50 px at 180 px width. The earlier torso-only size
+check did not catch the scaled gym foot dip; the new floor/air-gap checks do.

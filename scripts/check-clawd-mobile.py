@@ -15,9 +15,10 @@ def bounds(image):
     return {'box': list(box), 'width': box[2]-box[0], 'height': box[3]-box[1], 'pixels': sum(mask.histogram()[1:])}
 
 rows=[]
+clearance=json.loads((root/'clearance.json').read_text())
 for scene in ['ClawdGymMobile','ClawdDrumMobile']:
     contact = Image.new('RGB',(10*180,350),'#171717');draw=ImageDraw.Draw(contact)
-    for column,frame in enumerate([7,15,17,25,27]):
+    for column,frame in enumerate([7,15,17,27,28]):
         images={}
         for mode in ['control','elastic']:
             path = next(p for p in (root/scene/mode).glob('*.png') if int(p.stem.split('-')[-1])==frame)
@@ -41,11 +42,18 @@ for scene in ['ClawdGymMobile','ClawdDrumMobile']:
             im=im.resize((180,320),Image.Resampling.LANCZOS); contact.paste(im,((column*2+j)*180,25));draw.text(((column*2+j)*180+3,4),f'{frame} {mode}',fill='white')
     contact.save(root/f'{scene}-contact.png')
 passed=all(m['passed'] for r in rows for m in r['measurements'])
+airborne=[]
+for scene in ['ClawdGymMobile','ClawdDrumMobile']:
+    for frame in [15,17]:
+        r=next(r for r in clearance if r['id']==scene and r['frame']==frame)
+        assert r['soles']>0 and r['minimumMetres']>=0
+        passed=passed and r['minimumPixels']>=6
+        airborne.append(r)
 for scene in ['ClawdGymMobile','ClawdDrumMobile']:
     for width in [360,180]:
         visible_narrowing=any(m['widthChange']<=(-3 if width==360 else -1) for r in rows if r['scene']==scene and r['phase']=='airborne' for m in r['measurements']if m['displayWidth']==width)
         passed=passed and visible_narrowing
-report={'passed':passed,'frames':rows,'method':'Actual 360x640 antialiased shared-model silhouettes at the original gym/drum cameras and poses, compared with same-frame undeformed controls; repeated after Lanczos reduction to 180x320. This verifies screen-pixel shape change, not surrounding-scene contrast. Grounded and airborne changes must both clear fixed pixel thresholds.'}
+report={'passed':passed,'airborneClearance':airborne,'frames':rows,'method':'Actual 360x640 antialiased shared-model silhouettes at the original gym/drum cameras and poses, compared with same-frame undeformed controls; repeated after Lanczos reduction to 180x320. This verifies screen-pixel shape change, not surrounding-scene contrast. Grounded and airborne changes must both clear fixed pixel thresholds.'}
 (root/'proof.json').write_text(json.dumps(report,indent=2))
 for r in rows: print(r['scene'],r['frame'],[(m['displayWidth'],m['widthChange'],m['heightChange'],m['passed'])for m in r['measurements']])
 assert passed,'Squash/stretch failed the fixed mobile silhouette thresholds; inspect contact sheets'

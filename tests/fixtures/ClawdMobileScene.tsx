@@ -17,6 +17,7 @@ import {
   NoToneMapping,
   PerspectiveCamera,
   Vector3,
+  Mesh,
 } from "three";
 import { Clawd } from "../../src/characters/Clawd";
 import { gymRegistration } from "../../src/neighborhood/schoolGymLayout";
@@ -27,6 +28,57 @@ import {
 import { schoolDrumLayout } from "../../src/neighborhood/schoolDrumLayout";
 import { SOCIAL_SAFE_FRAME } from "../../src/socialSafeFrame";
 import type { NeighborhoodData } from "../../src/neighborhood/neighborhoodData";
+import { terrainSurfaceHeight } from "../../src/neighborhood/neighborhoodData";
+
+/** Inspect actual rendered leg vertices, including the scene's world scale. */
+const ClearanceProof = ({
+  data,
+  kind,
+}: {
+  data: NeighborhoodData;
+  kind: "gym" | "drum";
+}) => {
+  const { scene, camera } = useThree(),
+    frame = useCurrentFrame();
+  useLayoutEffect(() => {
+    scene.updateMatrixWorld(true);
+    let minimumMetres = Infinity,
+      minimumPixels = Infinity,
+      soles = 0;
+    scene.traverseVisible((object) => {
+      if (
+        !(object instanceof Mesh) ||
+        object.name !== "Elastic legs with planted soles"
+      )
+        return;
+      const position = object.geometry.getAttribute("position");
+      let minimumY = Infinity;
+      for (let i = 0; i < position.count; i++)
+        minimumY = Math.min(minimumY, position.getY(i));
+      for (let i = 0; i < position.count; i++) {
+        if (Math.abs(position.getY(i) - minimumY) > 1e-6) continue;
+        const p = new Vector3()
+          .fromBufferAttribute(position, i)
+          .applyMatrix4(object.matrixWorld);
+        const ground =
+          kind === "gym" ? 0 : terrainSurfaceHeight(data, p.x, p.z) + 0.003;
+        const floor = new Vector3(p.x, ground, p.z);
+        minimumMetres = Math.min(minimumMetres, p.y - ground);
+        minimumPixels = Math.min(
+          minimumPixels,
+          (p.clone().project(camera).y - floor.project(camera).y) * 320,
+        );
+        soles++;
+      }
+    });
+    if (!soles) throw Error("Missing actual elastic soles in mobile proof");
+    console.log(
+      "CLAWD_MOBILE_CLEARANCE:" +
+        JSON.stringify({ kind, frame, minimumMetres, minimumPixels, soles }),
+    );
+  }, [scene, camera, data, kind, frame]);
+  return null;
+};
 
 const ProofCamera = ({
   eye,
@@ -123,6 +175,9 @@ const Fixture = ({ kind }: { kind: "gym" | "drum" }) => {
           }
         />
       </group>
+      {!getInputProps().control ? (
+        <ClearanceProof data={data} kind={kind} />
+      ) : null}
     </ThreeCanvas>
   );
 };
