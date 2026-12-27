@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { Vector3 } from "three";
+import { PerspectiveCamera, Vector3 } from "three";
 import {
   clawdBounce,
   clawdBounceLegPoint,
@@ -11,7 +11,11 @@ import { clawdHopPose } from "../src/characters/clawdHop.ts";
 import { CLAWD, clawdPose } from "../src/characters/clawdLayout.ts";
 import { SCHOOL_DRUM_HITS } from "../src/schoolDrumBeats.ts";
 import { schoolDrumLayout } from "../src/neighborhood/schoolDrumLayout.ts";
-import { schoolGymClawdPose } from "../src/neighborhood/schoolGymShotLayout.ts";
+import {
+  schoolGymClawdPose,
+  schoolGymShotCamera,
+} from "../src/neighborhood/schoolGymShotLayout.ts";
+import { SOCIAL_SAFE_FRAME } from "../src/socialSafeFrame.ts";
 import { gymRegistration } from "../src/neighborhood/schoolGymLayout.ts";
 import {
   terrainSurfaceHeight,
@@ -89,8 +93,8 @@ test("elastic feet stay planted, the airborne silhouette clears the floor, and t
             for (const z of [-1, 1]) {
               const point: [number, number, number] = [
                 leg.foot[0] + (x * leg.footSize[0]) / 2,
-                0,
-                (z * leg.footSize[2]) / 2,
+                leg.foot[1] - leg.footSize[1] / 2,
+                leg.foot[2] + (z * leg.footSize[2]) / 2,
               ];
               const q = clawdBounceLegPoint(point, s);
               assert.ok(
@@ -147,4 +151,69 @@ test("the full 1.65-scale gym model never sinks through the floor after stretchi
   }
   assert.ok(peak >= 0.17, `gym airborne clearance remains too small: ${peak}`);
   console.log("Scaled gym sole clearance (m)", { minimum, peak });
+});
+
+test("every gym and yard jump apex retains at least three pixels of sole clearance at 180px mobile width", () => {
+  const data: NeighborhoodData = JSON.parse(
+    readFileSync("public/neighborhood/halle-oebisfelder/scene.json", "utf8"),
+  );
+  const room = gymRegistration(data);
+  for (const [kind, beats] of schedules.entries())
+    for (const beat of beats) {
+      const t = beat + CLAWD_JUMP_AIRTIME / 2,
+        gym = schoolGymClawdPose(room, t),
+        drum = schoolDrumLayout(data, t),
+        shot =
+          kind === 0
+            ? schoolGymShotCamera(room, t)
+            : {
+                eye: drum.eye.toArray(),
+                target: drum.target.toArray(),
+                fov: drum.fov,
+              };
+      const camera = new PerspectiveCamera(shot.fov, 180 / 320, 0.025, 1000);
+      camera.setViewOffset(
+        180,
+        320,
+        (0.5 - SOCIAL_SAFE_FRAME.centerX) * 180,
+        (0.5 - SOCIAL_SAFE_FRAME.centerY) * 320,
+        180,
+        320,
+      );
+      camera.position.fromArray(shot.eye);
+      camera.lookAt(new Vector3().fromArray(shot.target));
+      camera.updateMatrixWorld();
+      for (const leg of clawdPose("standing").legs)
+        for (const x of [-1, 1])
+          for (const z of [-1, 1]) {
+            const point = clawdBounceLegPoint(
+              [
+                leg.foot[0] + (x * leg.footSize[0]) / 2,
+                leg.foot[1] - leg.footSize[1] / 2,
+                leg.foot[2] + (z * leg.footSize[2]) / 2,
+              ],
+              kind === 0 ? gym.bounce : drum.clawdBounce,
+            );
+            const world = new Vector3(...point)
+              .multiplyScalar(kind === 0 ? gym.scale : 1.35)
+              .applyAxisAngle(
+                new Vector3(0, 1, 0),
+                kind === 0 ? gym.yaw : drum.clawdYaw,
+              )
+              .add(
+                kind === 0 ? new Vector3(...gym.position) : drum.clawdPosition,
+              );
+            const ground =
+              kind === 0
+                ? 0
+                : terrainSurfaceHeight(data, world.x, world.z) + 0.003;
+            const floor = new Vector3(world.x, ground, world.z);
+            const pixels =
+              (world.project(camera).y - floor.project(camera).y) * 160;
+            assert.ok(
+              pixels >= 3,
+              `${kind === 0 ? "gym" : "yard"} apex ${t}: ${pixels}px`,
+            );
+          }
+    }
 });

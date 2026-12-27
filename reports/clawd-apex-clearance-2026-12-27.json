@@ -1,0 +1,205 @@
+{
+  "method": "Independent CPU projection of the same elastic sole vertices and production camera/actor transforms at every in-shot ballistic apex. Includes actual scene scale and DGM; centre-in-frustum is not an occlusion claim. Four sampled poses also have separate actual-WebGL clearance proof.",
+  "rows": [
+    {
+      "kind": "gym",
+      "beat": 0.25,
+      "apexSeconds": 0.54,
+      "soleVertices": 48,
+      "metres": 0.179890499409914,
+      "pixels360": 7.61132219852229,
+      "pixels180": 3.805661099261145,
+      "projectedCentre": [
+        -0.7568066178436558,
+        0.116715680249921,
+        0.994933029605083
+      ],
+      "centreInFrame": true
+    },
+    {
+      "kind": "gym",
+      "beat": 1.3,
+      "apexSeconds": 1.59,
+      "soleVertices": 48,
+      "metres": 0.179890499409914,
+      "pixels360": 7.434830052392719,
+      "pixels180": 3.7174150261963597,
+      "projectedCentre": [
+        -0.5591008412184884,
+        0.11453972157544293,
+        0.9950652549890939
+      ],
+      "centreInFrame": true
+    },
+    {
+      "kind": "gym",
+      "beat": 2.32,
+      "apexSeconds": 2.61,
+      "soleVertices": 48,
+      "metres": 0.179890499409914,
+      "pixels360": 7.069433964473318,
+      "pixels180": 3.534716982236659,
+      "projectedCentre": [
+        -0.16119681099524458,
+        0.10322382894357784,
+        0.995344401902245
+      ],
+      "centreInFrame": true
+    },
+    {
+      "kind": "gym",
+      "beat": 3.35,
+      "apexSeconds": 3.64,
+      "soleVertices": 48,
+      "metres": 0.179890499409914,
+      "pixels360": 7.4175441246002025,
+      "pixels180": 3.7087720623001013,
+      "projectedCentre": [
+        0.32361813980200216,
+        0.07608872567850528,
+        0.995180491282986
+      ],
+      "centreInFrame": true
+    },
+    {
+      "kind": "gym",
+      "beat": 4.4,
+      "apexSeconds": 4.69,
+      "soleVertices": 48,
+      "metres": 0.179890499409914,
+      "pixels360": 7.724725294921109,
+      "pixels180": 3.8623626474605546,
+      "projectedCentre": [
+        0.7336997847891421,
+        0.05719637457632003,
+        0.9949691454784472
+      ],
+      "centreInFrame": true
+    },
+    {
+      "kind": "gym",
+      "beat": 5.4,
+      "apexSeconds": 5.69,
+      "soleVertices": 48,
+      "metres": 0.179890499409914,
+      "pixels360": 7.812523488926393,
+      "pixels180": 3.9062617444631966,
+      "projectedCentre": [
+        0.7396439550648793,
+        0.05572000899423869,
+        0.9949671931667916
+      ],
+      "centreInFrame": true
+    },
+    {
+      "kind": "drum",
+      "beat": 0.3,
+      "apexSeconds": 0.59,
+      "soleVertices": 48,
+      "metres": 0.22004353637703566,
+      "pixels360": 9.095556961324949,
+      "pixels180": 4.547778480662474,
+      "projectedCentre": [
+        0.44451916269424296,
+        0.2697673880520563,
+        0.9966609581530721
+      ],
+      "centreInFrame": true
+    },
+    {
+      "kind": "drum",
+      "beat": 0.9333333333333333,
+      "apexSeconds": 1.2233333333333334,
+      "soleVertices": 48,
+      "metres": 0.2183555021615362,
+      "pixels360": 8.935195811182037,
+      "pixels180": 4.467597905591019,
+      "projectedCentre": [
+        0.45930971226137113,
+        0.2789062446082295,
+        0.996550407413941
+      ],
+      "centreInFrame": true
+    },
+    {
+      "kind": "drum",
+      "beat": 1.6333333333333333,
+      "apexSeconds": 1.9233333333333333,
+      "soleVertices": 48,
+      "metres": 0.21928113552664996,
+      "pixels360": 9.01371651758069,
+      "pixels180": 4.506858258790345,
+      "projectedCentre": [
+        0.5994100978835739,
+        0.2962165571808688,
+        0.9962112962976468
+      ],
+      "centreInFrame": true
+    },
+    {
+      "kind": "drum",
+      "beat": 2.2666666666666666,
+      "apexSeconds": 2.5566666666666666,
+      "soleVertices": 48,
+      "metres": 0.2203232031484479,
+      "pixels360": 9.645273812075192,
+      "pixels180": 4.822636906037596,
+      "projectedCentre": [
+        0.5997683212997015,
+        0.3127618365924796,
+        0.9956235643082457
+      ],
+      "centreInFrame": true
+    },
+    {
+      "kind": "drum",
+      "beat": 2.933333333333333,
+      "apexSeconds": 3.223333333333333,
+      "soleVertices": 48,
+      "metres": 0.22007229104802128,
+      "pixels360": 10.24932657691263,
+      "pixels180": 5.124663288456315,
+      "projectedCentre": [
+        0.6873930831213396,
+        0.35085238790471873,
+        0.9950648520645514
+      ],
+      "centreInFrame": true
+    },
+    {
+      "kind": "drum",
+      "beat": 3.6333333333333333,
+      "apexSeconds": 3.9233333333333333,
+      "soleVertices": 48,
+      "metres": 0.21841042289624824,
+      "pixels360": 10.328369344955775,
+      "pixels180": 5.164184672477887,
+      "projectedCentre": [
+        0.9087437113561863,
+        0.4006079434359517,
+        0.9949579328723194
+      ],
+      "centreInFrame": true
+    }
+  ],
+  "renderRuntimeCommit": "1ecdf74",
+  "flightSeconds": 0.58,
+  "gravityMetresPerSecondSquared": 9.81,
+  "minimumRequiredPixelsAt180Width": 3,
+  "cases": 12,
+  "allCasesPass": true,
+  "renderedProofReport": "reports/clawd-bounce-mobile-2026-12-27.json",
+  "coloredProductionPreviews": [
+    "outputs/school-optics-export-review/4k/gym-mobile-motion/clawd-gym-mobile.mp4",
+    "outputs/school-optics-export-review/4k/yard-mobile-motion/clawd-yard-mobile.mp4"
+  ],
+  "sourceSha256": {
+    "src/characters/clawdBounce.ts": "29fdbf3d940ec0589538836e6b0404d85cba6957b6f3b87e9f91d380afcf6a94",
+    "src/characters/clawdLayout.ts": "e2f9418332c32ee01345004b51652ba581acf92008a6794c9375bc4f71820aa3",
+    "src/neighborhood/schoolGymShotLayout.ts": "6ac8ae723e66f379669e886e128fdfbb4017fd7e19dba5c3db8091d82e09b789",
+    "src/neighborhood/schoolDrumLayout.ts": "2e25a757bec937371068c5c32a168d820a2aa72261aefb0acd0c4947085df1ad",
+    "src/socialSafeFrame.ts": "40117c410a3f6b07301d1cbd365a24e039527a87be8c0a53fa1ca0a8e2ae426a",
+    "tests/clawdBounce.test.ts": "7bfa3ceb910fd8a9015177b1f10db5e64458d2a422ac0d33b2ac255574ea20b3",
+    "public/neighborhood/halle-oebisfelder/scene.json": "5de82568a404a8c4f466cfda1d76397c5cb47e7bd05208220e1bb597b39d0141"
+  }
+}

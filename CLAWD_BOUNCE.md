@@ -47,10 +47,22 @@ hashes. Actual full-scene gym/drum frames were reviewed separately for backgroun
 contrast and placement; the isolated silhouette test does not certify occlusion
 or contrast against arbitrary scenery.
 
-These changes are ready for the next export. The already completed UHD file is
-the preceding fix wave; it has not been overwritten with this animation pass.
+The animation is included in the validated
+[optical-mode UHD export](renders/school-movie-full-4k-optics.mp4).
+The native 1080p refresh is in progress. The preceding approved movies remain
+available until both new deliveries pass review.
 
 The scale-aware correction increases flight to 0.58 s. Actual deformed sole
 vertices at the tested airborne poses clear the projected floor by 7.25–8.99 px
 at 360 px width, or 3.63–4.50 px at 180 px width. The earlier torso-only size
 check did not catch the scaled gym foot dip; the new floor/air-gap checks do.
+
+Every in-shot apex is also covered by a production-camera regression in
+`tests/clawdBounce.test.ts`: all six gym and six yard jumps must retain at least
+3 px of projected sole clearance at 180 px width. The measured range is
+3.53–5.16 px (7.07–10.33 px at 360 px width). These are deformed-foot measurements
+at the actual scene scales. The [all-apex report](reports/clawd-apex-clearance-2026-12-27.json)
+records every case and its source hashes. The full-scene
+[gym](outputs/school-optics-export-review/4k/gym-mobile-motion/clawd-gym-mobile.mp4)
+and [yard](outputs/school-optics-export-review/4k/yard-mobile-motion/clawd-yard-mobile.mp4)
+previews show the compression, airborne stretch, separate shadow and landing.

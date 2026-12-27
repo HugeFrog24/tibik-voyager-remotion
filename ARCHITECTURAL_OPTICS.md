@@ -3,8 +3,12 @@
 This is a separately selected render mode, `--architectural-optics`. It covers
 physical transmissive building panes and stationary glass, existing opaque
 stationary shadow casters, and local reflections on glass and metallic panels.
-It is **not included in the already completed 85.5-second UHD file** documented
-in SCHOOL_MOVIE_UHD_REVIEW_2026-12-27.md. That frozen export and its caches remain.
+It is included in the validated 85.5-second
+[optical-mode UHD export](renders/school-movie-full-4k-optics.mp4).
+The native 1080p refresh is in progress. See
+[the current review](SCHOOL_MOVIE_OPTICAL_REVIEW_2026-12-27.md).
+The preceding standard-mode export documented in
+SCHOOL_MOVIE_UHD_REVIEW_2026-12-27.md and its caches remain preserved.
 
 ## Rendering policy
 
@@ -60,7 +64,11 @@ attenuation, geometry or visible materials. All 270 aquarium frames then passed
 the capacity guard at the same 1024² light-map resolution. The fixture now also
 includes a supported nine-pane case and a rejected seventeen-pane case. The
 eight-layer measurements in the original release proof are historical pilot
-results, rather than evidence for the expanded production capacity.
+results, rather than evidence for the expanded production capacity. The
+[capacity correction proof](reports/architectural-capacity-2026-12-27.json)
+records the expanded fixture and eighteen pixel-identical native compatibility
+captures. The final UHD review has 111/111 pixel-identical independent samples
+and 30/30 exact continuous reflection samples.
 
 Shader compile/link errors now reject a captured pass even when image files were
 produced. The mode has a distinct chunk cache/signature and rejects old-mode seed

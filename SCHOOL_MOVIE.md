@@ -1,16 +1,16 @@
 # School short film
 
-The current native UHD export is **85.5 seconds** (2565 frames, **2160 × 3840**,
-30 fps): [school-movie-full-4k.mp4](renders/school-movie-full-4k.mp4).
-It includes continuous departure/outro walking, sealed fleet joins and the
-corrected Am Gastronom road surface. See
-[the UHD review](SCHOOL_MOVIE_UHD_REVIEW_2026-12-27.md) for replay, seam,
-alignment, reflection, motion, focus and audio evidence. The separate 1080p
-movie remains the earlier version and awaits its requested refresh.
-The next export is prepared with shared Clawd squash/stretch in both jumping
-scenes and the separately selected architectural-optics mode. These changes are
-validated but are not yet in the MP4 linked above. See [CLAWD_BOUNCE.md](CLAWD_BOUNCE.md)
-and [ARCHITECTURAL_OPTICS.md](ARCHITECTURAL_OPTICS.md), including the required
+The current validated native UHD export is **85.5 seconds** (2565 frames,
+**2160 × 3840**, 30 fps):
+[school-movie-full-4k-optics.mp4](renders/school-movie-full-4k-optics.mp4).
+It includes shared Clawd squash/stretch with adequate scaled-foot clearance,
+architectural/stationary optics, continuous departure/outro walking, sealed
+fleet joins and the corrected Am Gastronom road surface. The native 1080p refresh
+is currently rendering; the preceding canonical movies are preserved pending
+both new deliveries' review. See
+[the current review](SCHOOL_MOVIE_OPTICAL_REVIEW_2026-12-27.md),
+[CLAWD_BOUNCE.md](CLAWD_BOUNCE.md) and
+[ARCHITECTURAL_OPTICS.md](ARCHITECTURAL_OPTICS.md), including the
 `--architectural-optics` chunk-export flag and separate cache policy.
 
 Earlier timing notes below describe preceding edits.
@@ -81,23 +81,23 @@ Katharinen outro, the same northbound path is translated 5.5 m toward the camera
 and leftward in frame. Its 1.7 m travel, speed profile and six-step cadence stay
 unchanged.
 
-| Shot                                     | Proposed seconds | State                                                                                                                  |
-| ---------------------------------------- | ---------------: | ---------------------------------------------------------------------------------------------------------------------- |
-| North Haupteingang establishment         |                3 | Built: pedestrian eye height on the school-side sidewalk northwest of the entrance, looking southeast with a 0.9m move |
-| Plush frog approaching the west entrance |               10 | Built: high roof overview with continuous descent and a gentle rear-following arc throughout the walk                  |
-| Classroom 306 stair landing / door plate |                3 | Built: leftward camera turn with a centered plate close-up                                                             |
-| Classroom desk POV / chalkboard          |                9 | Built: P5 desk glance and head lift, continuing handheld, shared plush arms and the 07:30 bell                                    |
-| Aquarium and braille board               |                9 | Built: handheld optical zoom to fish and R/S/T, followed by a smooth upper-row rise at unchanged magnification                |
-| Afternoon north entrance establishment   |                3 | Built: northeast school-side sidewalk angle at 13:00; starts Part 2                                                     |
-| Aula dining / performance-stage panorama  |                8 | Built: Tibik with lunch at the nearest table, beige thermoses on all six tables; panorama toward the stage                                      |
-| Aula balcony facing performer            |                4 | Built: standing on the north balcony, gently panning over the rail toward the full stage at 13:20–13:25                  |
-| Turnhalle interior pan                   |                6 | Built: basket-to-climbing-fixtures pan at 13:30, with gravity-driven hopping/turning Clawd                  |
-| Frog riding the courtyard swing          |                8 | Built: closer frontal nest-swing shot at 15:10, with checked seat, feet, palm and suspension contacts                                                           |
-| Courtyard hand drum / Clawd dance         |                4 | Built: north-facing sandbox camera, caped student playing an hourglass hand drum, with the fan bench and Aula terrace visible |
-| South courtyard crane                    |                5 | Built: straight eastbound flight, facing east at an oblique ground angle, 15:25–15:30                                                                                                                |
+| Shot                                     | Proposed seconds | State                                                                                                                                    |
+| ---------------------------------------- | ---------------: | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| North Haupteingang establishment         |                3 | Built: pedestrian eye height on the school-side sidewalk northwest of the entrance, looking southeast with a 0.9m move                   |
+| Plush frog approaching the west entrance |               10 | Built: high roof overview with continuous descent and a gentle rear-following arc throughout the walk                                    |
+| Classroom 306 stair landing / door plate |                3 | Built: leftward camera turn with a centered plate close-up                                                                               |
+| Classroom desk POV / chalkboard          |                9 | Built: P5 desk glance and head lift, continuing handheld, shared plush arms and the 07:30 bell                                           |
+| Aquarium and braille board               |                9 | Built: handheld optical zoom to fish and R/S/T, followed by a smooth upper-row rise at unchanged magnification                           |
+| Afternoon north entrance establishment   |                3 | Built: northeast school-side sidewalk angle at 13:00; starts Part 2                                                                      |
+| Aula dining / performance-stage panorama |                8 | Built: Tibik with lunch at the nearest table, beige thermoses on all six tables; panorama toward the stage                               |
+| Aula balcony facing performer            |                4 | Built: standing on the north balcony, gently panning over the rail toward the full stage at 13:20–13:25                                  |
+| Turnhalle interior pan                   |                6 | Built: basket-to-climbing-fixtures pan at 13:30, with gravity-driven hopping/turning Clawd                                               |
+| Frog riding the courtyard swing          |                8 | Built: closer frontal nest-swing shot at 15:10, with checked seat, feet, palm and suspension contacts                                    |
+| Courtyard hand drum / Clawd dance        |                4 | Built: north-facing sandbox camera, caped student playing an hourglass hand drum, with the fan bench and Aula terrace visible            |
+| South courtyard crane                    |                5 | Built: straight eastbound flight, facing east at an oblique ground angle, 15:25–15:30                                                    |
 | Sportplatz pan                           |                5 | Built: anonymous eye-height walk from the east exit over the paved front yard, revealing goals/track and distant Hundewiese, 15:30–15:35 |
-| West courtyard departure                 |                6 | Built: Tibik leaves the west entrance while the camera backs out beside the Transit and rises, 15:40–15:41 |
-| Katharinen southeast corner               |                3 | Built: Tibik walks away along the Zerbster frontage sidewalk, 15:41–15:42 |
+| West courtyard departure                 |                6 | Built: Tibik leaves the west entrance while the camera backs out beside the Transit and rises, 15:40–15:41                               |
+| Katharinen southeast corner              |                3 | Built: Tibik walks away along the Zerbster frontage sidewalk, 15:41–15:42                                                                |
 
 Part 1 ends on the aquarium's Braille detail at story time 08:20. Part 2 restarts
 at 13:00, includes the swing at 15:10, hand drum at 15:20 and five-second south
@@ -211,12 +211,12 @@ claim about a particular pupil's real timetable.
 | Stair landing / room 306 plate        | 07:28–07:30 |
 | Classroom, seated at the first bell   | 07:30–08:15 |
 | Aquarium / braille board during break | 08:15–08:20 |
-| Afternoon entrance establishment     | 13:00 hold  |
+| Afternoon entrance establishment      | 13:00 hold  |
 | Aula lunch / performance              | 13:00–13:20 |
 | Aula balcony                          | 13:20–13:25 |
 | Turnhalle, seventh lesson             | 13:30–14:15 |
 | Swing after the eighth lesson         | 15:10–15:20 |
-| Courtyard hand drum                    | 15:20–15:21 |
+| Courtyard hand drum                   | 15:20–15:21 |
 | South courtyard                       | 15:25–15:30 |
 | Sports field                          | 15:30–15:35 |
 | West courtyard departure              | 15:40–15:41 |
@@ -698,7 +698,6 @@ also compared: two swing frames differ in 39 and 51 pixels by at most one 8-bit 
 level; the affected drum boundary frames reproduce exactly. The report retains
 this small backend rounding difference instead of claiming universal byte identity.
 
-
 ## Straight eastbound courtyard flyby and Aula dining occupant
 
 Part 2 now ends with `SchoolCourtyardFlybyShot` at movie seconds 33–38. Its
@@ -1076,6 +1075,7 @@ https://www.remotion.dev/docs/cli/render#--image-sequence-pattern .
 Reproduce the frontage image overlay with npm run audit:residential-frontage.
 It writes a standalone SVG with the registered official orthophoto and a numeric
 report; interpretation still requires visual comparison with the native views.
+
 # December26 final refinements
 
 The Katharinen corner outro is five seconds, extending the consolidated film to
