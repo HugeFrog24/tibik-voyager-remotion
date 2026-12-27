@@ -22,6 +22,7 @@ import { treeRootRadius } from "./foliageGeometry.ts";
 import { residentialMedianSoil } from "./residentialForecourtLayout.ts";
 import { MEDI_MOBIL_SOIL, mediMobilGround } from "./mediMobilLayout.ts";
 import { NORTH_BACKGROUND_REGION } from "./northBackgroundLayout.ts";
+import { campusCoverage } from "./campusCoverageLayout.ts";
 
 type Plant = {
   id: string;
@@ -65,7 +66,10 @@ const makeCatalogue = (data: NeighborhoodData) => {
   const rings = perimeterFenceRoutes(data),
     street = easternStreetPlan(data);
   const soft: Surface[] = [
-    { id: "northern background grass and worn soil", polygon: NORTH_BACKGROUND_REGION },
+    {
+      id: "northern background grass and worn soil",
+      polygon: NORTH_BACKGROUND_REGION,
+    },
     { id: "Medi mobil garden soil", polygon: MEDI_MOBIL_SOIL },
     { id: "residential median soil", polygon: residentialMedianSoil(data) },
     { id: "west lawn", polygon: data.westGrassBoundary },
@@ -89,7 +93,18 @@ const makeCatalogue = (data: NeighborhoodData) => {
     { id: "western garden east lawn", polygon: rectangle(-161, -74, -118, 2) },
   ];
   const hard: Surface[] = [
-    ...mediMobilGround(data).map(p=>({id:`Medi mobil ${p.id}`,polygon:p.polygon})),
+    ...campusCoverage.courtyardPaving.map((p) => ({
+      id: `inner courtyard paving ${p.id}`,
+      polygon: p.polygon,
+    })),
+    ...campusCoverage.servicePaving.map((polygon, i) => ({
+      id: `western service paving ${i}`,
+      polygon,
+    })),
+    ...mediMobilGround(data).map((p) => ({
+      id: `Medi mobil ${p.id}`,
+      polygon: p.polygon,
+    })),
     ...northLandscapeExclusions(data, false).map((polygon, i) => ({
       id: `modeled surface ${i}`,
       polygon,

@@ -29,8 +29,12 @@ process.on("uncaughtException", (error) => {
   process.exit(captureExitCode(error));
 });
 
-const root = resolve(import.meta.dirname, ".."),
-  out = join(root, "outputs/coverage-readback");
+const root = resolve(import.meta.dirname, "..");
+const outputFlag = process.argv.indexOf("--output-dir");
+const out = resolve(
+  root,
+  outputFlag < 0 ? "outputs/coverage-readback" : process.argv[outputFlag + 1],
+);
 const benchmark = !process.argv.includes("--render");
 const steadyBenchmark = process.argv.includes("--steady");
 const configurationDigest = createHash("sha256")

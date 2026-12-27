@@ -105,7 +105,12 @@ export const groundSurfaceGeometry = (
                   Math.sin(pz * 2.1 - px * 0.3) * 0.45);
               positions.push(
                 px,
-                terrainSurfaceHeight(data, px, pz) + top + wave,
+                terrainSurfaceHeight(data, px, pz) +
+                  // Above-ground relief may not reveal the source DGM at its
+                  // troughs. Preserve intentional below-ground surfaces.
+                  (top > 0 && undulation > 0
+                    ? Math.max(Math.min(top, 0.001), top + wave)
+                    : top + wave),
                 pz,
               );
               colors.push(color.r, color.g, color.b);

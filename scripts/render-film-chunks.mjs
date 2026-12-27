@@ -24,6 +24,11 @@ import {
   resolveRenderComposition,
 } from "./lib/render-resolution.mjs";
 import {
+  validateUhdDeliverySource,
+  deriveDeliveryFrames,
+  validateRetainedDeliveryFrames,
+} from "./lib/uhd-delivery-frames.mjs";
+import {
   schoolFilmBellEvents,
   schoolFilmShot,
   schoolFilmRenderCuts,
@@ -88,6 +93,12 @@ const variant = renderVariant(
 const destination = resolve(output);
 const seedPath = seed ? resolve(seed) : null;
 const captureFrames = args.includes("--capture-frames");
+const uhdSourcePath = value("--from-uhd");
+const retainedSourcePath = value("--retain-frames");
+if (uhdSourcePath && !captureFrames)
+  throw Error("--from-uhd requires --capture-frames");
+if (retainedSourcePath && !uhdSourcePath)
+  throw Error("--retain-frames requires --from-uhd");
 const concurrency = Number(value("--concurrency") ?? 2);
 if (!Number.isInteger(concurrency) || concurrency < 1)
   throw new Error("Invalid concurrency");
@@ -149,6 +160,34 @@ const plan = planChunks({
 const frameCount = plan.at(-1).last + 1,
   duration = frameCount / fps;
 const changed = changedChunks(changedText, plan.length);
+const retainedSource = retainedSourcePath
+  ? JSON.parse(readFileSync(resolve(retainedSourcePath), "utf8"))
+  : null;
+if (retainedSource)
+  validateRetainedDeliveryFrames(retainedSource, {
+    composition,
+    width,
+    height,
+    fps,
+    frameCount,
+    renderingVariant: variant.name,
+  });
+const uhdSource = uhdSourcePath
+  ? JSON.parse(readFileSync(`${resolve(uhdSourcePath)}.json`, "utf8"))
+  : null;
+if (uhdSource)
+  validateUhdDeliverySource(
+    uhdSource,
+    {
+      composition,
+      width,
+      height,
+      fps,
+      frameCount,
+      renderingVariant: variant.name,
+    },
+    plan,
+  );
 const settings = {
   composition,
   width,
@@ -253,9 +292,11 @@ for (const part of plan) {
     sequence = captureFrames || passes.length > 1;
   chunks.push(chunk);
   let cacheMatches = false;
+  let captureSource;
   try {
-    cacheMatches =
-      JSON.parse(readFileSync(manifest, "utf8")).signature === signature;
+    const cached = JSON.parse(readFileSync(manifest, "utf8"));
+    cacheMatches = cached.signature === signature;
+    captureSource = cached.captureSource;
   } catch {
     /* No trusted cache manifest yet. */
   }
@@ -270,6 +311,7 @@ for (const part of plan) {
           frames));
   if (reused) console.log(`Reusing cached chunk ${index} [${first}-${last}]`);
   else {
+    captureSource = undefined;
     // A failed capture must never leave an old trusted cache marker beside
     // partially overwritten native frames. Only a verified encode restores it.
     if (existsSync(manifest)) unlinkSync(manifest);
@@ -302,65 +344,76 @@ for (const part of plan) {
       ]);
     if (!canSeed || !valid(chunk, frames)) {
       if (sequence) mkdirSync(frameDir, { recursive: true });
-      for (const pass of passes) {
-        if (composition.startsWith("HalleSchoolMovie")) {
-          const captureArgs = [
-            join(root, "scripts/render-school-pass.mjs"),
-            "--bundle",
-            bundle,
-            "--composition",
-            composition,
-            "--output",
-            sequence ? frameDir : chunk,
-            "--first",
-            String(pass.first),
-            "--last",
-            String(pass.last),
-            "--concurrency",
-            String(concurrency),
-            "--gl",
-            gl,
-            ...(resolution
-              ? ["--width", String(width), "--height", String(height)]
-              : []),
-            ...(sequence ? ["--sequence"] : []),
-            ...variant.captureFlags,
-          ];
-          retryCapture(
-            () => {
-              console.log(process.execPath, captureArgs.join(" "));
-              return spawnSync(process.execPath, captureArgs, {
-                cwd: root,
-                stdio: "inherit",
-              }).status;
-            },
-            (attempt) =>
-              console.log(
-                `Transient headless capture failure; fresh process attempt ${attempt}/3.`,
-              ),
-          );
-        } else {
-          run(process.execPath, [
-            cli,
-            "render",
-            bundle,
-            composition,
-            sequence ? frameDir : chunk,
-            `--frames=${pass.first}-${pass.last}`,
-            ...(sequence
-              ? ["--sequence", "--image-format=png"]
-              : ["--codec=h264", "--crf=18"]),
-            `--gl=${gl}`,
-            ...(resolution ? [`--width=${width}`, `--height=${height}`] : []),
-            "--muted",
-            `--concurrency=${concurrency}`,
-            "--timeout=120000",
-            "--is-production=false",
-          ]);
+      if (uhdSource)
+        captureSource = deriveDeliveryFrames({
+          source: uhdSource,
+          part,
+          width,
+          height,
+          outputDir: frameDir,
+          run,
+          retainedSource,
+        });
+      else
+        for (const pass of passes) {
+          if (composition.startsWith("HalleSchoolMovie")) {
+            const captureArgs = [
+              join(root, "scripts/render-school-pass.mjs"),
+              "--bundle",
+              bundle,
+              "--composition",
+              composition,
+              "--output",
+              sequence ? frameDir : chunk,
+              "--first",
+              String(pass.first),
+              "--last",
+              String(pass.last),
+              "--concurrency",
+              String(concurrency),
+              "--gl",
+              gl,
+              ...(resolution
+                ? ["--width", String(width), "--height", String(height)]
+                : []),
+              ...(sequence ? ["--sequence"] : []),
+              ...variant.captureFlags,
+            ];
+            retryCapture(
+              () => {
+                console.log(process.execPath, captureArgs.join(" "));
+                return spawnSync(process.execPath, captureArgs, {
+                  cwd: root,
+                  stdio: "inherit",
+                }).status;
+              },
+              (attempt) =>
+                console.log(
+                  `Transient headless capture failure; fresh process attempt ${attempt}/3.`,
+                ),
+            );
+          } else {
+            run(process.execPath, [
+              cli,
+              "render",
+              bundle,
+              composition,
+              sequence ? frameDir : chunk,
+              `--frames=${pass.first}-${pass.last}`,
+              ...(sequence
+                ? ["--sequence", "--image-format=png"]
+                : ["--codec=h264", "--crf=18"]),
+              `--gl=${gl}`,
+              ...(resolution ? [`--width=${width}`, `--height=${height}`] : []),
+              "--muted",
+              `--concurrency=${concurrency}`,
+              "--timeout=120000",
+              "--is-production=false",
+            ]);
+          }
+          if (sequence)
+            normalizeCapturedFrames(frameDir, pass.first, pass.last, last);
         }
-        if (sequence)
-          normalizeCapturedFrames(frameDir, pass.first, pass.last, last);
-      }
       if (sequence) {
         const names = readdirSync(frameDir)
           .filter((f) => /\.png$/.test(f))
@@ -401,7 +454,13 @@ for (const part of plan) {
     writeFileSync(
       manifest,
       JSON.stringify(
-        { signature, ...part, settings, renderPassPlan: passes },
+        {
+          signature,
+          ...part,
+          settings,
+          renderPassPlan: passes,
+          ...(captureSource ? { captureSource } : {}),
+        },
         null,
         2,
       ),
@@ -413,6 +472,7 @@ for (const part of plan) {
     file: chunk,
     renderPassPlan: passes,
     ...(captureFrames ? { frameDir } : {}),
+    ...(captureSource ? { captureSource } : {}),
   });
 }
 const list = join(cache, "concat.txt");

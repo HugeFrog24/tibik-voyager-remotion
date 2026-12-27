@@ -1,0 +1,3789 @@
+{
+  "date": "2026-12-27",
+  "baseRevision": "c0cb520",
+  "scope": "Repair confirmed source-backed ground coverage gaps in setbacks, four open inner courtyards, western service access, perimeter verges and sports approach; reuse existing grass/paving and refresh only exterior-containing export chunks. Preserve camera routes, characters, timing, clocks and supplied music.",
+  "coverage": {
+    "sourceWallRegistration": [
+      {
+        "id": "north-west",
+        "maximumSourceWallFootDistanceMeters": 0.00047349510106872684,
+        "pavingAreaSquareMeters": 154.27830796706496
+      },
+      {
+        "id": "north-east",
+        "maximumSourceWallFootDistanceMeters": 0.0007828279157073245,
+        "pavingAreaSquareMeters": 148.95662219606274
+      },
+      {
+        "id": "south-west",
+        "maximumSourceWallFootDistanceMeters": 0.0007764255839132505,
+        "pavingAreaSquareMeters": 95.35032311830668
+      },
+      {
+        "id": "south-east",
+        "maximumSourceWallFootDistanceMeters": 0.00025090785845427644,
+        "pavingAreaSquareMeters": 148.7336389994485
+      }
+    ],
+    "newGrassSquareMeters": 1057.2626909092562,
+    "newPavingSquareMeters": 752.7176467698241,
+    "grassPavingOverlapSquareMeters": 0.0,
+    "grassStreetOverlapSquareMeters": 7.013876009455744e-08,
+    "sourceDataUnchanged": true,
+    "scope": "New polygons use the retained source wall feet, school fence, existing path boundaries and source-correlated lawn bay. Material/hidden edges remain interpreted; not a new survey."
+  },
+  "compiledGeometry": {
+    "shapely": "2.2.0",
+    "geos": "3.14.1",
+    "grassArea": 1026.07187767882,
+    "northGrassArea": 31.19081365619933,
+    "pavingArea": 547.3188922808829,
+    "servicePavingArea": 205.39875448894102,
+    "grassPavingOverlap": 0.0,
+    "polygonCounts": {
+      "courtyardPaving": 77,
+      "campusGrass": 906,
+      "northGrass": 44
+    }
+  },
+  "sourceDataSha256": "5de82568a404a8c4f466cfda1d76397c5cb47e7bd05208220e1bb597b39d0141",
+  "terrainLeakRootCause": "Bench-grove floor offset5mm with14mm undulation allowed troughs below the source DGM. Positive undulating surfaces now retain min(top,1mm) above terrain, preserving peaks and intentional negative-depth surfaces. Sand relief is separate and unchanged.",
+  "sourceAlignmentLimit": "Coordinates are registered to the retained imported wall feet, terrain, fence and existing owners; sub-millimeter numerical residuals are model registration, not a millimeter field survey. Hidden/material boundaries remain interpreted from the retained imagery.",
+  "audit": {
+    "sampledFrames": 513,
+    "sampleFps": 6,
+    "dimensions": [
+      360,
+      640
+    ],
+    "beforeMarkerPixelSamples": 1578939,
+    "afterMarkerPixelSamples": 634894,
+    "reviewedScreenZones": 59,
+    "pendingManualJudgments": 0,
+    "mediumRegionSameFrameComparisons": [
+      {
+        "id": "establish-1-2",
+        "originalPeakFrame": 5,
+        "originalPixels": 730,
+        "remainingPixelsAtSameFrame": 135,
+        "removedFraction": 0.815068493150685
+      },
+      {
+        "id": "establish-2-2",
+        "originalPeakFrame": 40,
+        "originalPixels": 3590,
+        "remainingPixelsAtSameFrame": 29,
+        "removedFraction": 0.9919220055710306
+      },
+      {
+        "id": "arrival-0-1",
+        "originalPeakFrame": 50,
+        "originalPixels": 1681,
+        "remainingPixelsAtSameFrame": 362,
+        "removedFraction": 0.784651992861392
+      },
+      {
+        "id": "arrival-0-3",
+        "originalPeakFrame": 80,
+        "originalPixels": 1616,
+        "remainingPixelsAtSameFrame": 410,
+        "removedFraction": 0.7462871287128713
+      },
+      {
+        "id": "arrival-1-1",
+        "originalPeakFrame": 80,
+        "originalPixels": 1980,
+        "remainingPixelsAtSameFrame": 147,
+        "removedFraction": 0.9257575757575758
+      },
+      {
+        "id": "arrival-1-3",
+        "originalPeakFrame": 75,
+        "originalPixels": 3397,
+        "remainingPixelsAtSameFrame": 10,
+        "removedFraction": 0.9970562260818369
+      },
+      {
+        "id": "arrival-2-2",
+        "originalPeakFrame": 45,
+        "originalPixels": 5381,
+        "remainingPixelsAtSameFrame": 3670,
+        "removedFraction": 0.31797063742798737
+      },
+      {
+        "id": "afternoon-establish-2-2",
+        "originalPeakFrame": 1030,
+        "originalPixels": 851,
+        "remainingPixelsAtSameFrame": 111,
+        "removedFraction": 0.8695652173913043
+      },
+      {
+        "id": "courtyard-0-0",
+        "originalPeakFrame": 1975,
+        "originalPixels": 925,
+        "remainingPixelsAtSameFrame": 275,
+        "removedFraction": 0.7027027027027026
+      },
+      {
+        "id": "courtyard-0-1",
+        "originalPeakFrame": 1995,
+        "originalPixels": 2205,
+        "remainingPixelsAtSameFrame": 577,
+        "removedFraction": 0.7383219954648526
+      },
+      {
+        "id": "courtyard-0-2",
+        "originalPeakFrame": 2015,
+        "originalPixels": 1155,
+        "remainingPixelsAtSameFrame": 346,
+        "removedFraction": 0.7004329004329004
+      },
+      {
+        "id": "courtyard-0-3",
+        "originalPeakFrame": 2045,
+        "originalPixels": 2107,
+        "remainingPixelsAtSameFrame": 499,
+        "removedFraction": 0.7631703844328429
+      },
+      {
+        "id": "courtyard-1-1",
+        "originalPeakFrame": 2080,
+        "originalPixels": 1920,
+        "remainingPixelsAtSameFrame": 155,
+        "removedFraction": 0.9192708333333334
+      },
+      {
+        "id": "courtyard-1-2",
+        "originalPeakFrame": 2020,
+        "originalPixels": 2293,
+        "remainingPixelsAtSameFrame": 199,
+        "removedFraction": 0.9132141299607501
+      },
+      {
+        "id": "courtyard-1-3",
+        "originalPeakFrame": 2045,
+        "originalPixels": 3224,
+        "remainingPixelsAtSameFrame": 273,
+        "removedFraction": 0.9153225806451613
+      },
+      {
+        "id": "courtyard-2-1",
+        "originalPeakFrame": 1935,
+        "originalPixels": 4916,
+        "remainingPixelsAtSameFrame": 2748,
+        "removedFraction": 0.4410089503661514
+      },
+      {
+        "id": "courtyard-2-2",
+        "originalPeakFrame": 1950,
+        "originalPixels": 4896,
+        "remainingPixelsAtSameFrame": 450,
+        "removedFraction": 0.9080882352941176
+      },
+      {
+        "id": "courtyard-2-3",
+        "originalPeakFrame": 1970,
+        "originalPixels": 5433,
+        "remainingPixelsAtSameFrame": 91,
+        "removedFraction": 0.9832505061660225
+      },
+      {
+        "id": "sports-0-1",
+        "originalPeakFrame": 2225,
+        "originalPixels": 612,
+        "remainingPixelsAtSameFrame": 380,
+        "removedFraction": 0.3790849673202614
+      },
+      {
+        "id": "sports-1-1",
+        "originalPeakFrame": 2110,
+        "originalPixels": 2806,
+        "remainingPixelsAtSameFrame": 182,
+        "removedFraction": 0.9351389878831076
+      },
+      {
+        "id": "sports-1-2",
+        "originalPeakFrame": 2165,
+        "originalPixels": 2160,
+        "remainingPixelsAtSameFrame": 9,
+        "removedFraction": 0.9958333333333333
+      },
+      {
+        "id": "sports-2-1",
+        "originalPeakFrame": 2135,
+        "originalPixels": 4456,
+        "remainingPixelsAtSameFrame": 195,
+        "removedFraction": 0.9562387791741472
+      },
+      {
+        "id": "sports-2-2",
+        "originalPeakFrame": 2210,
+        "originalPixels": 8590,
+        "remainingPixelsAtSameFrame": 58,
+        "removedFraction": 0.9932479627473807
+      }
+    ],
+    "limitations": "Screen zones are not physical holes. Marker totals retain distant imagery context, through-window background and old paving joints. All marker pixels, including single pixels, retained. Diagnostic shadows/reflections disabled in both modes; separate native UHD optical/geometry stills cover production rendering.",
+    "originalMediumPeakPixels": 66924,
+    "remainingMediumSameFramePixels": 11311,
+    "mediumPeakRemovedFraction": 0.8309873886796963
+  },
+  "auditRegionJudgments": {
+    "establish-0-1": {
+      "classification": "background-source-terrain",
+      "priority": "low",
+      "reason": "Small source-terrain glimpses in the distant tree/entrance approach, not the mural or window panel.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "establish-0-2": {
+      "classification": "repaired-setback-with-existing-paver-joints",
+      "priority": "low",
+      "reason": "Broad source-backed setback/forecourt ground is now turf. Remaining peak markers lie along existing bike-pad slab joints or a narrow pad edge; the former broad ground patch stays green in the marker pass.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "establish-1-2": {
+      "classification": "repaired-setback-with-existing-paver-joints",
+      "priority": "low",
+      "reason": "Broad source-backed setback/forecourt ground is now turf. Remaining peak markers lie along existing bike-pad slab joints or a narrow pad edge; the former broad ground patch stays green in the marker pass.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "establish-2-2": {
+      "classification": "repaired-setback-with-existing-paver-joints",
+      "priority": "low",
+      "reason": "Broad source-backed setback/forecourt ground is now turf. Remaining peak markers lie along existing bike-pad slab joints or a narrow pad edge; the former broad ground patch stays green in the marker pass.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "arrival-0-0": {
+      "classification": "distant-context",
+      "priority": "low",
+      "reason": "Background apartment roof and surrounding verges beyond the school are imagery-backed context.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "arrival-0-1": {
+      "classification": "repaired-campus-with-residual-context-and-joints",
+      "priority": "low",
+      "reason": "Campus/Aula-service/southern and western verge additions remain opaque in the marker pass. Residual pixels are on neighboring access paving joints, old terrace boundaries and source context beyond the detailed campus, rather than the repaired open ground.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "arrival-0-2": {
+      "classification": "repaired-campus-with-residual-context-and-joints",
+      "priority": "low",
+      "reason": "Campus/Aula-service/southern and western verge additions remain opaque in the marker pass. Residual pixels are on neighboring access paving joints, old terrace boundaries and source context beyond the detailed campus, rather than the repaired open ground.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "arrival-0-3": {
+      "classification": "repaired-campus-with-residual-context-and-joints",
+      "priority": "low",
+      "reason": "Campus/Aula-service/southern and western verge additions remain opaque in the marker pass. Residual pixels are on neighboring access paving joints, old terrace boundaries and source context beyond the detailed campus, rather than the repaired open ground.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "arrival-1-0": {
+      "classification": "distant-context",
+      "priority": "low",
+      "reason": "Source imagery beyond the northern sports boundary and neighboring block; the track and courts retain modeled surfaces.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "arrival-1-1": {
+      "classification": "repaired-open-courtyards-with-through-window-background",
+      "priority": "low",
+      "reason": "Open courtyard floors are now gray slabs around retained grass islands. Residual markers are principally through ground/upper window bands and existing slab joints; they do not outline a remaining open-court ground patch.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "arrival-1-2": {
+      "classification": "repaired-campus-with-residual-context-and-joints",
+      "priority": "low",
+      "reason": "Campus/Aula-service/southern and western verge additions remain opaque in the marker pass. Residual pixels are on neighboring access paving joints, old terrace boundaries and source context beyond the detailed campus, rather than the repaired open ground.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "arrival-1-3": {
+      "classification": "repaired-campus-with-residual-context-and-joints",
+      "priority": "low",
+      "reason": "Campus/Aula-service/southern and western verge additions remain opaque in the marker pass. Residual pixels are on neighboring access paving joints, old terrace boundaries and source context beyond the detailed campus, rather than the repaired open ground.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "arrival-2-0": {
+      "classification": "distant-context",
+      "priority": "low",
+      "reason": "Northern/eastern neighborhood context and roofs outside the detailed school grounds retain imagery.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "arrival-2-1": {
+      "classification": "street-frontage-context",
+      "priority": "low",
+      "reason": "Imagery-backed residential frontage/side-road mouths east of the school; the main modeled street remains gray in the marker pass.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "arrival-2-2": {
+      "classification": "repaired-perimeter-with-outside-street-context",
+      "priority": "low",
+      "reason": "School-side verge is covered; the remaining broad red context is across the modeled street in residential side-road/frontage context.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "arrival-2-3": {
+      "classification": "street-frontage-context",
+      "priority": "low",
+      "reason": "Large southern/eastern side-road and frontage context, partly veiled by clouds; not the corrected main asphalt square.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "afternoon-establish-0-2": {
+      "classification": "repaired-setback-with-existing-paver-joints",
+      "priority": "low",
+      "reason": "Broad source-backed setback/forecourt ground is now turf. Remaining peak markers lie along existing bike-pad slab joints or a narrow pad edge; the former broad ground patch stays green in the marker pass.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "afternoon-establish-1-1": {
+      "classification": "glazing-background-source",
+      "priority": "low",
+      "reason": "Tiny source-colored glimpse beyond/through the upper entrance-side geometry; not evidence of a missing window pane.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "afternoon-establish-1-2": {
+      "classification": "repaired-setback-with-existing-paver-joints",
+      "priority": "low",
+      "reason": "Broad source-backed setback/forecourt ground is now turf. Remaining peak markers lie along existing bike-pad slab joints or a narrow pad edge; the former broad ground patch stays green in the marker pass.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "afternoon-establish-1-3": {
+      "classification": "resolution-edge-candidate",
+      "priority": "very-low",
+      "reason": "One marked pixel at the distant grass/paving boundary in two samples. Insufficient evidence of a substantial hole at this resolution.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "afternoon-establish-2-1": {
+      "classification": "background-source-terrain",
+      "priority": "low",
+      "reason": "Distant strip behind the stairs and foliage retains source imagery.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "afternoon-establish-2-2": {
+      "classification": "repaired-setback-with-existing-paver-joints",
+      "priority": "low",
+      "reason": "Broad source-backed setback/forecourt ground is now turf. Remaining peak markers lie along existing bike-pad slab joints or a narrow pad edge; the former broad ground patch stays green in the marker pass.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "afternoon-establish-2-3": {
+      "classification": "resolution-edge-candidate",
+      "priority": "very-low",
+      "reason": "Ten-pixel boundary trace near the sidewalk/grass edge; no large exposed surface in the paired crop.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "swing-0-0": {
+      "classification": "outside-fence-context",
+      "priority": "low",
+      "reason": "Source pavement/ground across the fence behind the swing, beneath the background building. The swing sandbox is not marked.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "swing-0-1": {
+      "classification": "outside-fence-context",
+      "priority": "low",
+      "reason": "Source strip behind the left swing support and boundary fence. The sand surface and wooden border remain fully modeled in this crop.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "swing-1-0": {
+      "classification": "foliage-obscured-context",
+      "priority": "very-low",
+      "reason": "Small background-source fragments through the upper foliage, not a hole in the swing apparatus.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "swing-2-0": {
+      "classification": "foliage-obscured-context",
+      "priority": "very-low",
+      "reason": "Small background glimpses behind the right foliage and fence.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "swing-2-3": {
+      "classification": "resolution-edge-candidate",
+      "priority": "very-low",
+      "reason": "Two-pixel fleck among grass/border edges; no broad sandbox leak is shown.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "drum-0-1": {
+      "classification": "background-source-edge",
+      "priority": "low",
+      "reason": "Tiny source-backed background fragments beside the tree/raised-bed approach. Foreground drum, student and courtyard pavers are unchanged.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "drum-1-1": {
+      "classification": "glazing-background-source",
+      "priority": "low",
+      "reason": "Small red trace in the distant Aula/glazing background; not a new patch on the performer or paved foreground.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "drum-2-1": {
+      "classification": "repaired-facade-foot-with-existing-joints",
+      "priority": "low",
+      "reason": "Ground below the rear facade is surfaced. Residual marker specks follow existing slab joints and tiny facade-foot seams.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "courtyard-0-0": {
+      "classification": "repaired-open-courtyards-with-through-window-background",
+      "priority": "low",
+      "reason": "Open courtyard floors are now gray slabs around retained grass islands. Residual markers are principally through ground/upper window bands and existing slab joints; they do not outline a remaining open-court ground patch.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "courtyard-0-1": {
+      "classification": "repaired-open-courtyards-with-through-window-background",
+      "priority": "low",
+      "reason": "Open courtyard floors are now gray slabs around retained grass islands. Residual markers are principally through ground/upper window bands and existing slab joints; they do not outline a remaining open-court ground patch.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "courtyard-0-2": {
+      "classification": "repaired-ground-with-existing-paver-joints",
+      "priority": "low",
+      "reason": "Former ground/round lawn trough patches are covered. Remaining markers follow existing paved slab/brick joints and border seams. The adjoining opaque lawns and completed floors remain unmarked.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "courtyard-0-3": {
+      "classification": "repaired-ground-with-existing-paver-joints",
+      "priority": "low",
+      "reason": "Former ground/round lawn trough patches are covered. Remaining markers follow existing paved slab/brick joints and border seams. The adjoining opaque lawns and completed floors remain unmarked.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "courtyard-1-0": {
+      "classification": "boundary-and-street-context",
+      "priority": "low",
+      "reason": "Includes a small source-backed verge near the track corner and residential street frontage beyond it.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "courtyard-1-1": {
+      "classification": "repaired-ground-with-existing-paver-joints",
+      "priority": "low",
+      "reason": "Former ground/round lawn trough patches are covered. Remaining markers follow existing paved slab/brick joints and border seams. The adjoining opaque lawns and completed floors remain unmarked.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "courtyard-1-2": {
+      "classification": "repaired-ground-with-existing-paver-joints",
+      "priority": "low",
+      "reason": "Former ground/round lawn trough patches are covered. Remaining markers follow existing paved slab/brick joints and border seams. The adjoining opaque lawns and completed floors remain unmarked.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "courtyard-1-3": {
+      "classification": "repaired-ground-with-existing-paver-joints",
+      "priority": "low",
+      "reason": "Former ground/round lawn trough patches are covered. Remaining markers follow existing paved slab/brick joints and border seams. The adjoining opaque lawns and completed floors remain unmarked.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "courtyard-2-0": {
+      "classification": "residential-frontage-context",
+      "priority": "low",
+      "reason": "Wide source-backed residential frontage/side-road context beyond the modeled main street and apartment block.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "courtyard-2-1": {
+      "classification": "outside-street-context-and-existing-joints",
+      "priority": "low",
+      "reason": "School-side perimeter turf is opaque. Peak screen zone includes residential frontage/side-road context across the street plus old school paving joints; the screen-zone total is not an individual campus hole.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "courtyard-2-2": {
+      "classification": "repaired-ground-with-existing-paver-joints",
+      "priority": "low",
+      "reason": "Former ground/round lawn trough patches are covered. Remaining markers follow existing paved slab/brick joints and border seams. The adjoining opaque lawns and completed floors remain unmarked.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "courtyard-2-3": {
+      "classification": "repaired-ground-with-existing-paver-joints",
+      "priority": "low",
+      "reason": "Former ground/round lawn trough patches are covered. Remaining markers follow existing paved slab/brick joints and border seams. The adjoining opaque lawns and completed floors remain unmarked.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "sports-0-1": {
+      "classification": "repaired-sports-approach-with-existing-joints",
+      "priority": "low",
+      "reason": "Broad foreground/approach source patch is now the existing lawn palette. Residual thin red dashes trace existing slab joints and distant boundary context; there is no remaining broad exposed patch in the reviewed peak crop.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "sports-1-1": {
+      "classification": "repaired-sports-approach-with-existing-joints",
+      "priority": "low",
+      "reason": "Broad foreground/approach source patch is now the existing lawn palette. Residual thin red dashes trace existing slab joints and distant boundary context; there is no remaining broad exposed patch in the reviewed peak crop.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "sports-1-2": {
+      "classification": "repaired-sports-approach-with-existing-joints",
+      "priority": "low",
+      "reason": "Broad foreground/approach source patch is now the existing lawn palette. Residual thin red dashes trace existing slab joints and distant boundary context; there is no remaining broad exposed patch in the reviewed peak crop.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "sports-2-1": {
+      "classification": "repaired-sports-approach-with-existing-joints",
+      "priority": "low",
+      "reason": "Broad foreground/approach source patch is now the existing lawn palette. Residual thin red dashes trace existing slab joints and distant boundary context; there is no remaining broad exposed patch in the reviewed peak crop.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "sports-2-2": {
+      "classification": "repaired-sports-approach-with-existing-joints",
+      "priority": "low",
+      "reason": "Broad foreground/approach source patch is now the existing lawn palette. Residual thin red dashes trace existing slab joints and distant boundary context; there is no remaining broad exposed patch in the reviewed peak crop.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "departure-0-0": {
+      "classification": "glazing-background-source",
+      "priority": "low",
+      "reason": "Source imagery glimpsed through the far window band/inner court. The facade and window frames remain modeled.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "departure-0-1": {
+      "classification": "glazing-background-source",
+      "priority": "low",
+      "reason": "Red is behind the entrance-side glazing; the foreground paving is unchanged. This does not establish a pane or frame leak.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "departure-1-0": {
+      "classification": "roofline-background-source",
+      "priority": "low",
+      "reason": "Small source-backed background/inner-court glimpses above and through the connector window band; no missing roof plane demonstrated.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "departure-1-1": {
+      "classification": "glazing-background-source",
+      "priority": "low",
+      "reason": "The source courtyard/backdrop is visible through several glazed entrance/window paths. Distinguish the background surface from the existing glass geometry.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "departure-2-0": {
+      "classification": "glazing-background-source",
+      "priority": "very-low",
+      "reason": "Tiny source-colored glimpse beyond the connector windows/roof edge. No broad facade hole in the control.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "departure-2-1": {
+      "classification": "glazing-background-source",
+      "priority": "low",
+      "reason": "Source-colored glazing/background glimpses beside and beyond the Transit; its red body is not itself a coverage marker. The modeled asphalt/paving remains present.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "departure-2-2": {
+      "classification": "paving-joint-edge-candidate",
+      "priority": "very-low",
+      "reason": "Six-pixel trace at paving/grass joints. No large missing patch on the departure forecourt is shown.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "katharinen-corner-0-2": {
+      "classification": "intentional-paver-joints",
+      "priority": "low",
+      "reason": "The fine peppered pattern follows 5mm gaps between modeled 20x10cm pavers. KatharinenStreet uses gap=.005 and groundSurfaceGeometry emits separated tile polygons; the source base acts as the joint floor. This is not an unmapped whole pavement.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "katharinen-corner-1-2": {
+      "classification": "intentional-paver-joints",
+      "priority": "low",
+      "reason": "Same modeled paver field and deliberately open 5mm joints, verified against the actual geometry generator. A separate mortar/soil backing would remove source dependence, but is a future material refinement.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "katharinen-corner-2-1": {
+      "classification": "glazing-edge-candidate",
+      "priority": "very-low",
+      "reason": "Two marked pixels in the distant window area. Insufficient evidence of a meaningful hole at this resolution.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    },
+    "katharinen-corner-2-2": {
+      "classification": "paver-joints-and-outer-edge",
+      "priority": "low",
+      "reason": "Mostly the same source-backed paver joints around the bin, plus an outer frontage edge. The asphalt road itself stays modeled gray; do not treat the whole walk as absent.",
+      "review": "All nine paired contact sheets inspected; each of the 59 screen-zone peak crops reviewed in shot context. Not every sampled frame was manually inspected."
+    }
+  },
+  "localReviewArtifacts": {
+    "pairedReview": "outputs/campus-coverage-fix/audit-final/review.html",
+    "redProxy": "outputs/campus-coverage-fix/audit-final/red.mp4",
+    "controlProxy": "outputs/campus-coverage-fix/audit-final/control.mp4",
+    "sourceOverlay": "outputs/campus-coverage-fix/source-infill-overlay-final.png",
+    "rawReadbacks": "outputs/campus-coverage-fix/audit-final/readbacks.json"
+  },
+  "regressions": {
+    "passed": 433,
+    "failed": 0,
+    "skipped": 0,
+    "pythonPassed": 11,
+    "staticExitCodes": {
+      "typeScript": 0,
+      "eslint": 0,
+      "tests": 0,
+      "knip": 0,
+      "knipProduction": 0,
+      "dependencies": 0
+    },
+    "precedingFullStaticChecks": {
+      "dependencies": 0,
+      "knipProduction": 0,
+      "jscpd": 0,
+      "tests": 0,
+      "knip": 0,
+      "eslint": 0,
+      "npmAudit": 0,
+      "python": 0,
+      "typeScript": 0
+    },
+    "jscpdExitCode": 0,
+    "publicationExitCode": 0,
+    "coverHashChangeReleaseEslintExitCode": 0,
+    "optionalAllSonarCoverScan": {
+      "before": 8,
+      "after": 8,
+      "unchanged": true,
+      "findings": [
+        {
+          "rule": "sonarjs/file-header",
+          "message": "Add or update the header of this file."
+        },
+        {
+          "rule": "sonarjs/no-empty-test-file",
+          "message": "Add some tests to this file or delete it."
+        },
+        {
+          "rule": "sonarjs/shorthand-property-grouping",
+          "message": "Group all shorthand properties at either the beginning or end of this object declaration."
+        },
+        {
+          "rule": "sonarjs/shorthand-property-grouping",
+          "message": "Group all shorthand properties at either the beginning or end of this object declaration."
+        },
+        {
+          "rule": "sonarjs/arrow-function-convention",
+          "message": "Remove parentheses around the parameter of this arrow function."
+        },
+        {
+          "rule": "sonarjs/arrow-function-convention",
+          "message": "Remove parentheses around the parameter of this arrow function."
+        },
+        {
+          "rule": "sonarjs/no-duplicate-string",
+          "message": "Define a constant instead of duplicating this literal 3 times."
+        },
+        {
+          "rule": "sonarjs/arrow-function-convention",
+          "message": "Remove parentheses around the parameter of this arrow function."
+        }
+      ]
+    },
+    "broadCloneStyleReportsAreNotZero": "Configured release/duplication gates pass. Broad all-rule style/clone reports remain separate reviewed diagnostics; no new suppressions or assertion reductions."
+  },
+  "nativePreflight": {
+    "initialMovieFrames": [
+      0,
+      195,
+      990,
+      2010,
+      2110,
+      2325,
+      2490
+    ],
+    "finalMovieFrame": 45,
+    "dimensions": [
+      2160,
+      3840
+    ],
+    "indexedGeometryReportedErrors": 0,
+    "productionOpticalCapacityChecks": 1650,
+    "capacity": 16,
+    "overflowTexels": 0
+  },
+  "nativeReplay": {
+    "dimensions": [
+      2160,
+      3840
+    ],
+    "freshIndependentNativeReplays": [
+      {
+        "frame": 0,
+        "changedPixels": 0,
+        "maximumRgbDifference": 0,
+        "byteIdentical": true
+      },
+      {
+        "frame": 45,
+        "changedPixels": 0,
+        "maximumRgbDifference": 0,
+        "byteIdentical": true
+      },
+      {
+        "frame": 195,
+        "changedPixels": 0,
+        "maximumRgbDifference": 0,
+        "byteIdentical": true
+      },
+      {
+        "frame": 990,
+        "changedPixels": 0,
+        "maximumRgbDifference": 0,
+        "byteIdentical": true
+      },
+      {
+        "frame": 2010,
+        "changedPixels": 0,
+        "maximumRgbDifference": 0,
+        "byteIdentical": true
+      },
+      {
+        "frame": 2110,
+        "changedPixels": 0,
+        "maximumRgbDifference": 0,
+        "byteIdentical": true
+      },
+      {
+        "frame": 2325,
+        "changedPixels": 0,
+        "maximumRgbDifference": 0,
+        "byteIdentical": true
+      },
+      {
+        "frame": 2490,
+        "changedPixels": 0,
+        "maximumRgbDifference": 0,
+        "byteIdentical": true
+      }
+    ],
+    "unchangedInteriorReferenceComparisons": [
+      {
+        "frame": 345,
+        "changedPixels": 0,
+        "maximumRgbDifference": 0,
+        "byteIdentical": true
+      },
+      {
+        "frame": 360,
+        "changedPixels": 0,
+        "maximumRgbDifference": 0,
+        "byteIdentical": true
+      },
+      {
+        "frame": 600,
+        "changedPixels": 0,
+        "maximumRgbDifference": 0,
+        "byteIdentical": true
+      },
+      {
+        "frame": 720,
+        "changedPixels": 0,
+        "maximumRgbDifference": 0,
+        "byteIdentical": true
+      },
+      {
+        "frame": 900,
+        "changedPixels": 0,
+        "maximumRgbDifference": 0,
+        "byteIdentical": true
+      },
+      {
+        "frame": 974,
+        "changedPixels": 0,
+        "maximumRgbDifference": 0,
+        "byteIdentical": true
+      },
+      {
+        "frame": 1035,
+        "changedPixels": 0,
+        "maximumRgbDifference": 0,
+        "byteIdentical": true
+      },
+      {
+        "frame": 1079,
+        "changedPixels": 0,
+        "maximumRgbDifference": 0,
+        "byteIdentical": true
+      },
+      {
+        "frame": 1440,
+        "changedPixels": 0,
+        "maximumRgbDifference": 0,
+        "byteIdentical": true
+      },
+      {
+        "frame": 1574,
+        "changedPixels": 0,
+        "maximumRgbDifference": 0,
+        "byteIdentical": true
+      }
+    ],
+    "passed": true,
+    "scope": "Eight independent browser/native UHD stills versus exact lossless production frames; ten original interior references, including interiors inside refreshed mixed chunks. Not every production frame rerendered independently."
+  },
+  "exports": [
+    {
+      "quality": "4k",
+      "files": [
+        "renders/school-movie-full-4k.mp4",
+        "renders/school-movie-full-4k-optics.mp4"
+      ],
+      "sha256": "a7402a9d78d1d8d7045dc655d0ade061b266834544f753b9e461b0eb922ccb7b",
+      "width": 2160,
+      "height": 3840,
+      "duration": 85.5,
+      "frames": 2565,
+      "maximumPtsErrorSeconds": 6.666666773000318e-07,
+      "chunks": [
+        {
+          "index": 0,
+          "reused": false,
+          "byteIdenticalToPrevious": false,
+          "sha256": "747ceec642994ec30876a51671e5f499ce761932982f96ab6f6bccc0e7ed0594"
+        },
+        {
+          "index": 1,
+          "reused": false,
+          "byteIdenticalToPrevious": false,
+          "sha256": "dac57f726d718a590e598e2a6aeac2370f9e184362119625e857f8f18a1e3d6e"
+        },
+        {
+          "index": 2,
+          "reused": true,
+          "byteIdenticalToPrevious": true,
+          "sha256": "8468adf8b93559c55addbbf47bc1cdfec98e679aa960a184861c0bec1712d438"
+        },
+        {
+          "index": 3,
+          "reused": true,
+          "byteIdenticalToPrevious": true,
+          "sha256": "5c505e14d01e9862d08d9ebf15ca726e504327f1f33967d224524f40b66c093e"
+        },
+        {
+          "index": 4,
+          "reused": true,
+          "byteIdenticalToPrevious": true,
+          "sha256": "12b35ec4e7439275e113524963d59b1f5d9561080cd5b6015356875cf35fa634"
+        },
+        {
+          "index": 5,
+          "reused": false,
+          "byteIdenticalToPrevious": false,
+          "sha256": "fbb034e53442ae1217459049de7e48ff272f79435a347dc7de0998df7d9017b6"
+        },
+        {
+          "index": 6,
+          "reused": true,
+          "byteIdenticalToPrevious": true,
+          "sha256": "274350a0f6ab5123ffb06c7bc065635ef855dc6b87bd29ce43ffc3d2441c8db3"
+        },
+        {
+          "index": 7,
+          "reused": true,
+          "byteIdenticalToPrevious": true,
+          "sha256": "72a8accabd3ea8135f3680387a94a2b86dab4bf821b22801123edacb28ad5556"
+        },
+        {
+          "index": 8,
+          "reused": false,
+          "byteIdenticalToPrevious": false,
+          "sha256": "7cd4c461fa76ac082aeefb92e0c2e4acb501e554830e38df0508788b803b0df6"
+        },
+        {
+          "index": 9,
+          "reused": false,
+          "byteIdenticalToPrevious": false,
+          "sha256": "a0b489c90194bf88439a10244606e9f6fd8f4d3321fadf552a56673c5d238e90"
+        },
+        {
+          "index": 10,
+          "reused": false,
+          "byteIdenticalToPrevious": false,
+          "sha256": "9ca901074d7c19a2b9d1d72bcce8266bdf75fcb2bf1b0e91319431a2ab9d4265"
+        },
+        {
+          "index": 11,
+          "reused": false,
+          "byteIdenticalToPrevious": false,
+          "sha256": "465136b85f13add48e6e8f9b1da33c0f87dc802835f2ace6eb31452372d6f171"
+        },
+        {
+          "index": 12,
+          "reused": false,
+          "byteIdenticalToPrevious": false,
+          "sha256": "3d29e8fb17d682f3c28c57594f472f5ec20d69e628b43515ce37f96cde311c6d"
+        },
+        {
+          "index": 13,
+          "reused": false,
+          "byteIdenticalToPrevious": false,
+          "sha256": "5ddd5aed15d52e0ac4ecb78f9c5695becab8274c7db412c4099ba929ba085559"
+        },
+        {
+          "index": 14,
+          "reused": false,
+          "byteIdenticalToPrevious": false,
+          "sha256": "aa1f7c454414ece0ca317bd10e4b5db0fe64b1d36fb816bf1a95fd94db52bf82"
+        }
+      ],
+      "reusedChunks": 5,
+      "refreshedChunks": [
+        0,
+        1,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "decodedAudioByteIdenticalToPrevious": true,
+      "audioSha256": "51fe4a90df27f02ce04c4b0d29a83aeb8fbe075261084a0fd3f5e15be2c1b7df",
+      "audioGaps": [],
+      "decodedRefreshedFrames": 1665,
+      "duplicateFrames": 0,
+      "motionSpikeCandidates": 0,
+      "reviewedTemporalCandidates": [
+        {
+          "frame": 91,
+          "validFraction": 0.9338657407407407,
+          "flashFraction": 0.0031232184022011254,
+          "rawEdgeResidualFraction": 0.008006345586594948,
+          "signedMean": -0.36397889256477356,
+          "largestFlashBlob": 161,
+          "largestFlashBox": [
+            59,
+            114,
+            18,
+            24
+          ],
+          "motion": 1.3591363430023193,
+          "flag": true,
+          "movieFrame": 91,
+          "manualReview": {
+            "classification": "moving-crow-occlusion",
+            "review": "Lossless 90/91/92 frame triplet inspected. Foreground crow wings/body sweep across the courtyard and tree; the boxed residual follows the moving bird, not the new floor. No isolated ground/material flash observed."
+          }
+        },
+        {
+          "frame": 92,
+          "validFraction": 0.9243441358024691,
+          "flashFraction": 0.003756417212738428,
+          "rawEdgeResidualFraction": 0.009382695438039984,
+          "signedMean": -0.5805320143699646,
+          "largestFlashBlob": 235,
+          "largestFlashBox": [
+            41,
+            100,
+            27,
+            29
+          ],
+          "motion": 1.3913745880126953,
+          "flag": true,
+          "movieFrame": 92,
+          "manualReview": {
+            "classification": "moving-crow-occlusion",
+            "review": "Lossless 91/92/93 frame triplet inspected. Continuous rapid foreground bird translation and wing flex exposes the background; no scene-wide luminance pulse or surface detachment observed."
+          }
+        },
+        {
+          "frame": 119,
+          "validFraction": 0.9005092592592593,
+          "flashFraction": 0.0026391102428324166,
+          "rawEdgeResidualFraction": 0.009631038678388429,
+          "signedMean": -0.058280352503061295,
+          "largestFlashBlob": 85,
+          "largestFlashBox": [
+            240,
+            38,
+            10,
+            17
+          ],
+          "motion": 1.5128556489944458,
+          "flag": true,
+          "movieFrame": 119,
+          "manualReview": {
+            "classification": "moving-crow-occlusion",
+            "review": "Lossless 118/119/120 frame triplet inspected. The boxed right-edge crow crosses and occludes roof/background edges. Movement remains continuous; no ground/material flash observed."
+          }
+        },
+        {
+          "frame": 123,
+          "validFraction": 0.9540817901234568,
+          "flashFraction": 0.0016174817426748297,
+          "rawEdgeResidualFraction": 0.00787713608682642,
+          "signedMean": -0.0875583291053772,
+          "largestFlashBlob": 100,
+          "largestFlashBox": [
+            23,
+            4,
+            15,
+            9
+          ],
+          "motion": 1.3860758543014526,
+          "flag": true,
+          "movieFrame": 123,
+          "manualReview": {
+            "classification": "moving-crow-occlusion",
+            "review": "Lossless 122/123/124 triplet plus native 480x240 crop inspected. A large close crow wing crosses the top-left canopy and clears it. The native crop confirms the detector region is bird/background occlusion, not a changing lawn or foliage material."
+          }
+        },
+        {
+          "frame": 74,
+          "validFraction": 0.9511805555555556,
+          "flashFraction": 0.002855450909769374,
+          "rawEdgeResidualFraction": 0.0047050043399609,
+          "signedMean": 0.08352599292993546,
+          "largestFlashBlob": 85,
+          "largestFlashBox": [
+            189,
+            27,
+            79,
+            2
+          ],
+          "motion": 0.6874434947967529,
+          "flag": true,
+          "movieFrame": 254,
+          "manualReview": {
+            "classification": "moving-roof-fascia-edge-resampling",
+            "review": "Lossless 253/254/255 triplet inspected in the paired contact sheet. The flag is a one-to-three-analysis-pixel-high line on the continuously translating roof/fascia edge near the top border. No isolated ground/material or whole-frame flash observed; the camera and Tibik continue moving. Metric retained without changing its threshold."
+          }
+        },
+        {
+          "frame": 75,
+          "validFraction": 0.9541743827160494,
+          "flashFraction": 0.002983964224775798,
+          "rawEdgeResidualFraction": 0.00546655776679794,
+          "signedMean": 0.021589938551187515,
+          "largestFlashBlob": 91,
+          "largestFlashBox": [
+            186,
+            25,
+            82,
+            2
+          ],
+          "motion": 0.6358537673950195,
+          "flag": true,
+          "movieFrame": 255,
+          "manualReview": {
+            "classification": "moving-roof-fascia-edge-resampling",
+            "review": "Lossless 254/255/256 triplet inspected in the paired contact sheet. The flag is a one-to-three-analysis-pixel-high line on the continuously translating roof/fascia edge near the top border. No isolated ground/material or whole-frame flash observed; the camera and Tibik continue moving. Metric retained without changing its threshold."
+          }
+        },
+        {
+          "frame": 76,
+          "validFraction": 0.9586111111111111,
+          "flashFraction": 0.0028735632183908046,
+          "rawEdgeResidualFraction": 0.00528027302875173,
+          "signedMean": 0.05682598799467087,
+          "largestFlashBlob": 87,
+          "largestFlashBox": [
+            189,
+            23,
+            79,
+            2
+          ],
+          "motion": 0.6417449116706848,
+          "flag": true,
+          "movieFrame": 256,
+          "manualReview": {
+            "classification": "moving-roof-fascia-edge-resampling",
+            "review": "Lossless 255/256/257 triplet inspected in the paired contact sheet. The flag is a one-to-three-analysis-pixel-high line on the continuously translating roof/fascia edge near the top border. No isolated ground/material or whole-frame flash observed; the camera and Tibik continue moving. Metric retained without changing its threshold."
+          }
+        },
+        {
+          "frame": 77,
+          "validFraction": 0.9569598765432099,
+          "flashFraction": 0.0024753672735482414,
+          "rawEdgeResidualFraction": 0.005079743916401929,
+          "signedMean": 0.02396080270409584,
+          "largestFlashBlob": 85,
+          "largestFlashBox": [
+            190,
+            21,
+            78,
+            2
+          ],
+          "motion": 0.6459240913391113,
+          "flag": true,
+          "movieFrame": 257,
+          "manualReview": {
+            "classification": "moving-roof-fascia-edge-resampling",
+            "review": "Lossless 256/257/258 triplet inspected in the paired contact sheet. The flag is a one-to-three-analysis-pixel-high line on the continuously translating roof/fascia edge near the top border. No isolated ground/material or whole-frame flash observed; the camera and Tibik continue moving. Metric retained without changing its threshold."
+          }
+        },
+        {
+          "frame": 78,
+          "validFraction": 0.9543904320987654,
+          "flashFraction": 0.002344590060555102,
+          "rawEdgeResidualFraction": 0.0047619432609205346,
+          "signedMean": 0.06484812498092651,
+          "largestFlashBlob": 94,
+          "largestFlashBox": [
+            99,
+            17,
+            82,
+            3
+          ],
+          "motion": 0.6666010022163391,
+          "flag": true,
+          "movieFrame": 258,
+          "manualReview": {
+            "classification": "moving-roof-fascia-edge-resampling",
+            "review": "Lossless 257/258/259 triplet inspected in the paired contact sheet. The flag is a one-to-three-analysis-pixel-high line on the continuously translating roof/fascia edge near the top border. No isolated ground/material or whole-frame flash observed; the camera and Tibik continue moving. Metric retained without changing its threshold."
+          }
+        },
+        {
+          "frame": 79,
+          "validFraction": 0.956087962962963,
+          "flashFraction": 0.002598681290301754,
+          "rawEdgeResidualFraction": 0.005140869509075208,
+          "signedMean": 0.02272769995033741,
+          "largestFlashBlob": 98,
+          "largestFlashBox": [
+            94,
+            15,
+            86,
+            3
+          ],
+          "motion": 0.6337635517120361,
+          "flag": true,
+          "movieFrame": 259,
+          "manualReview": {
+            "classification": "moving-roof-fascia-edge-resampling",
+            "review": "Lossless 258/259/260 triplet inspected in the paired contact sheet. The flag is a one-to-three-analysis-pixel-high line on the continuously translating roof/fascia edge near the top border. No isolated ground/material or whole-frame flash observed; the camera and Tibik continue moving. Metric retained without changing its threshold."
+          }
+        },
+        {
+          "frame": 80,
+          "validFraction": 0.9575617283950617,
+          "flashFraction": 0.002651087832393231,
+          "rawEdgeResidualFraction": 0.0052054794520547945,
+          "signedMean": 0.0641498789191246,
+          "largestFlashBlob": 122,
+          "largestFlashBox": [
+            64,
+            13,
+            112,
+            3
+          ],
+          "motion": 0.666501522064209,
+          "flag": true,
+          "movieFrame": 260,
+          "manualReview": {
+            "classification": "moving-roof-fascia-edge-resampling",
+            "review": "Lossless 259/260/261 triplet inspected in the paired contact sheet. The flag is a one-to-three-analysis-pixel-high line on the continuously translating roof/fascia edge near the top border. No isolated ground/material or whole-frame flash observed; the camera and Tibik continue moving. Metric retained without changing its threshold."
+          }
+        },
+        {
+          "frame": 81,
+          "validFraction": 0.9536805555555555,
+          "flashFraction": 0.0022087914755212507,
+          "rawEdgeResidualFraction": 0.005226664077607062,
+          "signedMean": 0.011890796013176441,
+          "largestFlashBlob": 99,
+          "largestFlashBox": [
+            62,
+            12,
+            99,
+            1
+          ],
+          "motion": 0.6601653099060059,
+          "flag": true,
+          "movieFrame": 261,
+          "manualReview": {
+            "classification": "moving-roof-fascia-edge-resampling",
+            "review": "Lossless 260/261/262 triplet inspected in the paired contact sheet. The flag is a one-to-three-analysis-pixel-high line on the continuously translating roof/fascia edge near the top border. No isolated ground/material or whole-frame flash observed; the camera and Tibik continue moving. Metric retained without changing its threshold."
+          }
+        },
+        {
+          "frame": 84,
+          "validFraction": 0.9546296296296296,
+          "flashFraction": 0.0018913676042677013,
+          "rawEdgeResidualFraction": 0.004865826058842547,
+          "signedMean": 0.0242348313331604,
+          "largestFlashBlob": 136,
+          "largestFlashBox": [
+            133,
+            6,
+            136,
+            1
+          ],
+          "motion": 0.6518384218215942,
+          "flag": true,
+          "movieFrame": 264,
+          "manualReview": {
+            "classification": "moving-roof-fascia-edge-resampling",
+            "review": "Lossless 263/264/265 triplet inspected in the paired contact sheet. The flag is a one-to-three-analysis-pixel-high line on the continuously translating roof/fascia edge near the top border. No isolated ground/material or whole-frame flash observed; the camera and Tibik continue moving. Metric retained without changing its threshold."
+          }
+        },
+        {
+          "frame": 85,
+          "validFraction": 0.9531018518518518,
+          "flashFraction": 0.0016677191107656935,
+          "rawEdgeResidualFraction": 0.005610336620197212,
+          "signedMean": 0.097388856112957,
+          "largestFlashBlob": 141,
+          "largestFlashBox": [
+            127,
+            4,
+            141,
+            1
+          ],
+          "motion": 0.693041205406189,
+          "flag": true,
+          "movieFrame": 265,
+          "manualReview": {
+            "classification": "moving-roof-fascia-edge-resampling",
+            "review": "Lossless 264/265/266 triplet inspected in the paired contact sheet. The flag is a one-to-three-analysis-pixel-high line on the continuously translating roof/fascia edge near the top border. No isolated ground/material or whole-frame flash observed; the camera and Tibik continue moving. Metric retained without changing its threshold."
+          }
+        },
+        {
+          "frame": 104,
+          "validFraction": 0.8540740740740741,
+          "flashFraction": 0.0061614628505348365,
+          "rawEdgeResidualFraction": 0.06009684880023128,
+          "signedMean": 0.07516472786664963,
+          "largestFlashBlob": 93,
+          "largestFlashBox": [
+            170,
+            212,
+            11,
+            34
+          ],
+          "motion": 0.8240842819213867,
+          "flag": true,
+          "movieFrame": 1904,
+          "manualReview": {
+            "classification": "authored-drum-impact-puff",
+            "review": "Lossless 1903/1904/1905 triplet inspected. The boxed change follows the rapid drum-hand impact and the deliberately expanding white impact puff. The floor and background remain stable; no unintended surface flash observed."
+          }
+        }
+      ]
+    },
+    {
+      "quality": "1080",
+      "files": [
+        "renders/school-movie-full.mp4",
+        "renders/school-movie-full-1080p-optics.mp4"
+      ],
+      "sha256": "1ce8999e651c656f94915be6f8cf42431afa243cd5a55c64aaab6e1da0bc2472",
+      "width": 1080,
+      "height": 1920,
+      "duration": 85.5,
+      "frames": 2565,
+      "maximumPtsErrorSeconds": 6.666666773000318e-07,
+      "chunks": [
+        {
+          "index": 0,
+          "reused": false,
+          "byteIdenticalToPrevious": false,
+          "sha256": "db368c396b10bc3be138b2fd73b9847b980a88b17d5969056424a1878b31e23c"
+        },
+        {
+          "index": 1,
+          "reused": false,
+          "byteIdenticalToPrevious": false,
+          "sha256": "33955281ca9317d0bc2b0a1ba3fe0afe34fe5ba5ff1887cb8c3820cba50c3af0"
+        },
+        {
+          "index": 2,
+          "reused": true,
+          "byteIdenticalToPrevious": true,
+          "sha256": "547ae5a1241d86ad835b5b8a63b6aef8fb5e815ed48d42e2f77d63ea429f4c5c"
+        },
+        {
+          "index": 3,
+          "reused": true,
+          "byteIdenticalToPrevious": true,
+          "sha256": "0cd30898690245f4135f553410f5d891fdde606ace650f1d8b69b521f0e57f93"
+        },
+        {
+          "index": 4,
+          "reused": true,
+          "byteIdenticalToPrevious": true,
+          "sha256": "7537d46ba5ef4cc87854430e273d06968e82f6907e1430be83538ceca3e96d77"
+        },
+        {
+          "index": 5,
+          "reused": false,
+          "byteIdenticalToPrevious": false,
+          "sha256": "262ea777a7e49c2ec1afbe77d6e3335ad9b648705b1b230a0eb9e774a23280d9"
+        },
+        {
+          "index": 6,
+          "reused": true,
+          "byteIdenticalToPrevious": true,
+          "sha256": "84970430a55396fcb032bf39b316c1868885fc38d949256c0d46172f0832cf64"
+        },
+        {
+          "index": 7,
+          "reused": true,
+          "byteIdenticalToPrevious": true,
+          "sha256": "b1474fb1e12fdb0e9d842ea8323e232fd7e1e2cbf061d681eab45b7bf38e73f8"
+        },
+        {
+          "index": 8,
+          "reused": false,
+          "byteIdenticalToPrevious": false,
+          "sha256": "fe0a47406c08924592bd4dcce176b91aceb3f85afd77c41034bba52f51ea6e8e"
+        },
+        {
+          "index": 9,
+          "reused": false,
+          "byteIdenticalToPrevious": false,
+          "sha256": "fadbce699ced6bf47193de897aa9906dd231b562d3a1d46b1e64fad55127a56c"
+        },
+        {
+          "index": 10,
+          "reused": false,
+          "byteIdenticalToPrevious": false,
+          "sha256": "00dc32ee43088470ac24671f5d5df97e3f1ff5f2a30c9bcf285e2c0c9094d313"
+        },
+        {
+          "index": 11,
+          "reused": false,
+          "byteIdenticalToPrevious": false,
+          "sha256": "1f1f790b040e4dd57f8254cfafb5128d719b0276ad57363a52f5f499ed561526"
+        },
+        {
+          "index": 12,
+          "reused": false,
+          "byteIdenticalToPrevious": false,
+          "sha256": "3234df5e8e2ae18c41ed98e3fbc4e6fc658d8de1f71e51b3727e76fb9cdf8352"
+        },
+        {
+          "index": 13,
+          "reused": false,
+          "byteIdenticalToPrevious": false,
+          "sha256": "819062dd00b05031ed630a005ceabdeaee59da667a006fc86d03dc3c419b1c43"
+        },
+        {
+          "index": 14,
+          "reused": false,
+          "byteIdenticalToPrevious": false,
+          "sha256": "1d5fb07ff88f87953028759ca70de28643904d2dfac709f394fc14d554b401c3"
+        }
+      ],
+      "reusedChunks": 5,
+      "refreshedChunks": [
+        0,
+        1,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "decodedAudioByteIdenticalToPrevious": true,
+      "audioSha256": "51fe4a90df27f02ce04c4b0d29a83aeb8fbe075261084a0fd3f5e15be2c1b7df",
+      "audioGaps": [],
+      "decodedRefreshedFrames": 1665,
+      "duplicateFrames": 0,
+      "motionSpikeCandidates": 0,
+      "reviewedTemporalCandidates": [
+        {
+          "frame": 91,
+          "validFraction": 0.9341049382716049,
+          "flashFraction": 0.0028580868990583184,
+          "rawEdgeResidualFraction": 0.00759127705270114,
+          "signedMean": -0.4220193922519684,
+          "largestFlashBlob": 153,
+          "largestFlashBox": [
+            59,
+            114,
+            16,
+            24
+          ],
+          "motion": 1.3640953302383423,
+          "flag": true,
+          "movieFrame": 91,
+          "manualReview": {
+            "classification": "moving-crow-occlusion",
+            "review": "Corresponding lossless1080p frame triplet individually inspected in the HD contact sheets. The boxed changes follow foreground crow occlusion or the continuously moving thin roof/fascia edge. No isolated floor/material flash or motion interruption observed. Raw metrics retained."
+          }
+        },
+        {
+          "frame": 92,
+          "validFraction": 0.9241589506172839,
+          "flashFraction": 0.00356513680273188,
+          "rawEdgeResidualFraction": 0.008808476175367994,
+          "signedMean": -0.5792595744132996,
+          "largestFlashBlob": 237,
+          "largestFlashBox": [
+            41,
+            100,
+            27,
+            29
+          ],
+          "motion": 1.3792285919189453,
+          "flag": true,
+          "movieFrame": 92,
+          "manualReview": {
+            "classification": "moving-crow-occlusion",
+            "review": "Corresponding lossless1080p frame triplet individually inspected in the HD contact sheets. The boxed changes follow foreground crow occlusion or the continuously moving thin roof/fascia edge. No isolated floor/material flash or motion interruption observed. Raw metrics retained."
+          }
+        },
+        {
+          "frame": 119,
+          "validFraction": 0.9006944444444445,
+          "flashFraction": 0.00252719952026043,
+          "rawEdgeResidualFraction": 0.009055084382763643,
+          "signedMean": -0.1206188052892685,
+          "largestFlashBlob": 86,
+          "largestFlashBox": [
+            240,
+            38,
+            10,
+            17
+          ],
+          "motion": 1.5128133296966553,
+          "flag": true,
+          "movieFrame": 119,
+          "manualReview": {
+            "classification": "moving-crow-occlusion",
+            "review": "Corresponding lossless1080p frame triplet individually inspected in the HD contact sheets. The boxed changes follow foreground crow occlusion or the continuously moving thin roof/fascia edge. No isolated floor/material flash or motion interruption observed. Raw metrics retained."
+          }
+        },
+        {
+          "frame": 123,
+          "validFraction": 0.9541975308641976,
+          "flashFraction": 0.0016253719756760255,
+          "rawEdgeResidualFraction": 0.007423340665027817,
+          "signedMean": -0.13875366747379303,
+          "largestFlashBlob": 102,
+          "largestFlashBox": [
+            23,
+            4,
+            15,
+            9
+          ],
+          "motion": 1.394114375114441,
+          "flag": true,
+          "movieFrame": 123,
+          "manualReview": {
+            "classification": "moving-crow-occlusion",
+            "review": "Corresponding lossless1080p frame triplet individually inspected in the HD contact sheets. The boxed changes follow foreground crow occlusion or the continuously moving thin roof/fascia edge. No isolated floor/material flash or motion interruption observed. Raw metrics retained."
+          }
+        },
+        {
+          "frame": 74,
+          "validFraction": 0.951628086419753,
+          "flashFraction": 0.0028703245737081514,
+          "rawEdgeResidualFraction": 0.004629817320868233,
+          "signedMean": 0.08649082481861115,
+          "largestFlashBlob": 85,
+          "largestFlashBox": [
+            188,
+            27,
+            80,
+            2
+          ],
+          "motion": 0.5929996371269226,
+          "flag": true,
+          "movieFrame": 254,
+          "manualReview": {
+            "classification": "moving-roof-fascia-edge-resampling",
+            "review": "Corresponding lossless1080p frame triplet individually inspected in the HD contact sheets. The boxed changes follow foreground crow occlusion or the continuously moving thin roof/fascia edge. No isolated floor/material flash or motion interruption observed. Raw metrics retained."
+          }
+        },
+        {
+          "frame": 75,
+          "validFraction": 0.9545987654320988,
+          "flashFraction": 0.002942222509618804,
+          "rawEdgeResidualFraction": 0.005100391218597433,
+          "signedMean": 0.030561931431293488,
+          "largestFlashBlob": 90,
+          "largestFlashBox": [
+            183,
+            25,
+            85,
+            2
+          ],
+          "motion": 0.5680516362190247,
+          "flag": true,
+          "movieFrame": 255,
+          "manualReview": {
+            "classification": "moving-roof-fascia-edge-resampling",
+            "review": "Corresponding lossless1080p frame triplet individually inspected in the HD contact sheets. The boxed changes follow foreground crow occlusion or the continuously moving thin roof/fascia edge. No isolated floor/material flash or motion interruption observed. Raw metrics retained."
+          }
+        },
+        {
+          "frame": 76,
+          "validFraction": 0.9587731481481482,
+          "flashFraction": 0.002704073009971269,
+          "rawEdgeResidualFraction": 0.005005754202982528,
+          "signedMean": 0.05855739861726761,
+          "largestFlashBlob": 90,
+          "largestFlashBox": [
+            188,
+            23,
+            81,
+            2
+          ],
+          "motion": 0.5540159940719604,
+          "flag": true,
+          "movieFrame": 256,
+          "manualReview": {
+            "classification": "moving-roof-fascia-edge-resampling",
+            "review": "Corresponding lossless1080p frame triplet individually inspected in the HD contact sheets. The boxed changes follow foreground crow occlusion or the continuously moving thin roof/fascia edge. No isolated floor/material flash or motion interruption observed. Raw metrics retained."
+          }
+        },
+        {
+          "frame": 77,
+          "validFraction": 0.9570061728395062,
+          "flashFraction": 0.0026768149127616345,
+          "rawEdgeResidualFraction": 0.005143999741993743,
+          "signedMean": 0.016185861080884933,
+          "largestFlashBlob": 83,
+          "largestFlashBox": [
+            191,
+            21,
+            77,
+            2
+          ],
+          "motion": 0.5712853074073792,
+          "flag": true,
+          "movieFrame": 257,
+          "manualReview": {
+            "classification": "moving-roof-fascia-edge-resampling",
+            "review": "Corresponding lossless1080p frame triplet individually inspected in the HD contact sheets. The boxed changes follow foreground crow occlusion or the continuously moving thin roof/fascia edge. No isolated floor/material flash or motion interruption observed. Raw metrics retained."
+          }
+        },
+        {
+          "frame": 78,
+          "validFraction": 0.9550848765432098,
+          "flashFraction": 0.0025287003449696636,
+          "rawEdgeResidualFraction": 0.00486350673377552,
+          "signedMean": 0.0888545960187912,
+          "largestFlashBlob": 81,
+          "largestFlashBox": [
+            193,
+            19,
+            76,
+            2
+          ],
+          "motion": 0.571265697479248,
+          "flag": true,
+          "movieFrame": 258,
+          "manualReview": {
+            "classification": "moving-roof-fascia-edge-resampling",
+            "review": "Corresponding lossless1080p frame triplet individually inspected in the HD contact sheets. The boxed changes follow foreground crow occlusion or the continuously moving thin roof/fascia edge. No isolated floor/material flash or motion interruption observed. Raw metrics retained."
+          }
+        },
+        {
+          "frame": 79,
+          "validFraction": 0.9567129629629629,
+          "flashFraction": 0.0027582869586256957,
+          "rawEdgeResidualFraction": 0.005379466085974676,
+          "signedMean": 0.03233056515455246,
+          "largestFlashBlob": 88,
+          "largestFlashBox": [
+            189,
+            17,
+            79,
+            2
+          ],
+          "motion": 0.5731120705604553,
+          "flag": true,
+          "movieFrame": 259,
+          "manualReview": {
+            "classification": "moving-roof-fascia-edge-resampling",
+            "review": "Corresponding lossless1080p frame triplet individually inspected in the HD contact sheets. The boxed changes follow foreground crow occlusion or the continuously moving thin roof/fascia edge. No isolated floor/material flash or motion interruption observed. Raw metrics retained."
+          }
+        },
+        {
+          "frame": 80,
+          "validFraction": 0.9581018518518518,
+          "flashFraction": 0.00272207457517919,
+          "rawEdgeResidualFraction": 0.005395828299911412,
+          "signedMean": 0.09412632882595062,
+          "largestFlashBlob": 111,
+          "largestFlashBox": [
+            64,
+            13,
+            109,
+            2
+          ],
+          "motion": 0.5807569622993469,
+          "flag": true,
+          "movieFrame": 260,
+          "manualReview": {
+            "classification": "moving-roof-fascia-edge-resampling",
+            "review": "Corresponding lossless1080p frame triplet individually inspected in the HD contact sheets. The boxed changes follow foreground crow occlusion or the continuously moving thin roof/fascia edge. No isolated floor/material flash or motion interruption observed. Raw metrics retained."
+          }
+        },
+        {
+          "frame": 81,
+          "validFraction": 0.9549382716049383,
+          "flashFraction": 0.0024078862314156433,
+          "rawEdgeResidualFraction": 0.0052844214608920494,
+          "signedMean": -0.012953835539519787,
+          "largestFlashBlob": 120,
+          "largestFlashBox": [
+            62,
+            11,
+            117,
+            2
+          ],
+          "motion": 0.5882276296615601,
+          "flag": true,
+          "movieFrame": 261,
+          "manualReview": {
+            "classification": "moving-roof-fascia-edge-resampling",
+            "review": "Corresponding lossless1080p frame triplet individually inspected in the HD contact sheets. The boxed changes follow foreground crow occlusion or the continuously moving thin roof/fascia edge. No isolated floor/material flash or motion interruption observed. Raw metrics retained."
+          }
+        },
+        {
+          "frame": 84,
+          "validFraction": 0.9542206790123456,
+          "flashFraction": 0.0016981086304349584,
+          "rawEdgeResidualFraction": 0.004819394017805882,
+          "signedMean": 0.06670062988996506,
+          "largestFlashBlob": 129,
+          "largestFlashBox": [
+            140,
+            6,
+            129,
+            1
+          ],
+          "motion": 0.5838214755058289,
+          "flag": true,
+          "movieFrame": 264,
+          "manualReview": {
+            "classification": "moving-roof-fascia-edge-resampling",
+            "review": "Corresponding lossless1080p frame triplet individually inspected in the HD contact sheets. The boxed changes follow foreground crow occlusion or the continuously moving thin roof/fascia edge. No isolated floor/material flash or motion interruption observed. Raw metrics retained."
+          }
+        },
+        {
+          "frame": 85,
+          "validFraction": 0.9523688271604939,
+          "flashFraction": 0.00164469686535361,
+          "rawEdgeResidualFraction": 0.006035956476297731,
+          "signedMean": 0.022447817027568817,
+          "largestFlashBlob": 148,
+          "largestFlashBox": [
+            120,
+            4,
+            148,
+            1
+          ],
+          "motion": 0.6244001388549805,
+          "flag": true,
+          "movieFrame": 265,
+          "manualReview": {
+            "classification": "moving-roof-fascia-edge-resampling",
+            "review": "Corresponding lossless1080p frame triplet individually inspected in the HD contact sheets. The boxed changes follow foreground crow occlusion or the continuously moving thin roof/fascia edge. No isolated floor/material flash or motion interruption observed. Raw metrics retained."
+          }
+        }
+      ]
+    }
+  ],
+  "chunkJoinChecks": [
+    {
+      "quality": "4k",
+      "joins": [
+        {
+          "boundaryFrame": 180,
+          "seconds": 6.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 179,
+              "validFraction": 0.9262345679012346,
+              "flashFraction": 0.00099133622125958,
+              "rawEdgeResidualFraction": 0.004265244918360546,
+              "signedMean": -0.005370432045310736,
+              "largestFlashBlob": 2,
+              "largestFlashBox": [
+                252,
+                176,
+                2,
+                1
+              ],
+              "motion": 1.2178293466567993,
+              "flag": false
+            },
+            {
+              "movieFrame": 180,
+              "validFraction": 0.9332175925925926,
+              "flashFraction": 0.0010169911943445368,
+              "rawEdgeResidualFraction": 0.0043656207366985,
+              "signedMean": -0.039788056164979935,
+              "largestFlashBlob": 3,
+              "largestFlashBox": [
+                64,
+                131,
+                3,
+                1
+              ],
+              "motion": 1.2066065073013306,
+              "flag": false
+            },
+            {
+              "movieFrame": 181,
+              "validFraction": 0.936195987654321,
+              "flashFraction": 0.0009395785083779084,
+              "rawEdgeResidualFraction": 0.004236345204440745,
+              "signedMean": 0.03882904350757599,
+              "largestFlashBlob": 3,
+              "largestFlashBox": [
+                62,
+                131,
+                3,
+                1
+              ],
+              "motion": 1.2034335136413574,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            221.77236938476562,
+            223.3328399658203,
+            217.95941162109375,
+            220.31463623046875,
+            218.2622528076172,
+            213.93421936035156,
+            214.92050170898438,
+            212.98426818847656,
+            211.46630859375
+          ],
+          "sharpnessRatioAcrossJoin": 0.9906843074161238,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 360,
+          "seconds": 12.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 359,
+              "validFraction": 0.9568364197530864,
+              "flashFraction": 4.0320629646952565e-05,
+              "rawEdgeResidualFraction": 0.005152976468880538,
+              "signedMean": -0.003635576693341136,
+              "largestFlashBlob": 0,
+              "largestFlashBox": null,
+              "motion": 0.35281801223754883,
+              "flag": false
+            },
+            {
+              "movieFrame": 360,
+              "validFraction": 0.9295061728395062,
+              "flashFraction": 4.150617611900651e-05,
+              "rawEdgeResidualFraction": 0.004607185549209723,
+              "signedMean": -0.013086897321045399,
+              "largestFlashBlob": 0,
+              "largestFlashBox": null,
+              "motion": 0.3072003126144409,
+              "flag": false
+            },
+            {
+              "movieFrame": 361,
+              "validFraction": 0.9251157407407408,
+              "flashFraction": 5.004378831477543e-05,
+              "rawEdgeResidualFraction": 0.006080320280245214,
+              "signedMean": 0.0111041609197855,
+              "largestFlashBlob": 1,
+              "largestFlashBox": [
+                139,
+                157,
+                1,
+                1
+              ],
+              "motion": 0.40180283784866333,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            218.1172637939453,
+            225.56396484375,
+            225.46449279785156,
+            222.96835327148438,
+            231.15769958496094,
+            243.6680908203125,
+            247.1673583984375,
+            250.9934539794922,
+            257.02313232421875
+          ],
+          "sharpnessRatioAcrossJoin": 1.0367287383761823,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 540,
+          "seconds": 18.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 539,
+              "validFraction": 0.9455555555555556,
+              "flashFraction": 7.344300822561692e-05,
+              "rawEdgeResidualFraction": 0.005263415589502546,
+              "signedMean": 0.02767305262386799,
+              "largestFlashBlob": 0,
+              "largestFlashBox": null,
+              "motion": 0.20212900638580322,
+              "flag": false
+            },
+            {
+              "movieFrame": 540,
+              "validFraction": 0.9471450617283951,
+              "flashFraction": 7.331975560081466e-05,
+              "rawEdgeResidualFraction": 0.004456211812627291,
+              "signedMean": -0.06484996527433395,
+              "largestFlashBlob": 0,
+              "largestFlashBox": null,
+              "motion": 0.18265368044376373,
+              "flag": false
+            },
+            {
+              "movieFrame": 541,
+              "validFraction": 0.952229938271605,
+              "flashFraction": 3.241254689690379e-05,
+              "rawEdgeResidualFraction": 0.0034357299710718017,
+              "signedMean": 0.04249824956059456,
+              "largestFlashBlob": 0,
+              "largestFlashBox": null,
+              "motion": 0.16854479908943176,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            628.175048828125,
+            628.4306030273438,
+            630.56494140625,
+            633.8945922851562,
+            633.0711669921875,
+            631.6293334960938,
+            631.5025024414062,
+            632.0921020507812,
+            632.8187255859375
+          ],
+          "sharpnessRatioAcrossJoin": 0.9987010059669379,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 720,
+          "seconds": 24.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 719,
+              "validFraction": 0.9645987654320988,
+              "flashFraction": 0.000415960067833488,
+              "rawEdgeResidualFraction": 0.0019118164656193005,
+              "signedMean": 0.01030434388667345,
+              "largestFlashBlob": 25,
+              "largestFlashBox": [
+                28,
+                128,
+                2,
+                14
+              ],
+              "motion": 0.21146120131015778,
+              "flag": false
+            },
+            {
+              "movieFrame": 720,
+              "validFraction": 0.9646604938271605,
+              "flashFraction": 0.00033594624860022396,
+              "rawEdgeResidualFraction": 0.001583746600543913,
+              "signedMean": -0.061955422163009644,
+              "largestFlashBlob": 22,
+              "largestFlashBox": [
+                29,
+                135,
+                2,
+                21
+              ],
+              "motion": 0.2052571326494217,
+              "flag": false
+            },
+            {
+              "movieFrame": 721,
+              "validFraction": 0.9646527777777778,
+              "flashFraction": 0.0006638990873387245,
+              "rawEdgeResidualFraction": 0.0017037410313632327,
+              "signedMean": 0.042301569133996964,
+              "largestFlashBlob": 49,
+              "largestFlashBox": [
+                30,
+                144,
+                4,
+                28
+              ],
+              "motion": 0.1606718897819519,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            162.70138549804688,
+            162.84010314941406,
+            163.4901885986328,
+            163.38836669921875,
+            162.9911346435547,
+            161.8187255859375,
+            163.0489959716797,
+            162.77655029296875,
+            162.70907592773438
+          ],
+          "sharpnessRatioAcrossJoin": 0.9975687861768315,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 900,
+          "seconds": 30.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 899,
+              "validFraction": 0.9275462962962963,
+              "flashFraction": 0.0001996506114299975,
+              "rawEdgeResidualFraction": 0.043482239414358206,
+              "signedMean": -0.0067243436351418495,
+              "largestFlashBlob": 1,
+              "largestFlashBox": [
+                21,
+                89,
+                1,
+                1
+              ],
+              "motion": 1.0362939834594727,
+              "flag": false
+            },
+            {
+              "movieFrame": 900,
+              "validFraction": 0.9146682098765432,
+              "flashFraction": 8.435899815253794e-05,
+              "rawEdgeResidualFraction": 0.03008241874119503,
+              "signedMean": -0.003870672080665827,
+              "largestFlashBlob": 0,
+              "largestFlashBox": null,
+              "motion": 1.6885476112365723,
+              "flag": false
+            },
+            {
+              "movieFrame": 901,
+              "validFraction": 0.9073070987654321,
+              "flashFraction": 9.35477561295041e-05,
+              "rawEdgeResidualFraction": 0.027469022936208936,
+              "signedMean": 0.04675261676311493,
+              "largestFlashBlob": 2,
+              "largestFlashBox": [
+                176,
+                133,
+                1,
+                2
+              ],
+              "motion": 2.1298398971557617,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            942.0061645507812,
+            956.104736328125,
+            958.1708374023438,
+            952.6356201171875,
+            953.8295288085938,
+            960.5784912109375,
+            948.1175537109375,
+            947.4876708984375,
+            957.7944946289062
+          ],
+          "sharpnessRatioAcrossJoin": 1.0012532690004383,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 1080,
+          "seconds": 36.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 1079,
+              "validFraction": 0.9332793209876543,
+              "flashFraction": 0.0008598381189387613,
+              "rawEdgeResidualFraction": 0.05088753482757766,
+              "signedMean": -0.010976715013384819,
+              "largestFlashBlob": 1,
+              "largestFlashBox": [
+                36,
+                177,
+                1,
+                1
+              ],
+              "motion": 0.49015140533447266,
+              "flag": false
+            },
+            {
+              "movieFrame": 1080,
+              "validFraction": 0.9315046296296297,
+              "flashFraction": 0.00090289340059475,
+              "rawEdgeResidualFraction": 0.05263288685668845,
+              "signedMean": -0.07829217612743378,
+              "largestFlashBlob": 2,
+              "largestFlashBox": [
+                3,
+                159,
+                1,
+                2
+              ],
+              "motion": 0.5499879717826843,
+              "flag": false
+            },
+            {
+              "movieFrame": 1081,
+              "validFraction": 0.9337345679012345,
+              "flashFraction": 0.0007850461111294747,
+              "rawEdgeResidualFraction": 0.05559779195451691,
+              "signedMean": 0.04188289865851402,
+              "largestFlashBlob": 2,
+              "largestFlashBox": [
+                81,
+                114,
+                2,
+                1
+              ],
+              "motion": 0.6109418272972107,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            870.5438232421875,
+            868.0557861328125,
+            869.7015991210938,
+            872.13427734375,
+            873.96533203125,
+            874.6243286132812,
+            871.0171508789062,
+            865.4965209960938,
+            864.1137084960938
+          ],
+          "sharpnessRatioAcrossJoin": 1.0020995100583328,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 1260,
+          "seconds": 42.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 1259,
+              "validFraction": 0.9742746913580247,
+              "flashFraction": 2.37593651497632e-05,
+              "rawEdgeResidualFraction": 0.0016552357721001695,
+              "signedMean": 0.007366723380982876,
+              "largestFlashBlob": 1,
+              "largestFlashBox": [
+                86,
+                158,
+                1,
+                1
+              ],
+              "motion": 0.0005837329081259668,
+              "flag": false
+            },
+            {
+              "movieFrame": 1260,
+              "validFraction": 0.9744058641975308,
+              "flashFraction": 4.7512333409880984e-05,
+              "rawEdgeResidualFraction": 0.0016075006137009733,
+              "signedMean": -0.014266897924244404,
+              "largestFlashBlob": 2,
+              "largestFlashBox": [
+                86,
+                157,
+                2,
+                2
+              ],
+              "motion": 0.008484892547130585,
+              "flag": false
+            },
+            {
+              "movieFrame": 1261,
+              "validFraction": 0.975625,
+              "flashFraction": 7.908827041861422e-06,
+              "rawEdgeResidualFraction": 0.00144731534866064,
+              "signedMean": 0.00653928192332387,
+              "largestFlashBlob": 0,
+              "largestFlashBox": null,
+              "motion": 0.0023662103340029716,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            685.542724609375,
+            686.7613525390625,
+            687.8421020507812,
+            688.7800903320312,
+            688.1464233398438,
+            687.4751586914062,
+            687.1776123046875,
+            686.8441162109375,
+            686.5100708007812
+          ],
+          "sharpnessRatioAcrossJoin": 0.9990800155215258,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 1440,
+          "seconds": 48.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 1439,
+              "validFraction": 0.9594521604938272,
+              "flashFraction": 0.0002653906469902288,
+              "rawEdgeResidualFraction": 0.016196871607221844,
+              "signedMean": 0.025516372174024582,
+              "largestFlashBlob": 0,
+              "largestFlashBox": null,
+              "motion": 1.1435649394989014,
+              "flag": false
+            },
+            {
+              "movieFrame": 1440,
+              "validFraction": 0.9544444444444444,
+              "flashFraction": 0.000468891475876342,
+              "rawEdgeResidualFraction": 0.016281852283016426,
+              "signedMean": -0.06790976971387863,
+              "largestFlashBlob": 5,
+              "largestFlashBox": [
+                157,
+                148,
+                1,
+                5
+              ],
+              "motion": 1.2014217376708984,
+              "flag": false
+            },
+            {
+              "movieFrame": 1441,
+              "validFraction": 0.9460185185185185,
+              "flashFraction": 0.0004975367850967342,
+              "rawEdgeResidualFraction": 0.01563570519722032,
+              "signedMean": 0.03301822766661644,
+              "largestFlashBlob": 15,
+              "largestFlashBox": [
+                158,
+                133,
+                1,
+                15
+              ],
+              "motion": 1.248048186302185,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            322.6025695800781,
+            321.6164855957031,
+            318.7063903808594,
+            317.815673828125,
+            317.1967468261719,
+            319.2843933105469,
+            316.4581298828125,
+            315.8702697753906,
+            317.2707214355469
+          ],
+          "sharpnessRatioAcrossJoin": 0.9980525598549056,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 1620,
+          "seconds": 54.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 1619,
+              "validFraction": 0.971820987654321,
+              "flashFraction": 9.527741607647601e-05,
+              "rawEdgeResidualFraction": 0.003295010639311462,
+              "signedMean": -0.005261430516839027,
+              "largestFlashBlob": 0,
+              "largestFlashBox": null,
+              "motion": 0.06283771991729736,
+              "flag": false
+            },
+            {
+              "movieFrame": 1620,
+              "validFraction": 0.9712114197530864,
+              "flashFraction": 0.0001350610555418729,
+              "rawEdgeResidualFraction": 0.004417290993016549,
+              "signedMean": -0.10800117254257202,
+              "largestFlashBlob": 2,
+              "largestFlashBox": [
+                136,
+                244,
+                2,
+                1
+              ],
+              "motion": 0.0667552798986435,
+              "flag": false
+            },
+            {
+              "movieFrame": 1621,
+              "validFraction": 0.9709645061728395,
+              "flashFraction": 0.00015893576611012659,
+              "rawEdgeResidualFraction": 0.00487138123127538,
+              "signedMean": 0.08008243143558502,
+              "largestFlashBlob": 1,
+              "largestFlashBox": [
+                109,
+                209,
+                1,
+                1
+              ],
+              "motion": 0.06459958851337433,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            346.7769470214844,
+            346.7947998046875,
+            346.118408203125,
+            345.2937316894531,
+            346.2361755371094,
+            344.09393310546875,
+            343.42938232421875,
+            342.0067138671875,
+            342.8071594238281
+          ],
+          "sharpnessRatioAcrossJoin": 1.002729397498892,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 1800,
+          "seconds": 60.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 1799,
+              "validFraction": 0.9683256172839506,
+              "flashFraction": 0.00026295868361289295,
+              "rawEdgeResidualFraction": 0.008637794334435634,
+              "signedMean": -0.006936531513929367,
+              "largestFlashBlob": 1,
+              "largestFlashBox": [
+                80,
+                194,
+                1,
+                1
+              ],
+              "motion": 0.06606221199035645,
+              "flag": false
+            },
+            {
+              "movieFrame": 1800,
+              "validFraction": 0.9676234567901234,
+              "flashFraction": 0.0003987113648687442,
+              "rawEdgeResidualFraction": 0.009170361391981118,
+              "signedMean": -0.08006256818771362,
+              "largestFlashBlob": 1,
+              "largestFlashBox": [
+                158,
+                193,
+                1,
+                1
+              ],
+              "motion": 0.06746523827314377,
+              "flag": false
+            },
+            {
+              "movieFrame": 1801,
+              "validFraction": 0.9682947530864198,
+              "flashFraction": 0.0002868731622188045,
+              "rawEdgeResidualFraction": 0.00871775665187145,
+              "signedMean": 0.07035564631223679,
+              "largestFlashBlob": 1,
+              "largestFlashBox": [
+                148,
+                193,
+                1,
+                1
+              ],
+              "motion": 0.06844701617956161,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            331.54840087890625,
+            328.53851318359375,
+            330.3000793457031,
+            333.1083068847656,
+            335.2875061035156,
+            336.5295715332031,
+            337.5558166503906,
+            338.8923645019531,
+            339.70843505859375
+          ],
+          "sharpnessRatioAcrossJoin": 1.0065420140348043,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 1980,
+          "seconds": 66.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 1979,
+              "validFraction": 0.9351929012345679,
+              "flashFraction": 0.0024917286161005273,
+              "rawEdgeResidualFraction": 0.027524525375203175,
+              "signedMean": -0.009266975335776806,
+              "largestFlashBlob": 4,
+              "largestFlashBox": [
+                48,
+                376,
+                2,
+                3
+              ],
+              "motion": 2.6279454231262207,
+              "flag": false
+            },
+            {
+              "movieFrame": 1980,
+              "validFraction": 0.9378780864197531,
+              "flashFraction": 0.002640910250187167,
+              "rawEdgeResidualFraction": 0.0266805979481526,
+              "signedMean": -0.06936845928430557,
+              "largestFlashBlob": 4,
+              "largestFlashBox": [
+                217,
+                362,
+                4,
+                4
+              ],
+              "motion": 2.655719041824341,
+              "flag": false
+            },
+            {
+              "movieFrame": 1981,
+              "validFraction": 0.935733024691358,
+              "flashFraction": 0.0026387182426136505,
+              "rawEdgeResidualFraction": 0.025834700794089272,
+              "signedMean": 0.041815437376499176,
+              "largestFlashBlob": 4,
+              "largestFlashBox": [
+                47,
+                381,
+                2,
+                3
+              ],
+              "motion": 2.7010674476623535,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            854.4339599609375,
+            850.069091796875,
+            844.4652099609375,
+            834.5098266601562,
+            822.8177490234375,
+            815.1924438476562,
+            810.6567993164062,
+            808.029541015625,
+            808.3896484375
+          ],
+          "sharpnessRatioAcrossJoin": 0.9859892870482876,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 2160,
+          "seconds": 72.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 2159,
+              "validFraction": 0.9105324074074074,
+              "flashFraction": 0.0046523452396084915,
+              "rawEdgeResidualFraction": 0.009787720859285623,
+              "signedMean": -0.1138157993555069,
+              "largestFlashBlob": 38,
+              "largestFlashBox": [
+                77,
+                410,
+                38,
+                16
+              ],
+              "motion": 0.18354834616184235,
+              "flag": false
+            },
+            {
+              "movieFrame": 2160,
+              "validFraction": 0.9070601851851852,
+              "flashFraction": 0.004653141082897367,
+              "rawEdgeResidualFraction": 0.009433882012674918,
+              "signedMean": -0.175638347864151,
+              "largestFlashBlob": 43,
+              "largestFlashBox": [
+                3,
+                446,
+                40,
+                17
+              ],
+              "motion": 0.18200857937335968,
+              "flag": false
+            },
+            {
+              "movieFrame": 2161,
+              "validFraction": 0.9098379629629629,
+              "flashFraction": 0.0046558961964126705,
+              "rawEdgeResidualFraction": 0.009718865284314973,
+              "signedMean": -0.07264131307601929,
+              "largestFlashBlob": 44,
+              "largestFlashBox": [
+                80,
+                419,
+                39,
+                17
+              ],
+              "motion": 0.16799774765968323,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            686.9292602539062,
+            688.3739013671875,
+            686.8389892578125,
+            687.4203491210938,
+            690.4381103515625,
+            691.7343139648438,
+            692.7803955078125,
+            689.3489990234375,
+            687.985107421875
+          ],
+          "sharpnessRatioAcrossJoin": 1.004389979485372,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 2340,
+          "seconds": 78.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 2339,
+              "validFraction": 0.928341049382716,
+              "flashFraction": 0.00190336871327288,
+              "rawEdgeResidualFraction": 0.024544313582073426,
+              "signedMean": 0.006276683881878853,
+              "largestFlashBlob": 3,
+              "largestFlashBox": [
+                28,
+                28,
+                1,
+                3
+              ],
+              "motion": 0.7544580698013306,
+              "flag": false
+            },
+            {
+              "movieFrame": 2340,
+              "validFraction": 0.9343055555555555,
+              "flashFraction": 0.001957286556662207,
+              "rawEdgeResidualFraction": 0.02624580876401896,
+              "signedMean": -0.05612126737833023,
+              "largestFlashBlob": 3,
+              "largestFlashBox": [
+                3,
+                474,
+                3,
+                1
+              ],
+              "motion": 0.729658305644989,
+              "flag": false
+            },
+            {
+              "movieFrame": 2341,
+              "validFraction": 0.9337422839506173,
+              "flashFraction": 0.002008048722038128,
+              "rawEdgeResidualFraction": 0.025633609612190425,
+              "signedMean": 0.06275634467601776,
+              "largestFlashBlob": 3,
+              "largestFlashBox": [
+                32,
+                28,
+                1,
+                3
+              ],
+              "motion": 0.7108569741249084,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            762.0529174804688,
+            751.1466674804688,
+            736.0480346679688,
+            733.721435546875,
+            735.3213500976562,
+            736.4924926757812,
+            738.270751953125,
+            741.8862915039062,
+            742.1378173828125
+          ],
+          "sharpnessRatioAcrossJoin": 1.0021805476482895,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 2520,
+          "seconds": 84.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 2519,
+              "validFraction": 0.9723148148148149,
+              "flashFraction": 0.0,
+              "rawEdgeResidualFraction": 3.967876075294416e-05,
+              "signedMean": 0.011587521061301231,
+              "largestFlashBlob": 0,
+              "largestFlashBox": null,
+              "motion": 0.0594707652926445,
+              "flag": false
+            },
+            {
+              "movieFrame": 2520,
+              "validFraction": 0.9723456790123457,
+              "flashFraction": 0.0,
+              "rawEdgeResidualFraction": 4.761300152361605e-05,
+              "signedMean": -0.05642537400126457,
+              "largestFlashBlob": 0,
+              "largestFlashBox": null,
+              "motion": 0.06604378670454025,
+              "flag": false
+            },
+            {
+              "movieFrame": 2521,
+              "validFraction": 0.9726774691358024,
+              "flashFraction": 0.0,
+              "rawEdgeResidualFraction": 6.346234699624779e-05,
+              "signedMean": 0.03756574168801308,
+              "largestFlashBlob": 0,
+              "largestFlashBox": null,
+              "motion": 0.0576290637254715,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            423.40765380859375,
+            422.6410827636719,
+            421.6182556152344,
+            420.9681701660156,
+            420.74737548828125,
+            418.64581298828125,
+            417.91229248046875,
+            417.7142333984375,
+            418.0647277832031
+          ],
+          "sharpnessRatioAcrossJoin": 0.9994755074293449,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        }
+      ]
+    },
+    {
+      "quality": "1080",
+      "joins": [
+        {
+          "boundaryFrame": 180,
+          "seconds": 6.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 179,
+              "validFraction": 0.925570987654321,
+              "flashFraction": 0.001000383480334128,
+              "rawEdgeResidualFraction": 0.004159927972389416,
+              "signedMean": -0.012376966886222363,
+              "largestFlashBlob": 2,
+              "largestFlashBox": [
+                252,
+                176,
+                2,
+                1
+              ],
+              "motion": 1.2084012031555176,
+              "flag": false
+            },
+            {
+              "movieFrame": 180,
+              "validFraction": 0.9323996913580247,
+              "flashFraction": 0.0009351285594882447,
+              "rawEdgeResidualFraction": 0.004386001208219201,
+              "signedMean": -0.024779528379440308,
+              "largestFlashBlob": 3,
+              "largestFlashBox": [
+                64,
+                131,
+                3,
+                1
+              ],
+              "motion": 1.2155184745788574,
+              "flag": false
+            },
+            {
+              "movieFrame": 181,
+              "validFraction": 0.9373919753086419,
+              "flashFraction": 0.0008972227252522924,
+              "rawEdgeResidualFraction": 0.004148626179148214,
+              "signedMean": 0.001437751343473792,
+              "largestFlashBlob": 3,
+              "largestFlashBox": [
+                62,
+                131,
+                3,
+                1
+              ],
+              "motion": 1.204869031906128,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            219.00735473632812,
+            220.66928100585938,
+            215.4988555908203,
+            217.14564514160156,
+            217.2010498046875,
+            212.2377166748047,
+            212.85084533691406,
+            210.6792755126953,
+            210.2974853515625
+          ],
+          "sharpnessRatioAcrossJoin": 1.000255149777698,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 360,
+          "seconds": 12.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 359,
+              "validFraction": 0.9194521604938272,
+              "flashFraction": 4.196003726051309e-05,
+              "rawEdgeResidualFraction": 0.004464547964518593,
+              "signedMean": -0.0013105518883094192,
+              "largestFlashBlob": 0,
+              "largestFlashBox": null,
+              "motion": 0.35596171021461487,
+              "flag": false
+            },
+            {
+              "movieFrame": 360,
+              "validFraction": 0.9205324074074074,
+              "flashFraction": 5.867511588335387e-05,
+              "rawEdgeResidualFraction": 0.005188556675970864,
+              "signedMean": -0.006507349666208029,
+              "largestFlashBlob": 1,
+              "largestFlashBox": [
+                110,
+                170,
+                1,
+                1
+              ],
+              "motion": 0.3703742027282715,
+              "flag": false
+            },
+            {
+              "movieFrame": 361,
+              "validFraction": 0.9454089506172839,
+              "flashFraction": 5.7131197714752094e-05,
+              "rawEdgeResidualFraction": 0.00834931646602734,
+              "signedMean": 0.0044072638265788555,
+              "largestFlashBlob": 1,
+              "largestFlashBox": [
+                139,
+                157,
+                1,
+                1
+              ],
+              "motion": 0.406765341758728,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            201.3028106689453,
+            206.55172729492188,
+            210.79849243164062,
+            206.597900390625,
+            214.63706970214844,
+            226.3545684814453,
+            227.64871215820312,
+            231.72389221191406,
+            236.49745178222656
+          ],
+          "sharpnessRatioAcrossJoin": 1.0389121539779609,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 540,
+          "seconds": 18.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 539,
+              "validFraction": 0.946766975308642,
+              "flashFraction": 6.51991426312744e-05,
+              "rawEdgeResidualFraction": 0.00524038108898868,
+              "signedMean": 0.02783052623271942,
+              "largestFlashBlob": 0,
+              "largestFlashBox": null,
+              "motion": 0.20904523134231567,
+              "flag": false
+            },
+            {
+              "movieFrame": 540,
+              "validFraction": 0.9467283950617283,
+              "flashFraction": 9.780269935450219e-05,
+              "rawEdgeResidualFraction": 0.005354697789658995,
+              "signedMean": -0.07043967396020889,
+              "largestFlashBlob": 0,
+              "largestFlashBox": null,
+              "motion": 0.1822843700647354,
+              "flag": false
+            },
+            {
+              "movieFrame": 541,
+              "validFraction": 0.9535648148148148,
+              "flashFraction": 4.8550759819391176e-05,
+              "rawEdgeResidualFraction": 0.003447103947176773,
+              "signedMean": 0.04401935636997223,
+              "largestFlashBlob": 0,
+              "largestFlashBox": null,
+              "motion": 0.17214904725551605,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            611.6394653320312,
+            610.0484008789062,
+            611.4779663085938,
+            615.3062133789062,
+            615.8282470703125,
+            614.36181640625,
+            613.87109375,
+            614.294189453125,
+            617.5819091796875
+          ],
+          "sharpnessRatioAcrossJoin": 1.000848412839096,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 720,
+          "seconds": 24.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 719,
+              "validFraction": 0.9599845679012345,
+              "flashFraction": 8.841448711559792e-05,
+              "rawEdgeResidualFraction": 0.0004661854775186072,
+              "signedMean": -0.005634414032101631,
+              "largestFlashBlob": 0,
+              "largestFlashBox": null,
+              "motion": 0.2232733517885208,
+              "flag": false
+            },
+            {
+              "movieFrame": 720,
+              "validFraction": 0.9586342592592593,
+              "flashFraction": 0.00024147006978485016,
+              "rawEdgeResidualFraction": 0.0007002632023760655,
+              "signedMean": -0.0641760379076004,
+              "largestFlashBlob": 4,
+              "largestFlashBox": [
+                29,
+                138,
+                1,
+                4
+              ],
+              "motion": 0.22341091930866241,
+              "flag": false
+            },
+            {
+              "movieFrame": 721,
+              "validFraction": 0.9597067901234568,
+              "flashFraction": 0.0006834006013925292,
+              "rawEdgeResidualFraction": 0.0010854009551528405,
+              "signedMean": 0.041884418576955795,
+              "largestFlashBlob": 9,
+              "largestFlashBox": [
+                32,
+                163,
+                1,
+                9
+              ],
+              "motion": 0.17827853560447693,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            71.84923553466797,
+            72.32322692871094,
+            71.37848663330078,
+            71.87104797363281,
+            71.97586059570312,
+            71.52599334716797,
+            72.01522827148438,
+            72.04869079589844,
+            72.52560424804688
+          ],
+          "sharpnessRatioAcrossJoin": 1.001458342754495,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 900,
+          "seconds": 30.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 899,
+              "validFraction": 0.9319753086419753,
+              "flashFraction": 0.00015730560339117765,
+              "rawEdgeResidualFraction": 0.038597827526824745,
+              "signedMean": -0.010373890399932861,
+              "largestFlashBlob": 1,
+              "largestFlashBox": [
+                71,
+                102,
+                1,
+                1
+              ],
+              "motion": 1.0221084356307983,
+              "flag": false
+            },
+            {
+              "movieFrame": 900,
+              "validFraction": 0.9199845679012346,
+              "flashFraction": 8.387150884844419e-05,
+              "rawEdgeResidualFraction": 0.025438228633733122,
+              "signedMean": -0.014467835426330566,
+              "largestFlashBlob": 1,
+              "largestFlashBox": [
+                69,
+                98,
+                1,
+                1
+              ],
+              "motion": 1.6839637756347656,
+              "flag": false
+            },
+            {
+              "movieFrame": 901,
+              "validFraction": 0.9094444444444445,
+              "flashFraction": 9.332790334622955e-05,
+              "rawEdgeResidualFraction": 0.019539469218760607,
+              "signedMean": 0.04822507128119469,
+              "largestFlashBlob": 3,
+              "largestFlashBox": [
+                176,
+                132,
+                1,
+                3
+              ],
+              "motion": 2.1309657096862793,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            691.732666015625,
+            696.71728515625,
+            701.7748413085938,
+            701.414794921875,
+            713.5001220703125,
+            720.6785888671875,
+            712.27734375,
+            711.2352905273438,
+            714.185791015625
+          ],
+          "sharpnessRatioAcrossJoin": 1.0172299290461695,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 1080,
+          "seconds": 36.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 1079,
+              "validFraction": 0.9326774691358025,
+              "flashFraction": 0.0005542916235780765,
+              "rawEdgeResidualFraction": 0.04685005170630817,
+              "signedMean": -0.019127197563648224,
+              "largestFlashBlob": 1,
+              "largestFlashBox": [
+                247,
+                138,
+                1,
+                1
+              ],
+              "motion": 0.49058905243873596,
+              "flag": false
+            },
+            {
+              "movieFrame": 1080,
+              "validFraction": 0.9325617283950617,
+              "flashFraction": 0.0007860334271057422,
+              "rawEdgeResidualFraction": 0.05070329306635777,
+              "signedMean": -0.07815378904342651,
+              "largestFlashBlob": 1,
+              "largestFlashBox": [
+                47,
+                81,
+                1,
+                1
+              ],
+              "motion": 0.5501943230628967,
+              "flag": false
+            },
+            {
+              "movieFrame": 1081,
+              "validFraction": 0.9326234567901235,
+              "flashFraction": 0.0005956911672237482,
+              "rawEdgeResidualFraction": 0.051510738987986894,
+              "signedMean": 0.04665420204401016,
+              "largestFlashBlob": 1,
+              "largestFlashBox": [
+                139,
+                146,
+                1,
+                1
+              ],
+              "motion": 0.6142509579658508,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            821.3277587890625,
+            820.5196533203125,
+            821.4039306640625,
+            824.3399047851562,
+            825.045654296875,
+            824.6885375976562,
+            820.8864135742188,
+            816.5070190429688,
+            818.0914306640625
+          ],
+          "sharpnessRatioAcrossJoin": 1.000856138963578,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 1260,
+          "seconds": 42.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 1259,
+              "validFraction": 0.9747376543209877,
+              "flashFraction": 2.374808036350395e-05,
+              "rawEdgeResidualFraction": 0.0016465335718696072,
+              "signedMean": 0.009747267700731754,
+              "largestFlashBlob": 2,
+              "largestFlashBox": [
+                86,
+                158,
+                2,
+                1
+              ],
+              "motion": 0.00022183157852850854,
+              "flag": false
+            },
+            {
+              "movieFrame": 1260,
+              "validFraction": 0.97375,
+              "flashFraction": 6.339244678996498e-05,
+              "rawEdgeResidualFraction": 0.0016085833372953614,
+              "signedMean": -0.019548645243048668,
+              "largestFlashBlob": 2,
+              "largestFlashBox": [
+                86,
+                157,
+                2,
+                2
+              ],
+              "motion": 0.012766504660248756,
+              "flag": false
+            },
+            {
+              "movieFrame": 1261,
+              "validFraction": 0.9749614197530864,
+              "flashFraction": 7.914209963990344e-06,
+              "rawEdgeResidualFraction": 0.0014087293735902814,
+              "signedMean": 0.008602745831012726,
+              "largestFlashBlob": 1,
+              "largestFlashBox": [
+                87,
+                157,
+                1,
+                1
+              ],
+              "motion": 0.0026895119808614254,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            659.207763671875,
+            660.988525390625,
+            661.5008544921875,
+            662.2147216796875,
+            660.454345703125,
+            660.1053466796875,
+            659.812255859375,
+            659.6473388671875,
+            659.6812133789062
+          ],
+          "sharpnessRatioAcrossJoin": 0.9973416840204076,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 1440,
+          "seconds": 48.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 1439,
+              "validFraction": 0.9597376543209877,
+              "flashFraction": 0.00033766943769998874,
+              "rawEdgeResidualFraction": 0.015733787847116144,
+              "signedMean": 0.032205890864133835,
+              "largestFlashBlob": 0,
+              "largestFlashBox": null,
+              "motion": 1.1488573551177979,
+              "flag": false
+            },
+            {
+              "movieFrame": 1440,
+              "validFraction": 0.9544058641975308,
+              "flashFraction": 0.00044465644226338215,
+              "rawEdgeResidualFraction": 0.015934869958202296,
+              "signedMean": -0.08043565601110458,
+              "largestFlashBlob": 3,
+              "largestFlashBox": [
+                157,
+                141,
+                1,
+                3
+              ],
+              "motion": 1.2117384672164917,
+              "flag": false
+            },
+            {
+              "movieFrame": 1441,
+              "validFraction": 0.9460725308641975,
+              "flashFraction": 0.0005138201303308839,
+              "rawEdgeResidualFraction": 0.015063901281287977,
+              "signedMean": 0.0402519628405571,
+              "largestFlashBlob": 17,
+              "largestFlashBox": [
+                158,
+                133,
+                1,
+                17
+              ],
+              "motion": 1.251810908317566,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            319.9241027832031,
+            321.0831298828125,
+            317.07647705078125,
+            316.5287780761719,
+            314.8349609375,
+            316.8411560058594,
+            315.4008483886719,
+            312.9165344238281,
+            315.756591796875
+          ],
+          "sharpnessRatioAcrossJoin": 0.994648773647165,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 1620,
+          "seconds": 54.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 1619,
+              "validFraction": 0.9719907407407408,
+              "flashFraction": 7.938398031277289e-05,
+              "rawEdgeResidualFraction": 0.003048344844010479,
+              "signedMean": 0.02900690585374832,
+              "largestFlashBlob": 0,
+              "largestFlashBox": null,
+              "motion": 0.06140542030334473,
+              "flag": false
+            },
+            {
+              "movieFrame": 1620,
+              "validFraction": 0.9717515432098766,
+              "flashFraction": 0.0001032245769777432,
+              "rawEdgeResidualFraction": 0.004414835753817324,
+              "signedMean": -0.15625950694084167,
+              "largestFlashBlob": 1,
+              "largestFlashBox": [
+                105,
+                142,
+                1,
+                1
+              ],
+              "motion": 0.0753428041934967,
+              "flag": false
+            },
+            {
+              "movieFrame": 1621,
+              "validFraction": 0.9707561728395062,
+              "flashFraction": 0.00012717590016691837,
+              "rawEdgeResidualFraction": 0.0046657658373738175,
+              "signedMean": 0.09896404296159744,
+              "largestFlashBlob": 1,
+              "largestFlashBox": [
+                109,
+                209,
+                1,
+                1
+              ],
+              "motion": 0.06457769870758057,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            343.3734130859375,
+            343.3828430175781,
+            341.64166259765625,
+            341.42218017578125,
+            344.71209716796875,
+            341.626708984375,
+            340.87030029296875,
+            338.69696044921875,
+            341.2669372558594
+          ],
+          "sharpnessRatioAcrossJoin": 1.009635920520728,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 1800,
+          "seconds": 60.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 1799,
+              "validFraction": 0.968912037037037,
+              "flashFraction": 0.00023890866521728742,
+              "rawEdgeResidualFraction": 0.008600711947822347,
+              "signedMean": 0.03668442368507385,
+              "largestFlashBlob": 1,
+              "largestFlashBox": [
+                80,
+                194,
+                1,
+                1
+              ],
+              "motion": 0.06707239151000977,
+              "flag": false
+            },
+            {
+              "movieFrame": 1800,
+              "validFraction": 0.9682330246913581,
+              "flashFraction": 0.00035064510730537207,
+              "rawEdgeResidualFraction": 0.009172557238829164,
+              "signedMean": -0.12868808209896088,
+              "largestFlashBlob": 1,
+              "largestFlashBox": [
+                146,
+                198,
+                1,
+                1
+              ],
+              "motion": 0.07669221609830856,
+              "flag": false
+            },
+            {
+              "movieFrame": 1801,
+              "validFraction": 0.9685108024691358,
+              "flashFraction": 0.00030274301101825224,
+              "rawEdgeResidualFraction": 0.008421035859112963,
+              "signedMean": 0.09101942181587219,
+              "largestFlashBlob": 1,
+              "largestFlashBox": [
+                148,
+                193,
+                1,
+                1
+              ],
+              "motion": 0.07108444720506668,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            329.64593505859375,
+            325.8218688964844,
+            326.5317687988281,
+            330.45074462890625,
+            334.38787841796875,
+            332.931640625,
+            335.2079772949219,
+            336.62017822265625,
+            338.2953186035156
+          ],
+          "sharpnessRatioAcrossJoin": 1.011914434611076,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 1980,
+          "seconds": 66.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 1979,
+              "validFraction": 0.9350308641975309,
+              "flashFraction": 0.0024921604225119657,
+              "rawEdgeResidualFraction": 0.026357484733454364,
+              "signedMean": -0.019140947610139847,
+              "largestFlashBlob": 4,
+              "largestFlashBox": [
+                48,
+                376,
+                2,
+                3
+              ],
+              "motion": 2.640857696533203,
+              "flag": false
+            },
+            {
+              "movieFrame": 1980,
+              "validFraction": 0.937962962962963,
+              "flashFraction": 0.0025913129318854886,
+              "rawEdgeResidualFraction": 0.027179993418887792,
+              "signedMean": -0.0777147114276886,
+              "largestFlashBlob": 4,
+              "largestFlashBox": [
+                217,
+                362,
+                4,
+                4
+              ],
+              "motion": 2.650843620300293,
+              "flag": false
+            },
+            {
+              "movieFrame": 1981,
+              "validFraction": 0.935679012345679,
+              "flashFraction": 0.0025399129172714078,
+              "rawEdgeResidualFraction": 0.025283678585565378,
+              "signedMean": -0.022207744419574738,
+              "largestFlashBlob": 3,
+              "largestFlashBox": [
+                70,
+                279,
+                2,
+                2
+              ],
+              "motion": 2.697866201400757,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            852.6759643554688,
+            845.7264404296875,
+            839.2339477539062,
+            830.072509765625,
+            821.8932495117188,
+            816.1796264648438,
+            806.3442993164062,
+            809.8556518554688,
+            804.2879028320312
+          ],
+          "sharpnessRatioAcrossJoin": 0.9901463304016468,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 2160,
+          "seconds": 72.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 2159,
+              "validFraction": 0.9095293209876543,
+              "flashFraction": 0.004589607635206787,
+              "rawEdgeResidualFraction": 0.009654294803817604,
+              "signedMean": -0.11226581782102585,
+              "largestFlashBlob": 41,
+              "largestFlashBox": [
+                3,
+                441,
+                38,
+                16
+              ],
+              "motion": 0.18276190757751465,
+              "flag": false
+            },
+            {
+              "movieFrame": 2160,
+              "validFraction": 0.9083333333333333,
+              "flashFraction": 0.004825008494733265,
+              "rawEdgeResidualFraction": 0.009921848453958545,
+              "signedMean": -0.1956818401813507,
+              "largestFlashBlob": 38,
+              "largestFlashBox": [
+                3,
+                448,
+                35,
+                15
+              ],
+              "motion": 0.1827193796634674,
+              "flag": false
+            },
+            {
+              "movieFrame": 2161,
+              "validFraction": 0.9103395061728395,
+              "flashFraction": 0.004517714866926598,
+              "rawEdgeResidualFraction": 0.009187997965756908,
+              "signedMean": -0.040163587778806686,
+              "largestFlashBlob": 32,
+              "largestFlashBox": [
+                84,
+                421,
+                31,
+                14
+              ],
+              "motion": 0.170376718044281,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            684.5808715820312,
+            686.8737182617188,
+            684.4425659179688,
+            685.6799926757812,
+            693.2332153320312,
+            693.9119262695312,
+            694.8220825195312,
+            692.1823120117188,
+            690.706787109375
+          ],
+          "sharpnessRatioAcrossJoin": 1.0110156672747217,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 2340,
+          "seconds": 78.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 2339,
+              "validFraction": 0.9317978395061728,
+              "flashFraction": 0.0020039582315482646,
+              "rawEdgeResidualFraction": 0.02442013563981749,
+              "signedMean": -0.017591219395399094,
+              "largestFlashBlob": 3,
+              "largestFlashBox": [
+                31,
+                27,
+                1,
+                3
+              ],
+              "motion": 0.7408792972564697,
+              "flag": false
+            },
+            {
+              "movieFrame": 2340,
+              "validFraction": 0.9338966049382716,
+              "flashFraction": 0.0019829302752141977,
+              "rawEdgeResidualFraction": 0.02676129650591161,
+              "signedMean": -0.09165819734334946,
+              "largestFlashBlob": 5,
+              "largestFlashBox": [
+                13,
+                475,
+                5,
+                1
+              ],
+              "motion": 0.7251763343811035,
+              "flag": false
+            },
+            {
+              "movieFrame": 2341,
+              "validFraction": 0.9338657407407407,
+              "flashFraction": 0.0019582083632848327,
+              "rawEdgeResidualFraction": 0.02491964735724496,
+              "signedMean": 0.114378921687603,
+              "largestFlashBlob": 2,
+              "largestFlashBox": [
+                21,
+                25,
+                1,
+                2
+              ],
+              "motion": 0.7095597982406616,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            755.9756469726562,
+            748.16015625,
+            732.2454833984375,
+            732.1368408203125,
+            734.3837890625,
+            735.1522216796875,
+            738.4649047851562,
+            739.2930908203125,
+            738.6647338867188
+          ],
+          "sharpnessRatioAcrossJoin": 1.0030690276966119,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        },
+        {
+          "boundaryFrame": 2520,
+          "seconds": 84.0,
+          "temporalMetrics": [
+            {
+              "movieFrame": 2519,
+              "validFraction": 0.9722762345679012,
+              "flashFraction": 0.0,
+              "rawEdgeResidualFraction": 3.174426817557755e-05,
+              "signedMean": 0.01821591891348362,
+              "largestFlashBlob": 0,
+              "largestFlashBox": null,
+              "motion": 0.06237846985459328,
+              "flag": false
+            },
+            {
+              "movieFrame": 2520,
+              "validFraction": 0.9715972222222222,
+              "flashFraction": 0.0,
+              "rawEdgeResidualFraction": 7.147451933385748e-05,
+              "signedMean": -0.08756422996520996,
+              "largestFlashBlob": 0,
+              "largestFlashBox": null,
+              "motion": 0.06489443778991699,
+              "flag": false
+            },
+            {
+              "movieFrame": 2521,
+              "validFraction": 0.9719907407407408,
+              "flashFraction": 0.0,
+              "rawEdgeResidualFraction": 5.556878621894102e-05,
+              "signedMean": 0.05656373128294945,
+              "largestFlashBlob": 0,
+              "largestFlashBox": null,
+              "motion": 0.05964471399784088,
+              "flag": false
+            }
+          ],
+          "sharpnessVariance": [
+            421.8667297363281,
+            421.69622802734375,
+            420.39739990234375,
+            421.73382568359375,
+            422.1044921875,
+            418.68994140625,
+            418.2793884277344,
+            417.674560546875,
+            419.27001953125
+          ],
+          "sharpnessRatioAcrossJoin": 1.0008789110129013,
+          "sharpnessCandidate": false,
+          "duplicateAcrossJoin": false
+        }
+      ]
+    }
+  ],
+  "hdDelivery": {
+    "samples": [
+      {
+        "frame": 0,
+        "chunk": 0,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "9ab1db73bf2568b657e70629d433502eedd0be8ef34614b8d9def085605e0499"
+      },
+      {
+        "frame": 89,
+        "chunk": 0,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "0ee2444aadf625cc7e9df17262f8774b6d412029c3261363e146c394f19ca8be"
+      },
+      {
+        "frame": 179,
+        "chunk": 0,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "40fb2508e0fdbb3e70402a66629187c95151b9131940e71d25c2bcbab71fc290"
+      },
+      {
+        "frame": 180,
+        "chunk": 1,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "def9fecf7d12b3e3cef3c4a6170183e1aee9920de9d408a69c55d5dd5d5cad49"
+      },
+      {
+        "frame": 269,
+        "chunk": 1,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "dfa91a52f33af54befb99a973dc909d6f097358b6f030b70cc23cb450e7630fc"
+      },
+      {
+        "frame": 359,
+        "chunk": 1,
+        "expectedSource": "approved-native-HD-interior",
+        "equalToExpectedSource": true,
+        "sha256": "4cc7146d9b226e3dba29c07790244acfb985fb401e88ae0b3fc342a624350472"
+      },
+      {
+        "frame": 900,
+        "chunk": 5,
+        "expectedSource": "approved-native-HD-interior",
+        "equalToExpectedSource": true,
+        "sha256": "ef33f82388af8a1d34188c347060817683cfa624bec1a2bcadf6d9b3e5b6bb62"
+      },
+      {
+        "frame": 989,
+        "chunk": 5,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "9b276f50706d7fb30b3ebea3e58223ad068ed8d9b69f9dee2b3f069996d92214"
+      },
+      {
+        "frame": 1079,
+        "chunk": 5,
+        "expectedSource": "approved-native-HD-interior",
+        "equalToExpectedSource": true,
+        "sha256": "f4387d4c3eaeabf46a9ecf235ac10ebcb4b4a6ad3fcf9cf6d0289b5e6fa61f89"
+      },
+      {
+        "frame": 1440,
+        "chunk": 8,
+        "expectedSource": "approved-native-HD-interior",
+        "equalToExpectedSource": true,
+        "sha256": "e0356fa574d2bb02b4e53969f5c7f26bfeeea27412f30a30972cbddb58940f3b"
+      },
+      {
+        "frame": 1529,
+        "chunk": 8,
+        "expectedSource": "approved-native-HD-interior",
+        "equalToExpectedSource": true,
+        "sha256": "7a25d453d08e3f2ceae4371e3f8e8a76a93c6b48eaf89f3ee04ab478fa552994"
+      },
+      {
+        "frame": 1619,
+        "chunk": 8,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "c0bc8bb852b73df192bd7f46449ee14e3344d642d700af363373b79d3bc2747e"
+      },
+      {
+        "frame": 1620,
+        "chunk": 9,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "8f24758459a4e5c0b176012d4a7d61f8caf9e897a58a93ada49948ed79f28110"
+      },
+      {
+        "frame": 1709,
+        "chunk": 9,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "b1997d6326c37f49ecb973be2ac6edeca76e5b05fa08279db948e52cdb16b7bf"
+      },
+      {
+        "frame": 1799,
+        "chunk": 9,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "9f75f9bb73aa2ba8b17cfd8db34ef125e4a215ce26952de2c6a5e7b3e0afa3a0"
+      },
+      {
+        "frame": 1800,
+        "chunk": 10,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "c0dd2c801ed08c951c245cc87b1e0286e45efa639f9e196804a5497783048f39"
+      },
+      {
+        "frame": 1889,
+        "chunk": 10,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "fdf31197360927e2e02eda45b6012dc0cd211a27bc22aac25d9ed1615149375a"
+      },
+      {
+        "frame": 1979,
+        "chunk": 10,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "9f71ee3fdafbd255d0a37f5cf12926e839933c726e2a4e744013e043371cbd15"
+      },
+      {
+        "frame": 1980,
+        "chunk": 11,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "ad4c1b95a45d70e3128b97457c5018bf2c5739a5dded371301139bb601b1eec1"
+      },
+      {
+        "frame": 2069,
+        "chunk": 11,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "0ccaa9073c7488b8f83e0ec5b3a72cfb17e7870a4b35e93642b4ff6716bde0bd"
+      },
+      {
+        "frame": 2159,
+        "chunk": 11,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "e0d3dc151a051cfcb18deb0c3062cfea2c3749718ae0f6770c39211660a6e223"
+      },
+      {
+        "frame": 2160,
+        "chunk": 12,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "fdcec95c778ca667453cd833f7236b7fdaa3b70ef6a43d5cc56aa7f0ff752837"
+      },
+      {
+        "frame": 2249,
+        "chunk": 12,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "5153b4ac585f02270077b58532be15ed3653125bfce36d221bf2deb1a82a3030"
+      },
+      {
+        "frame": 2339,
+        "chunk": 12,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "1ded97de4907403cb9fc1e11e8303ab496914893bf9c28d02427b8e83aea0909"
+      },
+      {
+        "frame": 2340,
+        "chunk": 13,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "37e7b5ac8facaea622f573f52e3ecd54661de722a6432f71339b1b749b90c402"
+      },
+      {
+        "frame": 2429,
+        "chunk": 13,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "418e74a53afd996dda67785f75abc5f3fa51605d66f11b378266a525d7e39922"
+      },
+      {
+        "frame": 2519,
+        "chunk": 13,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "0c11776dd67a0d97c0c08a1620aa08aa3ac30821e685f510fce687d8a42ba3a6"
+      },
+      {
+        "frame": 2520,
+        "chunk": 14,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "60330fce06abb1a587b4042bf0763f081d096f5bed42d12fcfb6db3f1d12a8f5"
+      },
+      {
+        "frame": 2542,
+        "chunk": 14,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "babe2691f0b2ad25b24be20b80b2e337cecf95101a2f0e6e561f2da9ee44890a"
+      },
+      {
+        "frame": 2564,
+        "chunk": 14,
+        "expectedSource": "lossless-UHD-Lanczos",
+        "equalToExpectedSource": true,
+        "sha256": "e9fdb731bedb6828be5296b5fece0f59d0aa3422ca9994fdbd9514b9a7614282"
+      }
+    ],
+    "retainedNativeFramesByteVerified": 270,
+    "passed": true,
+    "method": "30 first/middle/last lossless PNG comparisons across all ten changed chunks: exterior frames against a separate UHD Lanczos conversion; retained interiors against approved nativeHD PNGs. Every retained native frame is separately byte-verified. Five unchanged HD chunks retain previous bytes."
+  },
+  "hdConsistencyRepair": {
+    "detectedBoundaryFrame": 900,
+    "seconds": 30,
+    "beforeSharpnessRatio": 1.3533786170877429,
+    "afterSharpnessRatio": 1.0172299290461695,
+    "retainedNativeInteriorFrames": 270,
+    "masterDerivedExteriorFrames": 1395,
+    "reencodedHdChunks": [
+      1,
+      5,
+      8
+    ],
+    "additional3DRenders": 0,
+    "reason": "Retain the same native HD rendering method throughout unchanged continuous interior shots instead of switching from native to UHD-downsampled footage at a chunk boundary."
+  },
+  "covers": {
+    "selected": {
+      "option": "06",
+      "id": "HalleSchoolCoverYellowCollage",
+      "file": "public/school-covers/06-yellow-collage.png",
+      "sha256": "58b43d3521568eb665b29cd27ecfde3e7a5cc39d5a708bb3ea902622d9f503c6"
+    },
+    "outputs": [
+      {
+        "id": "HalleSchoolCoverFacade",
+        "file": "public/school-covers/01-facade.png",
+        "sha256": "c29fd881513946327385a3eb4523db9b1fbed04590e6d6d5c845637e1f9888e2"
+      },
+      {
+        "id": "HalleSchoolCoverMap",
+        "file": "public/school-covers/02-map.png",
+        "sha256": "17fce81f135cda687799dab83eca558d61d472f3a9557fded7301a54366ec4c7"
+      },
+      {
+        "id": "HalleSchoolCoverPortrait",
+        "file": "public/school-covers/03-portrait.png",
+        "sha256": "240e5c0000f863baa2b0cff3587de4910af2895ff89a611f44d5ba6334912222"
+      },
+      {
+        "id": "HalleSchoolCoverCollage",
+        "file": "public/school-covers/04-collage.png",
+        "sha256": "ca64928d31c204382fee8510de6995578fd3ffeee335f3b3e62ba05aaa9406c4"
+      },
+      {
+        "id": "HalleSchoolCoverRemix",
+        "file": "public/school-covers/05-remix.png",
+        "sha256": "0e46a9209cb50f6b2b2eab4115ae466b9339271314dee55e4db2ded79503d485"
+      },
+      {
+        "id": "HalleSchoolCoverYellowCollage",
+        "file": "public/school-covers/06-yellow-collage.png",
+        "sha256": "58b43d3521568eb665b29cd27ecfde3e7a5cc39d5a708bb3ea902622d9f503c6"
+      },
+      {
+        "id": "HalleSchoolCoverPhotoPrints",
+        "file": "public/school-covers/07-photo-prints.png",
+        "sha256": "40b365c50cd6bde1ecec1459715c81c0c437a4efbebc40f9c8d52ba1805a727b"
+      }
+    ],
+    "freshByteIdenticalReplays": 7,
+    "sameLayoutsCameraPosesAndLoweredSelectedFreeHand": true,
+    "refreshedFacadePlates": true,
+    "inputHashes": {
+      "src/Root.tsx": "78754bcec50ad1f0fabd443c52ce23828fdd23b4bf374585160c90afcd5b995c",
+      "package.json": "d76729d8df0eaa7a4d6b329370b4669dfcd886adbdb33790ab8f631be0372186",
+      "package-lock.json": "2edd2c6de52ae9efb84342164df4a92c82638fac4ca31e47e2a354ce4576969f",
+      "src/covers/SchoolCoverAssets.tsx": "f553e68712a6840d3b7fe8538b1b29693431f265844cb0445da97ee08be2da22",
+      "src/covers/SchoolCovers.tsx": "c54ab07b7a790bc695add86479b9b9d0237c12df2b434e035cb8d93718b7b070",
+      "src/covers/SchoolCoverHybrids.tsx": "1c29b19361f4673d44e585939f63829b07f5cbabe9e134d37ca82756ae327b96",
+      "src/neighborhood/northLandscapeLayout.ts": "06838ec7d5ac1da55f3bb06c35a94a377c3023dc592199daf91fd749b789aa7c",
+      "src/neighborhood/CampusGroundCoverage.tsx": "842d9b82f9e42be32a51878faba429554fa953ead877c28de0d85970db324efb",
+      "src/neighborhood/campusCoverageData.ts": "40340b33ef3dd3348d11afa29efd4d21c22ba3227155db7836292c6c849f0311",
+      "src/neighborhood/campusCoverageLayout.ts": "89695378d527474aa813c89e7c9b12786bf673a7738b32251b918bc05735d636",
+      "src/neighborhood/groundSurfaceGeometry.ts": "ffe8e71d779db871b12f79edec0f4e89bff54f8847fa9f1c4d2effed8267ef5c",
+      "scripts/prepare-school-cover-map.mjs": "328979eae0f85a09748f0286277d06790809a631615ae5f91b102d436da2723f",
+      "scripts/render-school-covers.mjs": "32ac79bc709ad01e242748bf62577d58f6185ba20a89e1573f252594b2241229",
+      "scripts/lib/file-hash.mjs": "b579ecac2167fcbca64d1d993c3e4b44527ff77b2136bd0d46965a0a0096cbf8",
+      "presets/school-covers.json": "614fe5cd5092cb69f72a12624c92d39f9ddc7e6220545d8d12f9c9adc3f2e12c",
+      "public/thumbnail-assets/AtkinsonHyperlegible-Bold.ttf": "5a3b0c8cc8ca545155150b4512a1fa248298df121c50d6557e651e61fbdab92f",
+      "public/thumbnail-assets/tibik.png": "e76daa4c63873832d1c87e053048ca3edee5b81d606617f9cf74ac1d3da646ff",
+      "public/thumbnail-assets/facade.png": "ad9995079ea87af3c88d50e33399aed2497e8ae2ba9ec2374ce8a141079c9673",
+      "public/thumbnail-assets/facade-collage.png": "4b52202e888b0ca6333ae87131d3a32c6e4038beb644772b574e24b3dabe80a3",
+      "public/thumbnail-assets/stage.png": "fc825ffd7f090585c5ae5b50394ab2af82b7e8973b142b80ff73a69ca71a31b1",
+      "public/thumbnail-assets/stage-selected.png": "272643f5890356efd1beb83a78de4efb81a4b9d6a28c3c42961d2c114ffca6d9",
+      "public/thumbnail-assets/campus-map.svg": "479b1694ac3d38032768f3588bd9af63906a2689f5c60c9c4cd6dad6115a1d16"
+    },
+    "reviewArtifacts": "renders/school-covers/comparison.png"
+  },
+  "previousDeliveryArchive": "renders/archive/pre-campus-coverage-2026-12-27/",
+  "limitations": [
+    "No claim of complete world coverage: distant context, source background through windows and old paving joints remain recorded.",
+    "The coverage proxy samples every fifth30fps frame at360x640; faint/subpixel or brief between-sample exposure can be missed.",
+    "Every refreshed decoded frame is temporally screened at270x480; all candidates require individual visual judgments, not an absolute perceptual no-flicker proof.",
+    "Eight native UHD stills are independently replayed, not every production frame. Ten original interior references are pixel-compared.",
+    "1395 changed HD exterior frames are downsampled from lossless UHD PNGs;270 unchanged nativeHD interior frames are restored inside mixed chunks, and five old nativeHD chunks retain previous bytes. They are not independent new HD3D renders."
+  ],
+  "references": [
+    "https://www.remotion.dev/docs/renderer/render-frames",
+    "https://threejs.org/docs/pages/BufferGeometry.html",
+    "https://developer.nvidia.com/blog/visualizing-depth-precision/"
+  ]
+}

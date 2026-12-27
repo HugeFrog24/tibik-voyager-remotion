@@ -3,17 +3,27 @@
 Both validated exports are **85.5 seconds**, 30 fps, with 2565 frames:
 
 - [Portrait UHD, 2160 × 3840](renders/school-movie-full-4k.mp4)
-- [Native 1080p, 1080 × 1920](renders/school-movie-full.mp4)
+- [1080p delivery, 1080 × 1920](renders/school-movie-full.mp4)
 
-The latest delivery also fills the exposed satellite-backed rectangle between
-the North entrance bike pad and the facade with existing terrain-following grass.
-Only chunks 0, 1 and 5 were refreshed at each resolution; the other twelve retain
-their validated bytes. Eight fresh native replay samples per resolution match
-the production PNGs exactly. The soundtrack is unchanged, with regular video
-timestamps and no new temporal-screen flags. All seven cover variants were also
-regenerated, retaining selected option 06. See the
-[verge fix and refresh evidence](reports/north-entrance-verge-2026-12-27.json).
-The previous deliveries are archived in `renders/archive/pre-north-verge-2026-12-27/`.
+The latest delivery repairs the confirmed setback, four inner-courtyard,
+perimeter and sports-approach coverage gaps with existing turf and paving.
+Chunks 0, 1, 5 and 8–14 were refreshed; the five interior-only chunks retain their
+validated bytes at both resolutions. Eight independent native UHD replays match
+production pixels exactly, and ten original interior references remain identical.
+HD exterior frames use the lossless UHD master, while 270 unchanged interior
+frames inside mixed chunks retain their original native HD captures to avoid a
+sharpness step inside the aquarium shot. No second 3D movie render was needed.
+
+All 2,565 timestamps and all refreshed decoded frames were screened. The motion,
+reflection/optical-capacity, chunk-join and soundtrack checks pass; flagged bird,
+thin-roof-edge and authored drum-puff changes were individually inspected.
+The decoded soundtrack is unchanged. All seven covers were regenerated, keeping
+selected option 06 and its separate lower-hand pose. See the
+[coverage and delivery evidence](reports/campus-coverage-fix-2026-12-27.json) and
+[reproduction instructions](CAMPUS_GROUND_COVERAGE.md).
+The preceding deliveries are archived in `renders/archive/pre-campus-coverage-2026-12-27/`.
+The earlier [bike-verge repair](reports/north-entrance-verge-2026-12-27.json) and
+its `pre-north-verge-2026-12-27/` archive remain as historical evidence.
 The separate [red/control pixel audit](COVERAGE_READBACK_AUDIT.md) identifies
 remaining imagery-backed surfaces and intentional paving joints. Its findings
 are individually reviewed; it does not certify complete neighborhood coverage.

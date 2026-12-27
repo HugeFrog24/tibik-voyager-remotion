@@ -1,16 +1,26 @@
 # Satellite coverage readback audit
 
-The completed [2026-12-27 review](reports/coverage-readbacks-2026-12-27.json)
-contains 513 paired samples and 59 individually judged screen regions.
-The [review page](outputs/coverage-readback/review.html) links every crop to its
-whole control/marked frame, with the [red proxy](outputs/coverage-readback/red.mp4)
-and [control proxy](outputs/coverage-readback/control.mp4) for context.
+The original [2026-12-27 review](reports/coverage-readbacks-2026-12-27.json)
+identified the confirmed setback, courtyard and perimeter/sports omissions.
+The subsequent [ground repairs](CAMPUS_GROUND_COVERAGE.md) add existing turf and
+paving without changing source survey geometry or film timing.
 
-Coverage is not complete. Broader source-backed areas remain in facade setbacks,
-inner courts, some perimeter/sports approaches and tree-ground islands. Distant
-context and the deliberately open 5 mm joints between Katharinen's modeled
-pavers are separate findings. No additional geometry edits or movie renders
-were applied during this diagnostic.
+The [post-repair review](outputs/campus-coverage-fix/audit-final/review.html)
+contains 513 paired samples and 59 individually judged screen zones, with a
+[red proxy](outputs/campus-coverage-fix/audit-final/red.mp4),
+[control proxy](outputs/campus-coverage-fix/audit-final/control.mp4) and all raw
+lossless pixel masks. The original medium-priority peak samples retain 11,311
+marker pixels versus 66,924 before repair, an 83.1% reduction at the same frames
+and screen rectangles. This is not a percentage of campus area modeled.
+
+The repaired broad ground areas stay opaque in the marker pass. Remaining
+markers include existing paving joints, source background through window bands,
+distant roofs and residential context beyond the detailed campus. The total
+marker pixel-samples fell from 1,578,939 to 634,894. These residuals are retained
+and individually described; this audit does not certify complete world coverage.
+All nine contact sheets were inspected, rather than automatically treating
+detector flags as holes. The original evidence is retained in
+`outputs/coverage-readback/` for before/after comparison.
 
 This diagnostic marks the source orthophoto on DGM terrain and imagery-backed
 context roofs. It does not mark modeled paving, grass, vehicles, mural/sign

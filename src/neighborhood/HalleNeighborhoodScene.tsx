@@ -1,4 +1,5 @@
 import { ClassroomLanding } from "./ClassroomLanding";
+import { CampusGroundCoverage } from "./CampusGroundCoverage";
 import { RenderGeometryAudit } from "./RenderGeometryAudit";
 import { useSchoolStoryTime } from "./SchoolStoryTime";
 import { westGroundHallCamera } from "./westGroundHallCamera";
@@ -949,6 +950,7 @@ export const HalleNeighborhoodScene = (props: HalleNeighborhoodProps) => {
             <PerimeterFence data={assets.data} />
             <HundewiesePlanting data={assets.data} />
             <NorthLandscape data={assets.data} showTrees={props.showTrees} />
+            <CampusGroundCoverage data={assets.data} />
             <NorthParking data={assets.data} />
             <SchoolNorthHallway
               interiorView={
