@@ -9,6 +9,7 @@ import {
 } from "@remotion/renderer";
 import { schoolFilmShot } from "../src/neighborhood/schoolFilmSchedule.ts";
 import { captureExitCode, retryCapture } from "./lib/capture-retry.mjs";
+import { renderLogGuard } from "./lib/render-log-guard.mjs";
 import {
   requestedResolution,
   resolveRenderComposition,
@@ -17,6 +18,15 @@ import {
 // Opt-in GPU regression: the same entrance frames must survive a substantially
 // different seek history. A unit mock cannot detect stale cubemap depth.
 const args = process.argv.slice(2);
+const inputProps = args.includes("--architectural-optics")
+  ? {
+      __architecturalOptics: true,
+      ...(args.includes("--audit-atlas")
+        ? { __auditArchitecturalOptics: true, __auditAtlasHashes: true }
+        : {}),
+      ...(args.includes("--sun-only") ? { __architecturalSunOnly: true } : {}),
+    }
+  : {};
 const value = (flag, fallback) => {
   const i = args.indexOf(flag);
   return i < 0 ? fallback : args[i + 1];
@@ -37,7 +47,9 @@ const gl = value("--gl", "angle"),
   first = end - 29,
   start = Math.round(arrival.at * 30),
   plans = {
-    continuous: Array.from({ length: 30 }, (_, i) => first + i),
+    continuous: args.includes("--quick")
+      ? [first, end]
+      : Array.from({ length: 30 }, (_, i) => first + i),
     sparse: [start, start + 30, start + 150, first - 1, first, end],
   };
 if (!["angle", "vulkan"].includes(gl)) throw Error("Use angle or vulkan");
@@ -60,6 +72,9 @@ if (!suppliedBundle) {
 }
 if (worker) {
   if (!Object.hasOwn(plans, worker)) throw Error("Unknown reflection plan");
+  const guard = renderLogGuard(({ text }) => {
+    if (text.startsWith("ARCHITECTURAL_")) console.log(text);
+  });
   let browser;
   try {
     browser = await openBrowser("chrome", { chromiumOptions: { gl } });
@@ -67,8 +82,10 @@ if (worker) {
       await selectComposition({
         serveUrl,
         id: "HalleSchoolMovieFull",
+        inputProps,
         puppeteerInstance: browser,
         timeoutInMilliseconds: 180000,
+        onBrowserLog: guard.onBrowserLog,
       }),
       resolution,
     );
@@ -77,17 +94,20 @@ if (worker) {
     await renderFrames({
       serveUrl,
       composition,
+      inputProps,
       puppeteerInstance: browser,
       frames: plans[worker],
       outputDir: resolve(out, worker),
       imageFormat: "png",
       concurrency: 1,
       timeoutInMilliseconds: 180000,
+      onBrowserLog: guard.onBrowserLog,
       onFrameUpdate: (count, frame) => {
         if (count === 1 || count === plans[worker].length)
           console.log(worker, count, frame);
       },
     });
+    guard.assertClean();
   } catch (error) {
     console.error(error);
     process.exitCode = captureExitCode(error);
@@ -102,6 +122,12 @@ if (worker) {
           process.execPath,
           [
             process.argv[1],
+            ...(args.includes("--architectural-optics")
+              ? ["--architectural-optics"]
+              : []),
+            ...(args.includes("--sun-only") ? ["--sun-only"] : []),
+            ...(args.includes("--quick") ? ["--quick"] : []),
+            ...(args.includes("--audit-atlas") ? ["--audit-atlas"] : []),
             "--worker",
             mode,
             "--bundle",

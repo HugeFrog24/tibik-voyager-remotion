@@ -45,5 +45,6 @@ export const schoolGymClawdPose = (r: GymRegistration, seconds: number) => {
     yaw: hop.yaw,
     hop: hop.hop,
     scale: 1.65,
+    bounce: hop.bounce,
   };
 };

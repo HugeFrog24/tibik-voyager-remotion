@@ -60,7 +60,9 @@
     "audit:sonar": "eslint src tests scripts *.mjs --config eslint.audit.config.mjs",
     "audit:cpd": "node scripts/audit-cpd.mjs",
     "check:publication": "node scripts/check-publication.mjs",
-    "audit:medi-mobil": "node scripts/audit-medi-mobil.mjs"
+    "audit:medi-mobil": "node scripts/audit-medi-mobil.mjs",
+    "test:clawd-mobile": "node scripts/check-clawd-mobile.mjs",
+    "test:architectural-optics": "node scripts/check-reflection-seeks.mjs --architectural-optics"
   },
   "allowScripts": {
     "esbuild": false

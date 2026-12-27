@@ -1,0 +1,47 @@
+# Clawd jump deformation
+
+Both jumping appearances—the Turnhalle and the courtyard drum background—use the
+shared beat-derived `clawdBounce` deformation. The seated classroom teacher keeps
+the existing breathing, blinking, pointer and contact pose.
+
+Landing, the grounded pause and the next wind-up share one continuous compressed
+shape: 78% height, with reciprocal-square-root horizontal compensation. Flight
+lengthens to 120% height. Quintic transitions have no extra ground squeeze or
+secondary jitter. Torso-centre compensation retains the existing ballistic path,
+timings, scattered destinations and turns. Shorter custom airtimes reduce the
+available stretch. This is stylized deformation, not a muscle/soft-body solver.
+
+The torso, eyes and arms transform together. Leg vertices taper toward fixed
+grounded soles, rather than sliding the whole footprint outward. Every vertex
+is evaluated from rest; the same geometry casts the shadow. A 240 Hz sweep over
+all four seconds of actual yard terrain retains at least 4 mm DGM clearance,
+including the 3 mm paving surface. Flat-floor contacts, continuity, volume
+compensation, arbitrary seeks and 9.81 m/s² torso-centre motion are also tested.
+
+Run the actual rendered mobile check with:
+
+```powershell
+npm run test:clawd-mobile
+```
+
+It uses the original gym/drum camera transforms, poses and safe-frame offsets,
+rendering the shared model at 360×640 against an isolated silhouette background.
+The same-frame undeformed control removes camera motion and turning as causes of
+the measurement. It repeats after reduction to 180×320. Pillow is required for
+the PNG measurements. No extra music or external model is involved.
+
+At 360 px width, ground poses must widen by at least 3 px and shorten by 5 px;
+air poses must lengthen by 5 px and increase height/width ratio by at least 20%.
+At least one airborne angle must also narrow by 3 px. The 180 px thresholds are
+1 px widening/narrowing and 2 px height change. Side-on frames are checked using
+height and aspect ratio, since width alone is a poor measure at an edge-on yaw.
+
+All 20 size/pose checks pass. The smaller drum-background appearance widens by
+2 px and shortens by 2–4 px at 180 px width; the airborne poses lengthen by 3 px.
+The measured [report](reports/clawd-bounce-mobile-2026-12-27.json) includes source
+hashes. Actual full-scene gym/drum frames were reviewed separately for background
+contrast and placement; the isolated silhouette test does not certify occlusion
+or contrast against arbitrary scenery.
+
+These changes are ready for the next export. The already completed UHD file is
+the preceding fix wave; it has not been overwritten with this animation pass.

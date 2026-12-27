@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo } from "react";
 import { useThree } from "@react-three/fiber";
 import { getInputProps, useCurrentFrame } from "remotion";
 import { opticalSurfaceInventory } from "./opticalSurfaceInventory";
+import { useArchitecturalLightTransport } from "./ArchitecturalLightTransport";
 import {
   CubeCamera,
   HalfFloatType,
@@ -9,6 +10,7 @@ import {
   Matrix4,
   Mesh,
   MeshPhysicalMaterial,
+  MeshStandardMaterial,
   NoToneMapping,
   PMREMGenerator,
   Vector3,
@@ -25,6 +27,15 @@ export const SceneReflections = ({
   probePosition?: Vector3;
   linearCapture?: boolean;
 }) => {
+  const architecturalTransport = getInputProps().__architecturalOptics === true;
+  const architectural =
+    architecturalTransport && getInputProps().__architecturalSunOnly !== true;
+  useArchitecturalLightTransport(
+    architecturalTransport,
+    getInputProps().__auditArchitecturalOptics === true,
+    lightingKey,
+    getInputProps().__auditAtlasHashes === true,
+  );
   const { gl, scene, camera } = useThree(),
     frame = useCurrentFrame();
   const resources = useMemo(() => {
@@ -41,7 +52,7 @@ export const SceneReflections = ({
   useLayoutEffect(() => {
     scene.updateMatrixWorld(true);
     const hidden: { mesh: Mesh; visible: boolean }[] = [],
-      materials = new Set<MeshPhysicalMaterial>();
+      materials = new Set<MeshStandardMaterial>();
     const eye = camera.getWorldPosition(new Vector3()),
       nearest = new Vector3();
     let distance = Infinity;
@@ -55,6 +66,14 @@ export const SceneReflections = ({
     const matrix = new Matrix4(),
       point = new Vector3();
     scene.traverse((object) => {
+      if (architectural) {
+        if (!object.visible) return;
+        let parent = object.parent;
+        while (parent) {
+          if (!parent.visible) return;
+          parent = parent.parent;
+        }
+      }
       if (!(object instanceof Mesh)) return;
       const glass = (
         Array.isArray(object.material) ? object.material : [object.material]
@@ -63,6 +82,18 @@ export const SceneReflections = ({
           m instanceof MeshPhysicalMaterial &&
           (m.transmission > 0 || m.userData.reflectionSurface),
       );
+      if (architectural) {
+        for (const m of Array.isArray(object.material)
+          ? object.material
+          : [object.material])
+          if (
+            m instanceof MeshStandardMaterial &&
+            (m.metalness >= 0.5 ||
+              m.userData.reflectionSurface ||
+              (m instanceof MeshPhysicalMaterial && m.transmission > 0))
+          )
+            materials.add(m);
+      }
       if (!glass.length) return;
       glass.forEach((m) => materials.add(m));
       hidden.push({ mesh: object, visible: object.visible });
@@ -86,6 +117,7 @@ export const SceneReflections = ({
     });
     if (!materials.size) return;
     if (probePosition) resources.probe.position.copy(probePosition);
+    else if (!Number.isFinite(distance)) resources.probe.position.copy(eye);
     else
       resources.probe.position
         .copy(nearest)
@@ -97,13 +129,26 @@ export const SceneReflections = ({
       oldClearColor = gl.autoClearColor,
       oldClearDepth = gl.autoClearDepth,
       oldClearStencil = gl.autoClearStencil;
+    const previousEnvironments = new Map(
+      [...materials].map((m) => [m, m.envMap]),
+    );
+    let captured = false;
     try {
-      hidden.forEach(({ mesh }) => {
-        mesh.visible = false;
-      });
+      if (architectural) {
+        // Keep real glass/metal/opaque mirrors in the capture. A sky-only
+        // environment prevents recursive/previous-frame cubemap feedback while
+        // retaining their real geometry, transmission and material hooks.
+        materials.forEach((m) => {
+          m.envMap = scene.environment;
+          m.needsUpdate = true;
+        });
+      } else
+        hidden.forEach(({ mesh }) => {
+          mesh.visible = false;
+        });
       // Capture linear HDR radiance, regardless of whether a postprocessing
       // composer has already disabled the main renderer's tone mapping.
-      if (linearCapture) {
+      if (linearCapture || architectural) {
         gl.toneMapping = NoToneMapping;
         // EffectComposer disables automatic clearing on the shared renderer.
         // Each cube face needs fresh color/depth: otherwise the previous probe
@@ -128,7 +173,13 @@ export const SceneReflections = ({
         }
       });
       if (linearCapture) previousFiltered?.dispose();
+      captured = true;
     } finally {
+      if (!captured)
+        for (const [m, env] of previousEnvironments) {
+          m.envMap = env;
+          m.needsUpdate = true;
+        }
       hidden.forEach(({ mesh, visible }) => {
         mesh.visible = visible;
       });
@@ -154,6 +205,8 @@ export const SceneReflections = ({
     lightingKey,
     probePosition,
     linearCapture,
+    architectural,
+    architecturalTransport,
   ]);
   useEffect(
     () => () => {

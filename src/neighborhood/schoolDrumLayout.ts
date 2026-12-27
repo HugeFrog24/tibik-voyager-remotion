@@ -57,6 +57,7 @@ export const schoolDrumLayout = (data: NeighborhoodData, seconds: number) => {
     clawdPosition,
     clawdYaw,
     clawdHop,
+    clawdBounce: hop.bounce,
     yaw: -0.18,
     eye,
     target,

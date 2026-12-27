@@ -6,6 +6,7 @@ import {
   renderMedia,
 } from "@remotion/renderer";
 import { captureExitCode } from "./lib/capture-retry.mjs";
+import { renderLogGuard } from "./lib/render-log-guard.mjs";
 import {
   requestedResolution,
   resolveRenderComposition,
@@ -42,9 +43,20 @@ if (
 )
   throw Error("Unsupported graphics backend");
 let browser;
+const guard = renderLogGuard(({ text }) => {
+  if (
+    /^(RENDER_GEOMETRY_AUDIT|OPTICAL_SURFACE_INVENTORY|ARCHITECTURAL_[A-Z_]+):/.test(
+      text,
+    )
+  )
+    console.log(text);
+});
 try {
   browser = await openBrowser("chrome", { chromiumOptions: { gl } });
   const inputProps = {
+    ...(args.includes("--architectural-optics")
+      ? { __architecturalOptics: true, __auditArchitecturalOptics: true }
+      : {}),
     ...(args.includes("--audit-geometry") ? { __geometryAudit: true } : {}),
     ...(args.includes("--audit-optics") ? { __opticalAudit: true } : {}),
   };
@@ -56,6 +68,7 @@ try {
       puppeteerInstance: browser,
       timeoutInMilliseconds: 180000,
       inputProps,
+      onBrowserLog: guard.onBrowserLog,
     }),
     requestedResolution(dimension("--width"), dimension("--height")),
   );
@@ -65,17 +78,7 @@ try {
     serveUrl,
     composition,
     inputProps,
-    ...(args.includes("--audit-geometry") || args.includes("--audit-optics")
-      ? {
-          onBrowserLog: ({ text }) => {
-            if (
-              text.startsWith("RENDER_GEOMETRY_AUDIT:") ||
-              text.startsWith("OPTICAL_SURFACE_INVENTORY:")
-            )
-              console.log(text);
-          },
-        }
-      : {}),
+    onBrowserLog: guard.onBrowserLog,
     puppeteerInstance: browser,
     concurrency,
     timeoutInMilliseconds: 180000,
@@ -101,6 +104,7 @@ try {
       frameRange: [first, last],
       isProduction: false,
     });
+  guard.assertClean();
 } catch (error) {
   console.error(error);
   process.exitCode = captureExitCode(error);
