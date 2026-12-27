@@ -1,0 +1,32 @@
+PUBLIKATIONSTEXTE – LBZ HALLE
+Stand: 27. Dezember 2026. Entwürfe, noch nicht veröffentlicht.
+
+In Remotion Studio: Assets > school-publication > de
+Die TXT-Dateien lassen sich dort als lose Textnotizen öffnen und lesen.
+Der Textbetrachter ist keine Schreiboberfläche; Änderungen erfolgen in den
+Dateien mit dem Texteditor. Die Dateien werden mit dem Projekt versioniert.
+
+youtube-titel.txt             Titel für YouTube
+youtube-beschreibung.txt      Beschreibung für YouTube
+instagram-caption.txt         Reel-Caption mit Aufmacher und fünf Hashtags
+recherche-und-quellen.txt      Belege, Typenwerte und Recherchegrenzen
+text-checks.json               Zeichenzahlen und SHA-256 der drei Textentwürfe
+
+Die Texte sind separate Assets. Sie werden weder als Untertitel noch als
+Bildtext in eine Komposition eingefügt und ändern keinen Filmexport.
+
+Aktuelle redaktionelle Entscheidungen:
+- DDR und Typenbauten deutlicher hervorheben.
+- Etablierte Verwendung im DDR-Schulbau beschreiben, keine aktuelle Mode
+  oder republikweite Standardisierung des einzelnen Trauzettel-Typs behaupten.
+- Statt „Hommage“: „ein kleiner Gruß an meine ehemalige Schule“.
+- Keine Leitungs-, Personal- oder Schülernamen.
+- Baugeschichte der heutigen Anlage und Geschichte der Einrichtung trennen.
+
+Instagram: 1.023 Zeichen mit LF-Zeilenumbrüchen, 1.035 mit CRLF,
+einschließlich Leerzeichen, Absatzumbrüchen und genau fünf Hashtags.
+Die erste Zeile hat 43 Zeichen. Eine abschließende Dateizeile wird nicht gezählt.
+
+Technischer Beleg für den nativen Textbetrachter der installierten Version:
+https://github.com/remotion-dev/remotion/blob/v4.0.551/packages/studio/src/components/TextViewer.tsx
+https://github.com/remotion-dev/remotion/blob/v4.0.551/packages/studio/src/helpers/get-preview-file-type.ts

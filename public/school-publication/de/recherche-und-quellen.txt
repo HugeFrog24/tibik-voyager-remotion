@@ -1,0 +1,33 @@
+# Publikationstexte: Recherche und Beleggrenzen
+
+Recherchestand: 27. Dezember 2026. Nur Entwürfe; nichts veröffentlicht.
+Der Codex-Chat „Find similar buildings in Germany“ wurde auf ausdrücklichen
+Wunsch konsultiert. Seine Typenwerte und Einschränkungen wurden anhand der
+Originalunterlagen geprüft. Das dortige Gebäuderegister wird nicht als
+vollständige Bestandszählung ausgegeben.
+
+## Quellen für die verwendeten Aussagen
+
+- [Stadt Halle: Neustadt](https://halle.de/leben-in-halle/stadtentwicklung/stadtteile-und-stadtviertel/neustadt), Abschnitt „Die Wachstumsjahre der neuen Stadt“: ausdrückliche Zuordnung der Ersten POS zum heutigen LBZ; Grundsteinlegung am 15.07.1964, Schulbetrieb ab 1965.
+- [Schulchronik](https://www.sos-helmholtz.bildung-lsa.de/schule/geschichte/): Ursprung 1898, Namensverleihung 1964, Umzug 1993, Maße und Urheberschaft des Lebensbaums.
+- [BFW Halle: Chronik](https://www.bfw-halle.de/ueber-das-bfw.html): Gegenprüfung des Ursprungs am 1. April 1898 und des ursprünglichen Standorts Bugenhagenstraße.
+- [KMK: Gebäudekatalog](https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/1999/1999_01_01-Typenschulbauten-4-Gebaeudekatalog.pdf#page=9), Druckseiten 20–22 / PDF-Seiten 9–11: Typenmerkmale. Die gedruckte Seite 21 wurde zusätzlich als Bild kontrolliert. Rastermaße sind keine lichten Raumabmessungen und kein heutiges Aufmaß des LBZ.
+- [moderneREGIONAL: Schulkollektiv und Polytechnik](https://www.moderne-regional.de/fachbeitrag-ddr-schulbau/), 05.11.2021: Trauzettels Konzept, integrierte Aula/Turnhalle, zweiseitige Belichtung. Unter „Rundgang“ ist die Erste POS Halle-Neustadt ausdrücklich unter den Trauzettelschulen abgebildet. Die historische Ansicht wurde geöffnet und mit dem bekannten Gebäude verglichen. Gemeinsam mit der städtischen Identifizierung verbindet dies die Typenrecherche mit dem konkreten Schulkomplex.
+
+## Bewusst nicht übernommen
+
+- Keine Leitungs-, Personal- oder Schülernamen, individuellen Angaben, Klassenlisten oder aktuellen Personalzahlen.
+- Keine heutige LBZ-Fläche aus Typenwerten abgeleitet. Bereits der Originalkatalog enthält widersprüchliche Flächenangaben; die Flächentabelle wird nicht für den Text verwendet.
+- Keine exakte Gesamtzahl oder heutige Restzahl der Trauzettelschulen. KMK und Stadt Halle grenzen die historische Verbreitung unterschiedlich ab.
+- Kein abschließender Bauzeitraum für alle Varianten aus dem Katalog abgeleitet. Andere städtisch identifizierte Trauzettelschulen wurden später gebaut.
+- Keine Aussage, dass das LBZ 1964 gegründet oder die Einrichtung 1898 in Halle-Neustadt eröffnet worden sei. Institution und heutiger Standort werden getrennt.
+- Kein Entstehungsjahr des „Lebensbaums“: Schulchronik und andere Kunstgeschichtsquellen nennen unterschiedliche Jahre. Die Maße werden ausdrücklich aus der Schulchronik übernommen.
+- Keine Behauptung über eine schon 1965 vorhandene besondere Eignung für blinde Lernende; die heutige Schulnutzung begann später.
+
+## Textdateien
+
+Die TXT-Dateien enthalten reine Publikationstexte ohne redaktionelle Quellenlinks.
+Instagram erhält genau fünf thematisch gewählte Hashtags. Zeichen werden mit
+normalisierten LF-Zeilenumbrüchen, einschließlich Leerzeichen und Hashtags,
+ohne zusätzliche abschließende Leerzeile gezählt. Der Bericht hält zusätzlich
+eine konservative Zählung mit CRLF fest.
