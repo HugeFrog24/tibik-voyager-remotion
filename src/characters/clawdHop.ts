@@ -1,4 +1,5 @@
 import { ballisticJumpHeight } from "../earthPhysics.ts";
+import { clawdBounce } from "./clawdBounce.ts";
 
 /** Stable non-cardinal turns; landing headings accumulate, never snap/reset. */
 const clawdTurnAmount = (index: number, seed = 3) => {
@@ -82,5 +83,6 @@ export const clawdHopPose = (
     airborne: elapsed > 0 && elapsed < airtime,
     startYaw: start,
     endYaw: end,
+    bounce: clawdBounce(seconds, beats, airtime),
   };
 };

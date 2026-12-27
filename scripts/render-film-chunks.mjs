@@ -17,6 +17,7 @@ import {
   splitChunkAtCuts,
 } from "./lib/chunk-plan.mjs";
 import { normalizeCapturedFrames } from "./lib/frame-sequence.mjs";
+import { renderVariant, assertSeedVariant } from "./lib/render-variant.mjs";
 import { retryCapture } from "./lib/capture-retry.mjs";
 import {
   requestedResolution,
@@ -80,6 +81,10 @@ const compositions = new Set([
 ]);
 if (!compositions.has(composition))
   throw new Error(`Unsupported composition: ${composition}`);
+const variant = renderVariant(
+  composition,
+  args.includes("--architectural-optics"),
+);
 const destination = resolve(output);
 const seedPath = seed ? resolve(seed) : null;
 const captureFrames = args.includes("--capture-frames");
@@ -92,6 +97,7 @@ const cache = join(
   "chunks",
   composition,
   ...(resolution ? [`${resolution.width}x${resolution.height}`] : []),
+  ...variant.cacheSegments,
 );
 mkdirSync(cache, { recursive: true });
 mkdirSync(dirname(destination), { recursive: true });
@@ -125,6 +131,7 @@ try {
     await selectComposition({
       serveUrl: bundle,
       id: composition,
+      inputProps: variant.inputProps,
       puppeteerInstance: browser,
       timeoutInMilliseconds: 180000,
     }),
@@ -152,6 +159,7 @@ const settings = {
   gl,
   captureFrames,
   props: metadata.props,
+  ...(variant.name !== "standard" ? { renderingVariant: variant.name } : {}),
 };
 const probe = (file) =>
   JSON.parse(
@@ -184,6 +192,12 @@ const valid = (file, frames) => {
     return false;
   }
 };
+if (seedPath) {
+  const meta = existsSync(`${seedPath}.json`)
+    ? JSON.parse(readFileSync(`${seedPath}.json`, "utf8"))
+    : undefined;
+  assertSeedVariant(variant.name, meta);
+}
 if (seedPath && !valid(seedPath, frameCount))
   throw new Error(
     "Seed must match the requested composition size, duration and fps",
@@ -207,6 +221,7 @@ const keyframes = seedPath
   : [];
 const report = {
   composition,
+  renderingVariant: variant.name,
   width,
   height,
   fps,
@@ -309,6 +324,7 @@ for (const part of plan) {
               ? ["--width", String(width), "--height", String(height)]
               : []),
             ...(sequence ? ["--sequence"] : []),
+            ...variant.captureFlags,
           ];
           retryCapture(
             () => {

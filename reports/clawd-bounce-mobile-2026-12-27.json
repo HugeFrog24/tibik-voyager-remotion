@@ -1,0 +1,663 @@
+{
+  "passed": true,
+  "frames": [
+    {
+      "scene": "ClawdGymMobile",
+      "frame": 7,
+      "phase": "shared ground compression",
+      "measurements": [
+        {
+          "displayWidth": 360,
+          "control": {
+            "box": [
+              7,
+              275,
+              69,
+              315
+            ],
+            "width": 62,
+            "height": 40,
+            "pixels": 1767
+          },
+          "elastic": {
+            "box": [
+              3,
+              283,
+              73,
+              315
+            ],
+            "width": 70,
+            "height": 32,
+            "pixels": 1575
+          },
+          "widthChange": 8,
+          "heightChange": -8,
+          "aspectRatioChange": 0.7085714285714285,
+          "passed": true
+        },
+        {
+          "displayWidth": 180,
+          "control": {
+            "box": [
+              4,
+              137,
+              35,
+              158
+            ],
+            "width": 31,
+            "height": 21,
+            "pixels": 447
+          },
+          "elastic": {
+            "box": [
+              1,
+              141,
+              36,
+              158
+            ],
+            "width": 35,
+            "height": 17,
+            "pixels": 393
+          },
+          "widthChange": 4,
+          "heightChange": -4,
+          "aspectRatioChange": 0.7170068027210885,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "scene": "ClawdGymMobile",
+      "frame": 15,
+      "phase": "airborne",
+      "measurements": [
+        {
+          "displayWidth": 360,
+          "control": {
+            "box": [
+              33,
+              264,
+              57,
+              307
+            ],
+            "width": 24,
+            "height": 43,
+            "pixels": 974
+          },
+          "elastic": {
+            "box": [
+              33,
+              266,
+              56,
+              318
+            ],
+            "width": 23,
+            "height": 52,
+            "pixels": 1062
+          },
+          "widthChange": -1,
+          "heightChange": 9,
+          "aspectRatioChange": 1.261880687563195,
+          "passed": true
+        },
+        {
+          "displayWidth": 180,
+          "control": {
+            "box": [
+              16,
+              132,
+              29,
+              154
+            ],
+            "width": 13,
+            "height": 22,
+            "pixels": 244
+          },
+          "elastic": {
+            "box": [
+              17,
+              133,
+              28,
+              159
+            ],
+            "width": 11,
+            "height": 26,
+            "pixels": 264
+          },
+          "widthChange": -2,
+          "heightChange": 4,
+          "aspectRatioChange": 1.396694214876033,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "scene": "ClawdGymMobile",
+      "frame": 17,
+      "phase": "airborne",
+      "measurements": [
+        {
+          "displayWidth": 360,
+          "control": {
+            "box": [
+              19,
+              266,
+              76,
+              308
+            ],
+            "width": 57,
+            "height": 42,
+            "pixels": 1887
+          },
+          "elastic": {
+            "box": [
+              21,
+              268,
+              73,
+              319
+            ],
+            "width": 52,
+            "height": 51,
+            "pixels": 2044
+          },
+          "widthChange": -5,
+          "heightChange": 9,
+          "aspectRatioChange": 1.331043956043956,
+          "passed": true
+        },
+        {
+          "displayWidth": 180,
+          "control": {
+            "box": [
+              9,
+              133,
+              38,
+              154
+            ],
+            "width": 29,
+            "height": 21,
+            "pixels": 471
+          },
+          "elastic": {
+            "box": [
+              11,
+              134,
+              37,
+              159
+            ],
+            "width": 26,
+            "height": 25,
+            "pixels": 520
+          },
+          "widthChange": -3,
+          "heightChange": 4,
+          "aspectRatioChange": 1.3278388278388278,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "scene": "ClawdGymMobile",
+      "frame": 25,
+      "phase": "shared ground compression",
+      "measurements": [
+        {
+          "displayWidth": 360,
+          "control": {
+            "box": [
+              17,
+              276,
+              81,
+              319
+            ],
+            "width": 64,
+            "height": 43,
+            "pixels": 1742
+          },
+          "elastic": {
+            "box": [
+              13,
+              284,
+              85,
+              319
+            ],
+            "width": 72,
+            "height": 35,
+            "pixels": 1594
+          },
+          "widthChange": 8,
+          "heightChange": -8,
+          "aspectRatioChange": 0.7235142118863049,
+          "passed": true
+        },
+        {
+          "displayWidth": 180,
+          "control": {
+            "box": [
+              9,
+              138,
+              41,
+              160
+            ],
+            "width": 32,
+            "height": 22,
+            "pixels": 456
+          },
+          "elastic": {
+            "box": [
+              6,
+              142,
+              43,
+              160
+            ],
+            "width": 37,
+            "height": 18,
+            "pixels": 399
+          },
+          "widthChange": 5,
+          "heightChange": -4,
+          "aspectRatioChange": 0.7076167076167077,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "scene": "ClawdGymMobile",
+      "frame": 27,
+      "phase": "shared ground compression",
+      "measurements": [
+        {
+          "displayWidth": 360,
+          "control": {
+            "box": [
+              18,
+              276,
+              82,
+              319
+            ],
+            "width": 64,
+            "height": 43,
+            "pixels": 1743
+          },
+          "elastic": {
+            "box": [
+              14,
+              284,
+              86,
+              319
+            ],
+            "width": 72,
+            "height": 35,
+            "pixels": 1595
+          },
+          "widthChange": 8,
+          "heightChange": -8,
+          "aspectRatioChange": 0.7235142118863049,
+          "passed": true
+        },
+        {
+          "displayWidth": 180,
+          "control": {
+            "box": [
+              9,
+              138,
+              41,
+              160
+            ],
+            "width": 32,
+            "height": 22,
+            "pixels": 451
+          },
+          "elastic": {
+            "box": [
+              7,
+              142,
+              43,
+              160
+            ],
+            "width": 36,
+            "height": 18,
+            "pixels": 394
+          },
+          "widthChange": 4,
+          "heightChange": -4,
+          "aspectRatioChange": 0.7272727272727273,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "scene": "ClawdDrumMobile",
+      "frame": 7,
+      "phase": "shared ground compression",
+      "measurements": [
+        {
+          "displayWidth": 360,
+          "control": {
+            "box": [
+              246,
+              231,
+              293,
+              263
+            ],
+            "width": 47,
+            "height": 32,
+            "pixels": 1114
+          },
+          "elastic": {
+            "box": [
+              244,
+              236,
+              296,
+              263
+            ],
+            "width": 52,
+            "height": 27,
+            "pixels": 997
+          },
+          "widthChange": 5,
+          "heightChange": -5,
+          "aspectRatioChange": 0.7626201923076924,
+          "passed": true
+        },
+        {
+          "displayWidth": 180,
+          "control": {
+            "box": [
+              123,
+              116,
+              147,
+              131
+            ],
+            "width": 24,
+            "height": 15,
+            "pixels": 269
+          },
+          "elastic": {
+            "box": [
+              122,
+              118,
+              148,
+              131
+            ],
+            "width": 26,
+            "height": 13,
+            "pixels": 255
+          },
+          "widthChange": 2,
+          "heightChange": -2,
+          "aspectRatioChange": 0.8,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "scene": "ClawdDrumMobile",
+      "frame": 15,
+      "phase": "airborne",
+      "measurements": [
+        {
+          "displayWidth": 360,
+          "control": {
+            "box": [
+              248,
+              220,
+              277,
+              253
+            ],
+            "width": 29,
+            "height": 33,
+            "pixels": 832
+          },
+          "elastic": {
+            "box": [
+              249,
+              222,
+              275,
+              261
+            ],
+            "width": 26,
+            "height": 39,
+            "pixels": 915
+          },
+          "widthChange": -3,
+          "heightChange": 6,
+          "aspectRatioChange": 1.3181818181818181,
+          "passed": true
+        },
+        {
+          "displayWidth": 180,
+          "control": {
+            "box": [
+              124,
+              110,
+              138,
+              127
+            ],
+            "width": 14,
+            "height": 17,
+            "pixels": 208
+          },
+          "elastic": {
+            "box": [
+              125,
+              111,
+              138,
+              131
+            ],
+            "width": 13,
+            "height": 20,
+            "pixels": 214
+          },
+          "widthChange": -1,
+          "heightChange": 3,
+          "aspectRatioChange": 1.2669683257918554,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "scene": "ClawdDrumMobile",
+      "frame": 17,
+      "phase": "airborne",
+      "measurements": [
+        {
+          "displayWidth": 360,
+          "control": {
+            "box": [
+              252,
+              221,
+              265,
+              253
+            ],
+            "width": 13,
+            "height": 32,
+            "pixels": 416
+          },
+          "elastic": {
+            "box": [
+              252,
+              223,
+              265,
+              262
+            ],
+            "width": 13,
+            "height": 39,
+            "pixels": 485
+          },
+          "widthChange": 0,
+          "heightChange": 7,
+          "aspectRatioChange": 1.21875,
+          "passed": true
+        },
+        {
+          "displayWidth": 180,
+          "control": {
+            "box": [
+              126,
+              110,
+              133,
+              127
+            ],
+            "width": 7,
+            "height": 17,
+            "pixels": 116
+          },
+          "elastic": {
+            "box": [
+              126,
+              111,
+              132,
+              131
+            ],
+            "width": 6,
+            "height": 20,
+            "pixels": 118
+          },
+          "widthChange": -1,
+          "heightChange": 3,
+          "aspectRatioChange": 1.3725490196078434,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "scene": "ClawdDrumMobile",
+      "frame": 25,
+      "phase": "shared ground compression",
+      "measurements": [
+        {
+          "displayWidth": 360,
+          "control": {
+            "box": [
+              235,
+              231,
+              271,
+              265
+            ],
+            "width": 36,
+            "height": 34,
+            "pixels": 997
+          },
+          "elastic": {
+            "box": [
+              233,
+              237,
+              274,
+              265
+            ],
+            "width": 41,
+            "height": 28,
+            "pixels": 879
+          },
+          "widthChange": 5,
+          "heightChange": -6,
+          "aspectRatioChange": 0.7230989956958394,
+          "passed": true
+        },
+        {
+          "displayWidth": 180,
+          "control": {
+            "box": [
+              117,
+              115,
+              136,
+              132
+            ],
+            "width": 19,
+            "height": 17,
+            "pixels": 247
+          },
+          "elastic": {
+            "box": [
+              116,
+              119,
+              137,
+              132
+            ],
+            "width": 21,
+            "height": 13,
+            "pixels": 216
+          },
+          "widthChange": 2,
+          "heightChange": -4,
+          "aspectRatioChange": 0.6918767507002801,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "scene": "ClawdDrumMobile",
+      "frame": 27,
+      "phase": "shared ground compression",
+      "measurements": [
+        {
+          "displayWidth": 360,
+          "control": {
+            "box": [
+              235,
+              231,
+              271,
+              264
+            ],
+            "width": 36,
+            "height": 33,
+            "pixels": 999
+          },
+          "elastic": {
+            "box": [
+              233,
+              237,
+              274,
+              264
+            ],
+            "width": 41,
+            "height": 27,
+            "pixels": 889
+          },
+          "widthChange": 5,
+          "heightChange": -6,
+          "aspectRatioChange": 0.7184035476718404,
+          "passed": true
+        },
+        {
+          "displayWidth": 180,
+          "control": {
+            "box": [
+              117,
+              115,
+              136,
+              132
+            ],
+            "width": 19,
+            "height": 17,
+            "pixels": 249
+          },
+          "elastic": {
+            "box": [
+              116,
+              119,
+              137,
+              132
+            ],
+            "width": 21,
+            "height": 13,
+            "pixels": 217
+          },
+          "widthChange": 2,
+          "heightChange": -4,
+          "aspectRatioChange": 0.6918767507002801,
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "method": "Actual 360x640 antialiased shared-model silhouettes at the original gym/drum cameras and poses, compared with same-frame undeformed controls; repeated after Lanczos reduction to 180x320. This verifies screen-pixel shape change, not surrounding-scene contrast. Grounded and airborne changes must both clear fixed pixel thresholds.",
+  "sourceSha256": {
+    "src/characters/Clawd.tsx": "e1e95e39c4e834ad4b38611efdbc488b3dd11f8468b8a9f0053d6b5db54cfae1",
+    "src/characters/clawdBounce.ts": "c48e7c48337e68b9c4ccf2163ecbb9ae6a55756e27963a1d6b20aa1a30b4ce68",
+    "src/characters/clawdHop.ts": "c99934780bd4077a14deb4010fa385a02cefd153129e8f9d0b58def8bb3ea931",
+    "tests/fixtures/ClawdMobileScene.tsx": "187e8ebc17cdf03d5016a714fc23086176c0c143ea934a0e5aff404244d0f38d",
+    "scripts/check-clawd-mobile.py": "b736e7a830d59981400deb20c0b894c53f85baaa840bdb262c894fa642da49f3"
+  }
+}

@@ -7,6 +7,12 @@ corrected Am Gastronom road surface. See
 [the UHD review](SCHOOL_MOVIE_UHD_REVIEW_2026-12-27.md) for replay, seam,
 alignment, reflection, motion, focus and audio evidence. The separate 1080p
 movie remains the earlier version and awaits its requested refresh.
+The next export is prepared with shared Clawd squash/stretch in both jumping
+scenes and the separately selected architectural-optics mode. These changes are
+validated but are not yet in the MP4 linked above. See [CLAWD_BOUNCE.md](CLAWD_BOUNCE.md)
+and [ARCHITECTURAL_OPTICS.md](ARCHITECTURAL_OPTICS.md), including the required
+`--architectural-optics` chunk-export flag and separate cache policy.
+
 Earlier timing notes below describe preceding edits.
 
 The classroom includes the requested [shared Clawd character](CLAWD.md) in the

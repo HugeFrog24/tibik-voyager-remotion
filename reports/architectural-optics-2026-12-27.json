@@ -1,0 +1,382 @@
+{
+  "mode": "architectural-optics-v1",
+  "fullMovieExported": false,
+  "approvedExistingUhdUnchanged": true,
+  "reflectionHistory": {
+    "gl": "angle",
+    "resolution": {
+      "width": 540,
+      "height": 960
+    },
+    "plans": {
+      "continuous": [
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344
+      ],
+      "sparse": [
+        45,
+        75,
+        195,
+        314,
+        315,
+        344
+      ]
+    },
+    "frames": [
+      {
+        "frame": 315,
+        "continuous": "49db22756f322a049b80ff3a82f385985750bb562645c573c276d59f39e3496d",
+        "sparse": "49db22756f322a049b80ff3a82f385985750bb562645c573c276d59f39e3496d"
+      },
+      {
+        "frame": 344,
+        "continuous": "2b02b086a93e345681f737c86ea89a1650c28b4f6c9838eda51fd68d58880b87",
+        "sparse": "2b02b086a93e345681f737c86ea89a1650c28b4f6c9838eda51fd68d58880b87"
+      }
+    ],
+    "passed": true,
+    "method": "Bundled-browser native PNG equality after continuous versus sparse frame requests; detects the arrival composer's stale reflection color/depth buffers."
+  },
+  "calibration": {
+    "passed": true,
+    "samples": [
+      {
+        "frame": 0,
+        "clear": [
+          61,
+          61,
+          61
+        ],
+        "single": [
+          12,
+          31,
+          56
+        ],
+        "double": [
+          2,
+          16,
+          51
+        ],
+        "wallShadow": [
+          0,
+          0,
+          0
+        ],
+        "wallBelow": [
+          0,
+          0,
+          0
+        ],
+        "abovePane": [
+          61,
+          61,
+          61
+        ]
+      },
+      {
+        "frame": 1,
+        "clear": [
+          61,
+          61,
+          61
+        ],
+        "single": [
+          12,
+          31,
+          56
+        ],
+        "double": [
+          2,
+          16,
+          51
+        ],
+        "wallShadow": [
+          0,
+          0,
+          0
+        ],
+        "wallBelow": [
+          0,
+          0,
+          0
+        ],
+        "abovePane": [
+          61,
+          61,
+          61
+        ]
+      },
+      {
+        "frame": 2,
+        "clear": [
+          61,
+          61,
+          61
+        ],
+        "single": [
+          12,
+          31,
+          56
+        ],
+        "double": [
+          0,
+          0,
+          30
+        ],
+        "wallShadow": [
+          0,
+          0,
+          0
+        ],
+        "wallBelow": [
+          0,
+          0,
+          0
+        ],
+        "abovePane": [
+          61,
+          61,
+          61
+        ]
+      },
+      {
+        "frame": 3,
+        "clear": [
+          61,
+          61,
+          61
+        ],
+        "single": [
+          12,
+          31,
+          56
+        ],
+        "double": [
+          2,
+          16,
+          51
+        ],
+        "wallShadow": [
+          0,
+          0,
+          0
+        ],
+        "wallBelow": [
+          0,
+          0,
+          0
+        ],
+        "abovePane": [
+          61,
+          61,
+          61
+        ]
+      },
+      {
+        "frame": 4,
+        "clear": [
+          57,
+          57,
+          57
+        ],
+        "single": [
+          57,
+          57,
+          57
+        ],
+        "double": [
+          57,
+          57,
+          57
+        ],
+        "wallShadow": [
+          57,
+          57,
+          57
+        ],
+        "wallBelow": [
+          57,
+          57,
+          57
+        ],
+        "abovePane": [
+          57,
+          57,
+          57
+        ]
+      }
+    ],
+    "sameStateFramesZeroAndThreeIdentical": true,
+    "freshVersusPriorSunFrameFourIdentical": true,
+    "overflowPositiveControl": [
+      {
+        "frame": 0,
+        "capacity": 8,
+        "overflowTexels": 0
+      },
+      {
+        "frame": 1,
+        "capacity": 8,
+        "overflowTexels": 0
+      },
+      {
+        "frame": 2,
+        "capacity": 8,
+        "overflowTexels": 4758
+      },
+      {
+        "frame": 2,
+        "capacity": 8,
+        "overflowTexels": 4758
+      },
+      {
+        "frame": 3,
+        "capacity": 8,
+        "overflowTexels": 0
+      },
+      {
+        "frame": 4,
+        "capacity": 8,
+        "overflowTexels": 0
+      }
+    ],
+    "ninthLayerExportRejected": true,
+    "method": "Actual 640x480 linear-output WebGL PNG pixels. Clear, one pane, two panes, opaque front-face blocker, receiver above pane, closed-volume single-entry, changing sunlight and ninth-layer positive controls."
+  },
+  "unitTests": {
+    "passed": 422,
+    "failed": 0,
+    "skipped": 0
+  },
+  "lint": "passed",
+  "sourceSha256": {
+    "src/neighborhood/ArchitecturalLightTransport.ts": "8c1583d0854d464b320fd2b2599e0127381ad28d40affdcdd95354331fe667e6",
+    "src/neighborhood/architecturalOptics.ts": "efe7f0f63c36c44ce4dbf2ed8de0eccd738ce1255f18c7ef1415d135108d296c",
+    "src/neighborhood/SceneReflections.tsx": "9465c347b611113d82ff856f89ff8e9aae60321154e9ff7450de2d9f4f1f98d8",
+    "src/neighborhood/glassMaterials.ts": "5c6e6b4d991c737b85e6fb30e98c359aabfba460903be3e0c14efebd151c382a",
+    "scripts/lib/render-variant.mjs": "8aadb6278a6fe09e9197ab2f24cff084da62c7839cd3db11d5e4cefa82b440ea",
+    "scripts/lib/render-log-guard.mjs": "da2124af3d53c3f39c8b8c39ca5aad1592085ed999175a2c0cf4470cd6df20dd"
+  },
+  "limitations": "Thin-slab parallel direct-sun transmission and one-bounce local cubemap approximation. Not RTX/path tracing, caustics, multi-bounce GI or complete city/interior simulation. Opacity overlays and vehicle glass keep separately documented policies.",
+  "nativeSpotCheck": {
+    "geometry": {
+      "frame": 270,
+      "width": 2160,
+      "height": 3840,
+      "drawingBuffer": [
+        2160,
+        3840
+      ],
+      "directionalLights": [
+        {
+          "direction": [
+            0.9393416828788873,
+            0.29564762999580985,
+            -0.17386685044631373
+          ],
+          "intensity": 1.4137107125475405,
+          "normalBias": 0.018,
+          "bias": -1.5e-05,
+          "matrix": [
+            -0.002600041646755117,
+            -0.004152996008254738,
+            -0.0006714379434445227,
+            0,
+            3.9650822308041304e-19,
+            0.013647100902253856,
+            -0.00021132782701630443,
+            0,
+            -0.01404711415516369,
+            0.0007686961507535532,
+            0.00012427937844625725,
+            0,
+            0.6592121091963339,
+            0.32844136775540167,
+            0.42242748336758384,
+            1
+          ]
+        }
+      ],
+      "cameraMatrix": [
+        -0.24927219049011784,
+        5.551115123125783e-17,
+        0.968433464440515,
+        0,
+        0.5590338190368769,
+        0.8165633836496373,
+        0.1438938138201212,
+        0,
+        -0.7907873065630877,
+        0.5772557842782133,
+        -0.20354654331636768,
+        0,
+        -11.158753910558517,
+        15.208478375785944,
+        10.854882235699439,
+        1
+      ],
+      "projectionMatrix": [
+        3.4890853431202675,
+        0,
+        0,
+        0,
+        0,
+        1.9626105055051506,
+        0,
+        0,
+        0.07999999999999989,
+        -0.33999999999999997,
+        -1.0002704900284725,
+        -1,
+        0,
+        0,
+        -0.8114700854166698,
+        0
+      ],
+      "meshes": 8637,
+      "geometries": 7501,
+      "indexed": 6342,
+      "vertices": 11204344,
+      "indices": 14554590,
+      "instances": 240355,
+      "errors": []
+    },
+    "optics": {
+      "frame": 270,
+      "layers": 8,
+      "resolution": 1024,
+      "transmitterDraws": 269,
+      "receivers": 3398,
+      "opaqueMaterials": 4538
+    },
+    "imageSha256": "caa810846527beba29b90c3d6c8aa15a938a00e7127c49ca1ac71d1a42049185"
+  }
+}

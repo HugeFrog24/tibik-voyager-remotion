@@ -77,7 +77,11 @@ const GymClawd = ({ room }: { room: ReturnType<typeof gymRegistration> }) => {
       position={gymWorldPoint(room, pose.position)}
       rotation={[0, -eastYaw + pose.yaw, 0]}
     >
-      <Clawd timeSeconds={frame / fps} scale={pose.scale} />
+      <Clawd
+        timeSeconds={frame / fps}
+        scale={pose.scale}
+        bounce={pose.bounce}
+      />
     </group>
   );
 };

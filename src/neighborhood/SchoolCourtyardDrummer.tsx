@@ -24,7 +24,7 @@ export const SchoolCourtyardDrummer = ({
         position={layout.clawdPosition}
         rotation={[0, layout.clawdYaw, 0]}
       >
-        <Clawd timeSeconds={seconds} scale={1.35} />
+        <Clawd timeSeconds={seconds} scale={1.35} bounce={layout.clawdBounce} />
       </group>
       {
         <group
